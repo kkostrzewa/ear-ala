@@ -64,9 +64,15 @@ declaration us_origin_with_assurance content T.TechnologyOrSoftware
 ```catala-metadata
 ## Nothing known. Used by tests of rules with no knowledge standard.
 declaration nothing_known content S734_9.Transaction
-  equals S734_9.Transaction { -- destinations_known: [] }
+  equals S734_9.Transaction {
+    -- destinations_known: []
+    -- known_incorporation_into_non_ear99: false
+    -- known_developer_headquarters: []
+    -- known_for_mask_or_ic_production: false
+    -- party_headquarters: []
+  }
 
 declaration known_destination content S734_9.Transaction
   depends on d content G.Country
-  equals S734_9.Transaction { -- destinations_known: [d] }
+  equals nothing_known but replace { -- destinations_known: [d] }
 ```

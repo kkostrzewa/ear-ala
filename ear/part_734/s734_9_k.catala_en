@@ -181,7 +181,6 @@ of a contained integrated circuit. Red Flag 26 in supplement no. 3 to part
 ```catala
 scope RuleSme:
   rule destination_scope_met under condition
-    exists d among transaction.destinations_known such that
-      (d = G.Country.Macau or G.in_d5 of d)
+    exists d among transaction.destinations_known such that macau_or_d5 of d
   consequence fulfilled
 ```

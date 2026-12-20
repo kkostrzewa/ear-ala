@@ -1,0 +1,234 @@
+## § 734.9(h) Advanced computing FDP rule
+
+#### § 734.9(h)
+
+(h) Advanced computing FDP rule. A foreign-produced item is subject to the EAR if it meets both the product scope in paragraph (h)(1) of this section and the destination scope in paragraph (h)(2) of this section. See § 742.6(a)(6) of the EAR for license requirements and license exceptions and § 742.6(b)(10) for license review policy applicable to foreign-produced items that are subject to the EAR under this paragraph (h).
+
+```catala-metadata
+declaration scope RuleAdvancedComputing:
+  input item content T.ForeignProducedItem
+  input transaction content Transaction
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output party_gate_met condition
+  output destination_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleAdvancedComputing:
+  rule applies under condition product_scope_met and destination_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(h)(1)
+
+(1) Product scope of advanced computing FDP rule. The product scope applies if a foreign-produced item meets the conditions of either paragraph (h)(1)(i) or (ii) of this section.
+
+```catala
+scope RuleAdvancedComputing:
+  definition product_scope.item equals item
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(h)(1)(i)
+
+(i) “Direct product” of “technology” or “software.” A foreign-produced item meets the product scope of this paragraph (h) if it meets both of the following conditions:
+
+#### § 734.9(h)(1)(i)(A)
+
+(A) The foreign-produced item is the “direct product” of “technology” or “software” subject to the EAR and specified in 3D001, 3D901, 3D991, 3D992, 3D993, 3D994, 3E001, 3E002, 3E003, 3E901, 3E991, 3E992, 3E993, 3E994, 4D001, 4D090, 4D993, 4D994, 4E001, 4E992, 4E993, 5D001, 5D002, 5D991, 5E001, 5E991, or 5E002 of the CCL; and
+
+Like (k)(1)(i), this prong asks only that the "technology" or "software" be
+subject to the EAR, not that it be of U.S. origin. The list here and the one
+in (h)(1)(ii)(A) have the same 27 entries in a different order; the code
+uses one list for both.
+
+```catala-metadata
+declaration advanced_computing_inputs content list of T.Eccn
+  equals
+    [ T.entry of 3, T.ProductGroup.D, 1;   T.entry of 3, T.ProductGroup.D, 901;
+      T.entry of 3, T.ProductGroup.D, 991; T.entry of 3, T.ProductGroup.D, 992;
+      T.entry of 3, T.ProductGroup.D, 993; T.entry of 3, T.ProductGroup.D, 994;
+      T.entry of 3, T.ProductGroup.E, 1;   T.entry of 3, T.ProductGroup.E, 2;
+      T.entry of 3, T.ProductGroup.E, 3;   T.entry of 3, T.ProductGroup.E, 901;
+      T.entry of 3, T.ProductGroup.E, 991; T.entry of 3, T.ProductGroup.E, 992;
+      T.entry of 3, T.ProductGroup.E, 993; T.entry of 3, T.ProductGroup.E, 994;
+      T.entry of 4, T.ProductGroup.D, 1;   T.entry of 4, T.ProductGroup.D, 90;
+      T.entry of 4, T.ProductGroup.D, 993; T.entry of 4, T.ProductGroup.D, 994;
+      T.entry of 4, T.ProductGroup.E, 1;   T.entry of 4, T.ProductGroup.E, 992;
+      T.entry of 4, T.ProductGroup.E, 993;
+      T.entry of 5, T.ProductGroup.D, 1;   T.entry of 5, T.ProductGroup.D, 2;
+      T.entry of 5, T.ProductGroup.D, 991; T.entry of 5, T.ProductGroup.E, 1;
+      T.entry of 5, T.ProductGroup.E, 2;   T.entry of 5, T.ProductGroup.E, 991 ]
+```
+
+```catala
+scope RuleAdvancedComputing:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.subject_to_ear and
+    T.matches_any of t.classification, advanced_computing_inputs
+```
+
+#### § 734.9(h)(1)(i)(B)
+
+(B) The foreign-produced item is:
+
+#### § 734.9(h)(1)(i)(B)(1)
+
+(1) Specified in ECCN 3A090, 3E001 (for 3A090), 4A090, or 4E001 (for 4A090) of the CCL; or
+
+"3E001 (for 3A090)" is tested against the item's own `for_items`: here the
+foreign-produced item is itself "technology".
+
+```catala-metadata
+declaration is_advanced_computing_item content boolean
+  depends on i content T.ForeignProducedItem
+  equals
+    T.matches_any of i.classification,
+      [T.entry of 3, T.ProductGroup.A, 90; T.entry of 4, T.ProductGroup.A, 90] or
+    (T.matches of i.classification, T.entry of 3, T.ProductGroup.E, 1 and
+     (exists f among i.for_items such that
+        T.matches of f, T.entry of 3, T.ProductGroup.A, 90)) or
+    (T.matches of i.classification, T.entry of 4, T.ProductGroup.E, 1 and
+     (exists f among i.for_items such that
+        T.matches of f, T.entry of 4, T.ProductGroup.A, 90))
+```
+
+#### § 734.9(h)(1)(i)(B)(2)
+
+(2) An integrated circuit, computer, “electronic assembly,” or “component” specified in ECCN 3A001.z, 4A003.z, 4A004.z, 4A005.z, 5A002.z, 5A004.z, or 5A992.z.
+
+Whether the item is an integrated circuit, "computer", "electronic assembly"
+or "component" is the user-supplied `kind`.
+
+```catala-metadata
+declaration z_paragraph content T.Eccn
+  depends on cat content integer, num content integer
+  equals T.Eccn {
+    -- category: cat -- product_group: T.ProductGroup.A -- entry_number: num
+    -- paragraph: [T.ParagraphStep.Letter content 26]
+  }
+
+declaration is_advanced_computing_z_item content boolean
+  depends on i content T.ForeignProducedItem
+  equals
+    (i.kind with pattern T.ItemKind.IntegratedCircuit or
+     i.kind with pattern T.ItemKind.Computer or
+     i.kind with pattern T.ItemKind.ElectronicAssembly or
+     i.kind with pattern T.ItemKind.Component) and
+    T.matches_any of i.classification,
+      [z_paragraph of 3, 1; z_paragraph of 4, 3; z_paragraph of 4, 4;
+       z_paragraph of 4, 5; z_paragraph of 5, 2; z_paragraph of 5, 4;
+       z_paragraph of 5, 992]
+```
+
+```catala
+scope RuleAdvancedComputing:
+  definition product_scope.item_qualifies_for_direct_product equals
+    is_advanced_computing_item of item or is_advanced_computing_z_item of item
+```
+
+#### § 734.9(h)(1)(ii)
+
+(ii) Product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced item meets the product scope of this paragraph (h) if it meets both of the following conditions:
+
+#### § 734.9(h)(1)(ii)(A)
+
+(A) The foreign-produced item is produced by any complete plant or 'major component' of a plant that is located outside the United States, when the plant or 'major component' of a plant, whether made in the United States or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in ECCN 3D001, 3D901, 3D991, 3D992, 3D993, 3D994, 3E001, 3E002, 3E003, 3E901, 3E991, 3E992, 3E993, 3E994, 4D001, 4D090, 4D993, 4D994, 4E001, 4E992, 4E993, 5D001, 5D991, 5E001, 5E991, 5D002, or 5E002 of the CCL; and
+
+Unlike (h)(1)(i)(A), this prong requires U.S. origin. As in (k)(1)(ii)(A), the
+plant "located outside the United States" is implied for a foreign-produced
+item, and "software" counts.
+
+```catala
+scope RuleAdvancedComputing:
+  definition product_scope.plant_input_qualifies of t equals
+    t.us_origin and
+    T.matches_any of t.classification, advanced_computing_inputs
+```
+
+#### § 734.9(h)(1)(ii)(B)
+
+(B) The foreign-produced item is:
+
+#### § 734.9(h)(1)(ii)(B)(1)
+
+(1) Specified in ECCN 3A090, 3E001 (for 3A090), 4A090, or 4E001 (for 4A090) of the CCL; or
+
+#### § 734.9(h)(1)(ii)(B)(2)
+
+(2) An integrated circuit, computer, “electronic assembly,” or “component” specified in ECCN 3A001.z, 4A003.z, 4A004.z, 4A005.z, 5A002.z, 5A004.z, or 5A992.z.
+
+The same items as (h)(1)(i)(B).
+
+```catala
+scope RuleAdvancedComputing:
+  definition product_scope.item_qualifies_for_plant equals
+    is_advanced_computing_item of item or is_advanced_computing_z_item of item
+```
+
+#### § 734.9(h)(1) Note 5
+
+See Note 1 to ECCN 3A090, because when a “front-end fabricator” or “OSAT” company is seeking to export, reexport, or transfer (in-country) an “applicable advanced logic integrated circuit,” there is a presumption that the commodity is 3A090.a and designed or marketed for datacenters.
+
+Not modelled here. The presumption is about classification, which is an
+input. It belongs with Note 1 to ECCN 3A090, when Part 774 is modelled.
+Status `input` in `sync.toml`.
+
+#### § 734.9(h)(2)
+
+(2) Destination or end use scope of the advanced computing FDP rule. A foreign-produced item meets the destination scope of this paragraph (h)(2) if there is “knowledge” that the foreign-produced item is:
+
+#### § 734.9(h)(2)(i)
+
+(i) Destined to any location worldwide or will be incorporated into any “part,” “component,” “computer,” or “equipment” not designated EAR99 destined to any location worldwide; or
+
+"Destined to any location worldwide": any known destination meets this, so in
+practice (i) is met whenever any destination is known. The real limit on
+(h)(2) is the party test in Note 6 below.
+
+```catala
+scope RuleAdvancedComputing:
+  rule destination_scope_met under condition
+    party_gate_met and
+    (number of transaction.destinations_known > 0 or
+     transaction.known_incorporation_into_non_ear99)
+  consequence fulfilled
+```
+
+#### § 734.9(h)(2)(ii)
+
+(ii) “Technology” “developed” by an entity headquartered in, or whose ultimate parent company is headquartered in, either Macau or a destination specified in Country Group D:5, for the “production” of a mask or an integrated circuit wafer or die.
+
+The item must itself be "technology" (product group E). The headquarters test
+covers the developer and its ultimate parent, which the user lists together.
+
+```catala
+scope RuleAdvancedComputing:
+  rule destination_scope_met under condition
+    party_gate_met and
+    (item.classification with pattern T.Classification.Ccl content e and
+       (e.product_group with pattern T.ProductGroup.E)) and
+    (exists c among transaction.known_developer_headquarters
+       such that macau_or_d5 of c) and
+    transaction.known_for_mask_or_ic_production
+  consequence fulfilled
+```
+
+#### § 734.9(h)(2)(ii) Note 6
+
+These end-use requirements under paragraph (h) apply when any entity headquartered in, or whose ultimate parent company is headquartered in, either Macau or a destination specified in Country Group D:5, is a party to any transaction involving the foreign-produced item, e.g., as a “purchaser,” “intermediate consignee,” “ultimate consignee,” or “end-user.”
+
+Read as a condition on all of (h)(2), following its words ("under paragraph
+(h)") rather than its placement under (h)(2)(ii). This is a choice made with
+the user and is listed for legal review. The heading of the note in the eCFR
+is garbled ("Note to 6 paragraph (h)(2)(ii)").
+
+```catala
+scope RuleAdvancedComputing:
+  rule party_gate_met under condition
+    exists c among transaction.party_headquarters such that macau_or_d5 of c
+  consequence fulfilled
+```

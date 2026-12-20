@@ -1,0 +1,527 @@
+# Tests: § 734.9(h), the advanced computing FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_h.catala_en` before the tests were run. They are not
+taken from BIS guidance. They follow our reading of Note 6, that its party
+test applies to all of (h)(2).
+
+## Building blocks
+
+```catala
+## A 3A090.a integrated circuit, the direct product of U.S.-origin 3E001
+## technology.
+declaration ic_from_3e001_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+         [T.ParagraphStep.Letter content 1]
+    -- located_outside_us: true
+    -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    -- produced_by_plant_from: []
+    -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
+    -- for_items: []
+    -- kind: T.ItemKind.IntegratedCircuit
+  }
+
+## Known to be headed to China, and a party is headquartered in China.
+declaration china_party_china_destination content S734_9.Transaction
+  equals H.nothing_known but replace {
+    -- destinations_known: [G.Country.China]
+    -- party_headquarters: [G.Country.China]
+  }
+```
+
+## Prong (i): direct product of technology or software
+
+A 3A090.a integrated circuit, the direct product of 3E001 technology, sold to a buyer headquartered in China and headed there.
+
+```catala
+#[test] declaration scope H_DirectProductToChina:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_DirectProductToChina:
+  definition fdp.item equals
+    ic_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.AdvancedComputing]
+```
+
+Prong (i) asks only that the technology be subject to the EAR.
+
+```catala
+#[test] declaration scope H_ForeignOriginSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_ForeignOriginSubjectToEar:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- direct_product_of: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+Technology not subject to the EAR does not count.
+
+```catala
+#[test] declaration scope H_TechNotSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_TechNotSubjectToEar:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- direct_product_of: [H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion not fdp.subject_to_ear
+```
+
+3E004 is not in the (h)(1)(i)(A) list.
+
+```catala
+#[test] declaration scope H_TechNotListed:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_TechNotListed:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 4)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion not fdp.subject_to_ear
+```
+
+4D090 "software" is in the list.
+
+```catala
+#[test] declaration scope H_Software4D090:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_Software4D090:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 4, T.ProductGroup.D, 90)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+## Which items: (h)(1)(i)(B)
+
+A 4A090 computer.
+
+```catala
+#[test] declaration scope H_4A090:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_4A090:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 4, T.ProductGroup.A, 90
+      -- kind: T.ItemKind.Computer
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+A component in 3A001.z (z = 26).
+
+```catala
+#[test] declaration scope H_3A001zComponent:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_3A001zComponent:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 26]
+      -- kind: T.ItemKind.Component
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+A computer in 5A992.z.
+
+```catala
+#[test] declaration scope H_5A992zComputer:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_5A992zComputer:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 26]
+      -- kind: T.ItemKind.Computer
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+An item in 3A001.z that is not an integrated circuit, computer, electronic assembly or component does not qualify under (B)(2).
+
+```catala
+#[test] declaration scope H_3A001zOtherKind:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_3A001zOtherKind:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 26]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion not fdp.subject_to_ear
+```
+
+An integrated circuit in 3A001.a, not .z, does not qualify.
+
+```catala
+#[test] declaration scope H_3A001aIc:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_3A001aIc:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 1]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion not fdp.subject_to_ear
+```
+
+3E001 technology for 3A090, itself the foreign-produced item.
+
+```catala
+#[test] declaration scope H_3E001For3A090:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_3E001For3A090:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 3, T.ProductGroup.E, 1
+      -- for_items: [H.eccn of 3, T.ProductGroup.A, 90]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+3E001 technology for 3A001 does not qualify.
+
+```catala
+#[test] declaration scope H_3E001For3A001:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_3E001For3A001:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 3, T.ProductGroup.E, 1
+      -- for_items: [H.eccn of 3, T.ProductGroup.A, 1]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion not fdp.subject_to_ear
+```
+
+4E001 technology for 4A090.
+
+```catala
+#[test] declaration scope H_4E001For4A090:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_4E001For4A090:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 4, T.ProductGroup.E, 1
+      -- for_items: [H.eccn of 4, T.ProductGroup.A, 90]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+## Prong (ii): product of a plant
+
+A plant built with U.S.-origin 3E001 technology.
+
+```catala
+#[test] declaration scope H_PlantUsOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_PlantUsOrigin:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion fdp.subject_to_ear
+```
+
+Prong (ii) requires U.S. origin.
+
+```catala
+#[test] declaration scope H_PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_PlantForeignOrigin:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion not fdp.subject_to_ear
+```
+
+## Destination or end-use scope, and the Note 6 party test
+
+A party headquartered in Macau and a destination in no Country Group: (h)(2)(i) reaches any location.
+
+```catala
+#[test] declaration scope H_WorldwideWithD5Party:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_WorldwideWithD5Party:
+  definition fdp.item equals
+    ic_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- destinations_known: [G.Country.OtherCountry]
+      -- party_headquarters: [G.Country.Macau]
+    }
+  assertion fdp.subject_to_ear
+```
+
+Headed to China, but no party is headquartered in Macau or D:5. On our reading of Note 6, (h) does not apply.
+
+```catala
+#[test] declaration scope H_D5DestinationNoD5Party:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_D5DestinationNoD5Party:
+  definition fdp.item equals
+    ic_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- party_headquarters: [G.Country.Taiwan]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+No parties listed: the Note 6 test fails.
+
+```catala
+#[test] declaration scope H_NoPartiesListed:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_NoPartiesListed:
+  definition fdp.item equals
+    ic_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- party_headquarters: []
+    }
+  assertion not fdp.subject_to_ear
+```
+
+A D:5 party, but no known destination or incorporation.
+
+```catala
+#[test] declaration scope H_PartyButNothingKnown:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_PartyButNothingKnown:
+  definition fdp.item equals
+    ic_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- destinations_known: []
+    }
+  assertion not fdp.subject_to_ear
+```
+
+Known incorporation into a non-EAR99 item is enough without a known destination.
+
+```catala
+#[test] declaration scope H_IncorporationOnly:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_IncorporationOnly:
+  definition fdp.item equals
+    ic_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- destinations_known: []
+      -- known_incorporation_into_non_ear99: true
+    }
+  assertion fdp.subject_to_ear
+```
+
+A party whose ultimate parent is headquartered in Russia (D:5); the user lists that country.
+
+```catala
+#[test] declaration scope H_UltimateParentInD5:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_UltimateParentInD5:
+  definition fdp.item equals
+    ic_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- party_headquarters: [G.Country.Taiwan; G.Country.Russia]
+    }
+  assertion fdp.subject_to_ear
+```
+
+## (h)(2)(ii): technology developed by a Macau or D:5 entity
+
+3E001 technology for 3A090, developed by a company headquartered in China, for producing masks. No destination is known.
+
+```catala
+#[test] declaration scope H_TechDevelopedInD5:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_TechDevelopedInD5:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 3, T.ProductGroup.E, 1
+      -- for_items: [H.eccn of 3, T.ProductGroup.A, 90]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- destinations_known: []
+      -- known_developer_headquarters: [G.Country.China]
+      -- known_for_mask_or_ic_production: true
+    }
+  assertion fdp.subject_to_ear
+```
+
+The same, developed in Taiwan: (ii) is not met, and with no known destination neither is (i).
+
+```catala
+#[test] declaration scope H_TechDevelopedInTaiwan:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_TechDevelopedInTaiwan:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 3, T.ProductGroup.E, 1
+      -- for_items: [H.eccn of 3, T.ProductGroup.A, 90]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- destinations_known: []
+      -- known_developer_headquarters: [G.Country.Taiwan]
+      -- known_for_mask_or_ic_production: true
+    }
+  assertion not fdp.subject_to_ear
+```
+
+Developed in China but not for mask or wafer production.
+
+```catala
+#[test] declaration scope H_TechNotForMasks:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_TechNotForMasks:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 3, T.ProductGroup.E, 1
+      -- for_items: [H.eccn of 3, T.ProductGroup.A, 90]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- destinations_known: []
+      -- known_developer_headquarters: [G.Country.China]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+(h)(2)(i) and (ii) both met at once.
+
+```catala
+#[test] declaration scope H_BothBranches:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_BothBranches:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- classification: H.eccn of 3, T.ProductGroup.E, 1
+      -- for_items: [H.eccn of 3, T.ProductGroup.A, 90]
+      -- kind: T.ItemKind.OtherKind
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination but replace {
+      -- known_developer_headquarters: [G.Country.China]
+      -- known_for_mask_or_ic_production: true
+    }
+  assertion fdp.subject_to_ear
+```
+
+The introductory text limits every rule to items located outside the United States.
+
+```catala
+#[test] declaration scope H_LocatedInUs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope H_LocatedInUs:
+  definition fdp.item equals
+    ic_from_3e001_technology but replace {
+      -- located_outside_us: false
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    china_party_china_destination
+  assertion not fdp.subject_to_ear
+```

@@ -8,11 +8,11 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-20):** four of the eleven Foreign-Direct Product (FDP) rules
+**Status (2026-12-20):** five of the eleven Foreign-Direct Product (FDP) rules
 in § 734.9 are modelled: paragraph (b), the National Security rule; (c), the
-9x515 rule; (d), the "600 series" rule; and (k), the Semiconductor
-Manufacturing Equipment (SME) rule. 68 tests pass. Paragraphs (a) and (e)
-through (j) are not modelled yet; (h) is next.
+9x515 rule; (d), the "600 series" rule; (h), the advanced computing rule; and
+(k), the Semiconductor Manufacturing Equipment (SME) rule. 94 tests pass.
+Paragraphs (a), (e), (f), (g), (i) and (j) are not modelled yet.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -29,6 +29,7 @@ ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top le
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
 ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
 ear/part_734/s734_9_d.catala_en     § 734.9(d), included by s734_9.catala_en
+ear/part_734/s734_9_h.catala_en     § 734.9(h), included by s734_9.catala_en
 ear/part_734/s734_9_k.catala_en     § 734.9(k), included by s734_9.catala_en
 ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
@@ -57,7 +58,7 @@ python3 tools/sync_check.py check --online
 ## What the model does and does not decide
 
 It answers one question: given facts about a foreign-produced item, do
-§ 734.9(b), (c), (d) or (k) make it subject to the EAR, and under which rule? It
+§ 734.9(b), (c), (d), (h) or (k) make it subject to the EAR, and under which rule? It
 stops there. Whether a license is needed is a later step (see `PLAN.md`).
 
 These facts are **inputs**. The model does not decide them, and the answer is
@@ -71,11 +72,15 @@ only as good as they are:
 | Whether that technology or software is of U.S. origin | all | a fact |
 | Whether it "requires a written assurance" (Supp. 2 to Part 748 (o)(3)(i); § 740.6) | (b) | depends on how it was exported, not only on its ECCN |
 | Whether the item's ECCN carries national security controls | (b) | stands in for the Commerce Control List (Part 774), not modelled yet |
-| Paragraph-level ECCN, e.g. 3B001.c.1 | (k) | classification |
-| What a "technology" or "software" is "for", e.g. "3E001 (for 3B commodities)" | (k) | a judgment about its use |
+| Paragraph-level ECCN, e.g. 3B001.c.1 or 3A001.z | (h), (k) | classification |
+| What a "technology", "software" or item is "for", e.g. "3E001 (for 3B commodities)" | (h), (k) | a judgment about its use |
+| Whether the item is an integrated circuit, "computer", "electronic assembly" or "component" | (h) | a judgment under the § 772.1 definitions |
 | For each commodity the item contains: the technology behind the plant outside the United States that made it | (k) | a judgment about lineage |
 | The destination | (b), (c), (d) | these rules test the destination itself, with no "knowledge" standard |
-| The destinations there is "knowledge" of | (k) | "knowledge" (§ 772.1) is a judgment |
+| The destinations there is "knowledge" of | (h), (k) | "knowledge" (§ 772.1) is a judgment |
+| Knowledge of incorporation into a non-EAR99 "part", "component", "computer" or "equipment" | (h) | as above |
+| For "technology": known headquarters of its developer and the developer's ultimate parent, and whether it is for mask or wafer/die "production" | (h) | as above |
+| Headquarters countries of every party to the transaction, and of their ultimate parents | (h) | a fact about the parties; Note 6 sets no knowledge standard |
 
 The Country Groups (Supp. 1 to Part 740) are not inputs. They are generated
 from the pinned eCFR text.
@@ -123,14 +128,20 @@ concerns.
 11. A bare "3B001" classification, with no paragraph, matches nothing in the
     (k)(1) list. The user must classify to the paragraph.
 
-Decided for the next slice, (h), and open to review
+§ 734.9(h), advanced computing rule
 12. Note 6 to (h)(2)(ii) says the "end-use requirements under paragraph (h)"
     apply when an entity headquartered in Macau or a D:5 country (or whose
-    ultimate parent is) is a party. We will read it as gating all of (h)(2),
-    following its words rather than its placement. Its heading in the eCFR is
-    garbled ("Note to 6 paragraph").
-13. Note 5 to (h)(1) (the presumption in Note 1 to ECCN 3A090) is left to the
+    ultimate parent is) is a party. We read it as gating all of (h)(2),
+    following its words rather than its placement. **This decides most
+    outcomes:** an item headed to China with no Macau or D:5-headquartered
+    party is not caught, while one headed anywhere with such a party is. Its
+    heading in the eCFR is garbled ("Note to 6 paragraph").
+13. Without Note 6, (h)(2)(i) ("destined to any location worldwide") would be
+    met by nearly every transaction.
+14. Note 5 to (h)(1) (the presumption in Note 1 to ECCN 3A090) is left to the
     classification input until Part 774 is modelled.
+15. (h)(1)(i)(A) requires only that the technology be "subject to the EAR";
+    (h)(1)(ii)(A) requires U.S. origin. Encoded literally, as in (k).
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

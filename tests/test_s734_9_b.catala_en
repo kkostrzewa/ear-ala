@@ -27,6 +27,8 @@ declaration component_from_us_3e001_technology content T.ForeignProducedItem
     -- produced_by_plant_from: []
     -- ns_controlled: true
     -- contains_produced_by_foreign_plant_from: []
+    -- for_items: []
+    -- kind: T.ItemKind.OtherKind
   }
 
 ## The same component, made instead by a plant that is the direct product of

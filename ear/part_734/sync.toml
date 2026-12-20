@@ -388,6 +388,227 @@ depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Leaves out D:2, but every D:2 country in the 2026-12-15 table is also in D:1, D:3, D:4 or D:5, so the omission has no effect today."
 guidance = []
 [[paragraph]]
+cite = "734.9(h)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:57d069a6c1ca1f8a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:57d069a6c1ca1f8a"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:f7d3028bd7bf8a74"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f7d3028bd7bf8a74"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(i)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:9beda642ac3af743"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9beda642ac3af743"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(i)(A)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:befe151bc2dec848"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:befe151bc2dec848"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Requires only 'subject to the EAR', not U.S. origin, unlike (h)(1)(ii)(A). Same 27 ECCNs as (h)(1)(ii)(A), in a different order. Contrast (i)(1)(i), which omits 4D090."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(i)(B)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:a9a8606866fa51a4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a9a8606866fa51a4"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(i)(B)(1)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:565378d536ef0d7b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:565378d536ef0d7b"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'3E001 (for 3A090)' and '4E001 (for 4A090)' tested against the item's own for_items: the foreign-produced item is itself technology."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(i)(B)(2)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:e174471f30f91974"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e174471f30f91974"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Whether the item is an integrated circuit, computer, electronic assembly or component is the user-supplied kind. Not every item in a .z paragraph is one of these."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(ii)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:c23d6c1034d5c586"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c23d6c1034d5c586"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(ii)(A)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:ce427fd17260f338"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ce427fd17260f338"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Plant 'located outside the United States' implied for a foreign-produced item, as in (k)(1)(ii)(A). Software counts."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(ii)(B)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:a9a8606866fa51a4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a9a8606866fa51a4"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(ii)(B)(1)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:565378d536ef0d7b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:565378d536ef0d7b"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1)(ii)(B)(2)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:e174471f30f91974"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e174471f30f91974"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(1) Note 5"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:54786d4ace08a613"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:54786d4ace08a613"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A presumption about classification (Note 1 to ECCN 3A090). Left to the classification input until Part 774 is modelled; decided with the user 2026-12-20."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(2)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:4bc9f5ff07ebba71"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4bc9f5ff07ebba71"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(2)(i)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:f1ef6b765b19a21d"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f1ef6b765b19a21d"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'Destined to any location worldwide' is met by any known destination, so (i) is met in nearly every transaction. The limit is Note 6."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(2)(ii)"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:d34a8b459d83582f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d34a8b459d83582f"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E"]
+drafting_notes = "The item must itself be technology (product group E). Developer and ultimate-parent headquarters listed together in known_developer_headquarters."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(h)(2)(ii) Note 6"
+file = "s734_9_h.catala_en"
+text_hash = "sha256:bc22fa1f20fcd6bd"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:bc22fa1f20fcd6bd"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E"]
+drafting_notes = "Placed under (h)(2)(ii) but says 'under paragraph (h)'. Read as gating all of (h)(2); decided with the user 2026-12-20, open to legal review. Heading garbled in eCFR: 'Note to 6 paragraph (h)(2)(ii)'. Not a knowledge test: party_headquarters records actual parties."
+guidance = []
+
+[[paragraph]]
 cite = "734.9(k)"
 file = "s734_9_k.catala_en"
 text_hash = "sha256:04ecb9edb467aa19"
@@ -491,5 +712,5 @@ depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Knowledge standard: tested against the user-supplied destinations_known, not the destination field. Macau named separately because it is not in D:5."
 guidance = []
 
-# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e) through (j).
+# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e), (f), (g), (i), (j).
 # They get entries here when their slice is written.

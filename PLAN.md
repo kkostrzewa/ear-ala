@@ -84,19 +84,17 @@ weekly in CI. That is not set up yet.
    technology (`for_items`), the optional third "contains" prong in
    `FdpProductScope`, and a `Transaction` input for "knowledge" facts
    (`destinations_known`).
-   **Next: § 734.9(h).** Decided with the user: Note 6 gates all of (h)(2),
-   following its words rather than its placement; Note 5 (the 3A090
-   presumption) is quoted with status `input` and left to classification
-   until Part 774 is modelled; `Transaction` gains the parties'
-   headquarters. The items in (h)(1)(i)(B)(1) include "3E001 (for 3A090)",
-   so items, not only technology, need a "for" qualifier.
-5. **§ 734.9(f), (i), (j).** Knowledge, destination and end-use tests.
-6. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
+5. **Done: § 734.9(h), the advanced computing rule.** Note 6 read as gating
+   all of (h)(2) and Note 5 left to classification, both decided with the
+   user. Added `kind` and `for_items` to items, and the (h)(2) knowledge and
+   party facts to `Transaction`.
+6. **§ 734.9(f), (i), (j).** Knowledge, destination and end-use tests.
+7. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
    affiliates rule (90 FR 47211) is in force: it may have been suspended.
-7. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
+8. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
-8. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
+9. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
    license exceptions (Part 740).**
 
 ## Known issues in § 734.9 found so far

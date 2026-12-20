@@ -14,8 +14,8 @@ Each paragraph of the regulation is quoted under a heading that gives its
 citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
-Implemented so far: the introductory text and paragraphs (b), (c), (d) and
-(k). Paragraphs (a) and (e) through (j) are not yet implemented.
+Implemented so far: the introductory text and paragraphs (b), (c), (d), (h)
+and (k). Paragraphs (a), (e), (f), (g), (i) and (j) are not yet implemented.
 
 #### § 734.9 introductory text
 
@@ -41,7 +41,7 @@ declaration enumeration FdpRule:
   -- EntityListFootnote5       # (e)(3), not yet implemented
   -- RussiaBelarusCrimea       # (f), not yet implemented
   -- RussiaBelarusMilitary     # (g), not yet implemented
-  -- AdvancedComputing         # (h), not yet implemented
+  -- AdvancedComputing         # (h)
   -- Supercomputer             # (i), not yet implemented
   -- Iran                      # (j), not yet implemented
   -- SemiconductorManufacturingEquipment  # (k)
@@ -111,19 +111,42 @@ scope FdpProductScope:
 
 > Include: s734_9_d.catala_en
 
+> Include: s734_9_h.catala_en
+
 > Include: s734_9_k.catala_en
 
 ## What the reexporter or transferor knows
 
-Some rules, starting with (k), apply only if there is "knowledge" (§ 772.1)
+Some rules, such as (h) and (k), apply only if there is "knowledge" (§ 772.1)
 of a fact about the transaction. Whether there is knowledge is a judgment, so
 the user supplies the facts known. `destinations_known` lists the
 destinations the item is known to be headed to. It is separate from
 `destination`, which rules without a knowledge standard test directly.
 
+(h)(2) adds three more known facts: whether the item will be incorporated into
+a "part", "component", "computer" or "equipment" not designated EAR99; and,
+for "technology", the headquarters of the entity that "developed" it (and of
+its ultimate parent) and whether it is for the "production" of a mask or an
+integrated circuit wafer or die.
+
+`party_headquarters` is not a "knowledge" fact. Note 6 to (h)(2)(ii) asks
+whether an entity is in fact a party, so the user lists, for every party to
+any transaction involving the item (purchaser, intermediate or ultimate
+consignee, end user, and any other), the country of its headquarters and of
+its ultimate parent's headquarters.
+
 ```catala-metadata
 declaration structure Transaction:
   data destinations_known content list of G.Country
+  data known_incorporation_into_non_ear99 content boolean
+  data known_developer_headquarters content list of G.Country
+  data known_for_mask_or_ic_production content boolean
+  data party_headquarters content list of G.Country
+
+## Macau or a destination in Country Group D:5, as (h) and (k) both say.
+declaration macau_or_d5 content boolean
+  depends on c content G.Country
+  equals c = G.Country.Macau or G.in_d5 of c
 ```
 
 ## Putting the rules together
@@ -141,6 +164,7 @@ declaration scope ForeignDirectProductRules:
   rule_b scope RuleNationalSecurity
   rule_c scope Rule9x515
   rule_d scope Rule600Series
+  rule_h scope RuleAdvancedComputing
   rule_k scope RuleSme
   output applicable_rules content list of FdpRule
   output subject_to_ear condition
@@ -154,6 +178,8 @@ scope ForeignDirectProductRules:
   definition rule_c.destination equals destination
   definition rule_d.item equals item
   definition rule_d.destination equals destination
+  definition rule_h.item equals item
+  definition rule_h.transaction equals transaction
   definition rule_k.item equals item
   definition rule_k.transaction equals transaction
 
@@ -163,6 +189,7 @@ scope ForeignDirectProductRules:
       (if rule_b.applies then [NationalSecurity] else []) ++
       (if rule_c.applies then [NineX515] else []) ++
       (if rule_d.applies then [Series600] else []) ++
+      (if rule_h.applies then [AdvancedComputing] else []) ++
       (if rule_k.applies then [SemiconductorManufacturingEquipment] else [])
 
   rule subject_to_ear under condition number of applicable_rules > 0
