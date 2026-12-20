@@ -1,0 +1,109 @@
+# Plan
+
+## Scope
+
+The target is the EAR (15 CFR Parts 730–774), not all of Title 15. Only the
+parts of the EAR that compute an answer from facts are worth modelling in
+Catala. Judgment calls stay as inputs, labelled as such:
+
+| Stays an input | Why |
+|---|---|
+| ITAR vs. EAR jurisdiction | decided under 22 CFR Part 121 |
+| ECCN classification, "specially designed" (§ 772.1) | needs engineering judgment and development records |
+| "Direct product" lineage | which technology, software or plant an item came from |
+| "Knowledge" facts | the EAR's knowledge standard is a judgment |
+| Entity List membership and footnotes | a lookup in data, not a rule |
+
+## Architecture
+
+* **Mirror the CFR.** One directory per Part, one file per section (or per
+  paragraph, joined with `> Include:`). A new slice has an obvious place.
+* **Part 732 is the eventual top level.** Its numbered steps become the
+  top-level scope. Each step not yet built is an input; building it replaces
+  the input with a sub-scope, without changing callers.
+* **Quote, then code.** Each regulation paragraph is quoted verbatim under a
+  `#### § <cite>` heading, as the first paragraph after it. Commentary and
+  code follow.
+* **Generate large tables.** Country Groups, the Commerce Country Chart and
+  similar tables are generated from the pinned eCFR XML, never hand-edited.
+* **Keep shared types small.** `common/ear_types.catala_en` holds only what
+  more than one provision uses.
+
+## Sync tracking
+
+Three things can drift apart:
+
+1. **The law and our quote.** BIS amended the text. Detected automatically.
+2. **Our quote and our code.** One changed without re-checking the other.
+   Detected automatically.
+3. **Our reading and BIS guidance** (FAQs, advisory opinions). Tracked by
+   hand, with dates.
+
+Each Part has a `sync.toml`. Each quoted paragraph has:
+
+| Field | Meaning |
+|---|---|
+| `cite` | the paragraph, e.g. `734.9(c)(2)` |
+| `file` | the Catala file that quotes it |
+| `text_hash` | hash of the normalized quote |
+| `status` | `implemented`, `input` (judgment by design), `stub` or `out_of_scope` |
+| `in_force` | whether the paragraph is in force, set by hand, with `in_force_source`. Text can be suspended without being changed |
+| `code_reviewed_against` | the `text_hash` the code was last checked against |
+| `reviewed_by` | who did that check, and when |
+| `depends_on` | other manifest entries it relies on, e.g. a Country Group table |
+| `drafting_notes` | open questions and apparent drafting errors in the text |
+| `guidance` | links to BIS guidance, each with the date it was read |
+
+Generated tables have a `[[generated]]` entry with the hash of the source XML.
+
+`tools/sync_check.py check` verifies offline that each quote matches its hash
+and appears word for word in the pinned snapshot, and that the code was
+reviewed against the current quote. With `--online` it also asks the eCFR
+versioner API whether the section has been amended since the snapshot, and
+whether each quote still appears in today's text. `depends_on` propagates a
+change in, say, a Country Group to every paragraph that uses it.
+
+§ 734.9 alone was amended 16 times between 2022 and 2026. The check should run
+weekly in CI. That is not set up yet.
+
+## Slices
+
+1. **Done: § 734.9(c), the 9x515 FDP rule.** Sets the patterns: quoted text,
+   shared types, generated Country Groups, the reusable `FdpProductScope`,
+   sync manifest, tests.
+2. **§ 734.9(d), the 600-series rule.** Same shape, with one wrinkle: ECCN
+   0A919 qualifies under prong (i) but not prong (ii). Tests that the shared
+   scope handles different item lists per prong.
+3. **§ 734.9(b), the National Security rule.** Needs an input for "requires a
+   written assurance" (Supp. 2 to Part 748, § 740.6).
+4. **§ 734.9(h) and (k).** Chip and semiconductor-equipment rules. Need ECCN
+   paragraph-level matching (e.g. "3B001 except .a.4, c, d…") and the third,
+   "contains", prong. Note 5's rebuttable presumption is a natural use of
+   Catala's default logic.
+5. **§ 734.9(f), (i), (j).** Knowledge, destination and end-use tests.
+6. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
+   aggregation as its own scope. Check first whether the September 2025
+   affiliates rule (90 FR 47211) is in force: it may have been suspended.
+7. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
+   744.23, 746.7, 742.4.
+8. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
+   license exceptions (Part 740).**
+
+## Known issues in § 734.9 found so far
+
+Recorded here until their paragraphs are implemented and the notes move into
+`sync.toml`:
+
+* (i)(1)(i) lists 4D993; the parallel list in (i)(1)(ii) omits it.
+* (e)(3)(i)(A) and (e)(3)(i)(B) list different ECCNs: (B) adds 3D992 and
+  3E992 and drops the "(for 3B903)" qualifier on 3D901.
+* (e)(1) omits 5D002 and 5E002; (e)(2) includes them. Probably deliberate.
+
+## Catala notes (version 1.3.2)
+
+* No `text` type. ECCN paragraph paths are lists of letter or numeral steps.
+* A module's name must match its file name.
+* Constructors from another module are written `Module.Enum.Constructor`.
+* Scopes cannot be called from top-level declarations, only from inside
+  scopes. Tests use the scope under test as a sub-scope.
+* `field` and `number` are reserved words.

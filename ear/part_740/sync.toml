@@ -1,0 +1,20 @@
+# Sync manifest for Part 740. Fields are described in PLAN.md ("Sync tracking").
+
+[source]
+id = "supp1_740"
+part = "740"
+appendix = "Supplement No. 1 to Part 740"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part740_supp1.xml"
+
+[[generated]]
+id = "supp1_740_groups_D_E"
+file = "supp1_740_country_groups.catala_en"
+generator = "tools/gen_country_groups.py"
+part = "740"
+appendix = "Supplement No. 1 to Part 740"
+source_file = "source/ecfr/2026-12-15/part740_supp1.xml"
+source_hash = "sha256:a9251e1571a8169e"
+ecfr_amended = "2026-12-10"
+in_force = "yes"
+drafting_notes = "Footnote 1 to the D table: where this list and the State Department's arms-embargo list differ, the State Department list controls. Not modelled."

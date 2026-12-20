@@ -1,0 +1,18 @@
+# Pinned regulation version
+
+All quoted regulation text in this repository is from the **eCFR, Title 15, as
+of 2026-12-15**. The source XML is stored under `source/ecfr/2026-12-15/` and
+is what `tools/sync_check.py` compares the quotes against.
+
+| Provision | eCFR's latest amendment at snapshot | Federal Register |
+|---|---|---|
+| 15 CFR 734.9 | 2026-11-19 | 91 FR 74976 |
+| Supplement No. 1 to Part 740 | 2026-12-10 | not recorded yet |
+
+To move to a newer snapshot: fetch the new XML into a new dated folder, run
+`python3 tools/sync_check.py check --online`, update each quote whose state is
+not `in_sync`, re-review the code under it, then update the hashes in the
+`sync.toml` files and this table.
+
+This model is not legal advice and has not been reviewed by an export-control
+professional. See `PLAN.md` for its scope and limits.

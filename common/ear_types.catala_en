@@ -1,0 +1,87 @@
+# Shared types for the EAR
+
+> Module Ear_types
+
+Types used by more than one provision. Keep this file small: adding a
+constructor to an enumeration here touches every `match` on it elsewhere.
+
+## Export Control Classification Numbers (ECCNs)
+
+An ECCN such as `9E515` has a category (the first digit, 0–9), a product group
+(the letter, A–E), and a three-digit entry number. Provisions often point below the
+whole entry, at a paragraph such as `3B001.a.4` or `3A001.z`, so an ECCN here
+carries a paragraph path. Catala 1.3 has no text type, so a path is a list of
+steps: `3B001.a.4` is `[Letter content 1; Numeral content 4]` (a = 1, …, z = 26),
+and `3A001.z` is `[Letter content 26]`. An empty list means the whole entry.
+
+The product groups are defined in § 738.2(b): A, systems, equipment and
+components; B, test, inspection and production equipment; C, material;
+D, software; E, technology.
+
+```catala-metadata
+declaration enumeration ProductGroup:
+  -- A
+  -- B
+  -- C
+  -- D
+  -- E
+
+declaration enumeration ParagraphStep:
+  -- Letter content integer
+  -- Numeral content integer
+
+declaration structure Eccn:
+  data category content integer
+  data product_group content ProductGroup
+  data entry_number content integer
+  data paragraph content list of ParagraphStep
+
+declaration enumeration Classification:
+  -- Ccl content Eccn
+  -- Ear99
+```
+
+## Technology and software in an item's lineage
+
+The Foreign-Direct Product rules ask what "technology" or "software" an item
+(or the plant that made it) is a "direct product" of. Each such input is
+described by its classification and by two facts the user supplies: whether it
+is of U.S. origin, and whether it is subject to the EAR. Whether it is
+"technology" or "software" follows from its product group (E or D).
+
+```catala-metadata
+declaration structure TechnologyOrSoftware:
+  data classification content Classification
+  data us_origin content boolean
+  data subject_to_ear content boolean
+
+declaration is_technology content boolean
+  depends on t content TechnologyOrSoftware
+  equals
+    t.classification with pattern Ccl content e and
+      (e.product_group with pattern E)
+
+declaration is_software content boolean
+  depends on t content TechnologyOrSoftware
+  equals
+    t.classification with pattern Ccl content e and
+      (e.product_group with pattern D)
+```
+
+## Foreign-produced items
+
+The facts about an item that §734.9 needs. `direct_product_of` lists the
+"technology" or "software" the item is a "direct product" of.
+`produced_by_plant_from` lists the "technology" or "software" of which the
+complete plant or 'major component' of a plant that produced the item is
+itself a "direct product".
+
+Deciding what goes in these lists is a judgment made outside this model.
+
+```catala-metadata
+declaration structure ForeignProducedItem:
+  data classification content Classification
+  data located_outside_us content boolean
+  data direct_product_of content list of TechnologyOrSoftware
+  data produced_by_plant_from content list of TechnologyOrSoftware
+```

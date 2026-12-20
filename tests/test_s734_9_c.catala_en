@@ -1,0 +1,229 @@
+# Tests: § 734.9(c), the 9x515 FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+Each test builds one transaction, runs the top-level FDP scope, and asserts the
+expected answer. The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_c.catala_en` before the tests were run. They are not
+taken from BIS guidance, which does not yet give worked 9x515 FDP examples
+that we have checked.
+
+## Building blocks
+
+```catala
+declaration eccn content T.Classification
+  depends on cat content integer, grp content T.ProductGroup, num content integer
+  equals
+    T.Classification.Ccl content T.Eccn {
+      -- category: cat
+      -- product_group: grp
+      -- entry_number: num
+      -- paragraph: []
+    }
+
+declaration us_origin content T.TechnologyOrSoftware
+  depends on c content T.Classification
+  equals T.TechnologyOrSoftware {
+    -- classification: c
+    -- us_origin: true
+    -- subject_to_ear: true
+  }
+
+declaration foreign_origin content T.TechnologyOrSoftware
+  depends on c content T.Classification
+  equals T.TechnologyOrSoftware {
+    -- classification: c
+    -- us_origin: false
+    -- subject_to_ear: false
+  }
+
+## A 9A515 spacecraft part, the direct product of U.S.-origin 9E515 technology.
+declaration part_from_us_9e515_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: eccn of 9, T.ProductGroup.A, 515
+    -- located_outside_us: true
+    -- direct_product_of: [us_origin of (eccn of 9, T.ProductGroup.E, 515)]
+    -- produced_by_plant_from: []
+  }
+
+```
+
+## Prong (i): direct product of technology or software
+
+```catala
+#[test] declaration scope DirectProductToChina:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope DirectProductToChina:
+  definition fdp.item equals
+    part_from_us_9e515_technology
+  definition fdp.destination equals G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+9D515 "software" counts under prong (i).
+
+```catala
+#[test] declaration scope DirectProductOfSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope DirectProductOfSoftware:
+  definition fdp.item equals
+    (part_from_us_9e515_technology but replace {
+       -- direct_product_of: [us_origin of (eccn of 9, T.ProductGroup.D, 515)]
+     })
+  definition fdp.destination equals G.Country.Russia
+  assertion fdp.subject_to_ear
+```
+
+Technology that is not of U.S. origin does not count.
+
+```catala
+#[test] declaration scope ForeignTechnologyOnly:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope ForeignTechnologyOnly:
+  definition fdp.item equals
+    (part_from_us_9e515_technology but replace {
+       -- direct_product_of: [foreign_origin of (eccn of 9, T.ProductGroup.E, 515)]
+     })
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+U.S.-origin technology that is not 9D515 or 9E515 does not count.
+
+```catala
+#[test] declaration scope OtherTechnology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope OtherTechnology:
+  definition fdp.item equals
+    (part_from_us_9e515_technology but replace {
+       -- direct_product_of: [us_origin of (eccn of 9, T.ProductGroup.E, 610)]
+     })
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+The item itself must be in a 9x515 ECCN.
+
+```catala
+#[test] declaration scope Ear99Item:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope Ear99Item:
+  definition fdp.item equals
+    (part_from_us_9e515_technology but replace {
+       -- classification: T.Classification.Ear99
+     })
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Prong (ii): product of a plant
+
+```catala
+declaration part_from_us_9e515_plant content T.ForeignProducedItem
+  equals part_from_us_9e515_technology but replace {
+    -- direct_product_of: []
+    -- produced_by_plant_from: [us_origin of (eccn of 9, T.ProductGroup.E, 515)]
+  }
+
+#[test] declaration scope PlantToIran:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope PlantToIran:
+  definition fdp.item equals
+    part_from_us_9e515_plant
+  definition fdp.destination equals G.Country.Iran
+  assertion fdp.subject_to_ear
+```
+
+A plant built from 9D515 "software" does not meet prong (ii), which names only
+9E515 "technology".
+
+```catala
+#[test] declaration scope PlantFromSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope PlantFromSoftware:
+  definition fdp.item equals
+    (part_from_us_9e515_plant but replace {
+       -- produced_by_plant_from: [us_origin of (eccn of 9, T.ProductGroup.D, 515)]
+     })
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Country scope
+
+Cuba is in E:2.
+
+```catala
+#[test] declaration scope ToCuba:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope ToCuba:
+  definition fdp.item equals
+    part_from_us_9e515_technology
+  definition fdp.destination equals G.Country.Cuba
+  assertion fdp.subject_to_ear
+```
+
+Macau is in D:1, D:3 and D:4 but not D:5, E:1 or E:2.
+
+```catala
+#[test] declaration scope ToMacau:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope ToMacau:
+  definition fdp.item equals
+    part_from_us_9e515_technology
+  definition fdp.destination equals G.Country.Macau
+  assertion not fdp.subject_to_ear
+```
+
+A destination in none of the D or E groups.
+
+```catala
+#[test] declaration scope ToOtherCountry:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope ToOtherCountry:
+  definition fdp.item equals
+    part_from_us_9e515_technology
+  definition fdp.destination equals G.Country.OtherCountry
+  assertion not fdp.subject_to_ear
+```
+
+## The introductory text: located outside the United States
+
+```catala
+#[test] declaration scope LocatedInUnitedStates:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope LocatedInUnitedStates:
+  definition fdp.item equals
+    (part_from_us_9e515_technology but replace {
+       -- located_outside_us: false
+     })
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Which rule applied
+
+```catala
+#[test] declaration scope ReportsRuleC:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope ReportsRuleC:
+  definition fdp.item equals part_from_us_9e515_technology
+  definition fdp.destination equals G.Country.China
+  assertion fdp.applicable_rules = [S734_9.FdpRule.NineX515]
+```

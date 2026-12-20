@@ -1,0 +1,145 @@
+# Sync manifest for Part 734. Fields are described in PLAN.md ("Sync tracking").
+# Checked by: python3 tools/sync_check.py check [--online]
+
+[source]
+id = "734.9"
+part = "734"
+section = "734.9"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part734_s734.9.xml"
+# Latest amendment of § 734.9 recorded by eCFR when the snapshot was taken.
+ecfr_amended = "2026-11-19"
+ecfr_amended_cite = "91 FR 74976"
+
+[[paragraph]]
+cite = "734.9 introductory text"
+file = "s734_9.catala_en"
+text_hash = "sha256:8de958f191e137fa"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:8de958f191e137fa"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:9a527115c58243b7"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9a527115c58243b7"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(1)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:d79852b33da59fc2"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d79852b33da59fc2"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(1)(i)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:18745439a7ccd82b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:18745439a7ccd82b"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(1)(i)(A)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:6b57ba7f4caaf8e2"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6b57ba7f4caaf8e2"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Read 'specified in ECCN 9D515 or 9E515' as any paragraph of those entries."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(1)(i)(B)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:eb3af0cb07a1d0ba"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:eb3af0cb07a1d0ba"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Literal reading includes the .y paragraphs of 9x515 entries. Unresolved whether BIS intends that; check the preambles of the rules that added (c)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(1)(ii)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:addda2ea03da7dea"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:addda2ea03da7dea"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(1)(ii)(A)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:21b1b97902655974"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:21b1b97902655974"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Names only 9E515 'technology', unlike (c)(1)(i)(A), which also names 9D515 'software'. Encoded literally."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(1)(ii)(B)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:eb3af0cb07a1d0ba"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:eb3af0cb07a1d0ba"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(c)(2)"
+file = "s734_9_c.catala_en"
+text_hash = "sha256:99c5909c8a28f4ef"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:99c5909c8a28f4ef"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E"]
+drafting_notes = "No knowledge standard: the destination itself is tested."
+guidance = []
+
+# Paragraphs of § 734.9 not yet quoted or implemented: (a), (b), (d) through (k).
+# They get entries here when their slice is written.

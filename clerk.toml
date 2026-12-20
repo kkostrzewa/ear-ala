@@ -1,0 +1,8 @@
+[project]
+name = "ear-ala"
+include_dirs = [ "common", "ear/part_734", "ear/part_740", "tests" ]
+
+[[target]]
+name = "ear"
+modules = [ "Ear_types", "Supp1_740_country_groups", "S734_9" ]
+tests = [ "tests" ]
