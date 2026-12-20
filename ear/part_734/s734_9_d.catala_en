@@ -1,0 +1,130 @@
+## § 734.9(d) "600 series" FDP rule
+
+#### § 734.9(d)
+
+(d) “600 series” FDP rule. A foreign-produced item is subject to the EAR if it meets both the product scope in paragraph (d)(1) of this section and the country scope in paragraph (d)(2) of this section.
+
+```catala-metadata
+declaration scope Rule600Series:
+  input item content T.ForeignProducedItem
+  input destination content G.Country
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output country_scope_met condition
+  output applies condition
+```
+
+```catala
+scope Rule600Series:
+  rule applies under condition product_scope_met and country_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(d) Note 1
+
+As described in the CCL, ECCN 0A919 is included in this paragraph because it includes the “direct product” of “600 series” “technology” or “software”.
+
+The note explains why 0A919 appears in (d)(1)(i)(B). It does not appear in
+(d)(1)(ii)(B), so an 0A919 item made by a plant that is the direct product of
+600-series technology does not meet prong (ii). See the note under
+(d)(1)(ii)(B).
+
+```catala-metadata
+declaration is_0a919 content boolean
+  depends on c content T.Classification
+  equals
+    c with pattern T.Classification.Ccl content e and
+      (e.category = 0 and e.entry_number = 919 and
+       (e.product_group with pattern T.ProductGroup.A))
+```
+
+#### § 734.9(d)(1)
+
+(1) Product scope of “600 series” FDP rule. The product scope applies if a foreign-produced item meets the conditions of either paragraph (d)(1)(i) or (ii) of this section.
+
+```catala
+scope Rule600Series:
+  definition product_scope.item equals item
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(d)(1)(i)
+
+(i) “Direct product” of “technology” or “software.” A foreign-produced item meets the product scope of this paragraph if it meets both of the following conditions:
+
+#### § 734.9(d)(1)(i)(A)
+
+(A) The foreign-produced item is the “direct product” of U.S.-origin “technology” or “software” that is specified in a “600 series” ECCN; and
+
+"Technology" or "software" in a 600-series ECCN means a 600-series entry in
+product group E or D.
+
+```catala
+scope Rule600Series:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.us_origin and
+    S772_1.is_600_series of t.classification and
+    (T.is_technology of t or T.is_software of t)
+```
+
+#### § 734.9(d)(1)(i)(B)
+
+(B) The foreign-produced item is specified in a “600 series” ECCN or ECCN 0A919.
+
+```catala
+scope Rule600Series:
+  definition product_scope.item_qualifies_for_direct_product equals
+    S772_1.is_600_series of item.classification or
+    is_0a919 of item.classification
+```
+
+#### § 734.9(d)(1)(ii)
+
+(ii) Product of a complete plant or 'major component' of a plant that is a “direct product.” Foreign-produced items meet the product scope of this paragraph if they meet both of the following conditions:
+
+#### § 734.9(d)(1)(ii)(A)
+
+(A) The foreign-produced item is the “direct product” of a complete plant or 'major component' of a plant that itself is the “direct product” of U.S.-origin “technology” that is specified in a “600 series” ECCN; and
+
+As in (c)(1)(ii)(A), only "technology" counts here, not "software".
+
+```catala
+scope Rule600Series:
+  definition product_scope.plant_input_qualifies of t equals
+    t.us_origin and
+    S772_1.is_600_series of t.classification and
+    T.is_technology of t
+```
+
+#### § 734.9(d)(1)(ii)(B)
+
+(B) The foreign produced item is specified in a “600 series” ECCN.
+
+Unlike (d)(1)(i)(B), this list does not include ECCN 0A919. It is encoded
+literally. Whether the difference is deliberate is noted in `sync.toml`.
+
+```catala
+scope Rule600Series:
+  definition product_scope.item_qualifies_for_plant equals
+    S772_1.is_600_series of item.classification
+```
+
+#### § 734.9(d)(2)
+
+(2) Country scope of “600 series” FDP rule. A foreign-produced item meets the country scope of this paragraph if it is destined to a country listed in Country Group D:1, D:3, D:4, D:5, E:1, or E:2 (see supplement no.1 to part 740 of the EAR).
+
+As in (c)(2), there is no "knowledge" standard. Unlike (c)(2), this list
+reaches Macau, which is in D:1, D:3 and D:4. D:2 is the one D group left out.
+
+```catala
+scope Rule600Series:
+  rule country_scope_met under condition
+    G.in_d1 of destination or
+    G.in_d3 of destination or
+    G.in_d4 of destination or
+    G.in_d5 of destination or
+    G.in_e1 of destination or
+    G.in_e2 of destination
+  consequence fulfilled
+```

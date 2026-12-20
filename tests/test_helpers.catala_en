@@ -1,0 +1,44 @@
+# Helpers shared by the test files
+
+> Module Test_helpers
+
+> Using Ear_types as T
+
+```catala-metadata
+declaration eccn content T.Classification
+  depends on cat content integer, grp content T.ProductGroup, num content integer
+  equals
+    T.Classification.Ccl content T.Eccn {
+      -- category: cat
+      -- product_group: grp
+      -- entry_number: num
+      -- paragraph: []
+    }
+
+declaration us_origin content T.TechnologyOrSoftware
+  depends on c content T.Classification
+  equals T.TechnologyOrSoftware {
+    -- classification: c
+    -- us_origin: true
+    -- subject_to_ear: true
+  }
+
+declaration foreign_origin content T.TechnologyOrSoftware
+  depends on c content T.Classification
+  equals T.TechnologyOrSoftware {
+    -- classification: c
+    -- us_origin: false
+    -- subject_to_ear: false
+  }
+
+declaration eccn_paragraph content T.Classification
+  depends on cat content integer, grp content T.ProductGroup, num content integer,
+    para content list of T.ParagraphStep
+  equals
+    T.Classification.Ccl content T.Eccn {
+      -- category: cat
+      -- product_group: grp
+      -- entry_number: num
+      -- paragraph: para
+    }
+```

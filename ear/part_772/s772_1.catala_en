@@ -1,0 +1,28 @@
+# § 772.1 Definitions of terms as used in the Export Administration Regulations (EAR)
+
+> Module S772_1
+
+> Using Ear_types as T
+
+Source: eCFR, 15 CFR 772.1, as of 2026-12-15. See `VERSION.md`.
+
+Only the definitions that implemented provisions use are quoted here. Terms
+in § 772.1 that turn on judgment ("specially designed", "knowledge") will be
+modelled as inputs, not here.
+
+#### § 772.1 600 series
+
+600 series. ECCNs in the “xY6zz” format on the Commerce Control List (CCL) that control items on the CCL that were previously controlled on the U.S. Munitions List or that are covered by the Wassenaar Arrangement Munitions List (WAML). The “6” indicates the entry is a munitions entry on the CCL. The “x” represents the CCL category and “Y” the CCL product group. The “600 series” constitutes the munitions ECCNs within the larger CCL.
+
+In "xY6zz" the "6" is the first digit of the three-digit entry number, so the
+"600 series" is every ECCN whose entry number runs from 600 to 699, in any
+category and product group. The definition does not set aside any paragraph,
+so the ".y" paragraphs of 600-series entries are included.
+
+```catala-metadata
+declaration is_600_series content boolean
+  depends on c content T.Classification
+  equals
+    c with pattern T.Classification.Ccl content e and
+      (e.entry_number >= 600 and e.entry_number <= 699)
+```

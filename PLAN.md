@@ -71,9 +71,9 @@ weekly in CI. That is not set up yet.
 1. **Done: § 734.9(c), the 9x515 FDP rule.** Sets the patterns: quoted text,
    shared types, generated Country Groups, the reusable `FdpProductScope`,
    sync manifest, tests.
-2. **§ 734.9(d), the 600-series rule.** Same shape, with one wrinkle: ECCN
-   0A919 qualifies under prong (i) but not prong (ii). Tests that the shared
-   scope handles different item lists per prong.
+2. **Done: § 734.9(d), the 600-series rule.** Reused `FdpProductScope`
+   unchanged, with different item lists per prong (0A919 qualifies under
+   prong (i) only). Started `ear/part_772/` for the "600 series" definition.
 3. **§ 734.9(b), the National Security rule.** Needs an input for "requires a
    written assurance" (Supp. 2 to Part 748, § 740.6).
 4. **§ 734.9(h) and (k).** Chip and semiconductor-equipment rules. Need ECCN
@@ -99,6 +99,13 @@ Recorded here until their paragraphs are implemented and the notes move into
   3E992 and drops the "(for 3B903)" qualifier on 3D901.
 * (e)(1) omits 5D002 and 5E002; (e)(2) includes them. Probably deliberate.
 
+Found while building (d), and recorded in `sync.toml`:
+
+* (d)(1)(ii)(B) omits 0A919, which (d)(1)(i)(B) includes. An 0A919 item made
+  by a plant built with 600-series technology is not caught by (d).
+* (d)(2) leaves out Country Group D:2, but every D:2 country in the current
+  table is also in another listed group, so the omission changes nothing today.
+
 ## Catala notes (version 1.3.2)
 
 * No `text` type. ECCN paragraph paths are lists of letter or numeral steps.
@@ -107,3 +114,5 @@ Recorded here until their paragraphs are implemented and the notes move into
 * Scopes cannot be called from top-level declarations, only from inside
   scopes. Tests use the scope under test as a sub-scope.
 * `field` and `number` are reserved words.
+* Top-level declarations in a test file are private to it; helpers shared by
+  several test files live in the `Test_helpers` module.

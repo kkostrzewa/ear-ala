@@ -1,0 +1,224 @@
+# Tests: § 734.9(d), the "600 series" FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_d.catala_en` and § 772.1 before the tests were run. They
+are not taken from BIS guidance.
+
+## Building blocks
+
+```catala
+## A 9A610 military aircraft part, the direct product of U.S.-origin 9E610
+## technology.
+declaration part_from_us_9e610_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: H.eccn of 9, T.ProductGroup.A, 610
+    -- located_outside_us: true
+    -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
+    -- produced_by_plant_from: []
+  }
+
+## The same part, made instead by a plant that is the direct product of
+## U.S.-origin 9E610 technology.
+declaration part_from_us_9e610_plant content T.ForeignProducedItem
+  equals part_from_us_9e610_technology but replace {
+    -- direct_product_of: []
+    -- produced_by_plant_from: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
+  }
+```
+
+## Prong (i): direct product of technology or software
+
+```catala
+#[test] declaration scope D_DirectProductToChina:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_DirectProductToChina:
+  definition fdp.item equals part_from_us_9e610_technology
+  definition fdp.destination equals G.Country.China
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.Series600]
+```
+
+600-series "software" counts under prong (i).
+
+```catala
+#[test] declaration scope D_DirectProductOfSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_DirectProductOfSoftware:
+  definition fdp.item equals
+    part_from_us_9e610_technology but replace {
+      -- classification: H.eccn of 0, T.ProductGroup.A, 606
+      -- direct_product_of: [H.us_origin of (H.eccn of 0, T.ProductGroup.D, 606)]
+    }
+  definition fdp.destination equals G.Country.Venezuela
+  assertion fdp.subject_to_ear
+```
+
+An 0A919 item meets prong (i).
+
+```catala
+#[test] declaration scope D_0a919DirectProduct:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_0a919DirectProduct:
+  definition fdp.item equals
+    part_from_us_9e610_technology but replace {
+      -- classification: H.eccn of 0, T.ProductGroup.A, 919
+    }
+  definition fdp.destination equals G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+A ".y" paragraph of a 600-series entry is still in the 600 series, on the
+literal reading of § 772.1. Here, 9A610.y (y = 25th letter).
+
+```catala
+#[test] declaration scope D_DotYParagraph:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_DotYParagraph:
+  definition fdp.item equals
+    part_from_us_9e610_technology but replace {
+      -- classification:
+           H.eccn_paragraph of 9, T.ProductGroup.A, 610,
+             [T.ParagraphStep.Letter content 25]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+Technology that is not of U.S. origin does not count.
+
+```catala
+#[test] declaration scope D_ForeignTechnologyOnly:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_ForeignTechnologyOnly:
+  definition fdp.item equals
+    part_from_us_9e610_technology but replace {
+      -- direct_product_of: [H.foreign_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+U.S.-origin technology outside the 600 series does not count, even for a
+600-series item. 9E515 is not in the 600 series, and the item is not 9x515,
+so (c) does not apply either.
+
+```catala
+#[test] declaration scope D_Non600Technology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_Non600Technology:
+  definition fdp.item equals
+    part_from_us_9e610_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Prong (ii): product of a plant
+
+```catala
+#[test] declaration scope D_PlantToCuba:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_PlantToCuba:
+  definition fdp.item equals part_from_us_9e610_plant
+  definition fdp.destination equals G.Country.Cuba
+  assertion fdp.subject_to_ear
+```
+
+A plant built from 600-series "software" does not meet prong (ii).
+
+```catala
+#[test] declaration scope D_PlantFromSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_PlantFromSoftware:
+  definition fdp.item equals
+    part_from_us_9e610_plant but replace {
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 9, T.ProductGroup.D, 610)]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+The 0A919 asymmetry: (d)(1)(ii)(B) does not list 0A919, so an 0A919 item
+made by a plant built with 600-series technology is not caught.
+
+```catala
+#[test] declaration scope D_0a919FromPlant:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_0a919FromPlant:
+  definition fdp.item equals
+    part_from_us_9e610_plant but replace {
+      -- classification: H.eccn of 0, T.ProductGroup.A, 919
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Country scope
+
+Macau (D:1, D:3, D:4) is reached by (d), though not by (c).
+
+```catala
+#[test] declaration scope D_ToMacau:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_ToMacau:
+  definition fdp.item equals part_from_us_9e610_plant
+  definition fdp.destination equals G.Country.Macau
+  assertion fdp.subject_to_ear
+```
+
+Taiwan is only in D:3.
+
+```catala
+#[test] declaration scope D_ToTaiwan:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_ToTaiwan:
+  definition fdp.item equals part_from_us_9e610_technology
+  definition fdp.destination equals G.Country.Taiwan
+  assertion fdp.subject_to_ear
+```
+
+Israel is in D:2, the one D group (d)(2) leaves out, but also in D:3 and D:4.
+Every D:2 country in the current table is in another listed group, so leaving
+out D:2 changes nothing today.
+
+```catala
+#[test] declaration scope D_ToIsrael:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_ToIsrael:
+  definition fdp.item equals part_from_us_9e610_technology
+  definition fdp.destination equals G.Country.Israel
+  assertion fdp.subject_to_ear
+```
+
+A destination in none of the D or E groups.
+
+```catala
+#[test] declaration scope D_ToOtherCountry:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope D_ToOtherCountry:
+  definition fdp.item equals part_from_us_9e610_technology
+  definition fdp.destination equals G.Country.OtherCountry
+  assertion not fdp.subject_to_ear
+```

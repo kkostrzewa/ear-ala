@@ -6,6 +6,8 @@
 
 > Using S734_9
 
+> Using Test_helpers as H
+
 Each test builds one transaction, runs the top-level FDP scope, and asserts the
 expected answer. The expected answers were worked out from the quoted text in
 `ear/part_734/s734_9_c.catala_en` before the tests were run. They are not
@@ -15,38 +17,12 @@ that we have checked.
 ## Building blocks
 
 ```catala
-declaration eccn content T.Classification
-  depends on cat content integer, grp content T.ProductGroup, num content integer
-  equals
-    T.Classification.Ccl content T.Eccn {
-      -- category: cat
-      -- product_group: grp
-      -- entry_number: num
-      -- paragraph: []
-    }
-
-declaration us_origin content T.TechnologyOrSoftware
-  depends on c content T.Classification
-  equals T.TechnologyOrSoftware {
-    -- classification: c
-    -- us_origin: true
-    -- subject_to_ear: true
-  }
-
-declaration foreign_origin content T.TechnologyOrSoftware
-  depends on c content T.Classification
-  equals T.TechnologyOrSoftware {
-    -- classification: c
-    -- us_origin: false
-    -- subject_to_ear: false
-  }
-
 ## A 9A515 spacecraft part, the direct product of U.S.-origin 9E515 technology.
 declaration part_from_us_9e515_technology content T.ForeignProducedItem
   equals T.ForeignProducedItem {
-    -- classification: eccn of 9, T.ProductGroup.A, 515
+    -- classification: H.eccn of 9, T.ProductGroup.A, 515
     -- located_outside_us: true
-    -- direct_product_of: [us_origin of (eccn of 9, T.ProductGroup.E, 515)]
+    -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
     -- produced_by_plant_from: []
   }
 
@@ -74,7 +50,7 @@ scope DirectProductToChina:
 scope DirectProductOfSoftware:
   definition fdp.item equals
     (part_from_us_9e515_technology but replace {
-       -- direct_product_of: [us_origin of (eccn of 9, T.ProductGroup.D, 515)]
+       -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.D, 515)]
      })
   definition fdp.destination equals G.Country.Russia
   assertion fdp.subject_to_ear
@@ -89,7 +65,7 @@ Technology that is not of U.S. origin does not count.
 scope ForeignTechnologyOnly:
   definition fdp.item equals
     (part_from_us_9e515_technology but replace {
-       -- direct_product_of: [foreign_origin of (eccn of 9, T.ProductGroup.E, 515)]
+       -- direct_product_of: [H.foreign_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
      })
   definition fdp.destination equals G.Country.China
   assertion not fdp.subject_to_ear
@@ -104,7 +80,7 @@ U.S.-origin technology that is not 9D515 or 9E515 does not count.
 scope OtherTechnology:
   definition fdp.item equals
     (part_from_us_9e515_technology but replace {
-       -- direct_product_of: [us_origin of (eccn of 9, T.ProductGroup.E, 610)]
+       -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
      })
   definition fdp.destination equals G.Country.China
   assertion not fdp.subject_to_ear
@@ -131,7 +107,7 @@ scope Ear99Item:
 declaration part_from_us_9e515_plant content T.ForeignProducedItem
   equals part_from_us_9e515_technology but replace {
     -- direct_product_of: []
-    -- produced_by_plant_from: [us_origin of (eccn of 9, T.ProductGroup.E, 515)]
+    -- produced_by_plant_from: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
   }
 
 #[test] declaration scope PlantToIran:
@@ -154,7 +130,7 @@ A plant built from 9D515 "software" does not meet prong (ii), which names only
 scope PlantFromSoftware:
   definition fdp.item equals
     (part_from_us_9e515_plant but replace {
-       -- produced_by_plant_from: [us_origin of (eccn of 9, T.ProductGroup.D, 515)]
+       -- produced_by_plant_from: [H.us_origin of (H.eccn of 9, T.ProductGroup.D, 515)]
      })
   definition fdp.destination equals G.Country.China
   assertion not fdp.subject_to_ear

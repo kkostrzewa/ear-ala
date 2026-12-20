@@ -6,14 +6,16 @@
 
 > Using Supp1_740_country_groups as G
 
+> Using S772_1
+
 Source: eCFR, 15 CFR 734.9, as of 2026-12-15. See `VERSION.md`.
 
 Each paragraph of the regulation is quoted under a heading that gives its
 citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
-Implemented so far: the introductory text and paragraph (c). Paragraphs (a),
-(b) and (d) through (k) are not yet implemented.
+Implemented so far: the introductory text and paragraphs (c) and (d).
+Paragraphs (a), (b) and (e) through (k) are not yet implemented.
 
 #### § 734.9 introductory text
 
@@ -33,7 +35,7 @@ so that callers can already name them.
 declaration enumeration FdpRule:
   -- NationalSecurity          # (b), not yet implemented
   -- NineX515                  # (c)
-  -- Series600                 # (d), not yet implemented
+  -- Series600                 # (d)
   -- EntityListFootnote1       # (e)(1), not yet implemented
   -- EntityListFootnote4       # (e)(2), not yet implemented
   -- EntityListFootnote5       # (e)(3), not yet implemented
@@ -91,6 +93,8 @@ scope FdpProductScope:
 
 > Include: s734_9_c.catala_en
 
+> Include: s734_9_d.catala_en
+
 ## Putting the rules together
 
 An item is subject to the EAR under § 734.9 if it is located outside the
@@ -103,6 +107,7 @@ declaration scope ForeignDirectProductRules:
   input item content T.ForeignProducedItem
   input destination content G.Country
   rule_c scope Rule9x515
+  rule_d scope Rule600Series
   output applicable_rules content list of FdpRule
   output subject_to_ear condition
 ```
@@ -111,11 +116,14 @@ declaration scope ForeignDirectProductRules:
 scope ForeignDirectProductRules:
   definition rule_c.item equals item
   definition rule_c.destination equals destination
+  definition rule_d.item equals item
+  definition rule_d.destination equals destination
 
   definition applicable_rules equals
     if not item.located_outside_us then []
     else
-      (if rule_c.applies then [NineX515] else [])
+      (if rule_c.applies then [NineX515] else []) ++
+      (if rule_d.applies then [Series600] else [])
 
   rule subject_to_ear under condition number of applicable_rules > 0
   consequence fulfilled

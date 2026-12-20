@@ -1,0 +1,22 @@
+# Sync manifest for Part 772. Fields are described in PLAN.md ("Sync tracking").
+
+[source]
+id = "772.1"
+part = "772"
+section = "772.1"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part772_s772.1.xml"
+ecfr_amended = "2026-12-15"
+
+[[paragraph]]
+cite = "772.1 600 series"
+file = "s772_1.catala_en"
+text_hash = "sha256:1d89cf956863c18d"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15"
+code_reviewed_against = "sha256:1d89cf956863c18d"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'xY6zz' read as entry numbers 600-699 in any category and product group, .y paragraphs included."
+guidance = []

@@ -33,7 +33,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 ECFR = "https://www.ecfr.gov/api/versioner/v1"
-HEADING = re.compile(r"^#### § (\S+(?: introductory text)?)\s*$")
+HEADING = re.compile(r"^#### § (.+?)\s*$")
 
 
 def normalize(s):
