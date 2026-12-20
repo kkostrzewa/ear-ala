@@ -26,6 +26,7 @@ declaration component_from_us_3e001_technology content T.ForeignProducedItem
          [H.us_origin_with_assurance of (H.eccn of 3, T.ProductGroup.E, 1)]
     -- produced_by_plant_from: []
     -- ns_controlled: true
+    -- contains_produced_by_foreign_plant_from: []
   }
 
 ## The same component, made instead by a plant that is the direct product of
@@ -47,6 +48,7 @@ declaration component_from_us_3e001_plant content T.ForeignProducedItem
 scope B_DirectProductToChina:
   definition fdp.item equals component_from_us_3e001_technology
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
   assertion fdp.applicable_rules = [S734_9.FdpRule.NationalSecurity]
 ```
@@ -64,6 +66,7 @@ scope B_DirectProductOfSoftware:
            [H.us_origin_with_assurance of (H.eccn of 3, T.ProductGroup.D, 1)]
     }
   definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -79,6 +82,7 @@ scope B_NoWrittenAssurance:
       -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -97,6 +101,7 @@ scope B_ForeignTechnology:
               but replace { -- requires_written_assurance: true }]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -110,6 +115,7 @@ scope B_NotNsControlled:
   definition fdp.item equals
     component_from_us_3e001_technology but replace { -- ns_controlled: false }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -126,6 +132,7 @@ scope B_Ear99Item:
       -- classification: T.Classification.Ear99
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -140,6 +147,7 @@ scope B_LocatedInUs:
   definition fdp.item equals
     component_from_us_3e001_technology but replace { -- located_outside_us: false }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
   assertion fdp.applicable_rules = []
 ```
@@ -155,6 +163,7 @@ Iran is in E:1.
 scope B_PlantToIran:
   definition fdp.item equals component_from_us_3e001_plant
   definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -171,6 +180,7 @@ scope B_PlantFromSoftware:
            [H.us_origin_with_assurance of (H.eccn of 3, T.ProductGroup.D, 1)]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -185,6 +195,7 @@ Cuba is in E:2.
 scope B_ToCuba:
   definition fdp.item equals component_from_us_3e001_technology
   definition fdp.destination equals G.Country.Cuba
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -197,6 +208,7 @@ Macau is in D:1.
 scope B_ToMacau:
   definition fdp.item equals component_from_us_3e001_plant
   definition fdp.destination equals G.Country.Macau
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -209,6 +221,7 @@ Taiwan is only in D:3, which (b)(2) does not list.
 scope B_ToTaiwan:
   definition fdp.item equals component_from_us_3e001_technology
   definition fdp.destination equals G.Country.Taiwan
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -221,6 +234,7 @@ Israel is in D:2, D:3 and D:4, none of which (b)(2) lists.
 scope B_ToIsrael:
   definition fdp.item equals component_from_us_3e001_technology
   definition fdp.destination equals G.Country.Israel
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -242,6 +256,7 @@ scope B_AlsoMeets9x515:
            [H.us_origin_with_assurance of (H.eccn of 9, T.ProductGroup.E, 515)]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.applicable_rules =
     [S734_9.FdpRule.NationalSecurity; S734_9.FdpRule.NineX515]
 ```

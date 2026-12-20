@@ -79,10 +79,17 @@ weekly in CI. That is not set up yet.
    `TechnologyOrSoftware.requires_written_assurance` (Supp. 2 to Part 748
    (o)(3)(i), § 740.6) and `ForeignProducedItem.ns_controlled` (stands in for
    a Part 774 lookup). Both become sub-scopes when those Parts are modelled.
-4. **§ 734.9(h) and (k).** Chip and semiconductor-equipment rules. Need ECCN
-   paragraph-level matching (e.g. "3B001 except .a.4, c, d…") and the third,
-   "contains", prong. Note 5's rebuttable presumption is a natural use of
-   Catala's default logic.
+4. **Done: § 734.9(k), the SME rule.** Added ECCN paragraph matching
+   (`T.matches`, by path prefix), user-supplied "for" qualifiers on
+   technology (`for_items`), the optional third "contains" prong in
+   `FdpProductScope`, and a `Transaction` input for "knowledge" facts
+   (`destinations_known`).
+   **Next: § 734.9(h).** Decided with the user: Note 6 gates all of (h)(2),
+   following its words rather than its placement; Note 5 (the 3A090
+   presumption) is quoted with status `input` and left to classification
+   until Part 774 is modelled; `Transaction` gains the parties'
+   headquarters. The items in (h)(1)(i)(B)(1) include "3E001 (for 3A090)",
+   so items, not only technology, need a "for" qualifier.
 5. **§ 734.9(f), (i), (j).** Knowledge, destination and end-use tests.
 6. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
@@ -125,5 +132,7 @@ Found while building (d), and recorded in `sync.toml`:
 * Scopes cannot be called from top-level declarations, only from inside
   scopes. Tests use the scope under test as a sub-scope.
 * `field` and `number` are reserved words.
+* `List_en.sequence of a, b` excludes `b` (`sequence of 1, 2 = [1]`),
+  although its doc comment gives an inclusive example.
 * Top-level declarations in a test file are private to it; helpers shared by
   several test files live in the `Test_helpers` module.

@@ -1,0 +1,25 @@
+Period_internal.o: Period_internal.c Period_internal.h
+List_internal.o: List_internal.c List_internal.h
+List_fr.o: List_fr.c List_fr.h List_internal.h
+Date_internal.o: Date_internal.c Date_internal.h
+Date_fr.o: Date_fr.c Date_fr.h List_fr.h Date_internal.h
+Period_fr.o: Period_fr.c Period_fr.h Date_fr.h Period_internal.h
+MonthYear_fr.o: MonthYear_fr.c MonthYear_fr.h Date_fr.h
+Money_internal.o: Money_internal.c Money_internal.h
+Money_fr.o: Money_fr.c Money_fr.h Money_internal.h
+Integer_fr.o: Integer_fr.c Integer_fr.h
+Duration_fr.o: Duration_fr.c Duration_fr.h
+Decimal_internal.o: Decimal_internal.c Decimal_internal.h
+Decimal_fr.o: Decimal_fr.c Decimal_fr.h Decimal_internal.h
+Stdlib_fr.o: Stdlib_fr.c Stdlib_fr.h List_fr.h Decimal_fr.h Integer_fr.h Money_fr.h Period_fr.h MonthYear_fr.h Duration_fr.h Date_fr.h
+List_en.o: List_en.c List_en.h List_internal.h
+Date_en.o: Date_en.c Date_en.h List_en.h Date_internal.h
+Period_en.o: Period_en.c Period_en.h Date_en.h Period_internal.h
+MonthYear_en.o: MonthYear_en.c MonthYear_en.h Date_en.h
+Money_en.o: Money_en.c Money_en.h Money_internal.h
+Integer_en.o: Integer_en.c Integer_en.h
+Duration_en.o: Duration_en.c Duration_en.h
+Decimal_en.o: Decimal_en.c Decimal_en.h Decimal_internal.h
+Stdlib_en.o: Stdlib_en.c Stdlib_en.h List_en.h Decimal_en.h Integer_en.h Money_en.h Period_en.h MonthYear_en.h Duration_en.h Date_en.h
+
+libcatala.a libcatala.so: dates_calc.o catala_runtime.o Period_internal.o List_internal.o List_fr.o Date_internal.o Date_fr.o Period_fr.o MonthYear_fr.o Money_internal.o Money_fr.o Integer_fr.o Duration_fr.o Decimal_internal.o Decimal_fr.o Stdlib_fr.o List_en.o Date_en.o Period_en.o MonthYear_en.o Money_en.o Integer_en.o Duration_en.o Decimal_en.o Stdlib_en.o

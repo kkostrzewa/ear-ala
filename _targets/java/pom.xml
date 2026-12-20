@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+             http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ear_ala</groupId>
+    <artifactId>clerk-project</artifactId>
+    <version>1.0.0</version>
+
+    <packaging>pom</packaging>
+
+    <modules>
+      <module>ear</module>
+      <module>libcatala</module>
+    </modules>
+
+    <build>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.8.1</version>
+
+          <executions>
+            <execution>
+              <id>copy-libraries</id>
+              <phase>package</phase>
+              <goals>
+                <goal>copy</goal>
+              </goals>
+              <configuration>
+                <artifactItems>
+                  <artifactItem>
+                    <groupId>ear_ala</groupId>
+                    <artifactId>ear</artifactId>
+                    <version>${project.version}</version>
+                    <outputDirectory>${project.basedir}</outputDirectory>
+                    <destFileName>ear.jar</destFileName>
+                  </artifactItem>
+                  <artifactItem>
+                    <groupId>libcatala</groupId>
+                    <artifactId>catala-runtime</artifactId>
+                    <version>1.3.2</version>
+                    <outputDirectory>${project.basedir}</outputDirectory>
+                    <destFileName>catala-runtime-1.3.2.jar</destFileName>
+                  </artifactItem>
+                </artifactItems>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+      </plugins>
+    </build>
+
+</project>

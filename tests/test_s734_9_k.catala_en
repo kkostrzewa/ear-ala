@@ -1,0 +1,511 @@
+# Tests: § 734.9(k), the Semiconductor Manufacturing Equipment FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_k.catala_en` before the tests were run. They are not
+taken from BIS guidance. Paragraph letters are numbered a = 1, b = 2, and so
+on.
+
+## Building blocks
+
+```catala
+## An etcher in 3B001.c, not NS-controlled, the direct product of
+## U.S.-origin 3E992 technology.
+declaration etcher_from_3e992_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+         [T.ParagraphStep.Letter content 3]
+    -- located_outside_us: true
+    -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    -- produced_by_plant_from: []
+    -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
+  }
+```
+
+## Prong (i): direct product of technology or software
+
+An etcher in 3B001.c, the direct product of 3E992 technology, known to be headed to China (D:5).
+
+```catala
+#[test] declaration scope K_DirectProductToChina:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_DirectProductToChina:
+  definition fdp.item equals
+    etcher_from_3e992_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.SemiconductorManufacturingEquipment]
+```
+
+Prong (i) asks only that the technology be subject to the EAR, not that it be of U.S. origin.
+
+```catala
+#[test] declaration scope K_ForeignOriginSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_ForeignOriginSubjectToEar:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 992)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+Technology not subject to the EAR does not count.
+
+```catala
+#[test] declaration scope K_TechnologyNotSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_TechnologyNotSubjectToEar:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: [H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+3E001 is not in the (k)(1)(i) list, which names only 3D992 and 3E992.
+
+```catala
+#[test] declaration scope K_3E001NotInProngI:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3E001NotInProngI:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [H.eccn of 3, T.ProductGroup.B, 1] }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+3D992 "software" counts under prong (i).
+
+```catala
+#[test] declaration scope K_SoftwareProngI:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_SoftwareProngI:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 992)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+## Which items: paragraph matching in (k)(1)
+
+3B001.c covers its subparagraphs, such as 3B001.c.1.a.
+
+```catala
+#[test] declaration scope K_SubParagraph:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_SubParagraph:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3; T.ParagraphStep.Numeral content 1; T.ParagraphStep.Letter content 1]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+3B001.a.4 is listed.
+
+```catala
+#[test] declaration scope K_3B001a4:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3B001a4:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+3B001.a.3 is not: only a.4 of paragraph a is listed.
+
+```catala
+#[test] declaration scope K_3B001a3:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3B001a3:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 3]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+3B001.m is inside the range "k to n".
+
+```catala
+#[test] declaration scope K_3B001m:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3B001m:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 13]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+3B001.o is outside it.
+
+```catala
+#[test] declaration scope K_3B001o:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3B001o:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 15]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+A bare 3B001 classification, with no paragraph, does not match any listed paragraph.
+
+```catala
+#[test] declaration scope K_3B001Whole:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3B001Whole:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn of 3, T.ProductGroup.B, 1
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+3B002.c is listed.
+
+```catala
+#[test] declaration scope K_3B002c:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3B002c:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 3]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+3B002.b is not.
+
+```catala
+#[test] declaration scope K_3B002b:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_3B002b:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 2]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Prong (ii)(A): product of a plant
+
+A plant built with U.S.-origin 3E001 technology for a 3B commodity.
+
+```catala
+#[test] declaration scope K_Plant3E001For3B:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_Plant3E001For3B:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3]] }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+3E001 technology for a 3A commodity does not meet "(for 3B commodities)".
+
+```catala
+#[test] declaration scope K_Plant3E001For3A:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_Plant3E001For3A:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [H.eccn of 3, T.ProductGroup.A, 1] }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+3E001 technology with no stated use does not qualify either.
+
+```catala
+#[test] declaration scope K_Plant3E001NoFor:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_Plant3E001NoFor:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+"3D991 (for 3B991 and 3B992)" is read as "for 3B991 or 3B992", so software for 3B992 alone qualifies.
+
+```catala
+#[test] declaration scope K_Plant3D991For3B992:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_Plant3D991For3B992:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.us_origin of (H.eccn of 3, T.ProductGroup.D, 991)) but replace { -- for_items: [H.eccn of 3, T.ProductGroup.B, 992] }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+3E901 technology for 3B903.
+
+```catala
+#[test] declaration scope K_Plant3E901For3B903:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_Plant3E901For3B903:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 901)) but replace { -- for_items: [H.eccn of 3, T.ProductGroup.B, 903] }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+3E901 technology for anything other than 3B903 does not qualify.
+
+```catala
+#[test] declaration scope K_Plant3E901For3B904:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_Plant3E901For3B904:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 901)) but replace { -- for_items: [H.eccn of 3, T.ProductGroup.B, 904] }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+Prong (ii) requires U.S.-origin technology or software.
+
+```catala
+#[test] declaration scope K_PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_PlantForeignOrigin:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 992)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+Unlike (b), (c) and (d), a plant built with "software" counts.
+
+```catala
+#[test] declaration scope K_PlantFromSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_PlantFromSoftware:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 992)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+```
+
+## Prong (ii)(B): contains a commodity produced by a plant
+
+The etcher has no qualifying lineage itself, but contains an integrated circuit made by a plant outside the United States that was built with U.S.-origin 3E992 technology.
+
+```catala
+#[test] declaration scope K_ContainsIc:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_ContainsIc:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- contains_produced_by_foreign_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.SemiconductorManufacturingEquipment]
+```
+
+The plant behind the contained commodity must itself come from U.S.-origin technology.
+
+```catala
+#[test] declaration scope K_ContainsForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_ContainsForeignOrigin:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- direct_product_of: []
+      -- contains_produced_by_foreign_plant_from: [H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+The listed-item requirement in (k)(1) applies to the "contains" prong too.
+
+```catala
+#[test] declaration scope K_ContainsButItemNotListed:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_ContainsButItemNotListed:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 2]
+      -- direct_product_of: []
+      -- contains_produced_by_foreign_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Destination scope: knowledge
+
+Macau is named in (k)(2).
+
+```catala
+#[test] declaration scope K_KnownMacau:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_KnownMacau:
+  definition fdp.item equals
+    etcher_from_3e992_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.Macau
+  assertion fdp.subject_to_ear
+```
+
+Russia is in D:5.
+
+```catala
+#[test] declaration scope K_KnownRussia:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_KnownRussia:
+  definition fdp.item equals
+    etcher_from_3e992_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+```
+
+Taiwan is not in D:5.
+
+```catala
+#[test] declaration scope K_KnownTaiwan:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_KnownTaiwan:
+  definition fdp.item equals
+    etcher_from_3e992_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.Taiwan
+  assertion not fdp.subject_to_ear
+```
+
+(k)(2) turns on knowledge, not on the destination itself. Here the destination is China, but the user records no knowledge of it, so (k) does not apply.
+
+```catala
+#[test] declaration scope K_NothingKnown:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_NothingKnown:
+  definition fdp.item equals
+    etcher_from_3e992_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
+  assertion not fdp.subject_to_ear
+```
+
+The introductory text limits every rule to items located outside the United States.
+
+```catala
+#[test] declaration scope K_LocatedInUs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope K_LocatedInUs:
+  definition fdp.item equals
+    etcher_from_3e992_technology but replace {
+      -- located_outside_us: false
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.known_destination of G.Country.China
+  assertion not fdp.subject_to_ear
+```

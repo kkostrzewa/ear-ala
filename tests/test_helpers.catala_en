@@ -4,6 +4,10 @@
 
 > Using Ear_types as T
 
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
 ```catala-metadata
 declaration eccn content T.Classification
   depends on cat content integer, grp content T.ProductGroup, num content integer
@@ -22,6 +26,7 @@ declaration us_origin content T.TechnologyOrSoftware
     -- us_origin: true
     -- subject_to_ear: true
     -- requires_written_assurance: false
+    -- for_items: []
   }
 
 declaration foreign_origin content T.TechnologyOrSoftware
@@ -31,6 +36,7 @@ declaration foreign_origin content T.TechnologyOrSoftware
     -- us_origin: false
     -- subject_to_ear: false
     -- requires_written_assurance: false
+    -- for_items: []
   }
 
 declaration eccn_paragraph content T.Classification
@@ -51,4 +57,16 @@ declaration eccn_paragraph content T.Classification
 declaration us_origin_with_assurance content T.TechnologyOrSoftware
   depends on c content T.Classification
   equals (us_origin of c) but replace { -- requires_written_assurance: true }
+```
+
+## Transactions: what the reexporter or transferor knows
+
+```catala-metadata
+## Nothing known. Used by tests of rules with no knowledge standard.
+declaration nothing_known content S734_9.Transaction
+  equals S734_9.Transaction { -- destinations_known: [] }
+
+declaration known_destination content S734_9.Transaction
+  depends on d content G.Country
+  equals S734_9.Transaction { -- destinations_known: [d] }
 ```

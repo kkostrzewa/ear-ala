@@ -25,6 +25,7 @@ declaration part_from_us_9e515_technology content T.ForeignProducedItem
     -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
     -- produced_by_plant_from: []
     -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
   }
 
 ```
@@ -39,6 +40,7 @@ scope DirectProductToChina:
   definition fdp.item equals
     part_from_us_9e515_technology
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -54,6 +56,7 @@ scope DirectProductOfSoftware:
        -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.D, 515)]
      })
   definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -69,6 +72,7 @@ scope ForeignTechnologyOnly:
        -- direct_product_of: [H.foreign_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
      })
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -84,6 +88,7 @@ scope OtherTechnology:
        -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
      })
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -99,6 +104,7 @@ scope Ear99Item:
        -- classification: T.Classification.Ear99
      })
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -118,6 +124,7 @@ scope PlantToIran:
   definition fdp.item equals
     part_from_us_9e515_plant
   definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -134,6 +141,7 @@ scope PlantFromSoftware:
        -- produced_by_plant_from: [H.us_origin of (H.eccn of 9, T.ProductGroup.D, 515)]
      })
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -149,6 +157,7 @@ scope ToCuba:
   definition fdp.item equals
     part_from_us_9e515_technology
   definition fdp.destination equals G.Country.Cuba
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -162,6 +171,7 @@ scope ToMacau:
   definition fdp.item equals
     part_from_us_9e515_technology
   definition fdp.destination equals G.Country.Macau
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -175,6 +185,7 @@ scope ToOtherCountry:
   definition fdp.item equals
     part_from_us_9e515_technology
   definition fdp.destination equals G.Country.OtherCountry
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -190,6 +201,7 @@ scope LocatedInUnitedStates:
        -- located_outside_us: false
      })
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -202,5 +214,6 @@ scope LocatedInUnitedStates:
 scope ReportsRuleC:
   definition fdp.item equals part_from_us_9e515_technology
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.applicable_rules = [S734_9.FdpRule.NineX515]
 ```

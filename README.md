@@ -8,10 +8,11 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-20):** three of the eleven Foreign-Direct Product (FDP) rules
+**Status (2026-12-20):** four of the eleven Foreign-Direct Product (FDP) rules
 in § 734.9 are modelled: paragraph (b), the National Security rule; (c), the
-9x515 rule; and (d), the "600 series" rule. 39 tests pass. Paragraphs (a) and
-(e) through (k) are not modelled yet; (k) and (h) are next.
+9x515 rule; (d), the "600 series" rule; and (k), the Semiconductor
+Manufacturing Equipment (SME) rule. 68 tests pass. Paragraphs (a) and (e)
+through (j) are not modelled yet; (h) is next.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -28,6 +29,7 @@ ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top le
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
 ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
 ear/part_734/s734_9_d.catala_en     § 734.9(d), included by s734_9.catala_en
+ear/part_734/s734_9_k.catala_en     § 734.9(k), included by s734_9.catala_en
 ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
@@ -55,7 +57,7 @@ python3 tools/sync_check.py check --online
 ## What the model does and does not decide
 
 It answers one question: given facts about a foreign-produced item, do
-§ 734.9(b), (c) or (d) make it subject to the EAR, and under which rule? It
+§ 734.9(b), (c), (d) or (k) make it subject to the EAR, and under which rule? It
 stops there. Whether a license is needed is a later step (see `PLAN.md`).
 
 These facts are **inputs**. The model does not decide them, and the answer is
@@ -69,7 +71,11 @@ only as good as they are:
 | Whether that technology or software is of U.S. origin | all | a fact |
 | Whether it "requires a written assurance" (Supp. 2 to Part 748 (o)(3)(i); § 740.6) | (b) | depends on how it was exported, not only on its ECCN |
 | Whether the item's ECCN carries national security controls | (b) | stands in for the Commerce Control List (Part 774), not modelled yet |
-| The destination | all | in (b), (c) and (d) the text tests the destination itself, with no "knowledge" standard |
+| Paragraph-level ECCN, e.g. 3B001.c.1 | (k) | classification |
+| What a "technology" or "software" is "for", e.g. "3E001 (for 3B commodities)" | (k) | a judgment about its use |
+| For each commodity the item contains: the technology behind the plant outside the United States that made it | (k) | a judgment about lineage |
+| The destination | (b), (c), (d) | these rules test the destination itself, with no "knowledge" standard |
+| The destinations there is "knowledge" of | (k) | "knowledge" (§ 772.1) is a judgment |
 
 The Country Groups (Supp. 1 to Part 740) are not inputs. They are generated
 from the pinned eCFR text.
@@ -104,14 +110,27 @@ concerns.
 7. (d)(2) leaves out Country Group D:2. Today every D:2 country is also in a
    listed group, so this changes nothing yet.
 
+§ 734.9(k), SME rule
+8. (k)(1)(i) requires only that the technology be "subject to the EAR"; it
+   need not be of U.S. origin. Prong (ii) requires U.S. origin. Encoded
+   literally.
+9. (k)(1)(ii)(A) says "3D991 (for 3B991 and 3B992)", but "3E991 (for 3B991
+   or 3B992)". Both are read as "or".
+10. The plant in (k)(1)(ii)(A) must be "located outside the United States".
+    The model treats that as implied for a foreign-produced commodity. For the
+    contained commodity in (B), the user must list only plants outside the
+    United States.
+11. A bare "3B001" classification, with no paragraph, matches nothing in the
+    (k)(1) list. The user must classify to the paragraph.
+
 Decided for the next slice, (h), and open to review
-8. Note 6 to (h)(2)(ii) says the "end-use requirements under paragraph (h)"
-   apply when an entity headquartered in Macau or a D:5 country (or whose
-   ultimate parent is) is a party. We will read it as gating all of (h)(2),
-   following its words rather than its placement. Its heading in the eCFR is
-   garbled ("Note to 6 paragraph").
-9. Note 5 to (h)(1) (the presumption in Note 1 to ECCN 3A090) is left to the
-   classification input until Part 774 is modelled.
+12. Note 6 to (h)(2)(ii) says the "end-use requirements under paragraph (h)"
+    apply when an entity headquartered in Macau or a D:5 country (or whose
+    ultimate parent is) is a party. We will read it as gating all of (h)(2),
+    following its words rather than its placement. Its heading in the eCFR is
+    garbled ("Note to 6 paragraph").
+13. Note 5 to (h)(1) (the presumption in Note 1 to ECCN 3A090) is left to the
+    classification input until Part 774 is modelled.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

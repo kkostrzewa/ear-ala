@@ -24,6 +24,7 @@ declaration part_from_us_9e610_technology content T.ForeignProducedItem
     -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
     -- produced_by_plant_from: []
     -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
   }
 
 ## The same part, made instead by a plant that is the direct product of
@@ -44,6 +45,7 @@ declaration part_from_us_9e610_plant content T.ForeignProducedItem
 scope D_DirectProductToChina:
   definition fdp.item equals part_from_us_9e610_technology
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
   assertion fdp.applicable_rules = [S734_9.FdpRule.Series600]
 ```
@@ -61,6 +63,7 @@ scope D_DirectProductOfSoftware:
       -- direct_product_of: [H.us_origin of (H.eccn of 0, T.ProductGroup.D, 606)]
     }
   definition fdp.destination equals G.Country.Venezuela
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -76,6 +79,7 @@ scope D_0a919DirectProduct:
       -- classification: H.eccn of 0, T.ProductGroup.A, 919
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -94,6 +98,7 @@ scope D_DotYParagraph:
              [T.ParagraphStep.Letter content 25]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -109,6 +114,7 @@ scope D_ForeignTechnologyOnly:
       -- direct_product_of: [H.foreign_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -126,6 +132,7 @@ scope D_Non600Technology:
       -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -138,6 +145,7 @@ scope D_Non600Technology:
 scope D_PlantToCuba:
   definition fdp.item equals part_from_us_9e610_plant
   definition fdp.destination equals G.Country.Cuba
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -153,6 +161,7 @@ scope D_PlantFromSoftware:
       -- produced_by_plant_from: [H.us_origin of (H.eccn of 9, T.ProductGroup.D, 610)]
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -169,6 +178,7 @@ scope D_0a919FromPlant:
       -- classification: H.eccn of 0, T.ProductGroup.A, 919
     }
   definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```
 
@@ -183,6 +193,7 @@ Macau (D:1, D:3, D:4) is reached by (d), though not by (c).
 scope D_ToMacau:
   definition fdp.item equals part_from_us_9e610_plant
   definition fdp.destination equals G.Country.Macau
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -195,6 +206,7 @@ Taiwan is only in D:3.
 scope D_ToTaiwan:
   definition fdp.item equals part_from_us_9e610_technology
   definition fdp.destination equals G.Country.Taiwan
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -209,6 +221,7 @@ out D:2 changes nothing today.
 scope D_ToIsrael:
   definition fdp.item equals part_from_us_9e610_technology
   definition fdp.destination equals G.Country.Israel
+  definition fdp.transaction equals H.nothing_known
   assertion fdp.subject_to_ear
 ```
 
@@ -221,5 +234,6 @@ A destination in none of the D or E groups.
 scope D_ToOtherCountry:
   definition fdp.item equals part_from_us_9e610_technology
   definition fdp.destination equals G.Country.OtherCountry
+  definition fdp.transaction equals H.nothing_known
   assertion not fdp.subject_to_ear
 ```

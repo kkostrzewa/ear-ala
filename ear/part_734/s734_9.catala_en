@@ -14,8 +14,8 @@ Each paragraph of the regulation is quoted under a heading that gives its
 citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
-Implemented so far: the introductory text and paragraphs (b), (c) and (d).
-Paragraphs (a) and (e) through (k) are not yet implemented.
+Implemented so far: the introductory text and paragraphs (b), (c), (d) and
+(k). Paragraphs (a) and (e) through (j) are not yet implemented.
 
 #### § 734.9 introductory text
 
@@ -44,7 +44,7 @@ declaration enumeration FdpRule:
   -- AdvancedComputing         # (h), not yet implemented
   -- Supercomputer             # (i), not yet implemented
   -- Iran                      # (j), not yet implemented
-  -- SemiconductorManufacturingEquipment  # (k), not yet implemented
+  -- SemiconductorManufacturingEquipment  # (k)
 ```
 
 ## The shape every product scope shares
@@ -56,8 +56,9 @@ component' of a plant that is itself the "direct product" of qualifying
 "technology" or "software", and is itself a qualifying item. What qualifies
 differs from rule to rule, and sometimes from prong to prong in one rule, so
 each rule supplies its own tests. Paragraphs (e)(3) and (k) add a third prong
-("contains a commodity produced by…"); it will be added here when they are
-implemented.
+("contains a commodity produced by…"). The third prong is optional: its
+tests are `context` inputs that default to "nothing qualifies", so rules
+without it, such as (b), (c) and (d), need not mention it.
 
 ```catala-metadata
 declaration scope FdpProductScope:
@@ -68,8 +69,12 @@ declaration scope FdpProductScope:
   input plant_input_qualifies content boolean
     depends on t content T.TechnologyOrSoftware
   input item_qualifies_for_plant content boolean
+  context contains_input_qualifies content boolean
+    depends on t content T.TechnologyOrSoftware
+  context item_qualifies_for_contains content boolean
   output direct_product_prong condition
   output plant_prong condition
+  output contains_prong condition
   output met condition
 ```
 
@@ -87,7 +92,16 @@ scope FdpProductScope:
        such that plant_input_qualifies of t)
   consequence fulfilled
 
-  rule met under condition direct_product_prong or plant_prong
+  definition contains_input_qualifies of t equals false
+  definition item_qualifies_for_contains equals false
+
+  rule contains_prong under condition
+    item_qualifies_for_contains and
+    (exists t among item.contains_produced_by_foreign_plant_from
+       such that contains_input_qualifies of t)
+  consequence fulfilled
+
+  rule met under condition direct_product_prong or plant_prong or contains_prong
   consequence fulfilled
 ```
 
@@ -96,6 +110,21 @@ scope FdpProductScope:
 > Include: s734_9_c.catala_en
 
 > Include: s734_9_d.catala_en
+
+> Include: s734_9_k.catala_en
+
+## What the reexporter or transferor knows
+
+Some rules, starting with (k), apply only if there is "knowledge" (§ 772.1)
+of a fact about the transaction. Whether there is knowledge is a judgment, so
+the user supplies the facts known. `destinations_known` lists the
+destinations the item is known to be headed to. It is separate from
+`destination`, which rules without a knowledge standard test directly.
+
+```catala-metadata
+declaration structure Transaction:
+  data destinations_known content list of G.Country
+```
 
 ## Putting the rules together
 
@@ -108,9 +137,11 @@ own pointer (for example § 744.11 for paragraph (e)).
 declaration scope ForeignDirectProductRules:
   input item content T.ForeignProducedItem
   input destination content G.Country
+  input transaction content Transaction
   rule_b scope RuleNationalSecurity
   rule_c scope Rule9x515
   rule_d scope Rule600Series
+  rule_k scope RuleSme
   output applicable_rules content list of FdpRule
   output subject_to_ear condition
 ```
@@ -123,13 +154,16 @@ scope ForeignDirectProductRules:
   definition rule_c.destination equals destination
   definition rule_d.item equals item
   definition rule_d.destination equals destination
+  definition rule_k.item equals item
+  definition rule_k.transaction equals transaction
 
   definition applicable_rules equals
     if not item.located_outside_us then []
     else
       (if rule_b.applies then [NationalSecurity] else []) ++
       (if rule_c.applies then [NineX515] else []) ++
-      (if rule_d.applies then [Series600] else [])
+      (if rule_d.applies then [Series600] else []) ++
+      (if rule_k.applies then [SemiconductorManufacturingEquipment] else [])
 
   rule subject_to_ear under condition number of applicable_rules > 0
   consequence fulfilled

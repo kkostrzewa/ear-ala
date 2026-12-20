@@ -1,0 +1,187 @@
+## § 734.9(k) Semiconductor Manufacturing Equipment (SME) FDP rule
+
+#### § 734.9(k)
+
+(k) Semiconductor Manufacturing Equipment (SME) FDP rule. A foreign-produced commodity is subject to the EAR if it meets both the product scope in paragraph (k)(1) of this section and the destination scope in paragraph (k)(2) of this section. See §§ 742.4(a)(4) and 742.6(a)(6)(i)(A) of the EAR for license requirements and exclusions to the license requirements and §§ 742.4(b)(2) and 742.6(b)(10) for license review policy applicable to foreign-produced commodities that are subject to the EAR under this paragraph (k).
+
+Unlike (b), (c) and (d), this rule speaks of a foreign-produced "commodity".
+Every ECCN in the (k)(1) list is in product group B, so only commodities can
+qualify and the model needs no separate test.
+
+```catala-metadata
+declaration scope RuleSme:
+  input item content T.ForeignProducedItem
+  input transaction content Transaction
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output destination_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleSme:
+  rule applies under condition product_scope_met and destination_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(k)(1)
+
+(1) Product scope. The product scope applies to a foreign-produced commodity specified in ECCN 3B001.a.4, c, d, f.1, f.5, f.6, k to n, p.2, p.4, r, or 3B002.c that meets the conditions of either paragraph (k)(1)(i) or (ii) of this section.
+
+The list in (k)(1) applies to all three prongs. "k to n" is written out as k,
+l, m and n.
+
+```catala-metadata
+declaration sme_items content list of T.Eccn
+  equals
+    [ T.Eccn { -- category: 3 -- product_group: T.ProductGroup.B -- entry_number: 1
+        -- paragraph: [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4] };
+      sme_3b001 of [T.ParagraphStep.Letter content 3];
+      sme_3b001 of [T.ParagraphStep.Letter content 4];
+      sme_3b001 of [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1];
+      sme_3b001 of [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 5];
+      sme_3b001 of [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 6];
+      sme_3b001 of [T.ParagraphStep.Letter content 11];
+      sme_3b001 of [T.ParagraphStep.Letter content 12];
+      sme_3b001 of [T.ParagraphStep.Letter content 13];
+      sme_3b001 of [T.ParagraphStep.Letter content 14];
+      sme_3b001 of [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 2];
+      sme_3b001 of [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 4];
+      sme_3b001 of [T.ParagraphStep.Letter content 18];
+      T.Eccn { -- category: 3 -- product_group: T.ProductGroup.B -- entry_number: 2
+        -- paragraph: [T.ParagraphStep.Letter content 3] } ]
+
+declaration sme_3b001 content T.Eccn
+  depends on para content list of T.ParagraphStep
+  equals T.Eccn {
+    -- category: 3 -- product_group: T.ProductGroup.B -- entry_number: 1
+    -- paragraph: para
+  }
+```
+
+```catala
+scope RuleSme:
+  definition product_scope.item equals item
+  definition product_scope.item_qualifies_for_direct_product equals
+    T.matches_any of item.classification, sme_items
+  definition product_scope.item_qualifies_for_plant equals
+    T.matches_any of item.classification, sme_items
+  definition product_scope.item_qualifies_for_contains equals
+    T.matches_any of item.classification, sme_items
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(k)(1)(i)
+
+(i) “Direct product” of “technology” or “software.” A foreign-produced commodity meets the product scope of this paragraph (k) if the foreign-produced commodity is the “direct product” of “technology” or “software” subject to the EAR and specified in 3D992 or 3E992 of the CCL; or
+
+This prong asks only that the "technology" or "software" be subject to the
+EAR. Unlike prong (ii), it need not be of U.S. origin.
+
+```catala
+scope RuleSme:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.subject_to_ear and
+    T.matches_any of t.classification,
+      [T.entry of 3, T.ProductGroup.D, 992; T.entry of 3, T.ProductGroup.E, 992]
+```
+
+#### § 734.9(k)(1)(ii)
+
+(ii) Product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced commodity meets the product scope of this paragraph if it meets either of the following conditions:
+
+#### § 734.9(k)(1)(ii)(A)
+
+(A) Is produced by any complete plant or 'major component' of a plant that is located outside the United States, when the plant or 'major component' of a plant, whether made in the United States or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in ECCN 3D001 (for 3B commodities), 3D901, 3D991 (for 3B991 and 3B992), 3D992, 3D993, 3D994, 3E001 (for 3B commodities), 3E901 (for 3B903), 3E991 (for 3B991 or 3B992), 3E992, 3E993, or 3E994 of the CCL; or
+
+The plant must be located outside the United States. A plant that produced a
+foreign-produced commodity is outside the United States, so the model needs
+no separate test for this prong (unlike prong (B) below). "Whether made in
+the United States or a foreign country" changes nothing. Both "technology"
+and "software" count here, unlike in the plant prongs of (b), (c) and (d).
+
+"(For 3B commodities)" and the other qualifiers are tested against the
+`for_items` of the "technology" or "software". "3D991 (for 3B991 and 3B992)"
+is read as "for 3B991 or 3B992", as 3E991 says.
+
+```catala-metadata
+declaration is_3b content boolean
+  depends on c content T.Classification
+  equals
+    c with pattern T.Classification.Ccl content e and
+      (e.category = 3 and (e.product_group with pattern T.ProductGroup.B))
+
+declaration is_for content boolean
+  depends on t content T.TechnologyOrSoftware, specs content list of T.Eccn
+  equals exists f among t.for_items such that T.matches_any of f, specs
+
+declaration sme_plant_input_qualifies content boolean
+  depends on t content T.TechnologyOrSoftware
+  equals
+    t.us_origin and
+    (T.matches_any of t.classification,
+       [T.entry of 3, T.ProductGroup.D, 901;
+        T.entry of 3, T.ProductGroup.D, 992;
+        T.entry of 3, T.ProductGroup.D, 993;
+        T.entry of 3, T.ProductGroup.D, 994;
+        T.entry of 3, T.ProductGroup.E, 992;
+        T.entry of 3, T.ProductGroup.E, 993;
+        T.entry of 3, T.ProductGroup.E, 994] or
+     (T.matches_any of t.classification,
+        [T.entry of 3, T.ProductGroup.D, 1; T.entry of 3, T.ProductGroup.E, 1] and
+      (exists f among t.for_items such that is_3b of f)) or
+     (T.matches_any of t.classification,
+        [T.entry of 3, T.ProductGroup.D, 991; T.entry of 3, T.ProductGroup.E, 991] and
+      is_for of t,
+        [T.entry of 3, T.ProductGroup.B, 991; T.entry of 3, T.ProductGroup.B, 992]) or
+     (T.matches of t.classification, T.entry of 3, T.ProductGroup.E, 901 and
+      is_for of t, [T.entry of 3, T.ProductGroup.B, 903]))
+```
+
+```catala
+scope RuleSme:
+  definition product_scope.plant_input_qualifies of t equals
+    sme_plant_input_qualifies of t
+```
+
+#### § 734.9(k)(1)(ii)(B)
+
+(B) Contains a commodity produced by any complete plant or 'major component' of a plant that is located outside the United States, when the complete plant or 'major component' of a plant, whether made in the U.S. or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in ECCN 3D001 (for 3B commodities), 3D901, 3D991 (for 3B991 and 3B992), 3D992, 3D993, 3D994, 3E001 (for 3B commodities), 3E901 (for 3B903), 3E991 (for 3B991 or 3B992), 3E992, 3E993, or 3E994 of the CCL.
+
+This is the third, "contains", prong of `FdpProductScope`. The plants it asks
+about are those that made the contained commodities, and they must be
+located outside the United States. That condition is carried by the input:
+`contains_produced_by_foreign_plant_from` lists only such plants. The ECCN
+list is the same as in (k)(1)(ii)(A).
+
+```catala
+scope RuleSme:
+  definition product_scope.contains_input_qualifies of t equals
+    sme_plant_input_qualifies of t
+```
+
+#### § 734.9(k)(1)(ii)(B) Note 7
+
+The product scope of paragraph (k)(1) is met if a foreign-produced commodity contains an integrated circuit that is produced by a complete plant or 'major component' of a plant that itself is a “direct product” of U.S.-origin “technology” or “software” specified in the ECCNs described in paragraph (k)(1)(ii)(B). See Red Flag 26 in supplement no. 3 to part 732 for additional guidance on the scope of paragraph (k)(1). Production of an integrated circuit includes fabrication of the integrated circuit in a wafer, as well as assembly, testing, and packaging of the integrated circuit.
+
+The note gives an integrated circuit as one case of (k)(1)(ii)(B). The model
+already covers it, because an integrated circuit is a commodity. The note's
+definition of "production" decides what the user lists as the plant lineage
+of a contained integrated circuit. Red Flag 26 in supplement no. 3 to part
+732 is guidance and is not modelled.
+
+#### § 734.9(k)(2)
+
+(2) Destination scope of the SME FDP rule. A foreign-produced item meets the destination scope of this paragraph (k)(2) if there is “knowledge” that the foreign-produced item is destined to Macau or a destination in Country Group D:5 of supplement no. 1 to part 740 of the EAR.
+
+"Knowledge" is a judgment, so the user supplies the destinations known (see
+`Transaction`). Macau is named separately because it is not in D:5.
+
+```catala
+scope RuleSme:
+  rule destination_scope_met under condition
+    exists d among transaction.destinations_known such that
+      (d = G.Country.Macau or G.in_d5 of d)
+  consequence fulfilled
+```

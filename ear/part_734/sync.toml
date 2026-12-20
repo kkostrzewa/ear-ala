@@ -387,5 +387,109 @@ reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
 depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Leaves out D:2, but every D:2 country in the 2026-12-15 table is also in D:1, D:3, D:4 or D:5, so the omission has no effect today."
 guidance = []
-# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e) through (k).
+[[paragraph]]
+cite = "734.9(k)"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:04ecb9edb467aa19"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:04ecb9edb467aa19"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Speaks of a foreign-produced 'commodity', but (k)(2) says 'item'. Every ECCN in the (k)(1) list is in product group B, so the difference has no effect."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(k)(1)"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:9ffebcf4da500f1b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9ffebcf4da500f1b"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'k to n' written out as k, l, m, n. A listed paragraph covers its subparagraphs (3B001.c covers 3B001.c.1.a). A bare 3B001 classification, with no paragraph, matches nothing."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(k)(1)(i)"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:b7715b04da92fbf7"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b7715b04da92fbf7"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Requires only that the technology or software be 'subject to the EAR', not U.S.-origin, unlike (k)(1)(ii). The list is only 3D992 and 3E992. Encoded literally."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(k)(1)(ii)"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:40a3688caf743391"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:40a3688caf743391"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(k)(1)(ii)(A)"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:00d62235b2cfc673"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:00d62235b2cfc673"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'3D991 (for 3B991 and 3B992)' read as 'for 3B991 or 3B992', following '3E991 (for 3B991 or 3B992)'. 'For' qualifiers are tested against the user-supplied for_items. The plant 'located outside the United States' is implied for a foreign-produced commodity and not tested. Software counts in this plant prong, unlike in (b), (c) and (d)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(k)(1)(ii)(B)"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:c10c1636280ab947"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c10c1636280ab947"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "The location of the contained commodity's plant outside the United States is carried by the input contains_produced_by_foreign_plant_from, not tested. Says 'made in the U.S.' where (A) says 'United States'. No effect."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(k)(1)(ii)(B) Note 7"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:b3cc7e9459e78cff"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b3cc7e9459e78cff"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Its first sentence restates (k)(1)(ii)(B) for integrated circuits. Its definition of IC 'production' guides what the user lists as lineage. Red Flag 26 (supp. 3 to part 732) not yet read."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(k)(2)"
+file = "s734_9_k.catala_en"
+text_hash = "sha256:f50d4ca7475e0645"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f50d4ca7475e0645"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E"]
+drafting_notes = "Knowledge standard: tested against the user-supplied destinations_known, not the destination field. Macau named separately because it is not in D:5."
+guidance = []
+
+# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e) through (j).
 # They get entries here when their slice is written.
