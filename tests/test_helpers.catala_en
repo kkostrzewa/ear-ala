@@ -21,6 +21,7 @@ declaration us_origin content T.TechnologyOrSoftware
     -- classification: c
     -- us_origin: true
     -- subject_to_ear: true
+    -- requires_written_assurance: false
   }
 
 declaration foreign_origin content T.TechnologyOrSoftware
@@ -29,6 +30,7 @@ declaration foreign_origin content T.TechnologyOrSoftware
     -- classification: c
     -- us_origin: false
     -- subject_to_ear: false
+    -- requires_written_assurance: false
   }
 
 declaration eccn_paragraph content T.Classification
@@ -41,4 +43,12 @@ declaration eccn_paragraph content T.Classification
       -- entry_number: num
       -- paragraph: para
     }
+```
+
+## A U.S.-origin input that requires a written assurance (used by § 734.9(b)).
+
+```catala-metadata
+declaration us_origin_with_assurance content T.TechnologyOrSoftware
+  depends on c content T.Classification
+  equals (us_origin of c) but replace { -- requires_written_assurance: true }
 ```

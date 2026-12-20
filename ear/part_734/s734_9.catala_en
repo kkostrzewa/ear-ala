@@ -14,8 +14,8 @@ Each paragraph of the regulation is quoted under a heading that gives its
 citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
-Implemented so far: the introductory text and paragraphs (c) and (d).
-Paragraphs (a), (b) and (e) through (k) are not yet implemented.
+Implemented so far: the introductory text and paragraphs (b), (c) and (d).
+Paragraphs (a) and (e) through (k) are not yet implemented.
 
 #### § 734.9 introductory text
 
@@ -33,7 +33,7 @@ so that callers can already name them.
 
 ```catala-metadata
 declaration enumeration FdpRule:
-  -- NationalSecurity          # (b), not yet implemented
+  -- NationalSecurity          # (b)
   -- NineX515                  # (c)
   -- Series600                 # (d)
   -- EntityListFootnote1       # (e)(1), not yet implemented
@@ -91,6 +91,8 @@ scope FdpProductScope:
   consequence fulfilled
 ```
 
+> Include: s734_9_b.catala_en
+
 > Include: s734_9_c.catala_en
 
 > Include: s734_9_d.catala_en
@@ -106,6 +108,7 @@ own pointer (for example § 744.11 for paragraph (e)).
 declaration scope ForeignDirectProductRules:
   input item content T.ForeignProducedItem
   input destination content G.Country
+  rule_b scope RuleNationalSecurity
   rule_c scope Rule9x515
   rule_d scope Rule600Series
   output applicable_rules content list of FdpRule
@@ -114,6 +117,8 @@ declaration scope ForeignDirectProductRules:
 
 ```catala
 scope ForeignDirectProductRules:
+  definition rule_b.item equals item
+  definition rule_b.destination equals destination
   definition rule_c.item equals item
   definition rule_c.destination equals destination
   definition rule_d.item equals item
@@ -122,6 +127,7 @@ scope ForeignDirectProductRules:
   definition applicable_rules equals
     if not item.located_outside_us then []
     else
+      (if rule_b.applies then [NationalSecurity] else []) ++
       (if rule_c.applies then [NineX515] else []) ++
       (if rule_d.applies then [Series600] else [])
 

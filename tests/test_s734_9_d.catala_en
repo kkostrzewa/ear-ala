@@ -23,6 +23,7 @@ declaration part_from_us_9e610_technology content T.ForeignProducedItem
     -- located_outside_us: true
     -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 610)]
     -- produced_by_plant_from: []
+    -- ns_controlled: false
   }
 
 ## The same part, made instead by a plant that is the direct product of

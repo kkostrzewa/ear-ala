@@ -1,0 +1,247 @@
+# Tests: § 734.9(b), the National Security FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_b.catala_en` before the tests were run. They are not
+taken from BIS guidance. Whether an input "requires a written assurance" and
+whether an item is NS-controlled are facts supplied by each test.
+
+## Building blocks
+
+```catala
+## A 3A001 electronic component, NS-controlled, the direct product of
+## U.S.-origin 3E001 technology that required a written assurance.
+declaration component_from_us_3e001_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: H.eccn of 3, T.ProductGroup.A, 1
+    -- located_outside_us: true
+    -- direct_product_of:
+         [H.us_origin_with_assurance of (H.eccn of 3, T.ProductGroup.E, 1)]
+    -- produced_by_plant_from: []
+    -- ns_controlled: true
+  }
+
+## The same component, made instead by a plant that is the direct product of
+## that technology.
+declaration component_from_us_3e001_plant content T.ForeignProducedItem
+  equals component_from_us_3e001_technology but replace {
+    -- direct_product_of: []
+    -- produced_by_plant_from:
+         [H.us_origin_with_assurance of (H.eccn of 3, T.ProductGroup.E, 1)]
+  }
+```
+
+## Prong (i): direct product of technology or software
+
+```catala
+#[test] declaration scope B_DirectProductToChina:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_DirectProductToChina:
+  definition fdp.item equals component_from_us_3e001_technology
+  definition fdp.destination equals G.Country.China
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.NationalSecurity]
+```
+
+"Software" that requires a written assurance counts under prong (i).
+
+```catala
+#[test] declaration scope B_DirectProductOfSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_DirectProductOfSoftware:
+  definition fdp.item equals
+    component_from_us_3e001_technology but replace {
+      -- direct_product_of:
+           [H.us_origin_with_assurance of (H.eccn of 3, T.ProductGroup.D, 1)]
+    }
+  definition fdp.destination equals G.Country.Russia
+  assertion fdp.subject_to_ear
+```
+
+U.S.-origin technology that did not require a written assurance does not count.
+
+```catala
+#[test] declaration scope B_NoWrittenAssurance:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_NoWrittenAssurance:
+  definition fdp.item equals
+    component_from_us_3e001_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+Foreign-origin technology does not count, even if flagged as requiring a
+written assurance: the text says "U.S.-origin".
+
+```catala
+#[test] declaration scope B_ForeignTechnology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_ForeignTechnology:
+  definition fdp.item equals
+    component_from_us_3e001_technology but replace {
+      -- direct_product_of:
+           [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 1))
+              but replace { -- requires_written_assurance: true }]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+An item whose ECCN carries no national security controls is not caught.
+
+```catala
+#[test] declaration scope B_NotNsControlled:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_NotNsControlled:
+  definition fdp.item equals
+    component_from_us_3e001_technology but replace { -- ns_controlled: false }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+An EAR99 item has no ECCN, so it cannot be NS-controlled, whatever the input
+says.
+
+```catala
+#[test] declaration scope B_Ear99Item:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_Ear99Item:
+  definition fdp.item equals
+    component_from_us_3e001_technology but replace {
+      -- classification: T.Classification.Ear99
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+The introductory text limits every rule to items located outside the United
+States.
+
+```catala
+#[test] declaration scope B_LocatedInUs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_LocatedInUs:
+  definition fdp.item equals
+    component_from_us_3e001_technology but replace { -- located_outside_us: false }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+  assertion fdp.applicable_rules = []
+```
+
+## Prong (ii): product of a plant
+
+Iran is in E:1.
+
+```catala
+#[test] declaration scope B_PlantToIran:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_PlantToIran:
+  definition fdp.item equals component_from_us_3e001_plant
+  definition fdp.destination equals G.Country.Iran
+  assertion fdp.subject_to_ear
+```
+
+A plant built from "software" does not meet prong (ii).
+
+```catala
+#[test] declaration scope B_PlantFromSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_PlantFromSoftware:
+  definition fdp.item equals
+    component_from_us_3e001_plant but replace {
+      -- produced_by_plant_from:
+           [H.us_origin_with_assurance of (H.eccn of 3, T.ProductGroup.D, 1)]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion not fdp.subject_to_ear
+```
+
+## Country scope
+
+Cuba is in E:2.
+
+```catala
+#[test] declaration scope B_ToCuba:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_ToCuba:
+  definition fdp.item equals component_from_us_3e001_technology
+  definition fdp.destination equals G.Country.Cuba
+  assertion fdp.subject_to_ear
+```
+
+Macau is in D:1.
+
+```catala
+#[test] declaration scope B_ToMacau:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_ToMacau:
+  definition fdp.item equals component_from_us_3e001_plant
+  definition fdp.destination equals G.Country.Macau
+  assertion fdp.subject_to_ear
+```
+
+Taiwan is only in D:3, which (b)(2) does not list.
+
+```catala
+#[test] declaration scope B_ToTaiwan:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_ToTaiwan:
+  definition fdp.item equals component_from_us_3e001_technology
+  definition fdp.destination equals G.Country.Taiwan
+  assertion not fdp.subject_to_ear
+```
+
+Israel is in D:2, D:3 and D:4, none of which (b)(2) lists.
+
+```catala
+#[test] declaration scope B_ToIsrael:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_ToIsrael:
+  definition fdp.item equals component_from_us_3e001_technology
+  definition fdp.destination equals G.Country.Israel
+  assertion not fdp.subject_to_ear
+```
+
+## Overlap with (c)
+
+An NS-controlled 9A515 item, the direct product of U.S.-origin 9E515
+technology that required a written assurance, sent to China, meets both (b)
+and (c).
+
+```catala
+#[test] declaration scope B_AlsoMeets9x515:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope B_AlsoMeets9x515:
+  definition fdp.item equals
+    component_from_us_3e001_technology but replace {
+      -- classification: H.eccn of 9, T.ProductGroup.A, 515
+      -- direct_product_of:
+           [H.us_origin_with_assurance of (H.eccn of 9, T.ProductGroup.E, 515)]
+    }
+  definition fdp.destination equals G.Country.China
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.NationalSecurity; S734_9.FdpRule.NineX515]
+```

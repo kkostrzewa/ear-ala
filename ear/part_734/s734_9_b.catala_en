@@ -1,0 +1,126 @@
+## § 734.9(b) National Security FDP rule
+
+#### § 734.9(b)
+
+(b) National Security FDP rule. A foreign-produced item is subject to the EAR if it meets both the product scope in paragraph (b)(1) of this section and the country scope in paragraph (b)(2) of this section.
+
+```catala-metadata
+declaration scope RuleNationalSecurity:
+  input item content T.ForeignProducedItem
+  input destination content G.Country
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output country_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleNationalSecurity:
+  rule applies under condition product_scope_met and country_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(b)(1)
+
+(1) Product scope of National Security FDP rule. The product scope applies if a foreign-produced item meets the conditions of either paragraph (b)(1)(i) or (ii) of this section.
+
+```catala
+scope RuleNationalSecurity:
+  definition product_scope.item equals item
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(b)(1)(i)
+
+(i) “Direct product” of “technology” or “software.” A foreign-produced item meets the product scope of this paragraph if it meets both of the following conditions:
+
+#### § 734.9(b)(1)(i)(A)
+
+(A) The foreign-produced item is the “direct product” of U.S.-origin “technology” or “software” that requires a written assurance as a supporting document for a license, as defined in paragraph (o)(3)(i) of supplement no. 2 to part 748 of the EAR, or as a precondition for the use of License Exception TSR at § 740.6 of the EAR; and
+
+Whether "technology" or "software" "requires a written assurance" is an input
+(`requires_written_assurance`). It depends on the export that put the
+"technology" or "software" abroad (its destination and whether it went under
+a license or License Exception TSR), not on the ECCN alone. Supplement no. 2
+to part 748 and § 740.6 are not modelled yet. The ECCN of the "technology" or
+"software" is not tested here: the text does not ask for one.
+
+```catala
+scope RuleNationalSecurity:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.us_origin and
+    t.requires_written_assurance and
+    (T.is_technology of t or T.is_software of t)
+```
+
+#### § 734.9(b)(1)(i)(B)
+
+(B) The foreign-produced item is subject to national security controls as designated in the applicable ECCN of the Commerce Control List in part 774 of the EAR.
+
+Whether the item's ECCN carries national security controls is an input
+(`ns_controlled`), because the Commerce Control List is not modelled yet. An
+EAR99 item has no ECCN, so it never qualifies, whatever `ns_controlled` says.
+
+```catala-metadata
+declaration is_ns_controlled content boolean
+  depends on i content T.ForeignProducedItem
+  equals
+    not (i.classification with pattern T.Classification.Ear99) and
+    i.ns_controlled
+```
+
+```catala
+scope RuleNationalSecurity:
+  definition product_scope.item_qualifies_for_direct_product equals
+    is_ns_controlled of item
+```
+
+#### § 734.9(b)(1)(ii)
+
+(ii) Product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced item meets the product scope of this paragraph if it meets both of the following conditions:
+
+#### § 734.9(b)(1)(ii)(A)
+
+(A) The foreign-produced item is a “direct product” of a complete plant or 'major component' of a plant that itself is the “direct product” of U.S.-origin “technology” that requires a written assurance as a supporting document for a license or as a precondition for the use of License Exception TSR in § 740.6 of the EAR; and
+
+As in (c)(1)(ii)(A) and (d)(1)(ii)(A), only "technology" counts here, not
+"software". Unlike (b)(1)(i)(A), this paragraph does not cite paragraph (o)(3)(i)
+of supplement no. 2 to part 748. It is read as the same written-assurance test.
+
+```catala
+scope RuleNationalSecurity:
+  definition product_scope.plant_input_qualifies of t equals
+    t.us_origin and
+    t.requires_written_assurance and
+    T.is_technology of t
+```
+
+#### § 734.9(b)(1)(ii)(B)
+
+(B) The foreign-produced item is subject to national security controls as designated on the applicable ECCN of the Commerce Control List at part 774 of the EAR.
+
+The same test as (b)(1)(i)(B), with "on" for "in".
+
+```catala
+scope RuleNationalSecurity:
+  definition product_scope.item_qualifies_for_plant equals
+    is_ns_controlled of item
+```
+
+#### § 734.9(b)(2)
+
+(2) Country scope of National Security FDP rule. A foreign-produced item meets the country scope of this paragraph if its destination is listed in Country Group D:1, E:1, or E:2 (See supplement no.1 to part 740 of the EAR).
+
+As in (c)(2) and (d)(2), there is no "knowledge" standard. This list is the
+narrowest of the three: Taiwan (D:3 only) and Israel (D:2, D:3, D:4) are not
+reached. Macau is reached, through D:1.
+
+```catala
+scope RuleNationalSecurity:
+  rule country_scope_met under condition
+    G.in_d1 of destination or
+    G.in_e1 of destination or
+    G.in_e2 of destination
+  consequence fulfilled
+```

@@ -25,6 +25,123 @@ drafting_notes = ""
 guidance = []
 
 [[paragraph]]
+cite = "734.9(b)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:a93e205fd2b210c8"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a93e205fd2b210c8"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(1)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:cf630f1b259f1368"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cf630f1b259f1368"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(1)(i)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:18745439a7ccd82b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:18745439a7ccd82b"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(1)(i)(A)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:cd4addd607526b73"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cd4addd607526b73"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'Requires a written assurance' is an input on each technology/software record: it depends on how that technology was exported (destination; license vs. License Exception TSR), not on its ECCN alone. No ECCN test on the technology itself; the text sets none."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(1)(i)(B)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:806ff982ff9a4c60"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:806ff982ff9a4c60"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "NS control of the item's ECCN is an input (ns_controlled) until Part 774 is modelled. EAR99 items never qualify. Unresolved: whether 'subject to national security controls' means any NS reason in the ECCN or only for the item's own paragraph; the input leaves that to the user."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(1)(ii)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:addda2ea03da7dea"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:addda2ea03da7dea"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(1)(ii)(A)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:c238c3639d20525a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c238c3639d20525a"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Names only 'technology', not 'software', as in (c)(1)(ii)(A) and (d)(1)(ii)(A). Unlike (b)(1)(i)(A), omits the cross-reference to paragraph (o)(3)(i) of supp. no. 2 to part 748; read as the same test."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(1)(ii)(B)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:6ddc28c25e89a904"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6ddc28c25e89a904"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Says 'designated on the applicable ECCN ... at part 774' where (b)(1)(i)(B) says 'in ... in part 774'. No effect on meaning."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(b)(2)"
+file = "s734_9_b.catala_en"
+text_hash = "sha256:8e76f85ff7ec2ede"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:8e76f85ff7ec2ede"
+reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E"]
+drafting_notes = "No knowledge standard. Narrowest country scope so far: D:1, E:1, E:2 only, so Taiwan and Israel are not reached."
+guidance = []
+
+[[paragraph]]
 cite = "734.9(c)"
 file = "s734_9_c.catala_en"
 text_hash = "sha256:9a527115c58243b7"
@@ -270,5 +387,5 @@ reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
 depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Leaves out D:2, but every D:2 country in the 2026-12-15 table is also in D:1, D:3, D:4 or D:5, so the omission has no effect today."
 guidance = []
-# Paragraphs of § 734.9 not yet quoted or implemented: (a), (b), (e) through (k).
+# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e) through (k).
 # They get entries here when their slice is written.

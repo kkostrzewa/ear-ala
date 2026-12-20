@@ -23,6 +23,11 @@ eval "$(opam env --switch=catala)"
 
 if [ "${RESTRICTED_NETWORK:-0}" = 1 ]; then
   # menhir* from Ubuntu's source package (gitlab.inria.fr unreachable).
+  # apt-get source needs deb-src entries; Ubuntu 24.04 images ship without them.
+  src=/etc/apt/sources.list.d/ubuntu.sources
+  if [ -f "$src" ] && ! grep -q '^Types:.*deb-src' "$src"; then
+    sed -i 's/^Types: deb$/Types: deb deb-src/' "$src" && apt-get update -qq
+  fi
   work=$(mktemp -d)
   (cd "$work" && apt-get source -q --download-only menhir && tar xf menhir_*.orig.tar.xz)
   M=$(echo "$work"/menhir-*/)

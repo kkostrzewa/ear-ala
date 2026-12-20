@@ -24,6 +24,7 @@ declaration part_from_us_9e515_technology content T.ForeignProducedItem
     -- located_outside_us: true
     -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
     -- produced_by_plant_from: []
+    -- ns_controlled: false
   }
 
 ```

@@ -74,8 +74,11 @@ weekly in CI. That is not set up yet.
 2. **Done: § 734.9(d), the 600-series rule.** Reused `FdpProductScope`
    unchanged, with different item lists per prong (0A919 qualifies under
    prong (i) only). Started `ear/part_772/` for the "600 series" definition.
-3. **§ 734.9(b), the National Security rule.** Needs an input for "requires a
-   written assurance" (Supp. 2 to Part 748, § 740.6).
+3. **Done: § 734.9(b), the National Security rule.** Reused `FdpProductScope`.
+   Added two user-supplied facts to the shared types:
+   `TechnologyOrSoftware.requires_written_assurance` (Supp. 2 to Part 748
+   (o)(3)(i), § 740.6) and `ForeignProducedItem.ns_controlled` (stands in for
+   a Part 774 lookup). Both become sub-scopes when those Parts are modelled.
 4. **§ 734.9(h) and (k).** Chip and semiconductor-equipment rules. Need ECCN
    paragraph-level matching (e.g. "3B001 except .a.4, c, d…") and the third,
    "contains", prong. Note 5's rebuttable presumption is a natural use of
@@ -98,6 +101,14 @@ Recorded here until their paragraphs are implemented and the notes move into
 * (e)(3)(i)(A) and (e)(3)(i)(B) list different ECCNs: (B) adds 3D992 and
   3E992 and drops the "(for 3B903)" qualifier on 3D901.
 * (e)(1) omits 5D002 and 5E002; (e)(2) includes them. Probably deliberate.
+
+Found while building (b), and recorded in `sync.toml`:
+
+* (b)(1)(ii)(A) drops the cross-reference to Supp. 2 to Part 748 (o)(3)(i)
+  that (b)(1)(i)(A) has. Read as the same written-assurance test.
+* "Subject to national security controls as designated in the applicable
+  ECCN" leaves open whether an NS reason anywhere in the ECCN suffices, or
+  only one that covers the item's own paragraph. Left to the input for now.
 
 Found while building (d), and recorded in `sync.toml`:
 
