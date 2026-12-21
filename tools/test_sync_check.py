@@ -2,17 +2,20 @@
 """Tests for tools/sync_check.py. Run: python3 -m unittest tools/test_sync_check.py
 
 Each test builds a tiny repository in a temporary directory (one Part, one
-snapshot, one Catala file, one manifest), runs the offline check on it, and
-looks at the state reported for each entry. They test the checker, not the
-model.
+snapshot, one Catala file, one manifest), runs the check on it, and looks at
+the state reported for each entry. The online tests answer the checker's eCFR
+requests from a fake; nothing goes to the network. They test the checker, not
+the model.
 """
 import contextlib
 import io
+import json
 import os
 import sys
 import tempfile
 import textwrap
 import unittest
+import urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sync_check as sc  # noqa: E402
@@ -124,14 +127,14 @@ class Repo:
             f'ecfr_amended = "2026-01-01"\n',
         ]))
 
-    def states(self):
-        """Run the offline check; return {entry: [states]} and the exit code."""
+    def states(self, online=False):
+        """Run the check; return {entry: [states]} and the exit code."""
         cwd = os.getcwd()
         buf = io.StringIO()
         try:
             os.chdir(self.root)
-            with contextlib.redirect_stdout(buf):
-                rc = sc.check(online=False)
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+                rc = sc.check(online=online)
         finally:
             os.chdir(cwd)
         out = {}
@@ -232,6 +235,122 @@ class CheckTest(unittest.TestCase):
         states, _ = r.states()
         self.assertIn("quote_edited", states["1.1(a)"])
         self.assertIn("not_in_snapshot", states["1.1(a)"])
+
+
+class FakeEcfr:
+    """Stands in for sync_check._fetch_once. Answers by URL:
+    titles.json, versions (latest date, or none), full text (current XML).
+    `fail` is a list of exceptions raised by the first calls, in order."""
+
+    def __init__(self, latest="2026-01-01", text=SNAPSHOT, fail=()):
+        self.latest, self.text, self.fail = latest, text, list(fail)
+        self.urls = []
+
+    def __call__(self, url):
+        self.urls.append(url)
+        if self.fail:
+            raise self.fail.pop(0)
+        if "/titles.json" in url:
+            return json.dumps({"titles": [{"number": 15, "up_to_date_as_of": "2026-12-17"}]}).encode()
+        if "/versions/" in url:
+            v = [] if self.latest is None else [
+                {"date": self.latest, "identifier": "Supplement No. 1 to Part 1"},
+                {"date": "2030-01-01", "identifier": "1.9"}]
+            return json.dumps({"content_versions": v}).encode()
+        if "/full/" in url:
+            return self.text.encode()
+        raise AssertionError(url)
+
+
+class OnlineTest(unittest.TestCase):
+    """The --online check, against a fake eCFR. The manifest's source is an
+    appendix (no `section` key), which the check used to skip."""
+
+    def setUp(self):
+        self.saved = sc._fetch_once, sc.sleep
+        self.sleeps = []
+        sc.sleep = self.sleeps.append
+
+    def tearDown(self):
+        sc._fetch_once, sc.sleep = self.saved
+
+    def repo(self, ecfr_amended='ecfr_amended = "2026-01-01"\n'):
+        r = Repo()
+        r.replace("ear/part_1/sync.toml", 'snapshot_file = "src/snap.xml"\n',
+                  'snapshot_file = "src/snap.xml"\nappendix = "Supplement No. 1 to Part 1"\n'
+                  + ecfr_amended)
+        r.replace("ear/part_1/sync.toml", 'appendix = "x"', 'appendix = "Supplement No. 1 to Part 1"')
+        return r
+
+    def run_check(self, fake, r=None):
+        sc._fetch_once = fake
+        return (r or self.repo()).states(online=True)
+
+    def test_appendix_source_in_sync(self):
+        fake = FakeEcfr()
+        states, rc = self.run_check(fake)
+        self.assertEqual(rc, 0, states)
+        self.assertEqual(states["1.1"], [])
+        full = [u for u in fake.urls if "/full/" in u]
+        self.assertTrue(full and all("/full/2026-12-17/" in u and "appendix=Supplement" in u
+                                     for u in full), full)
+
+    def test_appendix_quote_gone_from_current_text(self):
+        states, rc = self.run_check(FakeEcfr(text=SNAPSHOT.replace("Second", "Amended")))
+        self.assertIn("law_changed", states["1.1(b)"])
+        self.assertIn("dependency_changed", states["Note 3"])
+        self.assertEqual(states["1.1(a)"], [])
+        self.assertEqual(rc, 1)
+
+    def test_appendix_amended_since(self):
+        # The version of section 1.9, dated 2030, is not the appendix's.
+        states, rc = self.run_check(FakeEcfr(latest="2026-06-01"))
+        self.assertEqual(states["1.1"], ["amended_since"])
+        self.assertIn("amended_since", states["gen"])
+        self.assertEqual(rc, 1)
+
+    def test_not_in_ecfr(self):
+        states, rc = self.run_check(FakeEcfr(latest=None))
+        self.assertEqual(states["1.1"], ["not_in_ecfr"])
+        self.assertEqual(rc, 1)
+
+    def test_missing_ecfr_amended_is_reported(self):
+        states, _ = self.run_check(FakeEcfr(), self.repo(ecfr_amended=""))
+        self.assertEqual(states["1.1"], ["ecfr_amended_missing"])
+
+    def test_source_with_no_section_or_appendix(self):
+        states, _ = self.run_check(FakeEcfr(), Repo())
+        self.assertEqual(states["1.1"], ["no_online_check"])
+
+    def test_transient_errors_are_retried(self):
+        fake = FakeEcfr(fail=[urllib.error.URLError("reset"),
+                              urllib.error.HTTPError("u", 503, "Unavailable", {}, None)])
+        states, rc = self.run_check(fake)
+        self.assertEqual(rc, 0, states)
+        self.assertEqual(self.sleeps, [sc.BACKOFF, 2 * sc.BACKOFF])
+
+    def test_persistent_failure_is_an_api_error_not_drift(self):
+        sc._fetch_once = FakeEcfr(fail=[TimeoutError("timed out")] * sc.RETRIES)
+        r = self.repo()
+        cwd = os.getcwd()
+        out, err = io.StringIO(), io.StringIO()
+        try:
+            os.chdir(r.root)
+            sys.argv = ["sync_check.py", "check", "--online"]
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                rc = sc.main()
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(rc, 3)
+        self.assertEqual(out.getvalue(), "", "no states are reported")
+        self.assertIn("eCFR API failure", err.getvalue())
+        self.assertEqual(len(self.sleeps), sc.RETRIES - 1)
+
+    def test_client_error_is_not_retried(self):
+        sc._fetch_once = FakeEcfr(fail=[urllib.error.HTTPError("u", 404, "Not Found", {}, None)])
+        with self.assertRaises(sc.EcfrError):
+            sc.fetch("https://example.invalid/x")
+        self.assertEqual(self.sleeps, [])
 
 
 if __name__ == "__main__":

@@ -7,6 +7,10 @@ Usage:
   python3 tools/sync_check.py check                   # offline checks
   python3 tools/sync_check.py check --online          # also compare with eCFR today
 
+Exit status: 0 all in sync, 1 something out of sync, 3 the eCFR API could
+not be reached or gave an unusable answer (after retries), so nothing could
+be concluded about the law. 2 is a usage error.
+
 Conventions this relies on:
   * Each quoted paragraph sits under a heading "#### § <cite>" and is the
     first paragraph after that heading. Commentary may follow it.
@@ -39,6 +43,13 @@ States reported per paragraph:
   law_changed        (--online) the quote is no longer in the current eCFR text
   amended_since      (--online) eCFR records an amendment after ecfr_amended;
                      the quote may still match, but the section needs a look
+  not_in_ecfr        (--online) eCFR lists no version of the section or
+                     appendix: it was removed or renumbered, or the manifest
+                     names it wrongly
+  ecfr_amended_missing  (--online) a [[source]] has no ecfr_amended to
+                     compare with
+  no_online_check    (--online) a [[source]] names neither a section nor an
+                     appendix, so it cannot be looked up
   dependency_changed something this entry depends_on, directly or through
                      other entries, is not in sync
 """
@@ -48,7 +59,10 @@ import json
 import os
 import re
 import sys
+import time
 import tomllib
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -147,7 +161,17 @@ def paragraphs(xml_bytes):
     return out
 
 
-def fetch(url):
+class EcfrError(Exception):
+    """The eCFR API could not be reached, or its answer could not be used.
+    Says nothing about whether the law changed."""
+
+
+RETRIES = 4          # attempts per request
+BACKOFF = 5          # seconds before the 2nd attempt; doubles each time
+sleep = time.sleep   # replaced in tests
+
+
+def _fetch_once(url):
     req = urllib.request.Request(url, headers={"Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=60) as r:
         data = r.read()
@@ -157,12 +181,84 @@ def fetch(url):
     return data
 
 
+def fetch(url):
+    """GET url, retrying network errors, 429 and 5xx. Raises EcfrError."""
+    for attempt in range(1, RETRIES + 1):
+        try:
+            return _fetch_once(url)
+        except urllib.error.HTTPError as e:
+            err = f"HTTP {e.code} {e.reason}"
+            if e.code != 429 and e.code < 500:
+                raise EcfrError(f"{err} for {url}") from e
+        except (urllib.error.URLError, OSError, EOFError) as e:
+            # URLError, timeouts, resets, a truncated gzip stream
+            err = f"{type(e).__name__}: {e}"
+        if attempt < RETRIES:
+            print(f"eCFR request failed ({err}); retry {attempt} of {RETRIES - 1}",
+                  file=sys.stderr)
+            sleep(BACKOFF * 2 ** (attempt - 1))
+    raise EcfrError(f"{err} for {url}, after {RETRIES} attempts")
+
+
+def fetch_json(url):
+    try:
+        return json.loads(fetch(url))
+    except ValueError as e:
+        raise EcfrError(f"unreadable JSON from {url}: {e}") from e
+
+
 def latest_version(part, section=None, appendix=None):
-    q = f"part={part}" + (f"&section={section}" if section else "")
-    d = json.loads(fetch(f"{ECFR}/versions/title-15.json?{q}"))["content_versions"]
-    if appendix:
-        d = [v for v in d if v.get("identifier") == appendix]
-    return max(v["date"] for v in d) if d else None
+    """Date of the latest version eCFR lists, or None if it lists none."""
+    q = {"part": part, **({"section": section} if section else {})}
+    url = f"{ECFR}/versions/title-15.json?{urllib.parse.urlencode(q)}"
+    try:
+        d = fetch_json(url)["content_versions"]
+        if appendix:
+            d = [v for v in d if v.get("identifier") == appendix]
+        return max(v["date"] for v in d) if d else None
+    except (KeyError, TypeError) as e:
+        raise EcfrError(f"unexpected answer from {url}: {e!r}") from e
+
+
+def current_date():
+    """The date up to which eCFR's Title 15 is current. Text is fetched as of
+    this date: an amendment can be dated in the future, and eCFR refuses
+    dates past this one."""
+    url = f"{ECFR}/titles.json"
+    try:
+        return next(t["up_to_date_as_of"] for t in fetch_json(url)["titles"]
+                    if t["number"] == 15)
+    except (KeyError, TypeError, StopIteration) as e:
+        raise EcfrError(f"unexpected answer from {url}: {e!r}") from e
+
+
+def current_paragraphs(date, part, section=None, appendix=None):
+    q = {"part": part, **({"section": section} if section else {}),
+         **({"appendix": appendix} if appendix else {})}
+    url = f"{ECFR}/full/{date}/title-15.xml?{urllib.parse.urlencode(q)}"
+    try:
+        return paragraphs(fetch(url))
+    except ET.ParseError as e:
+        raise EcfrError(f"unreadable XML from {url}: {e}") from e
+
+
+def online_source(src, today, states):
+    """Check one [[source]] against eCFR. Returns its current paragraphs, or
+    None if they could not be looked up (the reason is in states)."""
+    st = states.setdefault(src["id"], [])
+    section, appendix = src.get("section"), src.get("appendix")
+    if not section and not appendix:
+        st.append("no_online_check")
+        return None
+    latest = latest_version(src["part"], section, appendix)
+    if latest is None:
+        st.append("not_in_ecfr")
+        return None
+    if "ecfr_amended" not in src:
+        st.append("ecfr_amended_missing")
+    elif latest > src["ecfr_amended"]:
+        st.append("amended_since")
+    return current_paragraphs(today, src["part"], section, appendix)
 
 
 def check(online):
@@ -170,6 +266,7 @@ def check(online):
     states = {}
     manifests = sorted(glob.glob("ear/**/sync.toml", recursive=True))
     entries = []
+    today = current_date() if online else None
     for mpath in manifests:
         base = os.path.dirname(mpath)
         m = tomllib.load(open(mpath, "rb"))
@@ -179,12 +276,10 @@ def check(online):
         snap_paras, current_paras = {}, {}
         for src in sources:
             snap_paras[src["id"]] = paragraphs(open(src["snapshot_file"], "rb").read())
-            if online and "section" in src:
-                latest = latest_version(src["part"], src.get("section"))
-                if latest and latest > src["ecfr_amended"]:
-                    states[src["id"]] = ["amended_since"]
-                today = fetch(f"{ECFR}/full/{latest}/title-15.xml?part={src['part']}&section={src['section']}")
-                current_paras[src["id"]] = paragraphs(today)
+            if online:
+                cur = online_source(src, today, states)
+                if cur is not None:
+                    current_paras[src["id"]] = cur
         parsed = {}
 
         def parsed_file(name):
@@ -238,14 +333,16 @@ def check(online):
                 st.append("output_changed")
             if online:
                 latest = latest_version(g["part"], appendix=g["appendix"])
-                if latest and latest > g["ecfr_amended"]:
+                if latest is None:
+                    st.append("not_in_ecfr")
+                elif latest > g["ecfr_amended"]:
                     st.append("amended_since")
             states[g["id"]] = st
             entries.append(g)
     propagate(entries, states)
     for key, st in states.items():
         label = ", ".join(st) if st else "in_sync"
-        print(f"{key:28} {label}")
+        print(f"{key:28}  {label}")  # two spaces at least: keys can hold one
         problems += bool(st)
     problems += check_disclaimer()
     return 1 if problems else 0
@@ -281,7 +378,7 @@ def check_disclaimer():
                 ok = DISCLAIMER in normalize(f.read().replace(">", " "))
         except FileNotFoundError:
             ok = False
-        print(f"{'disclaimer ' + name:28} {'in_sync' if ok else 'missing'}")
+        print(f"{'disclaimer ' + name:28}  {'in_sync' if ok else 'missing'}")
         missing += not ok
     return missing
 
@@ -296,7 +393,12 @@ def main():
         print(f"{'(whole file)':32} {'':24} {file_hash(sys.argv[2])}")
         return 0
     if len(sys.argv) >= 2 and sys.argv[1] == "check":
-        return check("--online" in sys.argv)
+        try:
+            return check("--online" in sys.argv)
+        except EcfrError as e:
+            print(f"ERROR: eCFR API failure, no conclusion about the law: {e}",
+                  file=sys.stderr)
+            return 3
     print(__doc__)
     return 2
 

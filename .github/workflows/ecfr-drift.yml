@@ -1,0 +1,74 @@
+# Weekly: compare the quotes with today's eCFR (sync_check.py check --online).
+# On drift, open an issue labelled ecfr-drift, or comment on the open one.
+# On an eCFR API failure, fail the run and open no issue.
+#
+# GitHub disables scheduled workflows in a public repository after 60 days
+# without activity. Re-enable it in the Actions tab, or run it by hand
+# (workflow_dispatch). See PLAN.md, "Sync tracking".
+name: ecfr-drift
+
+on:
+  schedule:
+    - cron: "43 5 * * 1"   # Mondays, 05:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ecfr-drift
+  cancel-in-progress: false
+
+jobs:
+  online-check:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      LABEL: ecfr-drift
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Online sync check
+        id: check
+        run: |
+          set +e
+          python3 tools/sync_check.py check --online > report.txt
+          rc=$?
+          set -e
+          cat report.txt
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          case $rc in
+            0) echo "All entries in sync with eCFR." ;;
+            1) echo "::warning::Out-of-sync entries found; an issue will be opened or updated." ;;
+            3) echo "::error::The eCFR API failed after retries (see the log above). This says nothing about the law; no issue opened."
+               exit 1 ;;
+            *) echo "::error::sync_check.py exited with $rc (crash or usage error); no issue opened."
+               exit 1 ;;
+          esac
+
+      - name: Open or update the drift issue
+        if: steps.check.outputs.rc == '1'
+        run: |
+          {
+            echo "\`tools/sync_check.py check --online\` found entries out of sync on $(date -u +%Y-%m-%d) at commit ${GITHUB_SHA::7}."
+            echo
+            echo "| Entry | State |"
+            echo "|---|---|"
+            grep -v ' in_sync$' report.txt | sed -E 's/^(.*[^ ]) {2,}(.*)$/| `\1` | \2 |/'
+            echo
+            echo "States are explained at the top of [\`tools/sync_check.py\`](https://github.com/$REPO/blob/main/tools/sync_check.py)."
+            echo "To move to a new snapshot, follow [VERSION.md](https://github.com/$REPO/blob/main/VERSION.md)."
+            echo "Run: $RUN_URL"
+          } > body.md
+          gh label create "$LABEL" --repo "$REPO" --color d93f0b \
+            --description "eCFR text changed after the pinned snapshot" 2>/dev/null || true
+          num=$(gh api "repos/$REPO/issues?labels=$LABEL&state=open&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh api "repos/$REPO/issues/$num/comments" -F body=@body.md --jq .html_url
+          else
+            gh api "repos/$REPO/issues" -f title="eCFR drift: quotes out of sync with today's eCFR" \
+              -F body=@body.md -f "labels[]=$LABEL" --jq .html_url
+          fi

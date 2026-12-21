@@ -1,0 +1,22 @@
+# Offline sync check and the checker's own tests, on every push and pull
+# request to main. Python only; Catala's `clerk test` is not run here.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  sync-check:
+    runs-on: ubuntu-24.04   # ships Python 3.12; the checker needs 3.11+ (tomllib)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline sync check
+        run: python3 tools/sync_check.py check
+      - name: Checker unit tests
+        run: python3 -m unittest -v tools/test_sync_check.py
