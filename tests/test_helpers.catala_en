@@ -79,6 +79,7 @@ declaration nothing_known content S734_9.Transaction
     -- known_cat3to9_incorporation_locations: []
     -- known_government_parties: []
     -- known_ccl_or_supp6_7_incorporation_locations: []
+    -- informed_by_bis_subject_to_ear: false
   }
 
 declaration known_destination content S734_9.Transaction

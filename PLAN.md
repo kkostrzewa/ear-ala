@@ -165,6 +165,12 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    to `Transaction`. Crimea is in no Country Group, so the generator now adds
    a hand-kept list of named destinations (`EXTRA_DESTINATIONS`) to the
    `Country` enumeration, in no group; decided with the user.
+   **Done (issue #15): § 734.9(a)**, in `s734_9_a.catala_en`. (a)(1)(i)
+   ('major component') is part of the plant-lineage input and is listed in
+   the plant prongs' `depends_on`; (a)(2) (model certification) is not
+   coded. (a)(3) decided with the user on 2026-12-21: a BIS notice is the
+   input `Transaction.informed_by_bis_subject_to_ear` and a ground of its
+   own, `FdpRule.IsInformed`. README question 71.
 9. **Done: § 734.3 and § 734.4, items subject to the EAR and de minimis.**
    § 734.3 is the new top level for jurisdiction; it calls § 734.9 for
    (a)(4) and (a)(5) and § 734.4 for (a)(3). Every judgment stays an input,

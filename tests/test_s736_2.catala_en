@@ -392,6 +392,29 @@ scope Gp3ForeignDirectProduct:
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
 ```
 
+A foreign-made 3A001 item that no rule of § 734.9(b) to (k) reaches, which
+BIS has informed the reexporter is subject to the EAR under § 734.9
+(§ 734.9(a)(3)): GP 3 is not modelled, as for any item § 734.9 catches.
+
+```catala
+#[test] declaration scope Gp3IsInformed:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3IsInformed:
+  definition gp.item equals H.foreign_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  assertion gp.subject_to_ear
+  assertion gp.fdp_rules = [S734_9.FdpRule.IsInformed]
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
 A transfer (in-country) of the same part is named in GP 3.
 
 ```catala
