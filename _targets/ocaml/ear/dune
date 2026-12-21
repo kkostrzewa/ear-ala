@@ -1,5 +1,0 @@
-(library
- (name ear)
- (public_name ear-ala.ear)
- (wrapped false)
- (libraries libcatala))
