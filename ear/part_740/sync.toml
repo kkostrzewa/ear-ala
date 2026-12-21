@@ -11,6 +11,10 @@ snapshot_file = "source/ecfr/2026-12-15/part740_supp1.xml"
 id = "supp1_740_groups_D_E"
 file = "supp1_740_country_groups.catala_en"
 generator = "tools/gen_country_groups.py"
+# The Country enumeration in the same file also takes every row of the
+# Commerce Country Chart (source/ecfr/2026-12-15/part738.xml); that source is
+# tracked by the supp1_738_chart entry in ear/part_738/sync.toml, and
+# tools/gen_country_chart.py fails if a chart row has no constructor.
 part = "740"
 appendix = "Supplement No. 1 to Part 740"
 source_file = "source/ecfr/2026-12-15/part740_supp1.xml"

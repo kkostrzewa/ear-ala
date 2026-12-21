@@ -1,8 +1,8 @@
 [project]
 name = "ear-ala"
-include_dirs = [ "common", "ear/part_734", "ear/part_740", "ear/part_772", "tests" ]
+include_dirs = [ "common", "ear/part_734", "ear/part_738", "ear/part_740", "ear/part_772", "tests" ]
 
 [[target]]
 name = "ear"
-modules = [ "Ear_types", "Supp1_740_country_groups", "S772_1", "S734_9", "S734_4", "S734_3", "Test_helpers" ]
+modules = [ "Ear_types", "Supp1_740_country_groups", "Supp1_738_country_chart", "S738_4", "S772_1", "S734_9", "S734_4", "S734_3", "Test_helpers" ]
 tests = [ "tests" ]

@@ -66,8 +66,23 @@ def quotes(path):
 
 
 def paragraphs(xml_bytes):
+    """Quotable units of a snapshot: each <P>, and each table footnote.
+
+    A table footnote is a cell of a <TFOOT>, which begins with its number in
+    <sup>. The quote leaves the number out (it is in the heading), so it is
+    compared with the cell's text without its <sup> markers.
+    """
     root = ET.fromstring(xml_bytes)
-    return {normalize("".join(p.itertext())) for p in root.iter("P")}
+    out = {normalize("".join(p.itertext())) for p in root.iter("P")}
+    for foot in root.iter("TFOOT"):
+        for td in foot.iter("TD"):
+            parts = [td.text or ""]
+            for child in td:
+                if child.tag != "sup":
+                    parts.append("".join(child.itertext()))
+                parts.append(child.tail or "")
+            out.add(normalize("".join(parts)))
+    return out
 
 
 def fetch(url):

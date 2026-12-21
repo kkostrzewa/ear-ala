@@ -1,0 +1,240 @@
+# §§ 738.3 and 738.4 Using the Commerce Country Chart
+
+> Module S738_4
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using List_en
+
+Source: eCFR, 15 CFR 738.3, 738.4 and supplement no. 1 to part 738, as of
+2026-12-15. See `VERSION.md`.
+
+This module answers one question: for an item whose ECCN lists Country Chart
+column identifiers, does the Commerce Country Chart require a license to the
+destination? It does not answer whether a license is required. Four things
+are outside it:
+
+* License Exceptions (part 740). A requirement found here stands "unless a
+  License Exception applies".
+* General Prohibitions Four through Ten (part 736), which § 738.4(a)(2)(ii)(B)
+  names as a proviso.
+* License requirements an ECCN states in full or by reference to another
+  section, instead of through the chart (§ 738.3(a), § 738.4(a)(1)).
+* The rules that the chart's footnotes only point to (part 746, § 742.4,
+  § 742.6). The footnotes on the destination's row are returned so that the
+  user can follow them.
+
+Which column identifiers apply to the item is an input. They are read from
+the "License Requirements" section of the item's ECCN on the Commerce Control
+List (part 774), for the item's own paragraph, and part 774 is not modelled.
+
+## The destination
+
+#### § 738.3(b)
+
+(b) Countries. The first column of the Country Chart lists countries in alphabetical order. There are a number of destinations that are not listed in the Country Chart contained in supplement no. 1 to part 738. If your destination is not listed on the Country Chart and such destination is a territory, possession, dependency or department of a country included on the Country Chart, the EAR accords your destination the same licensing treatment as the country of which it is a territory, possession, dependency or department. For example, if your destination is the Cayman Islands, a dependent territory of the United Kingdom, refer to the United Kingdom on the Country Chart for licensing requirements. In addition, if your destination is Liechtenstein, which serves as one territory with Switzerland for purposes of the EAR, refer to Switzerland on the Country Chart for licensing requirements.
+
+The destination is an input of type `G.Country`, which has one constructor per
+row of the chart. The user applies this paragraph: a territory, possession,
+dependency or department not on the chart is entered as the country it
+belongs to (the Cayman Islands as `UnitedKingdom`), and Liechtenstein may be
+entered as itself or as `Switzerland`. The two rows are identical in the
+chart (footnote 5); a test checks that. Whether a place is such a territory
+is not computed.
+
+## What an "X" means
+
+#### § 738.3(d)
+
+(d) Cells. The symbol “X” is used to denote licensing requirements on the Country Chart. If an “X” appears in a particular cell, transactions subject to that particular Reason for Control/Destination combination require a license. There is a direct correlation between the number of “X”s applicable to your transaction and the number of licensing reviews your application will undergo.
+
+```catala-metadata
+declaration x_marked content boolean
+  depends on destination content G.Country, col content C.Column
+  equals
+    match (C.row of destination) with pattern
+    -- C.Row.Marked content cols: exists x among cols such that x = col
+    -- anything: false
+```
+
+## The decision process
+
+#### § 738.4(a)(1)
+
+(a) Using the CCL and the Country Chart—(1) Overview. Once you have determined that your item is classified under a specific ECCN, you must use information contained in the “License Requirements” section of that ECCN in combination with the Country Chart to decide whether a license is required. Note that not all license requirements set forth under the “License Requirements” section of an ECCN refer you to the Commerce Country Chart, but in some cases this section will contain references to a specific section in the EAR for license requirements. In such cases, this section would not apply.
+
+"In such cases, this section would not apply" is read as applying to the
+license requirements the ECCN states by reference, not as setting the chart
+aside for the column identifiers the same ECCN also lists. Many ECCNs list
+both (3A090, for example, lists NS, RS and AT columns and refers to
+§ 742.6(a)(6)). The user says whether the ECCN refers elsewhere, in
+`refers_to_other_provision`, and the outcome then says so.
+
+#### § 738.4(a)(2)
+
+(2) License decision making process. The following decision making process must be followed in order to determine whether a license is required to export or reexport a particular item to a specific destination:
+
+#### § 738.4(a)(2)(i)
+
+(i) Examine the appropriate ECCN in the CCL. Is the item you intend to export or reexport controlled for a single Reason for Control?
+
+#### § 738.4(a)(2)(i)(A)
+
+(A) If yes, identify the single Reason for Control and the relevant Country Chart column identifier (e.g., CB Column 1).
+
+#### § 738.4(a)(2)(i)(B)
+
+(B) If no, identify the Country Chart column identifier for each applicable Reason for Control (e.g., NS Column 1, NP Column 1, etc.).
+
+Step (i) is classification work on the item's ECCN, so its result is the
+input `columns`: every column identifier the ECCN's "License Requirements"
+section lists for the item's paragraph. The sample analysis in § 738.4(b)(3)
+shows that only the reasons that apply to the item's paragraph count (NP
+applies to 2A000.b, not to 2A000.a). An ECCN controlled for a single reason
+gives a list of one.
+
+#### § 738.4(a)(2)(ii)
+
+(ii) Review the Country Chart. With each of the applicable Country Chart Column identifiers noted, turn to the Country Chart (supplement no. 1 to part 738). Locate the correct Country Chart column identifier on the diagonal headings, and determine whether an “X” is marked in the cell next to the country in question for each Country Chart column identified in the applicable ECCN. If your item is subject to more than one reason for control, repeat this step using each unique Country Chart column identifier.
+
+#### § 738.4(a)(2)(ii)(A)
+
+(A) If yes, a license application must be submitted based on the particular reason for control and destination, unless a License Exception applies. If “Yes” is noted next to any of the listed License Exceptions, you should consult part 740 of the EAR to determine whether you can use any of the available ECCN-driven License Exceptions to effect your shipment, rather than applying for a license. Each affirmative license requirement must be overcome by a License Exception. If you are unable to qualify for a License Exception based on each license requirement noted on the Country Chart, you must apply for a license. Note that other License Exceptions, not related to the CCL, may also apply to your transaction (See part 740 of the EAR).
+
+#### § 738.4(a)(2)(ii)(B)
+
+(B) If no, a license is not required based on the particular Reason for Control and destination. Provided that General Prohibitions Four through Ten do not apply to your proposed transaction and the License Requirement section does not refer you to any other part of the EAR to determine license requirements. For example, any applicable encryption classification requirements described in § 740.17(b) of the EAR must be met for certain mass market encryption items to affect your shipment using the symbol “NLR.” Proceed to parts 758 and 762 of the EAR for information on export clearance procedures and recordkeeping requirements. Note that although you may stop after determining a license is required based on the first Reason for Control, it is best to work through each applicable Reason for Control. A full analysis of every possible licensing requirement based on each applicable Reason for Control is required to determine the most advantageous License Exception available for your particular transaction and, if a license is required, ascertain the scope of review conducted by BIS on your license application.
+
+A license requirement has a ground: an "X" in one of the item's columns, or
+a footnote that requires a license by its own words (footnotes 7 and 10,
+below). Each ground "must be overcome by a License Exception", so all of them
+are returned, not only the first (the last two sentences of (ii)(B)).
+
+When there is no ground, the outcome is `NoChartRequirement`, read with the
+proviso in (ii)(B): it says only that the chart requires no license. General
+Prohibitions Four through Ten are never checked here. If the ECCN refers to
+another part of the EAR, the outcome is `NoChartRequirementButSeeOtherProvision`.
+
+Rows with no cells (Cuba, Iran, North Korea) send the reader to part 746 or
+§§ 742.19 and 746.4. The chart cannot be read for them, so the outcome is
+`CrossReference`, not "no license required". A destination that is no row of
+the chart (`OtherCountry`, or a place the chart does not list such as the
+Crimea region of Ukraine) gives `NotOnChart`.
+
+```catala-metadata
+declaration enumeration Ground:
+  -- ChartColumn content C.Column
+  -- ChartFootnote content integer
+
+declaration enumeration Outcome:
+  -- LicenseRequired content list of Ground    # (ii)(A): unless a License Exception applies
+  -- NoChartRequirement                         # (ii)(B), with its proviso
+  -- NoChartRequirementButSeeOtherProvision     # (ii)(B) and § 738.4(a)(1)
+  -- CrossReference content C.NoCells           # Cuba, Iran, North Korea
+  -- NotOnChart
+
+declaration scope CountryChart:
+  input destination content G.Country
+  input classification content T.Classification
+  input columns content list of C.Column
+  input refers_to_other_provision content boolean
+  input listed_in_footnote_10 content boolean
+  output marked_columns content list of C.Column
+  output footnote_7_applies condition
+  output footnote_10_applies condition
+  output grounds content list of Ground
+  output footnotes_to_check content list of integer
+  output outcome content Outcome
+
+scope CountryChart:
+  definition marked_columns equals
+    list of col among columns such that x_marked of destination, col
+
+  definition footnotes_to_check equals C.footnotes of destination
+
+  definition grounds equals
+    (map each col among marked_columns to Ground.ChartColumn content col) ++
+    (if footnote_7_applies then [Ground.ChartFootnote content 7] else []) ++
+    (if footnote_10_applies then [Ground.ChartFootnote content 10] else [])
+
+  definition outcome equals
+    match (C.row of destination) with pattern
+    -- C.Row.CrossReference content r: Outcome.CrossReference content r
+    -- C.Row.NotOnChart: Outcome.NotOnChart
+    -- C.Row.Marked content cols:
+         if number of grounds > 0 then Outcome.LicenseRequired content grounds
+         else if refers_to_other_provision
+           then Outcome.NoChartRequirementButSeeOtherProvision
+         else Outcome.NoChartRequirement
+```
+
+## Footnotes that require a license
+
+Most footnotes to the chart only point to another section, and that section
+decides. Two say themselves that a license is required. They are coded here.
+Footnote 5 (Liechtenstein) is covered under § 738.3(b) above. The others are
+returned in `footnotes_to_check`.
+
+A footnote applies to the countries whose name carries its number in the
+chart. The model reads that from the generated `C.footnotes`, not from a list
+of countries written here.
+
+#### § Supp. 1 to Part 738, footnote 7
+
+Note that a license is still required for items controlled under ECCNs 6A003.b.4.b and 9A515.e for RS column 2 reasons when destined to India.
+
+Read as an "X" in RS Column 2 for India, for those two ECCN paragraphs only:
+the item must be classified under 6A003.b.4.b or 9A515.e (or below), and RS
+Column 2 must be among its columns ("for RS column 2 reasons"). The India row
+itself has no "X" in RS Column 2.
+
+```catala-metadata
+declaration footnote_7_items content list of T.Eccn
+  equals [
+    T.Eccn {
+      -- category: 6
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 3
+      -- paragraph: [ T.ParagraphStep.Letter content 2;
+                      T.ParagraphStep.Numeral content 4;
+                      T.ParagraphStep.Letter content 2 ]
+    };
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 5 ]
+    } ]
+
+declaration has_footnote content boolean
+  depends on destination content G.Country, n content integer
+  equals exists f among C.footnotes of destination such that f = n
+
+scope CountryChart:
+  rule footnote_7_applies under condition
+    has_footnote of destination, 7 and
+    (exists col among columns such that col = C.Column.RS2) and
+    T.matches_any of classification, footnote_7_items
+  consequence fulfilled
+```
+
+#### § Supp. 1 to Part 738, footnote 10
+
+A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.
+
+Whether the item falls in this list is an input, `listed_in_footnote_10`.
+Most of the list could be matched from the ECCN paragraph, but some entries
+turn on facts the classification does not carry (a shotgun's barrel length,
+what "software" or "technology" is for). The footnote names no reason for
+control, so it applies whatever the item's columns are.
+
+```catala-metadata
+scope CountryChart:
+  rule footnote_10_applies under condition
+    has_footnote of destination, 10 and listed_in_footnote_10
+  consequence fulfilled
+```

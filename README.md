@@ -10,12 +10,15 @@ reviewed against the current quote.
 
 **Status (2026-12-21):** § 734.3 (items subject to the EAR) and § 734.4 (de
 minimis U.S. content) are modelled, with § 734.9 called from § 734.3(a)(4)
-and (a)(5). Eight of the eleven Foreign-Direct Product (FDP)
+and (a)(5). §§ 738.3 and 738.4 and the Commerce Country Chart (supplement
+no. 1 to part 738) are modelled: given an item's Country Chart column
+identifiers, the model says whether the chart requires a license to the
+destination. It is not yet connected to § 734.4. Eight of the eleven Foreign-Direct Product (FDP)
 rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
 the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
 rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
 Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
-198 tests pass. Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet.
+215 tests pass. Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -46,13 +49,17 @@ ear/part_734/s734_9_h.catala_en     § 734.9(h), included by s734_9.catala_en
 ear/part_734/s734_9_i.catala_en     § 734.9(i), included by s734_9.catala_en
 ear/part_734/s734_9_j.catala_en     § 734.9(j), included by s734_9.catala_en
 ear/part_734/s734_9_k.catala_en     § 734.9(k), included by s734_9.catala_en
-ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E
-                                    (plus Crimea, which is in no group)
+ear/part_738/s738_4.catala_en       §§ 738.3, 738.4: reading the Commerce Country Chart
+ear/part_738/supp1_738_country_chart.catala_en    GENERATED Commerce Country Chart
+ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E, and
+                                    the Country enumeration (every chart row,
+                                    plus Crimea, which is in no group)
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
 tests/                              Catala test scopes (assertions) and shared helpers
 tools/gen_country_groups.py         regenerates the Country Group module
+tools/gen_country_chart.py          regenerates the Commerce Country Chart module
 tools/sync_check.py                 checks quotes against the snapshot and eCFR
 tools/setup_catala.sh               installs Catala 1.3.2
 ```
@@ -79,7 +86,14 @@ content with no de minimis level or above the de minimis levels of § 734.4,
 the FDP rules of § 734.9 ((b), (c), (d), (f), (h), (i), (j) and (k)), and the
 note on items made from encryption items exported under License Exception
 ENC; less the exclusions in § 734.3(b). It stops there. Whether a license is
-needed is a later step (see `PLAN.md`). `S734_9.ForeignDirectProductRules`
+needed is a later step (see `PLAN.md`).
+
+Separately, `S738_4.CountryChart` answers one part of that later step: does
+the Commerce Country Chart mark an "X" for the item's column identifiers and
+the destination (§ 738.4(a)(2))? Its `NoChartRequirement` outcome does not
+mean that no license is required: License Exceptions, General Prohibitions
+Four through Ten, license requirements an ECCN states outside the chart, and
+the rules the chart's footnotes point to are all outside it. `S734_9.ForeignDirectProductRules`
 can still be called on its own for the FDP question alone.
 
 These facts are **inputs**. The model does not decide them, and the answer is
@@ -118,8 +132,13 @@ only as good as they are:
 | Whether the item is a "military commodity" | § 734.4(a)(5) | a judgment under § 772.1 |
 | Exclusion from the § 742.4(a)(4) or § 742.6(a)(6) license requirement; a Footnote 5 entity; "knowledge" of advanced-node logic or DRAM production | § 734.4(a)(8), (a)(9) | licensing provisions not modelled; Entity List; "knowledge" |
 | Whether the one-time report for commingled technology was filed | § 734.4(c)(3), (d)(3) | a fact |
+| The destination as a row of the Commerce Country Chart: a territory, possession, dependency or department not on the chart is entered as its country | § 738.3(b) | whether a place is such a territory is a fact outside the chart |
+| The item's Country Chart column identifiers (e.g. NS Column 2, AT Column 1), for its own ECCN paragraph | § 738.4(a)(2)(i) | read from the ECCN's "License Requirements" section; part 774 is not modelled |
+| Whether the ECCN's "License Requirements" section refers to another provision of the EAR | § 738.4(a)(1), (a)(2)(ii)(B) | a CCL lookup |
+| Whether the item is in the list of ECCNs in footnote 10 to the chart (firearms to Australia and the United Kingdom) | supp. no. 1 to part 738, footnote 10 | some entries turn on facts the classification does not carry |
 
-The Country Groups (Supp. 1 to Part 740) are not inputs. They are generated
+The Country Groups (Supp. 1 to Part 740) and the Commerce Country Chart
+(Supp. 1 to Part 738) are not inputs. They are generated
 from the pinned eCFR text. The generator also adds, in no group, destinations
 that a modelled rule names but the tables do not: so far only the temporarily
 occupied Crimea region of Ukraine, for (f).
@@ -128,7 +147,7 @@ occupied Crimea region of Ukraine, for (f).
 
 Each point below is a reading the code takes where the text is unclear, or a
 place where the text looks inconsistent. Each one is also recorded in
-`drafting_notes` in `ear/part_734/sync.toml`, next to the paragraph it
+`drafting_notes` in the Part's `sync.toml`, next to the paragraph it
 concerns.
 
 § 734.9(b), National Security rule
@@ -268,6 +287,29 @@ concerns.
     counts. The opposite reading would make more items subject to the EAR.
 40. (c)(3) and (d)(3): the exclusion for commingled technology is applied only
     once the one-time report has been filed.
+
+§§ 738.3 and 738.4 and the Commerce Country Chart
+41. § 738.4(a)(1) says that where an ECCN's "License Requirements" section
+    refers to a specific section of the EAR, "this section would not apply".
+    Read as covering only the requirements stated by reference, not as
+    setting the chart aside for the column identifiers the same ECCN also
+    lists (3A090, for example, lists NS, RS and AT columns and refers to
+    § 742.6(a)(6)). The opposite reading would let a reference displace the
+    chart.
+42. A destination not on the chart takes its country's row under § 738.3(b);
+    the user makes that call. Hong Kong is not a row of the chart. Whether it
+    is entered as China under § 738.3(b), or is treated as China by some other
+    provision, is left to the user (see also question 18).
+43. Footnote 8 is attached to Pakistan, but its text is word for word that of
+    footnote 9 (attached to Ukraine): additional license requirements for the
+    Crimea, DNR and LNR regions of Ukraine under § 746.6. It reads like a
+    drafting error. The model only returns the footnote number to the user.
+44. Footnote 7 (India) is read as applying only when RS Column 2 is among the
+    item's column identifiers ("for RS column 2 reasons") and the item is
+    classified under 6A003.b.4.b or 9A515.e or a paragraph below them.
+45. Footnote 10 (Australia, United Kingdom) names no reason for control. It is
+    applied as a license requirement of its own, whatever the item's columns.
+    Whether the item is in its list is an input.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

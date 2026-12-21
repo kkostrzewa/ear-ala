@@ -107,15 +107,23 @@ weekly in CI. That is not set up yet.
    "controlled" (supplement no. 2 to part 734, not modelled). The model only
    does the percentage arithmetic. Part 734's `sync.toml` now has one
    `[[source]]` per section; a paragraph names its section in `source`.
-10. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
+10. **Done: §§ 738.3, 738.4 and the Commerce Country Chart.** The chart is
+   generated (`tools/gen_country_chart.py`), and the `Country` enumeration
+   now has one constructor per chart row, generated with the Country Groups
+   from both snapshots. The item's column identifiers are an input (Part 774
+   is not modelled). Footnotes 7 and 10 are coded; the rest are returned as
+   pointers. `NoChartRequirement` is not "no license required". Not yet
+   connected to § 734.4: that needs supplement no. 2 to part 734 (slice 13).
+   `sync_check.py` now accepts table footnotes (`TFOOT` cells) as quotes.
+11. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
    affiliates rule (90 FR 47211) is in force: it may have been suspended.
-11. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
+12. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
-12. **Supplement no. 2 to part 734** (de minimis calculation), which would
-   replace the "controlled" content input with a computation once the
-   Commerce Country Chart (§ 738.4) is modelled.
-13. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
+13. **Supplement no. 2 to part 734** (de minimis calculation), which would
+   replace the "controlled" content input with a computation, using the
+   Commerce Country Chart (slice 10).
+14. **Part 736 (General Prohibitions), Part 732 orchestration, and
    license exceptions (Part 740).**
 
 ## Known issues in § 734.9 found so far
@@ -168,5 +176,8 @@ Found while building (f), and recorded in `sync.toml`:
   although its doc comment gives an inclusive example.
 * `not f of x` parses as `(not f) of x`. Write `not (f of x)`.
 * `sum money of` is deprecated; use `Money.sum of`.
+* `match f of x with pattern` does not parse: write `match (f of x) with
+  pattern`. In patterns, constructors from another module are qualified too
+  (`-- C.Row.Marked content cols:`).
 * Top-level declarations in a test file are private to it; helpers shared by
   several test files live in the `Test_helpers` module.
