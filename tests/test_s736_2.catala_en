@@ -1,0 +1,430 @@
+# Tests: § 736.2, General Prohibitions One to Three and the top-level scope
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S738_4
+
+> Using S734_4
+
+> Using S734_9
+
+> Using S734_3
+
+> Using S736_2
+
+> Using Test_helpers as H
+
+Each test runs `S736_2.GeneralProhibitions` for one transaction and asserts
+what the quoted text in `ear/part_736/s736_2.catala_en` says. Expected answers
+were worked out from the text, the Country Chart and the Country Groups
+before the tests were run.
+
+## Items and facts used below
+
+The item of § 738.4(b)(3)'s own example: 2A000.a, with NS Column 2 and AT
+Column 1. Chad's row marks NS 2 but not AT 1; Canada's marks neither. Neither
+row has a footnote.
+
+```catala-metadata
+declaration item_2a000a content T.Classification
+  equals H.eccn_paragraph of 2, T.ProductGroup.A, 0, [T.ParagraphStep.Letter content 1]
+
+declaration ns2_at1 content S736_2.ChartFacts
+  equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS2; C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+
+declaration no_columns content S736_2.ChartFacts
+  equals ns2_at1 but replace { -- columns: [] }
+
+## A U.S.-origin item in the United States.
+declaration us_item content T.ForeignProducedItem
+  depends on c content T.Classification
+  equals (H.foreign_item of c) but replace { -- located_outside_us: false }
+
+declaration us_origin_facts content S734_3.ScopeFacts
+  equals H.foreign_made but replace { -- us_origin: true }
+
+## A U.S.-origin item located abroad.
+declaration us_item_abroad content T.ForeignProducedItem
+  depends on c content T.Classification
+  equals H.foreign_item of c
+
+## A foreign-made 9A515 part, a "direct product" of U.S.-origin 9E515
+## "technology": caught by § 734.9(c) when destined to China.
+declaration fdp_item content T.ForeignProducedItem
+  equals (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace {
+    -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
+  }
+```
+
+## General Prohibition One
+
+An export from the United States of the 2A000.a item to Chad: the item is
+subject to the EAR (§ 734.3(a)(1) and (a)(2)), it has an ECCN, and the chart
+marks NS 2 for Chad. GP 1 applies. GP 2 and GP 3 do not: the item is of U.S.
+origin and is not exported from abroad. GP 4 to 10 are not modelled.
+
+```catala
+#[test] declaration scope Gp1ExportToChad:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1ExportToChad:
+  definition gp.item equals us_item of item_2a000a
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals ns2_at1
+  assertion gp.subject_to_ear
+  assertion gp.gp1 = S736_2.Outcome.Applies
+  assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.NS2]
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp4 = S736_2.Outcome.NotModelled
+  assertion gp.gp5 = S736_2.Outcome.NotModelled
+  assertion gp.gp6 = S736_2.Outcome.NotModelled
+  assertion gp.gp7 = S736_2.Outcome.NotModelled
+  assertion gp.gp8 = S736_2.Outcome.NotModelled
+  assertion gp.gp9 = S736_2.Outcome.NotModelled
+  assertion gp.gp10 = S736_2.Outcome.NotModelled
+```
+
+The same export to Canada: no "X", no footnote, no other provision. GP 1
+does not apply. GP 4 to 10 are still not modelled, so this is not "no license
+required".
+
+```catala
+#[test] declaration scope Gp1ExportToCanada:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1ExportToCanada:
+  definition gp.item equals us_item of item_2a000a
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals ns2_at1
+  assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp4 = S736_2.Outcome.NotModelled
+```
+
+A reexport of a U.S.-origin item from abroad to Chad: "reexport any item of
+U.S.-origin". GP 1 applies.
+
+```catala
+#[test] declaration scope Gp1ReexportUsOrigin:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1ReexportUsOrigin:
+  definition gp.item equals us_item_abroad of item_2a000a
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals ns2_at1
+  assertion gp.gp1 = S736_2.Outcome.Applies
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+```
+
+A transfer (in-country) is not named in GP 1.
+
+```catala
+#[test] declaration scope Gp1TransferNotNamed:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1TransferNotNamed:
+  definition gp.item equals us_item_abroad of item_2a000a
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals ns2_at1
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+(i): an EAR99 item is controlled for no reason. GP 1 does not apply, even to
+Chad.
+
+```catala
+#[test] declaration scope Gp1Ear99:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ear99:
+  definition gp.item equals us_item of T.Classification.Ear99
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  assertion not gp.controlled_for_a_reason
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+§ 736.2(b): "subject to the scope of the EAR". A published item is excluded by
+§ 734.3(b)(3)(i), so GP 1 does not apply although the chart marks NS 2.
+
+```catala
+#[test] declaration scope Gp1NotSubjectToEar:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1NotSubjectToEar:
+  definition gp.item equals us_item of item_2a000a
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals
+    us_origin_facts but replace { -- exclusions: [S734_3.Exclusion.Published] }
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals ns2_at1
+  assertion not gp.subject_to_ear
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+## When the chart is not the whole answer, GP 1 is not modelled
+
+The ECCN refers to another provision and the chart marks nothing (footnote 1;
+§ 738.4(a)(1)).
+
+```catala
+#[test] declaration scope Gp1OtherProvision:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1OtherProvision:
+  definition gp.item equals us_item of item_2a000a
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals
+    ns2_at1 but replace { -- refers_to_other_provision: true }
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+Cuba's row has no cells and sends the reader to Part 746.
+
+```catala
+#[test] declaration scope Gp1Cuba:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Cuba:
+  definition gp.item equals us_item of item_2a000a
+  definition gp.destination equals G.Country.Cuba
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals ns2_at1
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+A row with a footnote the model does not code: Germany carries footnote 3
+(§ 742.6(a)(3), 0A919). With AT 1 only, Germany's row marks nothing, but the
+footnote is not checked, so GP 1 is not modelled.
+
+```catala
+#[test] declaration scope Gp1UncodedFootnote:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1UncodedFootnote:
+  definition gp.item equals us_item of item_2a000a
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals
+    ns2_at1 but replace { -- columns: [C.Column.AT1] }
+  assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
+  assertion gp.uncoded_chart_footnotes = [3]
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+Footnotes 5, 7 and 10 are coded, so they do not hold GP 1 back. India carries
+footnote 7, which does not reach a 2A000.a item, and India's row has no "X"
+in AT 1.
+
+```catala
+#[test] declaration scope Gp1CodedFootnote:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1CodedFootnote:
+  definition gp.item equals us_item of item_2a000a
+  definition gp.destination equals G.Country.India
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals
+    ns2_at1 but replace { -- columns: [C.Column.AT1] }
+  assertion gp.uncoded_chart_footnotes = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+## General Prohibition Two
+
+A foreign-made 2A000.a commodity worth $1,000, with $500 of controlled
+U.S.-origin commodity content, reexported to Chad: 50 % is above the 25 %
+level of § 734.4(d) (Chad is in neither Country Group E:1 nor E:2), so the
+item is subject to the EAR under § 734.3(a)(3)(ii). Its own ECCN puts NS 2
+on the chart for Chad. GP 2 applies; GP 1 does not (the item is not of U.S.
+origin).
+
+```catala
+#[test] declaration scope Gp2AboveDeMinimis:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp2AboveDeMinimis:
+  definition gp.item equals H.foreign_item of item_2a000a
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
+  definition gp.chart_facts equals ns2_at1
+  assertion gp.subject_to_ear
+  assertion gp.gp2_a_above_de_minimis
+  assertion gp.gp2 = S736_2.Outcome.Applies
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+The same item with $100 of U.S. content (10 %): not above the 25 % level, so
+it is not subject to the EAR on that ground, and GP 2 does not apply.
+
+```catala
+#[test] declaration scope Gp2BelowDeMinimis:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp2BelowDeMinimis:
+  definition gp.item equals H.foreign_item of item_2a000a
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $100
+  definition gp.chart_facts equals ns2_at1
+  assertion not gp.gp2_a_above_de_minimis
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+```
+
+Above de minimis, but the foreign-made item is EAR99: (B) fails, yet (i)
+still asks whether the item requires a license under "any of the provisions
+in the EAR". GP 2 is not modelled.
+
+```catala
+#[test] declaration scope Gp2Ear99AboveDeMinimis:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp2Ear99AboveDeMinimis:
+  definition gp.item equals H.foreign_item of T.Classification.Ear99
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
+  definition gp.chart_facts equals no_columns
+  assertion gp.gp2_a_above_de_minimis
+  assertion gp.gp2 = S736_2.Outcome.NotModelled
+```
+
+Above de minimis with an "X" on the chart, but a transfer (in-country): GP 2
+names only reexports and exports from abroad.
+
+```catala
+#[test] declaration scope Gp2TransferNotNamed:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp2TransferNotNamed:
+  definition gp.item equals H.foreign_item of item_2a000a
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
+  definition gp.chart_facts equals ns2_at1
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+```
+
+## General Prohibition Three
+
+A foreign-made 9A515 part, a "direct product" of U.S.-origin 9E515
+"technology", reexported to China: § 734.9(c) catches it. Whether it is
+"subject to a license requirement in part 736, 742, 744, 746, or 764" is not
+modelled, so GP 3 is not modelled, and `fdp_rules` names the rule.
+
+```catala
+#[test] declaration scope Gp3ForeignDirectProduct:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3ForeignDirectProduct:
+  definition gp.item equals fdp_item
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  assertion gp.subject_to_ear
+  assertion gp.gp3_in_scope
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+  assertion gp.fdp_rules = [S734_9.FdpRule.NineX515]
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+```
+
+A transfer (in-country) of the same part is named in GP 3.
+
+```catala
+#[test] declaration scope Gp3Transfer:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3Transfer:
+  definition gp.item equals fdp_item
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+The same part to Canada: § 734.9(c) does not reach Canada (it is in neither
+Country Group D:5, E:1 nor E:2), so the item is not
+subject to the EAR and GP 3 does not apply.
+
+```catala
+#[test] declaration scope Gp3NotCaught:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3NotCaught:
+  definition gp.item equals fdp_item
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  assertion not gp.subject_to_ear
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```

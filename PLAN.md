@@ -18,9 +18,11 @@ Catala. Judgment calls stay as inputs, labelled as such:
 
 * **Mirror the CFR.** One directory per Part, one file per section (or per
   paragraph, joined with `> Include:`). A new slice has an obvious place.
-* **Part 732 is the eventual top level.** Its numbered steps become the
-  top-level scope. Each step not yet built is an input; building it replaces
-  the input with a sub-scope, without changing callers.
+* **§ 736.2 is the top level** (decided in issue #14, slice 14). The
+  top-level scope, `S736_2.GeneralProhibitions`, returns each general
+  prohibition as applies, does not apply or not modelled. A prohibition not
+  yet built is not modelled; building it replaces that answer with a
+  sub-scope, without changing callers. Part 732 is not quoted.
 * **Quote, then code.** Each regulation paragraph is quoted verbatim under a
   `#### § <cite>` heading, as the first paragraph after it. Commentary and
   code follow.
@@ -209,6 +211,16 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      Russia and Belarus, both [Reserved] in the snapshot; the rules are now
      in § 746.8. Record it in `drafting_notes` and the README questions when
      § 736.2(a) is quoted (issue #20).
+   * **Done (issue #20): §§ 736.1, 736.2(a) and (b)(1) to (b)(3), and the
+     top-level scope** in `ear/part_736/s736_2.catala_en`. GP 1 reads the
+     Country Chart (§ 738.4) for exports and for reexports of U.S.-origin
+     items; GP 2 reads § 734.3(a)(3) and the chart for reexports of
+     foreign-made items; GP 3 reads § 734.3(a)(4) and (a)(5). Where an answer
+     turns on something not modelled (another provision the ECCN refers to,
+     an uncoded chart footnote, the license requirements GP 3 points to), the
+     prohibition is not modelled. Added the input `activity` (export,
+     reexport, transfer (in-country)). README questions 46 to 52. Still to do
+     in this slice: GP 4 to 10 (#108, #109) and License Exceptions.
 
 ## Known issues in § 734.9 found so far
 

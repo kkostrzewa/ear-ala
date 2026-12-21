@@ -1,0 +1,409 @@
+# § 736.2 General prohibitions and determination of applicability
+
+> Module S736_2
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S738_4
+
+> Using S734_4
+
+> Using S734_9
+
+> Using S734_3
+
+> Include: s736_1.catala_en
+
+Source: eCFR, 15 CFR 736.2, as of 2026-12-15. See `VERSION.md`.
+
+This file holds the model's top-level scope, `GeneralProhibitions`. It is
+anchored in § 736.2, not Part 732 (decided in issue #14; see `PLAN.md`,
+slice 14). For each of the ten general prohibitions it returns one of three
+answers:
+
+* `Applies`: the prohibition applies. A license is needed unless a License
+  Exception or other authorization overcomes it. License Exceptions are not
+  modelled yet; when they are, they will answer "is exception X available",
+  not override this answer.
+* `DoesNotApply`: the prohibition, as its text reads, does not reach the
+  transaction.
+* `NotModelled`: the answer turns on parts of the EAR the model does not
+  reach yet. This is never "no license required".
+
+General Prohibitions One to Three are modelled here, each through the Part it
+points to: GP 1 through the Commerce Country Chart (§ 738.4), GP 2 through
+de minimis (§ 734.4, via § 734.3), GP 3 through the Foreign-Direct Product
+rules (§ 734.9, via § 734.3). General Prohibitions Four to Ten are
+`NotModelled` until Parts 744 and 746 and the denial orders are (issues #108
+and #109). Their paragraphs are not quoted yet.
+
+## The facts the top-level scope needs
+
+Besides the facts § 734.3 takes (and through it §§ 734.4 and 734.9), and the
+facts the Country Chart takes (`chart_facts`, see `S738_4.CountryChart`), the
+top-level scope needs one more:
+
+* `activity`: whether the transaction is an export (from the United States),
+  a reexport or a transfer (in-country). Which one it is follows the
+  definitions in §§ 734.13 to 734.16, which are not modelled, so it is an
+  input. GP 2 and GP 3 also say "export from abroad", which § 734.14(a)(1)
+  covers as a reexport ("from one foreign country to another foreign
+  country"). It is entered as `Reexport` (see the README questions).
+
+The item's classification (`item.classification`) is the "classification of
+the item" of § 736.2(a)(1), and `destination` is the destination of
+§ 736.2(a)(2). The same classification and destination go to § 734.3 and to
+the Country Chart, so they cannot disagree.
+
+```catala-metadata
+declaration enumeration Activity:
+  -- Export              # from the United States (§ 734.13)
+  -- Reexport            # including "export from abroad" (§ 734.14)
+  -- TransferInCountry   # § 734.16
+
+declaration enumeration Outcome:
+  -- Applies
+  -- DoesNotApply
+  -- NotModelled
+
+declaration structure ChartFacts:
+  data columns content list of C.Column
+  data refers_to_other_provision content boolean
+  data listed_in_footnote_10 content boolean
+
+declaration scope GeneralProhibitions:
+  input item content T.ForeignProducedItem
+  input destination content G.Country
+  input activity content Activity
+  input transaction content S734_9.Transaction
+  input scope_facts content S734_3.ScopeFacts
+  input de_minimis_facts content S734_4.DeMinimisFacts
+  input chart_facts content ChartFacts
+  items_subject scope S734_3.ItemsSubjectToEar
+  chart scope S738_4.CountryChart
+  output subject_to_ear condition
+  output controlled_for_a_reason condition
+  output chart_outcome content S738_4.Outcome
+  output chart_grounds content list of S738_4.Ground
+  output uncoded_chart_footnotes content list of integer
+  output fdp_rules content list of S734_9.FdpRule
+  output gp1_in_scope condition
+  output gp1 content Outcome
+  output gp2_in_scope condition
+  output gp2_a_above_de_minimis condition
+  output gp2 content Outcome
+  output gp3_in_scope condition
+  output gp3 content Outcome
+  output gp4 content Outcome
+  output gp5 content Outcome
+  output gp6 content Outcome
+  output gp7 content Outcome
+  output gp8 content Outcome
+  output gp9 content Outcome
+  output gp10 content Outcome
+
+## Whether the Country Chart marks a license requirement (§ 738.4(a)(2)(ii)(A)).
+declaration chart_requires_license content boolean
+  depends on o content S738_4.Outcome
+  equals
+    match o with pattern
+    -- S738_4.Outcome.LicenseRequired content grounds: true
+    -- anything: false
+```
+
+The sub-scopes get the same facts the user gives the top-level scope.
+`uncoded_chart_footnotes` are the footnotes on the destination's chart row
+that the model does not code: footnote 5 is § 738.3(b) (Liechtenstein as
+Switzerland), and footnotes 7 and 10 are coded in § 738.4. The others point
+to rules outside the chart (for example footnote 9, § 746.6), so a chart with
+no "X" for such a row does not settle GP 1.
+
+General Prohibitions Four to Ten are not modelled.
+
+```catala
+scope GeneralProhibitions:
+  definition items_subject.item equals item
+  definition items_subject.destination equals destination
+  definition items_subject.transaction equals transaction
+  definition items_subject.facts equals scope_facts
+  definition items_subject.de_minimis_facts equals de_minimis_facts
+
+  definition chart.destination equals destination
+  definition chart.classification equals item.classification
+  definition chart.columns equals chart_facts.columns
+  definition chart.refers_to_other_provision equals
+    chart_facts.refers_to_other_provision
+  definition chart.listed_in_footnote_10 equals chart_facts.listed_in_footnote_10
+
+  definition chart_outcome equals chart.outcome
+  definition chart_grounds equals chart.grounds
+  definition uncoded_chart_footnotes equals
+    list of f among chart.footnotes_to_check such that
+      f != 5 and f != 7 and f != 10
+  definition fdp_rules equals items_subject.fdp_rules
+
+  definition gp4 equals Outcome.NotModelled
+  definition gp5 equals Outcome.NotModelled
+  definition gp6 equals Outcome.NotModelled
+  definition gp7 equals Outcome.NotModelled
+  definition gp8 equals Outcome.NotModelled
+  definition gp9 equals Outcome.NotModelled
+  definition gp10 equals Outcome.NotModelled
+```
+
+## § 736.2(a) The facts that decide which prohibitions apply
+
+#### § 736.2(a)
+
+(a) Information or facts that determine the applicability of the general prohibitions. The following five types of facts determine your obligations under the ten general prohibitions and the EAR generally (also see other parts of the EAR where the license requirements and other EAR restrictions are specified in greater detail):
+
+A list of the kinds of facts the user supplies. No test of its own.
+
+#### § 736.2(a)(1)
+
+(1) Classification of the item. The classification of the item on the Commerce Control List (see part 774 of the EAR) or description of the item in supplements no. 2, 4, or 6 to part 746 of the EAR. For guidance on classifying items, see the Commerce Control List Order of Review in supplement no. 4 to part 774 and for determining licensing requirements using the Commerce Control List in supplement no. 1 to part 774 and the Commerce Country Chart in supplement no. 1 to part 738, see § 738.4;
+
+The classification is the input `item.classification`, and the Country Chart
+column identifiers read from the ECCN are the input `chart_facts.columns`
+(Part 774 is not modelled). Classification is a judgment and stays an input.
+
+#### § 736.2(a)(1) Note 1
+
+The description of items in supplements no. 2, 4, or 6 of part 746 are used for determining license requirements for Russia and Belarus under §§ 746.5 and 746.10. Items described in supplements no. 2, 4, or 6 in most cases are designated as EAR99 (subject to the EAR but not specifically listed on the Commerce Control List).
+
+§§ 746.5 and 746.10 are both "[Reserved]" in the snapshot; the Russia and
+Belarus rules are now in § 746.8. Recorded as an apparent drafting error (see
+the README questions). Supplements no. 2, 4 and 6 to part 746 are not
+modelled; § 734.9(f) already takes "identified in supplement no. 6 or 7" as
+an input.
+
+#### § 736.2(a)(2)
+
+(2) Destination. The country of ultimate destination for an export, reexport, or transfer (in-country) (see parts 738 and 774 of the EAR concerning the Country Chart and the Commerce Control List for export and reexport license requirements and part 746 for additional license requirements based on embargoes and other special controls for exports, reexports, or certain transfers (in-country));
+
+The input `destination`, a row of the Country Chart (§ 738.3(b)).
+
+#### § 736.2(a)(3)
+
+(3) End user or end use. The ultimate end user (see General Prohibition Four (paragraph (b)(4) of this section) and supplement no. 1 to part 764 of the EAR for references to persons with whom your transaction may not be permitted; see General Prohibition Five (Paragraph (b)(5) of this section) and part 744 for references to end users for whom you may need an export, reexport, or transfer (in-country) license). Certain EAR requirements (e.g., §§ 734.9(e), 744.11(a)), and 744.15(b)) extend to all parties to the transaction as described in § 748.5(c) through (f). Many of the end-use controls in part 744 specify destinations or Country Groups as part of the criteria for defining the scope of the end use controls.
+
+#### § 736.2(a)(4)
+
+(4) End-use. The ultimate end-use (see General Prohibition Five (paragraph (b)(5) of this section) and part 744 of the EAR for general end-use restrictions); and
+
+#### § 736.2(a)(5)
+
+(5) Conduct. Conduct such as contracting, financing, and freight forwarding in support of a proliferation project or a 'military-intelligence end use' or a 'military-intelligence end user,' as described in part 744 of the EAR.
+
+End user, end use and conduct matter for General Prohibitions Four to Ten,
+which are not modelled. § 734.9's own end-use and party facts are inputs
+there (`transaction`).
+
+## § 736.2(b) The general prohibitions
+
+#### § 736.2(b)
+
+(b) General prohibitions. The following ten general prohibitions describe certain exports, reexports, transfers (in-country), and other conduct, subject to the scope of the EAR, in which you may not engage unless you either have a license from the Bureau of Industry and Security (BIS) or qualify under part 740 of the EAR for a License Exception from each applicable general prohibition in this paragraph. The License Exceptions at part 740 of the EAR apply only to General Prohibitions One (Exports and Reexports in the Form Received), Two (Parts and Components Reexports), and Three (Foreign-Produced “Direct Product” Reexports); however, selected License Exceptions are specifically referenced and authorized in part 746 of the EAR concerning embargo destinations and in § 744.2(c) of the EAR regarding nuclear end-uses and in § 744.11 and in supplement no. 4 to part 744—Entity List.
+
+"Subject to the scope of the EAR": General Prohibitions One to Three reach
+only items subject to the EAR under § 734.3, so each of them is
+`DoesNotApply` for an item that is not. The License Exception sentences are
+not modelled here: `Applies` means a license is needed unless an exception or
+other authorization overcomes it.
+
+```catala
+scope GeneralProhibitions:
+  rule subject_to_ear under condition items_subject.subject_to_ear
+  consequence fulfilled
+```
+
+### General Prohibition One
+
+#### § 736.2(b)(1)
+
+(1) General Prohibition One—Export and reexport of controlled items to listed countries (Exports and Reexports). You may not, without a license or License Exception, export any item subject to the EAR to another country or reexport any item of U.S.-origin if each of the following is true:
+
+Two transactions are caught: an export (from the United States) of any item
+subject to the EAR, and a reexport of a U.S.-origin item. A transfer
+(in-country) is not named, nor is the reexport of a foreign-made item; those
+are for GP 2 and GP 3. U.S. origin is § 734.3's input `us_origin`.
+
+```catala
+scope GeneralProhibitions:
+  rule gp1_in_scope under condition
+    subject_to_ear and
+    (activity = Activity.Export or
+     (activity = Activity.Reexport and scope_facts.us_origin))
+  consequence fulfilled
+```
+
+#### § 736.2(b)(1)(i)
+
+(i) The item is controlled for a reason indicated in the applicable Export Control Classification Number (ECCN), and
+
+An item classified EAR99 has no ECCN and so no reason for control. Any item
+with an ECCN is read as controlled for the reasons its "License Requirements"
+section gives, which are the column identifiers the user enters. Used by GP 2
+(B) too.
+
+```catala
+scope GeneralProhibitions:
+  rule controlled_for_a_reason under condition
+    match item.classification with pattern
+    -- T.Classification.Ccl content e: true
+    -- T.Classification.Ear99: false
+  consequence fulfilled
+```
+
+#### § 736.2(b)(1)(ii)
+
+(ii) Export to the country of destination requires a license for the control reason as indicated on the Country Chart at part 738 of the EAR. (The scope of this prohibition is determined by the correct classification of your item and the ultimate destination as that combination is reflected on the Country Chart.) 1 Note that each License Exception described at part 740 of the EAR supersedes General Prohibition One if all terms and conditions of a given License Exception are met by the exporter or reexporter.
+
+The "1" after "Country Chart.)" is the mark of footnote 1, below. The last
+sentence, on License Exceptions, is not modelled.
+
+GP 1 applies when the Country Chart marks a license requirement
+(`LicenseRequired`, § 738.4(a)(2)(ii)(A)). It does not apply when the chart
+marks none and nothing else on the chart points elsewhere. Otherwise it is
+not modelled:
+
+* the ECCN refers to another provision (`NoChartRequirementButSeeOtherProvision`,
+  § 738.4(a)(1)); footnote 1 points the same way;
+* the row has no cells (Cuba, Iran, North Korea: `CrossReference`), or the
+  destination is not on the chart (`NotOnChart`);
+* the row carries a footnote the model does not code.
+
+```catala
+scope GeneralProhibitions:
+  definition gp1 equals
+    if not gp1_in_scope or not controlled_for_a_reason
+    then Outcome.DoesNotApply
+    else (
+      match chart.outcome with pattern
+      -- S738_4.Outcome.LicenseRequired content grounds: Outcome.Applies
+      -- S738_4.Outcome.NoChartRequirement:
+           if number of uncoded_chart_footnotes > 0 then Outcome.NotModelled
+           else Outcome.DoesNotApply
+      -- anything: Outcome.NotModelled)
+```
+
+#### § 736.2(b)(1)(ii) footnote 1
+
+1 See part 738 of the EAR for selected controls that are not specified on the Country Chart.
+
+Read with § 738.4(a)(1): where the chart is not the whole answer, GP 1 is
+`NotModelled` (see (ii) above).
+
+### General Prohibition Two
+
+#### § 736.2(b)(2)(i)
+
+(2) General Prohibition Two—Reexport and export from abroad of foreign-made items incorporating more than a de minimis amount of controlled U.S. content (U.S. Content Reexports). (i) You may not, without a license or license exception, reexport or export from abroad foreign-made commodities that incorporate controlled U.S.-origin commodities, foreign-made commodities that are “bundled” with controlled U.S.-origin software, foreign-made software that is commingled with controlled U.S.-origin software, or foreign-made technology that is commingled with controlled U.S.-origin technology if such items require a license according to any of the provisions in the EAR and incorporate or are commingled with more than a de minimis amount of controlled U.S. content, as defined in § 734.4 of the EAR concerning the scope of the EAR.
+
+GP 2 reaches the reexport (or "export from abroad", entered as `Reexport`) of
+a foreign-made item that is subject to the EAR. Foreign-made is read as "not
+of U.S. origin" (§ 734.3's input `us_origin`).
+
+Paragraph (i) is a complete sentence with two conditions: the item requires
+a license "according to any of the provisions in the EAR", and it
+incorporates more than a de minimis amount of controlled U.S. content.
+Paragraphs (A) to (C) below follow it with no words joining them to it.
+(A) restates the second condition; (B) and (C) narrow "any of the provisions
+in the EAR" to the Country Chart. The two readings agree when the chart marks
+a license requirement, and then GP 2 applies. When it does not, (A) to (C)
+would say GP 2 does not apply, but (i) would still ask about every other
+provision of the EAR, most of which are not modelled. The model returns
+`NotModelled` there (see the README questions).
+
+```catala
+scope GeneralProhibitions:
+  rule gp2_in_scope under condition
+    subject_to_ear and activity = Activity.Reexport and
+    not scope_facts.us_origin
+  consequence fulfilled
+
+  definition gp2 equals
+    if not gp2_in_scope or not gp2_a_above_de_minimis
+    then Outcome.DoesNotApply
+    else if controlled_for_a_reason and chart_requires_license of chart.outcome
+    then Outcome.Applies
+    else Outcome.NotModelled
+```
+
+#### § 736.2(b)(2)(i)(A)
+
+(A) It incorporates more than the de minimis amount of controlled U.S. content, as defined in § 734.4 of the EAR concerning the scope of the EAR;
+
+More than the de minimis amount: § 734.3(a)(3)(i) (no de minimis level under
+§ 734.4(a), so any quantity counts) or § 734.3(a)(3)(ii) (above the levels of
+§ 734.4(c) or (d)). Whether content is "controlled" is the user's input there.
+
+```catala
+scope GeneralProhibitions:
+  rule gp2_a_above_de_minimis under condition
+    items_subject.a3_i_no_de_minimis_level or
+    items_subject.a3_ii_above_de_minimis
+  consequence fulfilled
+```
+
+#### § 736.2(b)(2)(i)(B)
+
+(B) It is controlled for a reason indicated in the applicable ECCN; and
+
+The same test as GP 1 (i), on the foreign-made item's own ECCN:
+`controlled_for_a_reason`, used in `gp2` above.
+
+#### § 736.2(b)(2)(i)(C)
+
+(C) Its export to the country of destination requires a license for that control reason as indicated on the Country Chart. (The scope of this prohibition is determined by the correct classification of your foreign-made item and the ultimate destination, as that combination is reflected on the Country Chart.)
+
+The Country Chart, for the foreign-made item's own column identifiers and the
+destination: `chart_requires_license`, used in `gp2` above.
+
+#### § 736.2(b)(2)(ii)
+
+(ii) Each License Exception described in part 740 of the EAR supersedes General Prohibition Two if all terms and conditions of a given License Exception are met by the exporter or reexporter.
+
+License Exceptions (Part 740) are not modelled yet.
+
+### General Prohibition Three
+
+#### § 736.2(b)(3)(i)
+
+(3) General Prohibition Three—Foreign-direct product (FDP) rules. (i) You may not, without a license or license exception, export from abroad, reexport, or transfer (in-country) foreign-“direct products” or other foreign-produced items subject to the EAR pursuant to § 734.9 if such items are subject to a license requirement in part 736, 742, 744, 746, or 764 of the EAR.
+
+GP 3 reaches an export from abroad (entered as `Reexport`), a reexport or a
+transfer (in-country) of an item subject to the EAR under § 734.9
+(§ 734.3(a)(4) and (a)(5)). An export from the United States is not named.
+
+The second condition, "subject to a license requirement in part 736, 742,
+744, 746, or 764", is not modelled: each FDP rule has its own license
+requirement (for example § 744.11 or § 746.8, slice 12), and none of those
+Parts is. So GP 3 is `NotModelled` whenever the item is a foreign "direct
+product" caught by § 734.9, and `DoesNotApply` otherwise. `fdp_rules` lists
+the FDP rules that caught it, so the user can follow each rule's pointer.
+
+The list names Part 736 itself, and does not name Part 738 (see the README
+questions).
+
+```catala
+scope GeneralProhibitions:
+  rule gp3_in_scope under condition
+    subject_to_ear and items_subject.a4_a5_foreign_direct_product and
+    (activity = Activity.Reexport or activity = Activity.TransferInCountry)
+  consequence fulfilled
+
+  definition gp3 equals
+    if gp3_in_scope then Outcome.NotModelled else Outcome.DoesNotApply
+```
+
+#### § 736.2(b)(3)(ii)
+
+(ii) Each license exception described in part 740 of the EAR supersedes General Prohibition Three if all terms and conditions of a given license exception are met and none of the restrictions of § 740.2 or § 744.11(a) apply.
+
+License Exceptions (Part 740) and the restrictions of § 740.2 and
+§ 744.11(a) are not modelled yet.
