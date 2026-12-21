@@ -29,7 +29,8 @@ on the user's input that BIS has informed them. Paragraphs (e) and (g) of
 § 740.2(a)(2), which is circular, and the pointers in (b) and (d)): the model
 can say that a restriction bars a License Exception, but never yet that one
 is available. §§ 738.1 and 738.2 (how an ECCN is built) are quoted, with a
-scope that checks an ECCN's shape. 374 tests pass.
+scope that checks an ECCN's shape. § 742.1 is quoted, with a scope that
+returns the pointers to other Parts it gives. 383 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -74,6 +75,7 @@ ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, D,
                                     row, plus Crimea, the DNR and LNR regions
                                     of Ukraine and Hong Kong, which are on no
                                     table)
+ear/part_742/s742_1.catala_en       § 742.1: what Part 742 covers (pointers only)
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
@@ -143,6 +145,13 @@ item's Reasons for Control from its number. No other scope calls it yet, so
 an ECCN outside that structure is not rejected elsewhere.
 `S738_2.column_reason` gives the Reason for Control that a Country Chart
 column identifier names.
+
+`S742_1.Part742Coverage` gives, for an item and a destination, the pointers
+§ 742.1 makes away from Part 742: Part 754 for the Short Supply ECCNs of
+(b)(1), Part 746 for Cuba and Iran ((c)), and §§ 742.8 and 742.19 and Part
+746 for Iran and North Korea ((d)). None of Part 742's own license
+requirements are modelled, so an empty list says nothing about them. No
+other scope calls it yet.
 
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such
@@ -555,6 +564,19 @@ concerns.
     *not modelled* for such an item, and § 734.3(a)(4)/(a)(5) treat it as
     caught by § 734.9. The license requirements a notice may state are not
     modelled.
+
+§ 742.1, what Part 742 covers
+72. § 742.1(b)(1) lists the ECCNs with Short Supply controls ("These ECCNs
+    are: ..."). The model reads the list as given; the CCL is not pinned, so
+    whether other entries carry "SS" controls is not checked. The
+    parenthetical to 1C984 ("except when commingled with natural gas ...")
+    is read as describing the entry, so any 1C984 item points to Part 754.
+73. § 742.1(c) says Part 742 does not cover exports and reexports to
+    "embargoed destinations (Cuba and Iran)". § 740.2(a)(6) names more
+    "sanctioned destinations" (North Korea and the Crimea, DNR and LNR
+    regions of Ukraine). The model follows § 742.1(c) literally: only Cuba
+    and Iran get the Part 746 pointer under (c); North Korea gets one under
+    (d).
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
