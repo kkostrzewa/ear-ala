@@ -6,6 +6,8 @@ part = "740"
 appendix = "Supplement No. 1 to Part 740"
 snapshot_date = "2026-12-15"
 snapshot_file = "source/ecfr/2026-12-15/part740_supp1.xml"
+# Latest amendment recorded by eCFR when the snapshot was taken (VERSION.md).
+ecfr_amended = "2026-12-10"
 
 [[generated]]
 id = "supp1_740_groups_D_E"

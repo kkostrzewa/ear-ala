@@ -85,8 +85,41 @@ versioner API whether the section has been amended since the snapshot, and
 whether each quote still appears in today's text. `depends_on` propagates a
 change in, say, a Country Group to every paragraph that uses it.
 
-§ 734.9 alone was amended 16 times between 2022 and 2026. The check should run
-weekly in CI. That is not set up yet.
+§ 734.9 alone was amended 16 times between 2022 and 2026, so the check runs
+in CI (`.github/workflows/`):
+
+* `checks.yml`, on every push and pull request to `main`: the offline check
+  and `tools/test_sync_check.py`. It does not run `clerk test`; run that
+  locally before each commit, as `CLAUDE.md` says.
+* `ecfr-drift.yml`, weekly (Mondays, 05:43 UTC) and by hand from the Actions
+  tab (`workflow_dispatch`): `check --online`. If anything is out of sync it
+  opens an issue labelled `ecfr-drift` listing each entry and its state, or
+  comments on the open one, so there is never more than one. Close the issue
+  once the move to a new snapshot (`VERSION.md`) is merged. If the eCFR API
+  fails after retries, the checker exits 3, the run fails and no issue is
+  opened: an API failure says nothing about the law. A run that fails this
+  way needs a look, and a re-run once eCFR is back.
+
+GitHub disables scheduled workflows in a public repository after 60 days
+without repository activity, and says so only by email. When work pauses
+for that long, re-enable `ecfr-drift` in the Actions tab, or run it by hand.
+
+What `--online` covers: each `[[source]]` is looked up by `section`, or by
+`appendix` for a supplement (Supplement No. 1 to Part 738, whose footnotes
+are quoted, and Supplement No. 1 to Part 740). Every quote is compared with
+the text eCFR serves as of the title's `up_to_date_as_of` date, and each
+source and generated table is flagged `amended_since` if eCFR lists a later
+version than its `ecfr_amended`. Its limits:
+
+* A generated table is not compared with today's XML, only flagged by
+  amendment date. After an `amended_since`, regenerate it from new XML and
+  look at the diff.
+* A quote is compared as a whole paragraph. A change elsewhere in the
+  section (a new paragraph, a moved cross-reference) shows only as
+  `amended_since`, never as `law_changed`.
+* `amended_since` counts any version eCFR lists, including editorial ones.
+* Changes in other Parts that a quote refers to, but does not quote, are not
+  seen at all.
 
 ## Slices
 
