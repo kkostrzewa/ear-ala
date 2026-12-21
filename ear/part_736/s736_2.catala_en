@@ -49,8 +49,8 @@ top-level scope needs one more:
 
 * `activity`: whether the transaction is an export (from the United States),
   a reexport or a transfer (in-country). Which one it is follows the
-  definitions in §§ 734.13 to 734.16, which are not modelled, so it is an
-  input. GP 2 and GP 3 also say "export from abroad", which § 734.14(a)(1)
+  definitions in §§ 734.13 to 734.16. `S734_13.ActivityDefinitions` models
+  them but is not connected here yet, so it is an input. GP 2 and GP 3 also say "export from abroad", which § 734.14(a)(1)
   covers as a reexport ("from one foreign country to another foreign
   country"). It is entered as `Reexport` (see the README questions).
 

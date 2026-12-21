@@ -33,7 +33,10 @@ own terms coded too, with the same limit. §§ 738.1 and 738.2 (how an ECCN is b
 scope that checks an ECCN's shape. § 742.1 is quoted, with a scope that
 returns the pointers to other Parts it gives. §§ 734.7, 734.8 and 734.10
 (published, fundamental research, patents and standards-related activity)
-are coded under § 734.3(b)(3). 448 tests pass.
+are coded under § 734.3(b)(3). §§ 734.13 to 734.16 (export, reexport,
+release, transfer (in-country)) are coded in a scope that computes the
+activity from facts about one event; it is not connected to the top level
+yet. 472 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -58,6 +61,10 @@ ear/part_734/s734_4.catala_en       § 734.4: de minimis U.S. content
 ear/part_734/s734_7.catala_en       § 734.7: published, included by s734_3.catala_en
 ear/part_734/s734_8.catala_en       § 734.8: fundamental research, included by s734_3.catala_en
 ear/part_734/s734_10.catala_en      § 734.10: patents, standards-related activity, included by s734_3.catala_en
+ear/part_734/s734_13.catala_en      § 734.13: export; activity definitions (top level)
+ear/part_734/s734_14.catala_en      § 734.14: reexport, included by s734_13.catala_en
+ear/part_734/s734_15.catala_en      § 734.15: release, included by s734_13.catala_en
+ear/part_734/s734_16.catala_en      § 734.16: transfer (in-country), included by s734_13.catala_en
 ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top level
 ear/part_734/s734_9_a.catala_en     § 734.9(a), included by s734_9.catala_en
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
@@ -144,6 +151,17 @@ Four through Ten, license requirements an ECCN states outside the chart, and
 the rules the chart's footnotes point to are all outside it. `S734_9.ForeignDirectProductRules`
 can still be called on its own for the FDP question alone.
 
+`S734_13.ActivityDefinitions` reads §§ 734.13 to 734.16: from facts about one
+event (a shipment or transmission, a release, a spacecraft transfer, or a
+change of end use or end user abroad) it says whether the event is an
+export, a reexport, a transfer (in-country) or none of them, whether it is a
+deemed export or reexport, and the destinations it counts as going to (the
+final destination; for a release, the person's most recent country of
+citizenship or permanent residency). It also lists the sections the
+definitions make exceptions for (§§ 734.17 to 734.20), none of which is
+modelled yet. It is not connected to `S736_2.GeneralProhibitions`, which
+still takes the activity and destination as inputs.
+
 `S738_2.EccnStructure` checks an ECCN against the structure § 738.2
 describes: a category from 0 to 9 and an entry number of three digits. It
 also reads the entry number against Table 1 to § 738.2(d)(1) and the
@@ -190,7 +208,7 @@ only as good as they are:
 
 | Input | Used by | Why it is an input |
 |---|---|---|
-| Whether the transaction is an export (from the United States), a reexport (including an "export from abroad") or a transfer (in-country) | § 736.2(b)(1) to (b)(3) | follows the definitions in §§ 734.13 to 734.16, not modelled |
+| Whether the transaction is an export (from the United States), a reexport (including an "export from abroad") or a transfer (in-country) | § 736.2(b)(1) to (b)(3) | follows the definitions in §§ 734.13 to 734.16, modelled in `S734_13.ActivityDefinitions` but not connected yet |
 | The item's ECCN | all | classification needs engineering judgment |
 | Whether the item is located outside the United States | all | a fact |
 | What "technology" or "software" the item, or the plant that made it, is a "direct product" of. A plant counts through a 'major component' of it too: "equipment" essential to the "production" of an item, including testing "equipment" (§ 734.9(a)(1)(i)) | all | a judgment about lineage; whether equipment is a 'major component' is a judgment |
@@ -221,6 +239,10 @@ only as good as they are:
 | The patent documents the "technology" is contained in, and whether an invention secrecy order covers it | § 734.10(a), § 734.3(b)(3)(iv) | facts about the documents |
 | Whether it is released for a "standards-related activity"; anti-terrorism-only control; the conditions of (b)(1)(iii) and (iv) beyond the ECCN paragraph; whether the standard is, or is intended to be, "published" | § 734.10(b) | judgments; the CCL's reasons for control are not modelled |
 | Whether the item was developed or produced from U.S. encryption items exported under License Exception ENC (§ 740.17(a)) | § 734.3, note to (a)(4) | § 740.17 is not modelled |
+| The event (`event`): a shipment or transmission (where from, final destination, transit countries), a release of "technology", source code or object code, a transfer of registration, control or ownership of a spacecraft, or a change of end use or end user abroad | §§ 734.13 to 734.16 | whether an act is a "release" or a change of end use or user is a judgment |
+| Whether the recipient of a release is a "foreign person" (`recipient_foreign_person`), and their most recent country of citizenship or permanent residency (`recipient_country`) | §§ 734.13(a)(2), (b), 734.14(a)(2), (b) | § 772.1 definition; facts about the person |
+| Whether a spacecraft provides space-based logistics, assembly or servicing of any spacecraft (`logistics_assembly_or_servicing`), and every country the recipient is in or a national of (`recipient_countries`) | §§ 734.13(a)(3), 734.14(a)(3) | a technical judgment; facts about the recipient |
+| Whether the item, "technology" or source code is subject to the EAR (`item_subject_to_ear`) | §§ 734.13(a)(3), 734.14 | what `S734_3` computes, not connected yet |
 | Whether the foreign-made item is a commodity, software or technology, and its total value | § 734.3(a)(3), § 734.4 | EAR99 has no product group to read it from; values follow supplement no. 2 to part 734 |
 | Each piece of U.S.-origin content: classification, kind, value, and whether it is "controlled" | § 734.3(a)(3), § 734.4 | "controlled" depends on whether it would need a license to the destination (supplement no. 2 to part 734), which needs the Commerce Country Chart |
 | For content: AT-only software, integrated circuit, memory circuit, and its License Exception ENC history | § 734.4(a)(1), (a)(8), (a)(9), (b), notes to (c)(1) and (d)(1) | CCL lookups and facts about how it was exported |
@@ -679,6 +701,28 @@ concerns.
     charges, or the current market price ..., whichever is the larger". The
     model reads "less shipping charges" as qualifying the selling price
     only, and compares the result with the market price.
+85. §§ 734.13(b) and 734.14(b) make a deemed export or reexport go to the
+    foreign person's "most recent country of citizenship or permanent
+    residency". The user enters that one country (`recipient_country`); the
+    model does not choose among several. § 734.14(a)(2) asks whether the
+    person is "of a country other than the foreign country where the release
+    or transfer takes place"; the model reads "of a country" as the same
+    country, so a release abroad to a foreign person whose most recent
+    country is the country of release is not a deemed reexport, whatever
+    their other citizenships.
+86. §§ 734.13(a)(3)(i) and 734.14(a)(3)(i) describe spacecraft "not eligible
+    for export [reexport] under License Exception STA (i.e., spacecraft that
+    provide space-based logistics, assembly or servicing of any
+    spacecraft)". The model reads the "i.e." as the definition, takes it as
+    an input, and does not consult § 740.20. "To a person in or a national
+    of any other country" is read, for an export, as any country other than
+    the United States, and for a reexport, as any country other than the one
+    the transferor is in.
+87. §§ 734.13(c) and 734.14(c): an item that "will transit through a country
+    or countries to a destination identified in the EAR" counts as going to
+    that destination. The model takes the final destination as the
+    destination and does not use the transit countries, reading "a
+    destination identified in the EAR" as any destination.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

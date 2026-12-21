@@ -1,0 +1,37 @@
+# § 734.15 Release
+
+Source: eCFR, 15 CFR 734.15, as of 2026-12-15. See `VERSION.md`.
+
+Included in `s734_13.catala_en`, whose module holds the code for §§ 734.13
+to 734.16.
+
+#### § 734.15(a)
+
+(a) Except as set forth in §§ 734.18 and 734.19, “technology” and “software” are “released” through:
+
+Whether an act is a release is the user's judgment, made in describing the
+event as a `Release` (`s734_13.catala_en`). §§ 734.18 and 734.19 are returned
+in `exceptions_to_check` for a release.
+
+#### § 734.15(a)(1)
+
+(1) Visual or other inspection by a foreign person of items that reveals “technology” or source code subject to the EAR to a foreign person; or
+
+Part of the release judgment above. No code.
+
+#### § 734.15(a)(2)
+
+(2) Oral or written exchanges with a foreign person of “technology” or source code in the United States or abroad.
+
+Part of the release judgment above. No code.
+
+#### § 734.15(b)
+
+(b) Any act causing the “release” of “technology” or “software,” through use of “access information” or otherwise, to yourself or another person requires an authorization to the same extent an authorization would be required to export or reexport such “technology” or “software” to that person.
+
+Not coded. It says when a release needs an authorization (as much as an
+export or reexport to that person would), not what a release is. A release
+to oneself through "access information" is still described as a `Release`;
+whether the authorization is required follows from the activity and
+destination computed for it. "Access information" (§ 734.19) is not
+modelled (issue #106).

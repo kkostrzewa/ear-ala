@@ -1,0 +1,267 @@
+# § 734.13 Export
+
+> Module S734_13
+
+> Using Supp1_740_country_groups as G
+
+> Include: s734_14.catala_en
+
+> Include: s734_15.catala_en
+
+> Include: s734_16.catala_en
+
+Source: eCFR, 15 CFR 734.13 to 734.16, as of 2026-12-15. See `VERSION.md`.
+
+This module models the definitions of the activities the EAR controls:
+export (§ 734.13, this file), reexport (§ 734.14), release (§ 734.15) and
+transfer (in-country) (§ 734.16), each in its own file, included here.
+
+Decided with the user on 2026-12-21 (issue #18): `ActivityDefinitions`
+computes the activity, and the destination it counts as going to, from
+structured facts about one event. It is **not connected** to
+`S736_2.GeneralProhibitions` yet, which still takes `activity` and
+`destination` as inputs. Connecting them is a later change.
+
+## The event
+
+The user describes one event:
+
+* `Movement`: an actual shipment or transmission of an item, including the
+  sending or taking of it, from one place to another, with the countries it
+  transits through on the way.
+* `Release`: releasing or otherwise transferring "technology" or "software"
+  to a person. Whether an act is a release (§ 734.15(a)) is the user's
+  judgment, made in choosing this event. So is whether the recipient is a
+  "foreign person" (§ 772.1), and their most recent country of citizenship or
+  permanent residency.
+* `SpacecraftTransfer`: a transfer of registration, control or ownership of
+  a spacecraft subject to the EAR. Whether it is a spacecraft that provides
+  "space-based logistics, assembly or servicing of any spacecraft" (and so is
+  not eligible for License Exception STA) is the user's judgment.
+* `EndUseOrUserChange`: a change in the end use or end user of an item,
+  in a foreign country.
+
+A place is either the United States or a foreign country. `G.Country` has no
+constructor for the United States, so `Place` adds one.
+
+Whether the item, "technology" or source code is subject to the EAR is the
+input `item_subject_to_ear`. The definitions of reexport (§ 734.14) require
+it, and so does the spacecraft prong of export (§ 734.13(a)(3)); the other
+prongs of export do not. When the module is connected, § 734.3
+(`S734_3.ItemsSubjectToEar`) would supply it.
+
+```catala-metadata
+declaration enumeration Place:
+  -- UnitedStates
+  -- Abroad content G.Country
+
+declaration structure Movement:
+  data origin content Place
+  data final_destination content Place
+  data transit content list of G.Country
+
+declaration enumeration ReleasedContent:
+  -- Technology
+  -- SourceCode
+  -- ObjectCode
+
+declaration structure Release:
+  data released content ReleasedContent
+  data location content Place
+  data recipient_foreign_person content boolean
+  ## Most recent country of citizenship or permanent residency.
+  data recipient_country content G.Country
+
+declaration structure SpacecraftTransfer:
+  data transferor content Place
+  data logistics_assembly_or_servicing content boolean
+  ## Every country the recipient is in or a national of.
+  data recipient_countries content list of G.Country
+
+declaration enumeration Event:
+  -- Movement content Movement
+  -- Release content Release
+  -- SpacecraftTransfer content SpacecraftTransfer
+  -- EndUseOrUserChange content G.Country
+
+declaration enumeration Activity:
+  -- Export
+  -- Reexport
+  -- TransferInCountry
+  -- NoActivity
+
+## The sections that the definitions make exceptions for. None is modelled
+## yet (§§ 734.17 to 734.19: issue #106; § 734.20: issue #107).
+declaration enumeration ExceptionToCheck:
+  -- Section734_17
+  -- Section734_18
+  -- Section734_19
+  -- Section734_20
+
+declaration in_place content boolean
+  depends on p content Place, c content G.Country
+  equals
+    match p with pattern
+    -- UnitedStates: false
+    -- Abroad content a: a = c
+
+declaration scope ActivityDefinitions:
+  input event content Event
+  input item_subject_to_ear content boolean
+  output export_a1 condition
+  output export_a2 condition
+  output export_a3 content list of G.Country
+  output reexport_a1 condition
+  output reexport_a2 condition
+  output reexport_a3 content list of G.Country
+  output transfer_in_country condition
+  output activity content Activity
+  output deemed condition
+  output destinations content list of G.Country
+  output exceptions_to_check content list of ExceptionToCheck
+```
+
+The activity is the first that applies: export, then reexport, then transfer
+(in-country). One event can be only one of them, because an export starts in
+the United States and a reexport or transfer (in-country) abroad.
+
+```catala
+scope ActivityDefinitions:
+  definition activity equals
+    if export_a1 or export_a2 or number of export_a3 > 0
+    then Activity.Export
+    else if reexport_a1 or reexport_a2 or number of reexport_a3 > 0
+    then Activity.Reexport
+    else if transfer_in_country then Activity.TransferInCountry
+    else Activity.NoActivity
+
+  rule deemed under condition export_a2 or reexport_a2
+  consequence fulfilled
+
+  definition destinations equals
+    match event with pattern
+    -- Movement content m:
+         (match m.final_destination with pattern
+          -- UnitedStates: []
+          -- Abroad content d:
+               if export_a1 or reexport_a1 then [d] else [])
+    -- Release content r:
+         if export_a2 or reexport_a2 then [r.recipient_country] else []
+    -- SpacecraftTransfer content s: export_a3 ++ reexport_a3
+    -- EndUseOrUserChange content c:
+         if transfer_in_country then [c] else []
+
+  definition exceptions_to_check equals
+    match activity with pattern
+    -- Export:
+         (match event with pattern
+          -- Release content r: [Section734_17; Section734_18; Section734_19]
+          -- anything: [Section734_17; Section734_18])
+    -- Reexport:
+         (match event with pattern
+          -- Release content r: [Section734_18; Section734_19; Section734_20]
+          -- anything: [Section734_18; Section734_20])
+    -- TransferInCountry: [Section734_18]
+    -- NoActivity: []
+```
+
+`exceptions_to_check` lists the sections that, by the definitions' own
+words ("Except as set forth in ..."), may make the activity no export,
+reexport or release after all. None of them is modelled yet, so an
+`Export` or `Reexport` here is subject to them.
+
+#### § 734.13(a)
+
+(a) Except as set forth in § 734.17 or § 734.18, Export means:
+
+The exceptions are returned in `exceptions_to_check`, above. The three
+alternatives are (1) to (3) below.
+
+#### § 734.13(a)(1)
+
+(1) An actual shipment or transmission out of the United States, including the sending or taking of an item out of the United States, in any manner;
+
+A movement that starts in the United States and ends in a foreign country.
+A movement from the United States into the United States is not "out of" it.
+
+```catala
+scope ActivityDefinitions:
+  rule export_a1 under condition
+    event with pattern Event.Movement content m and
+      (m.origin = Place.UnitedStates and
+       not (m.final_destination = Place.UnitedStates))
+  consequence fulfilled
+```
+
+#### § 734.13(a)(2)
+
+(2) Releasing or otherwise transferring “technology” or source code (but not object code) to a foreign person in the United States (a “deemed export”);
+
+```catala
+scope ActivityDefinitions:
+  rule export_a2 under condition
+    event with pattern Event.Release content r and
+      (r.location = Place.UnitedStates and
+       r.recipient_foreign_person and
+       not (r.released = ReleasedContent.ObjectCode))
+  consequence fulfilled
+```
+
+#### § 734.13(a)(3)
+
+(3) Transferring by a person in the United States of registration, control, or ownership of:
+
+The transferor is in the United States. `export_a3` lists the recipient
+countries that make the transfer an export under (i) or (ii).
+
+```catala
+scope ActivityDefinitions:
+  definition export_a3 equals
+    match event with pattern
+    -- SpacecraftTransfer content s:
+         if s.transferor = Place.UnitedStates and item_subject_to_ear
+         then
+           (if s.logistics_assembly_or_servicing
+            then s.recipient_countries
+            else list of c among s.recipient_countries such that G.in_d5 of c)
+         else []
+    -- anything: []
+```
+
+#### § 734.13(a)(3)(i)
+
+(i) A spacecraft subject to the EAR that is not eligible for export under License Exception STA (i.e., spacecraft that provide space-based logistics, assembly or servicing of any spacecraft) to a person in or a national of any other country; or
+
+Whether the spacecraft is one that provides "space-based logistics, assembly
+or servicing of any spacecraft" is the input `logistics_assembly_or_servicing`.
+The "i.e." is read as defining which spacecraft are not eligible for STA, so
+STA's own terms (§ 740.20, not modelled) are not consulted (README question
+86). "Any other country" is any country other than the United States: every
+country the recipient is in or a national of counts. The spacecraft must be
+subject to the EAR (`item_subject_to_ear`); (a)(1) and (a)(2) do not say so,
+and do not consult it.
+
+#### § 734.13(a)(3)(ii)
+
+(ii) Any other spacecraft subject to the EAR to a person in or a national of a Country Group D:5 country.
+
+Any country the recipient is in or a national of that is in Country Group
+D:5. Coded under (a)(3).
+
+#### § 734.13(b)
+
+(b) Any release in the United States of “technology” or source code to a foreign person is a deemed export to the foreign person's most recent country of citizenship or permanent residency.
+
+The destination of a deemed export is the input `recipient_country`. The
+user enters the most recent of the person's countries of citizenship or
+permanent residency (README question 85). Coded in `destinations`, above.
+
+#### § 734.13(c)
+
+(c) The export of an item that will transit through a country or countries to a destination identified in the EAR is deemed to be an export to that destination.
+
+The destination of a movement is its final destination, not the countries it
+transits (`transit`, which is kept as data and not used). Coded in
+`destinations`, above. "A destination identified in the EAR" is read as any
+destination the EAR names, as every row of the Country Chart is (README
+question 87).

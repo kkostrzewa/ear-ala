@@ -1,0 +1,109 @@
+# § 734.14 Reexport
+
+Source: eCFR, 15 CFR 734.14, as of 2026-12-15. See `VERSION.md`.
+
+Included in `s734_13.catala_en`, whose module holds the code for §§ 734.13
+to 734.16.
+
+#### § 734.14(a)
+
+(a) Except as set forth in §§ 734.18 and 734.20, Reexport means:
+
+The exceptions are returned in `exceptions_to_check` (`s734_13.catala_en`).
+Every alternative below requires the item, "technology" or source code to be
+subject to the EAR (the input `item_subject_to_ear`).
+
+#### § 734.14(a)(1)
+
+(1) An actual shipment or transmission of an item subject to the EAR from one foreign country to another foreign country, including the sending or taking of an item to or from such countries in any manner;
+
+A movement from one foreign country to a different one. A movement that
+starts and ends in the same foreign country is not "to another foreign
+country", whatever it transits.
+
+```catala
+scope ActivityDefinitions:
+  rule reexport_a1 under condition
+    item_subject_to_ear and
+    event with pattern Event.Movement content m and
+      (match m.origin with pattern
+       -- UnitedStates: false
+       -- Abroad content o:
+            (match m.final_destination with pattern
+             -- UnitedStates: false
+             -- Abroad content d: o != d))
+  consequence fulfilled
+```
+
+#### § 734.14(a)(2)
+
+(2) Releasing or otherwise transferring “technology” or source code subject to the EAR to a foreign person of a country other than the foreign country where the release or transfer takes place (a deemed reexport);
+
+A release abroad, to a foreign person whose most recent country of
+citizenship or permanent residency (`recipient_country`) is not the country
+where the release takes place. "A foreign person of a country" is read as
+that country, the one (b) names as the destination (README question 85).
+
+```catala
+scope ActivityDefinitions:
+  rule reexport_a2 under condition
+    item_subject_to_ear and
+    event with pattern Event.Release content r and
+      (r.recipient_foreign_person and
+       not (r.released = ReleasedContent.ObjectCode) and
+       (match r.location with pattern
+        -- UnitedStates: false
+        -- Abroad content l: l != r.recipient_country))
+  consequence fulfilled
+```
+
+#### § 734.14(a)(3)
+
+(3) Transferring by a person outside the United States of registration, control, or ownership of:
+
+The transferor is abroad. `reexport_a3` lists the recipient countries that
+make the transfer a reexport under (i) or (ii).
+
+```catala
+scope ActivityDefinitions:
+  definition reexport_a3 equals
+    match event with pattern
+    -- SpacecraftTransfer content s:
+         (match s.transferor with pattern
+          -- UnitedStates: []
+          -- Abroad content t:
+               if not item_subject_to_ear then []
+               else if s.logistics_assembly_or_servicing
+               then list of c among s.recipient_countries such that c != t
+               else list of c among s.recipient_countries such that G.in_d5 of c)
+    -- anything: []
+```
+
+#### § 734.14(a)(3)(i)
+
+(i) A spacecraft subject to the EAR that is not eligible for reexport under License Exception STA (i.e., spacecraft that provide space-based logistics, assembly or servicing of any spacecraft) to a person in or a national of any other country; or
+
+As § 734.13(a)(3)(i). "Any other country" is read as any country other than
+the one the transferor is in (README question 86). Coded under (a)(3).
+
+#### § 734.14(a)(3)(ii)
+
+(ii) Any other spacecraft subject to the EAR to a person in or a national of a Country Group D:5 country.
+
+Any country the recipient is in or a national of that is in Country Group
+D:5, including the transferor's own. Coded under (a)(3).
+
+#### § 734.14(b)
+
+(b) Any release outside of the United States of “technology” or source code subject to the EAR to a foreign person of another country is a deemed reexport to the foreign person's most recent country of citizenship or permanent residency, except as described in § 734.20.
+
+The destination is `recipient_country`, as for § 734.13(b). § 734.20 is
+returned in `exceptions_to_check`. Coded in `destinations`
+(`s734_13.catala_en`).
+
+#### § 734.14(c)
+
+(c) The reexport of an item subject to the EAR that will transit through a country or countries to a destination identified in the EAR is deemed to be a reexport to that destination.
+
+As § 734.13(c): the destination is the final destination. Coded in
+`destinations` (`s734_13.catala_en`).
