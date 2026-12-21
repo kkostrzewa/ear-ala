@@ -8,7 +8,11 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-21):** § 734.3 (items subject to the EAR) and § 734.4 (de
+**Status (2026-12-21):** The top-level scope, `S736_2.GeneralProhibitions`
+(§ 736.2), returns for each of the ten general prohibitions *applies*, *does
+not apply* or *not modelled*. General Prohibitions One to Three are modelled;
+Four to Ten are *not modelled*, so the model never says "no license
+required". § 734.3 (items subject to the EAR) and § 734.4 (de
 minimis U.S. content) are modelled, with § 734.9 called from § 734.3(a)(4)
 and (a)(5). §§ 738.3 and 738.4 and the Commerce Country Chart (supplement
 no. 1 to part 738) are modelled: given an item's Country Chart column
@@ -18,7 +22,7 @@ rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
 the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
 rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
 Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
-215 tests pass. Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet.
+232 tests pass. Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -49,6 +53,8 @@ ear/part_734/s734_9_h.catala_en     § 734.9(h), included by s734_9.catala_en
 ear/part_734/s734_9_i.catala_en     § 734.9(i), included by s734_9.catala_en
 ear/part_734/s734_9_j.catala_en     § 734.9(j), included by s734_9.catala_en
 ear/part_734/s734_9_k.catala_en     § 734.9(k), included by s734_9.catala_en
+ear/part_736/s736_2.catala_en       § 736.2: General Prohibitions One to Three, top-level scope
+ear/part_736/s736_1.catala_en       § 736.1, included by s736_2.catala_en (no code)
 ear/part_738/s738_4.catala_en       §§ 738.3, 738.4: reading the Commerce Country Chart
 ear/part_738/supp1_738_country_chart.catala_en    GENERATED Commerce Country Chart
 ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E, and
@@ -84,7 +90,19 @@ the eCFR text has moved on. See `PLAN.md`, "Sync tracking".
 
 ## What the model does and does not decide
 
-It answers one question: is an item "subject to the EAR" under § 734.3, and
+The top level is `S736_2.GeneralProhibitions`. For a transaction (an item,
+a destination, and whether it is an export, a reexport or a transfer
+(in-country)) it returns, for each of the ten general prohibitions of
+§ 736.2(b), *applies*, *does not apply* or *not modelled*. *Applies* means a
+license is needed unless a License Exception or other authorization overcomes
+it; License Exceptions are not modelled yet. *Not modelled* is never "no
+license required". GP 1 is read through the Commerce Country Chart, GP 2
+through de minimis, and GP 3 through the FDP rules, as described below. GP 3
+is *not modelled* whenever § 734.9 catches the item, because the license
+requirements it points to (Parts 742, 744, 746) are not modelled. GP 4 to 10
+are always *not modelled*.
+
+Underneath, the model answers one question: is an item "subject to the EAR" under § 734.3, and
 on which grounds? Those are: being in the United States, U.S. origin, U.S.
 content with no de minimis level or above the de minimis levels of § 734.4,
 the FDP rules of § 734.9 ((b), (c), (d), (f), (h), (i), (j) and (k)), and the
@@ -105,6 +123,7 @@ only as good as they are:
 
 | Input | Used by | Why it is an input |
 |---|---|---|
+| Whether the transaction is an export (from the United States), a reexport (including an "export from abroad") or a transfer (in-country) | § 736.2(b)(1) to (b)(3) | follows the definitions in §§ 734.13 to 734.16, not modelled |
 | The item's ECCN | all | classification needs engineering judgment |
 | Whether the item is located outside the United States | all | a fact |
 | What "technology" or "software" the item, or the plant that made it, is a "direct product" of | all | a judgment about lineage |
@@ -314,6 +333,55 @@ concerns.
 45. Footnote 10 (Australia, United Kingdom) names no reason for control. It is
     applied as a license requirement of its own, whatever the item's columns.
     Whether the item is in its list is an input.
+
+§ 736.1, introduction
+46. The introductory text says exports must be cleared "through the U.S.
+    Customs Service", a name that has been stale since 2003 (now U.S. Customs
+    and Border Protection). Export clearance (Part 758) is not modelled, so
+    this changes nothing in the code.
+
+§ 736.2, General Prohibitions One to Three
+47. Note 1 to § 736.2(a)(1) says supplements no. 2, 4 and 6 to part 746 are
+    used for Russia and Belarus "under §§ 746.5 and 746.10". Both sections are
+    "[Reserved]" in the snapshot; the rules are now in § 746.8. Read as an
+    out-of-date cross-reference. The note sets no test the model codes.
+48. GP 2 says "reexport or export from abroad" and GP 3 "export from abroad,
+    reexport, or transfer (in-country)". "Export from abroad" is not defined;
+    § 734.14(a)(1) makes any shipment "from one foreign country to another
+    foreign country" a reexport. The model has no separate value for it: the
+    user enters it as a reexport. GP 1 names only an export (from the United
+    States) and a reexport of a U.S.-origin item, so a transfer (in-country)
+    of a U.S.-origin item is not reached by GP 1.
+49. GP 1 is read through the Country Chart. Where the chart marks no "X" but
+    the ECCN refers to another provision, the row has no cells (Cuba, Iran,
+    North Korea), the destination is not on the chart, or the row carries a
+    footnote the model does not code (footnotes 2, 3, 4, 6, 8 and 9, which
+    point to §§ 742.4, 742.6, 746.5, 746.6 and 746.8), GP 1 is *not
+    modelled*. Footnotes 2, 3 and 4 concern only some items (thermal imaging
+    cameras, 0A919), but they are on most European rows, so GP 1 is *not
+    modelled* there for any item with no "X". Coding them, or asking the user
+    whether they reach the item, would narrow this.
+50. GP 2 (b)(2)(i) is a complete sentence: the foreign-made item must
+    "require a license according to any of the provisions in the EAR" and
+    incorporate more than a de minimis amount of controlled U.S. content.
+    (A) to (C) follow it with no words joining them to it (GP 1 has "if each
+    of the following is true"), and (B) and (C) narrow the license test to the
+    Country Chart. The model returns *applies* when above de minimis and the
+    chart marks an "X" for the item's own ECCN (both readings agree), and
+    *not modelled* when above de minimis and the chart does not (under (A) to
+    (C) GP 2 would not apply; under (i) other provisions could still require a
+    license). "Foreign-made" is read as "not of U.S. origin".
+51. GP 3 (b)(3)(i) requires that the item be "subject to a license
+    requirement in part 736, 742, 744, 746, or 764". The list names Part 736
+    itself, and does not name Part 738, the Country Chart. The model does not
+    treat an "X" on the chart as a Part 742 requirement: GP 3 is *not
+    modelled* whenever § 734.9 catches the item.
+52. An item that is subject to the EAR only under the note to § 734.3(a)(4)
+    (foreign items made from U.S. encryption items exported under License
+    Exception ENC, § 740.17(a)) is reached by none of GP 1 to 3 as written:
+    it is not of U.S. origin (GP 1), the note is not de minimis (GP 2), and
+    it is not subject to the EAR "pursuant to § 734.9" (GP 3). Encoded
+    literally: GP 1 to 3 do not apply to it. § 740.17 is not modelled.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
