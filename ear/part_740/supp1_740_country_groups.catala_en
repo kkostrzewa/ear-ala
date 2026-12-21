@@ -60,8 +60,166 @@ declaration enumeration Country:
   -- Vietnam  # Vietnam
   -- Yemen  # Yemen
   -- Zimbabwe  # Zimbabwe
+  ## In the Commerce Country Chart (Supp. 1 to Part 738) but in no
+  ## generated Country Group table.
+  -- Albania  # Albania
+  -- Algeria  # Algeria
+  -- Andorra  # Andorra
+  -- Angola  # Angola
+  -- AntiguaAndBarbuda  # Antigua and Barbuda
+  -- Argentina  # Argentina
+  -- Aruba  # Aruba
+  -- Australia  # Australia
+  -- Austria  # Austria
+  -- BahamasThe  # Bahamas, The
+  -- Bangladesh  # Bangladesh
+  -- Barbados  # Barbados
+  -- Belgium  # Belgium
+  -- Belize  # Belize
+  -- Benin  # Benin
+  -- Bhutan  # Bhutan
+  -- Bolivia  # Bolivia
+  -- BosniaAndHerzegovina  # Bosnia and Herzegovina
+  -- Botswana  # Botswana
+  -- Brazil  # Brazil
+  -- Brunei  # Brunei
+  -- Bulgaria  # Bulgaria
+  -- BurkinaFaso  # Burkina Faso
+  -- Burundi  # Burundi
+  -- Cameroon  # Cameroon
+  -- Canada  # Canada
+  -- CapeVerde  # Cape Verde
+  -- Chad  # Chad
+  -- Chile  # Chile
+  -- Colombia  # Colombia
+  -- Comoros  # Comoros
+  -- CongoRepublic  # Congo (Republic of the)
+  -- CostaRica  # Costa Rica
+  -- CoteDIvoire  # Cote d'Ivoire
+  -- Croatia  # Croatia
+  -- Curacao  # Curaçao
+  -- Cyprus  # Cyprus
+  -- CzechRepublic  # Czech Republic
+  -- Denmark  # Denmark
+  -- Djibouti  # Djibouti
+  -- Dominica  # Dominica
+  -- DominicanRepublic  # Dominican Republic
+  -- Ecuador  # Ecuador
+  -- ElSalvador  # El Salvador
+  -- EquatorialGuinea  # Equatorial Guinea
+  -- Estonia  # Estonia
+  -- Eswatini  # Eswatini
+  -- Ethiopia  # Ethiopia
+  -- Fiji  # Fiji
+  -- Finland  # Finland
+  -- France  # France
+  -- Gabon  # Gabon
+  -- GambiaThe  # Gambia, The
+  -- Germany  # Germany
+  -- Ghana  # Ghana
+  -- Greece  # Greece
+  -- Grenada  # Grenada
+  -- Guatemala  # Guatemala
+  -- Guinea  # Guinea
+  -- GuineaBissau  # Guinea-Bissau
+  -- Guyana  # Guyana
+  -- Honduras  # Honduras
+  -- Hungary  # Hungary
+  -- Iceland  # Iceland
+  -- India  # India
+  -- Indonesia  # Indonesia
+  -- Ireland  # Ireland
+  -- Italy  # Italy
+  -- Jamaica  # Jamaica
+  -- Japan  # Japan
+  -- Kenya  # Kenya
+  -- Kiribati  # Kiribati
+  -- SouthKorea  # Korea, South
+  -- Kosovo  # Kosovo
+  -- Latvia  # Latvia
+  -- Lesotho  # Lesotho
+  -- Liberia  # Liberia
+  -- Liechtenstein  # Liechtenstein
+  -- Lithuania  # Lithuania
+  -- Luxembourg  # Luxembourg
+  -- Madagascar  # Madagascar
+  -- Malawi  # Malawi
+  -- Malaysia  # Malaysia
+  -- Maldives  # Maldives
+  -- Mali  # Mali
+  -- Malta  # Malta
+  -- MarshallIslands  # Marshall Islands
+  -- Mauritania  # Mauritania
+  -- Mauritius  # Mauritius
+  -- Mexico  # Mexico
+  -- MicronesiaFederatedStateOf  # Micronesia (Federated State of)
+  -- Monaco  # Monaco
+  -- Montenegro  # Montenegro
+  -- Morocco  # Morocco
+  -- Mozambique  # Mozambique
+  -- Namibia  # Namibia
+  -- Nauru  # Nauru
+  -- Nepal  # Nepal
+  -- Netherlands  # Netherlands
+  -- NewZealand  # New Zealand
+  -- Niger  # Niger
+  -- Nigeria  # Nigeria
+  -- NorthMacedonia  # North Macedonia
+  -- Norway  # Norway
+  -- Palau  # Palau
+  -- Panama  # Panama
+  -- PapuaNewGuinea  # Papua New Guinea
+  -- Paraguay  # Paraguay
+  -- Peru  # Peru
+  -- Philippines  # Philippines
+  -- Poland  # Poland
+  -- Portugal  # Portugal
+  -- Romania  # Romania
+  -- Rwanda  # Rwanda
+  -- StKittsAndNevis  # St. Kitts and Nevis
+  -- StLucia  # St. Lucia
+  -- StVincentAndTheGrenadines  # St. Vincent and the Grenadines
+  -- Samoa  # Samoa
+  -- SanMarino  # San Marino
+  -- SaoTomeAndPrincipe  # Sao Tome and Principe
+  -- Senegal  # Senegal
+  -- Serbia  # Serbia
+  -- Seycheles  # Seycheles
+  -- SierraLeone  # Sierra Leone
+  -- Singapore  # Singapore
+  -- SintMaartenTheDutchTwoFifthsOfTheIslandOfSaintMartin  # Sint Maarten (the Dutch two-fifths of the island of Saint Martin)
+  -- Slovakia  # Slovakia
+  -- Slovenia  # Slovenia
+  -- SolomonIslands  # Solomon Islands
+  -- SouthAfrica  # South Africa
+  -- Spain  # Spain
+  -- SriLanka  # Sri Lanka
+  -- Suriname  # Suriname
+  -- Sweden  # Sweden
+  -- Switzerland  # Switzerland
+  -- Tanzania  # Tanzania
+  -- Thailand  # Thailand
+  -- TimorLeste  # Timor-Leste
+  -- Togo  # Togo
+  -- Tonga  # Tonga
+  -- TrinidadAndTobago  # Trinidad and Tobago
+  -- Tunisia  # Tunisia
+  -- Turkiye  # Türkiye
+  -- Tuvalu  # Tuvalu
+  -- Uganda  # Uganda
+  -- Ukraine  # Ukraine
+  -- UnitedArabEmirates  # United Arab Emirates
+  -- UnitedKingdom  # United Kingdom
+  -- Uruguay  # Uruguay
+  -- Vanuatu  # Vanuatu
+  -- VaticanCity  # Vatican City
+  -- WesternSahara  # Western Sahara
+  -- Zambia  # Zambia
   ## Not in Supp. 1 to Part 740; named by a provision. In no group.
   -- CrimeaRegionOfUkraine  # Temporarily occupied Crimea region of Ukraine (§ 734.9(f))
+  ## Any destination not named above. § 738.3(b): a territory,
+  ## possession, dependency or department of a listed country takes
+  ## that country's row; enter the country, not OtherCountry.
   -- OtherCountry
 
 declaration enumeration CountryGroup:

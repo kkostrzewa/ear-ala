@@ -1,0 +1,213 @@
+# Sync manifest for Part 738. Fields are described in PLAN.md ("Sync tracking").
+# Checked by: python3 tools/sync_check.py check [--online]
+
+# One [[source]] per quoted section. The supplement (the chart and its
+# footnotes) has no `section`, so `--online` does not check its quoted
+# footnotes; the [[generated]] entry below is checked by appendix.
+
+[[source]]
+id = "738.3"
+part = "738"
+section = "738.3"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part738.xml"
+ecfr_amended = "2017-03-15"
+ecfr_amended_cite = "not recorded yet"
+
+[[source]]
+id = "738.4"
+part = "738"
+section = "738.4"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part738.xml"
+ecfr_amended = "2021-10-05"
+ecfr_amended_cite = "86 FR 54811"
+
+[[source]]
+id = "supp1_738"
+part = "738"
+appendix = "Supplement No. 1 to Part 738"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part738.xml"
+ecfr_amended = "2026-12-10"
+ecfr_amended_cite = "91 FR 80867"
+
+[[generated]]
+id = "supp1_738_chart"
+file = "supp1_738_country_chart.catala_en"
+generator = "tools/gen_country_chart.py"
+part = "738"
+appendix = "Supplement No. 1 to Part 738"
+source_file = "source/ecfr/2026-12-15/part738.xml"
+source_hash = "sha256:f08f9a3b8f6c5043"
+ecfr_amended = "2026-12-10"
+in_force = "yes"
+drafting_notes = "Footnote 8 (attached to Pakistan) has the same text as footnote 9 (attached to Ukraine): both are about the Crimea, DNR and LNR regions of Ukraine, which have nothing to do with Pakistan. Probably a drafting error. Footnotes are returned to the user, not encoded, except 7 and 10. Legal review question 43."
+
+[[paragraph]]
+cite = "738.3(b)"
+source = "738.3"
+file = "s738_4.catala_en"
+text_hash = "sha256:818afa56e1966c2d"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:818afa56e1966c2d"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "738.3(d)"
+source = "738.3"
+file = "s738_4.catala_en"
+text_hash = "sha256:cdd9529be2673656"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cdd9529be2673656"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_738_chart"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(1)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:1bc40f8f9910f344"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:1bc40f8f9910f344"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "\"In such cases, this section would not apply\" is read as covering only the license requirements an ECCN states by reference to another section, not as setting the chart aside for the column identifiers the same ECCN lists. The user says whether the ECCN refers elsewhere (refers_to_other_provision); the outcome then says so. Legal review question 41."
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(2)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:27a7028903665953"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:27a7028903665953"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(2)(i)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:e96c6e502adc8648"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e96c6e502adc8648"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Identifying the column identifiers is classification work on the ECCN (part 774, not modelled): input `columns`. The sample analysis in (b)(3) is read as limiting them to the reasons that apply to the item's own paragraph."
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(2)(i)(A)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:e7fddf4e6a2c465b"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e7fddf4e6a2c465b"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(2)(i)(B)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:4b4e6e9f6ca87f44"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4b4e6e9f6ca87f44"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(2)(ii)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:ace40447416255f5"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ace40447416255f5"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_738_chart"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(2)(ii)(A)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:3b4f2b645ca19a3b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:3b4f2b645ca19a3b"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_738_chart"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "738.4(a)(2)(ii)(B)"
+source = "738.4"
+file = "s738_4.catala_en"
+text_hash = "sha256:1dc7fa6fa7b8b39a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:1dc7fa6fa7b8b39a"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_738_chart"]
+drafting_notes = "The outcome NoChartRequirement says only that the chart requires no license; General Prohibitions Four through Ten (part 736) are not checked. Typo in the text: \"to affect your shipment\" (effect); quoted as is."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 1 to Part 738, footnote 7"
+source = "supp1_738"
+file = "s738_4.catala_en"
+text_hash = "sha256:7fcaf073c6bf4659"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7fcaf073c6bf4659"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_738_chart"]
+drafting_notes = "Read as applying only when RS Column 2 is among the item's columns (\"for RS column 2 reasons\") and the item is classified under 6A003.b.4.b or 9A515.e or below. Legal review question 44."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 1 to Part 738, footnote 10"
+source = "supp1_738"
+file = "s738_4.catala_en"
+text_hash = "sha256:1ee5cfd83f9c2b17"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:1ee5cfd83f9c2b17"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_738_chart"]
+drafting_notes = "Whether the item is in the footnote's list is an input (listed_in_footnote_10): some entries turn on facts the classification does not carry (barrel length, what software or technology is for). The footnote names no reason for control, so it is applied whatever the item's columns. Legal review question 45."
+guidance = []

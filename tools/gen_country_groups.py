@@ -2,18 +2,27 @@
 """Generate ear/part_740/supp1_740_country_groups.catala_en from a pinned eCFR
 snapshot of Supplement No. 1 to Part 740 (Country Groups).
 
-Usage: python3 tools/gen_country_groups.py source/ecfr/<date>/part740_supp1.xml <date>
+Usage: python3 tools/gen_country_groups.py source/ecfr/<date>/part740_supp1.xml <date> \
+         [source/ecfr/<date>/part738_supp1.xml]
 
 Only the Country Group D and E tables are generated for now. Country Group A
 and B are not yet needed by any implemented provision.
+
+The Country enumeration also takes every row of the Commerce Country Chart
+(Supplement No. 1 to Part 738), when that snapshot is given, so that the chart
+can be looked up for any destination it lists. Names are matched through
+`ident`, which maps the two tables' spellings of the same country to one
+constructor (CHART_ALIASES).
 
 EXTRA_DESTINATIONS lists destinations that a provision names but that are in
 no generated table, such as the temporarily occupied Crimea region of Ukraine
 (§ 734.9(f)). They are added to the Country enumeration, in no group. Add one
 only when a modelled provision names it.
 """
+import copy
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 
 OUT = "ear/part_740/supp1_740_country_groups.catala_en"
@@ -29,11 +38,34 @@ def text(e):
     return " ".join("".join(e.itertext()).split())
 
 
+def text_without_sup(e):
+    """Text of an element with its <sup> footnote markers removed."""
+    e = copy.deepcopy(e)
+    for parent in e.iter():
+        for child in list(parent):
+            if child.tag == "sup":
+                tail = child.tail
+                parent.remove(child)
+                if tail:  # keep text that followed the marker
+                    parent.text = (parent.text or "") + tail
+    return text(e)
+
+
+# Chart spellings that differ from the Country Group tables' spelling.
+CHART_ALIASES = {
+    "Congo (Democratic Republic of the)": "Congo (Democratic Republic of)",
+}
+
+
 def ident(name):
     """Turn a table country name into a Catala constructor name."""
+    name = CHART_ALIASES.get(name, name)
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
     special = {
         "China (PRC)": "China",
         "Korea, North": "NorthKorea",
+        "Korea, South": "SouthKorea",
+        "Congo (Republic of the)": "CongoRepublic",
         "Congo (Democratic Republic of)": "CongoDemocraticRepublic",
         "South Sudan, Republic of": "SouthSudan",
     }
@@ -47,7 +79,20 @@ def group_code(header):
     return f"{m.group(1)}{m.group(2)}" if m else None
 
 
-def main(path, date):
+def chart_table(path):
+    """The Commerce Country Chart table in a Part 738 snapshot."""
+    root = ET.parse(path).getroot()
+    app = next(d for d in root.iter() if d.get("TYPE") == "APPENDIX"
+               and d.get("N", "").startswith("Supplement No. 1 to Part 738"))
+    return next(app.iter("TABLE"))
+
+
+def chart_countries(path):
+    return [text_without_sup(tr.find("TD"))
+            for tr in chart_table(path).find("TBODY").findall("TR")]
+
+
+def main(path, date, chart_path=None):
     root = ET.parse(path).getroot()
     members = {}  # group code -> list of country names
     countries = []
@@ -61,7 +106,7 @@ def main(path, date):
             members.setdefault(c, [])
         for tr in table.find("TBODY").iter("TR"):
             cells = [text(td) for td in tr.findall("TD")]
-            name = cells[0]
+            name = text_without_sup(tr.find("TD"))
             if name not in countries:
                 countries.append(name)
             for code, mark in zip(codes, cells[1:]):
@@ -85,9 +130,19 @@ def main(path, date):
     w("declaration enumeration Country:")
     for name in countries:
         w(f"  -- {ident(name)}  # {name}")
+    if chart_path:
+        known = {ident(n) for n in countries}
+        extra = [n for n in chart_countries(chart_path) if ident(n) not in known]
+        w("  ## In the Commerce Country Chart (Supp. 1 to Part 738) but in no")
+        w("  ## generated Country Group table.")
+        for name in extra:
+            w(f"  -- {ident(name)}  # {name}")
     w("  ## Not in Supp. 1 to Part 740; named by a provision. In no group.")
     for cons, desc, cite in EXTRA_DESTINATIONS:
         w(f"  -- {cons}  # {desc} ({cite})")
+    w("  ## Any destination not named above. § 738.3(b): a territory,")
+    w("  ## possession, dependency or department of a listed country takes")
+    w("  ## that country's row; enter the country, not OtherCountry.")
     w("  -- OtherCountry")
     w("")
     w("declaration enumeration CountryGroup:")
@@ -116,4 +171,4 @@ def main(path, date):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

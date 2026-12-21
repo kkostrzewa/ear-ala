@@ -123,8 +123,9 @@ scope RuleRussiaBelarusCrimea:
 
 The temporarily occupied Crimea region of Ukraine is not in Supp. 1 to Part
 740. The Country Group generator adds it to the `Country` enumeration as
-`CrimeaRegionOfUkraine`, in no group. The rest of Ukraine is `OtherCountry`
-and does not count.
+`CrimeaRegionOfUkraine`, in no group. The rest of Ukraine is `Ukraine` (a row
+of the Commerce Country Chart, in no generated Country Group) and does not
+count.
 
 The text has two limbs. The first tests the destinations known
 (`destinations_known`). The second asks where a "part", "component" or

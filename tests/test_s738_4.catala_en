@@ -1,0 +1,331 @@
+# Tests: §§ 738.3 and 738.4, the Commerce Country Chart
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S738_4
+
+> Using Test_helpers as H
+
+Each test runs `S738_4.CountryChart` for one item and destination and asserts
+what the quoted text in `ear/part_738/s738_4.catala_en` says. Expected answers
+were worked out from the text and the chart before the tests were run.
+
+## The regulation's own example
+
+§ 738.4(b)(3): an item classified under 2A000.a (NS Column 2 and AT Column 1;
+NP applies only to 2A000.b), to Chad. "An 'X' appears in the NS Column 2 cell
+for Chad, but not in the AT Column 1 cell. I understand that a license is
+required, unless my transaction qualifies for a License Exception."
+
+```catala
+#[test] declaration scope SampleAnalysisChad:
+  cc scope S738_4.CountryChart
+
+scope SampleAnalysisChad:
+  definition cc.destination equals G.Country.Chad
+  definition cc.classification equals
+    H.eccn_paragraph of 2, T.ProductGroup.A, 0, [T.ParagraphStep.Letter content 1]
+  definition cc.columns equals [C.Column.NS2; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.marked_columns = [C.Column.NS2]
+  assertion cc.outcome =
+    S738_4.Outcome.LicenseRequired content [S738_4.Ground.ChartColumn content C.Column.NS2]
+```
+
+The same item to Canada, whose row marks only CB Column 1 and FC Column 1:
+no "X" in NS 2 or AT 1, so the chart requires no license.
+
+```catala
+#[test] declaration scope SampleItemToCanada:
+  cc scope S738_4.CountryChart
+
+scope SampleItemToCanada:
+  definition cc.destination equals G.Country.Canada
+  definition cc.classification equals
+    H.eccn_paragraph of 2, T.ProductGroup.A, 0, [T.ParagraphStep.Letter content 1]
+  definition cc.columns equals [C.Column.NS2; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.marked_columns = []
+  assertion cc.outcome = S738_4.Outcome.NoChartRequirement
+```
+
+## Every ground is returned
+
+(ii)(B): "it is best to work through each applicable Reason for Control." An
+item with NS 1, NP 1 and AT 1 to Pakistan: NS 1 and NP 1 are marked, AT 1 is
+not. Both grounds are returned, in the order of the item's columns.
+
+```catala
+#[test] declaration scope TwoGroundsPakistan:
+  cc scope S738_4.CountryChart
+
+scope TwoGroundsPakistan:
+  definition cc.destination equals G.Country.Pakistan
+  definition cc.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition cc.columns equals [C.Column.NS1; C.Column.NP1; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.outcome = S738_4.Outcome.LicenseRequired content
+    [S738_4.Ground.ChartColumn content C.Column.NS1;
+     S738_4.Ground.ChartColumn content C.Column.NP1]
+  assertion cc.footnotes_to_check = [8]
+```
+
+## An ECCN that also refers elsewhere
+
+§ 738.4(a)(1): with no "X", the outcome says that another provision is to be
+checked. With an "X", the chart's requirement stands either way.
+
+```catala
+#[test] declaration scope RefersElsewhereNoX:
+  cc scope S738_4.CountryChart
+
+scope RefersElsewhereNoX:
+  definition cc.destination equals G.Country.Canada
+  definition cc.classification equals H.eccn of 3, T.ProductGroup.A, 90
+  definition cc.columns equals [C.Column.NS1; C.Column.RS1; C.Column.AT1]
+  definition cc.refers_to_other_provision equals true
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.outcome = S738_4.Outcome.NoChartRequirementButSeeOtherProvision
+```
+
+```catala
+#[test] declaration scope RefersElsewhereWithX:
+  cc scope S738_4.CountryChart
+
+scope RefersElsewhereWithX:
+  definition cc.destination equals G.Country.Germany
+  definition cc.classification equals H.eccn of 3, T.ProductGroup.A, 90
+  definition cc.columns equals [C.Column.NS1; C.Column.RS1; C.Column.AT1]
+  definition cc.refers_to_other_provision equals true
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.outcome = S738_4.Outcome.LicenseRequired content
+    [S738_4.Ground.ChartColumn content C.Column.NS1;
+     S738_4.Ground.ChartColumn content C.Column.RS1]
+  assertion cc.footnotes_to_check = [3]
+```
+
+## Rows the chart cannot be read for
+
+Cuba and Iran send the reader to part 746, North Korea to §§ 742.19 and 746.4.
+None of these is "no license required", even for an item with no columns.
+
+```catala
+#[test] declaration scope CubaCrossReference:
+  cc scope S738_4.CountryChart
+
+scope CubaCrossReference:
+  definition cc.destination equals G.Country.Cuba
+  definition cc.classification equals T.Classification.Ear99
+  definition cc.columns equals []
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.outcome = S738_4.Outcome.CrossReference content C.NoCells.SeePart746
+```
+
+```catala
+#[test] declaration scope IranCrossReference:
+  cc scope S738_4.CountryChart
+
+scope IranCrossReference:
+  definition cc.destination equals G.Country.Iran
+  definition cc.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition cc.columns equals [C.Column.NS1; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.outcome = S738_4.Outcome.CrossReference content C.NoCells.SeePart746
+  assertion cc.footnotes_to_check = [1]
+```
+
+```catala
+#[test] declaration scope NorthKoreaCrossReference:
+  cc scope S738_4.CountryChart
+
+scope NorthKoreaCrossReference:
+  definition cc.destination equals G.Country.NorthKorea
+  definition cc.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition cc.columns equals [C.Column.NS1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.outcome =
+    S738_4.Outcome.CrossReference content C.NoCells.SeeSections742_19And746_4
+```
+
+A destination that is no row of the chart, such as the Crimea region of
+Ukraine (in the `Country` enumeration for § 734.9(f)), is `NotOnChart`.
+
+```catala
+#[test] declaration scope CrimeaNotOnChart:
+  cc scope S738_4.CountryChart
+
+scope CrimeaNotOnChart:
+  definition cc.destination equals G.Country.CrimeaRegionOfUkraine
+  definition cc.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition cc.columns equals [C.Column.NS1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.outcome = S738_4.Outcome.NotOnChart
+```
+
+## Footnote 7: India, RS Column 2
+
+6A003.b.4.b with RS 2 among its columns, to India. India's row has no "X" in
+RS 2, but footnote 7 requires a license.
+
+```catala
+#[test] declaration scope Footnote7Applies:
+  cc scope S738_4.CountryChart
+
+scope Footnote7Applies:
+  definition cc.destination equals G.Country.India
+  definition cc.classification equals
+    H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4;
+       T.ParagraphStep.Letter content 2]
+  definition cc.columns equals [C.Column.RS2; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.marked_columns = []
+  assertion cc.footnote_7_applies
+  assertion cc.outcome =
+    S738_4.Outcome.LicenseRequired content [S738_4.Ground.ChartFootnote content 7]
+```
+
+6A003.b.4.a is not in the footnote: no requirement from RS 2.
+
+```catala
+#[test] declaration scope Footnote7OtherParagraph:
+  cc scope S738_4.CountryChart
+
+scope Footnote7OtherParagraph:
+  definition cc.destination equals G.Country.India
+  definition cc.classification equals
+    H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4;
+       T.ParagraphStep.Letter content 1]
+  definition cc.columns equals [C.Column.RS2; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion not cc.footnote_7_applies
+  assertion cc.outcome = S738_4.Outcome.NoChartRequirement
+```
+
+9A515.e without RS 2 among its columns: "for RS column 2 reasons" is not met.
+
+```catala
+#[test] declaration scope Footnote7WithoutRs2:
+  cc scope S738_4.CountryChart
+
+scope Footnote7WithoutRs2:
+  definition cc.destination equals G.Country.India
+  definition cc.classification equals
+    H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 5]
+  definition cc.columns equals [C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion not cc.footnote_7_applies
+```
+
+9A515.e with RS 2 among its columns, to India: the second ECCN in the
+footnote.
+
+```catala
+#[test] declaration scope Footnote7Applies9A515e:
+  cc scope S738_4.CountryChart
+
+scope Footnote7Applies9A515e:
+  definition cc.destination equals G.Country.India
+  definition cc.classification equals
+    H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 5]
+  definition cc.columns equals [C.Column.RS2; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion cc.footnote_7_applies
+```
+
+The same 6A003.b.4.b item to Pakistan: footnote 7 is not on Pakistan's row;
+RS 2 is marked there in its own right.
+
+```catala
+#[test] declaration scope Footnote7NotOnRow:
+  cc scope S738_4.CountryChart
+
+scope Footnote7NotOnRow:
+  definition cc.destination equals G.Country.Pakistan
+  definition cc.classification equals
+    H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4;
+       T.ParagraphStep.Letter content 2]
+  definition cc.columns equals [C.Column.RS2; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals false
+  assertion not cc.footnote_7_applies
+  assertion cc.outcome =
+    S738_4.Outcome.LicenseRequired content [S738_4.Ground.ChartColumn content C.Column.RS2]
+```
+
+## Footnote 10: Australia and the United Kingdom
+
+An item in the footnote's list (say 0A501.a, columns NS 1, RS 1, FC 1, AT 1)
+to the United Kingdom, whose row marks only CB 1.
+
+```catala
+#[test] declaration scope Footnote10UnitedKingdom:
+  cc scope S738_4.CountryChart
+
+scope Footnote10UnitedKingdom:
+  definition cc.destination equals G.Country.UnitedKingdom
+  definition cc.classification equals
+    H.eccn_paragraph of 0, T.ProductGroup.A, 501, [T.ParagraphStep.Letter content 1]
+  definition cc.columns equals
+    [C.Column.NS1; C.Column.RS1; C.Column.FC1; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals true
+  assertion cc.marked_columns = []
+  assertion cc.outcome =
+    S738_4.Outcome.LicenseRequired content [S738_4.Ground.ChartFootnote content 10]
+```
+
+The same item to France: footnote 10 is not on its row, so only the marks
+count (NS 1 and RS 1).
+
+```catala
+#[test] declaration scope Footnote10NotOnRow:
+  cc scope S738_4.CountryChart
+
+scope Footnote10NotOnRow:
+  definition cc.destination equals G.Country.France
+  definition cc.classification equals
+    H.eccn_paragraph of 0, T.ProductGroup.A, 501, [T.ParagraphStep.Letter content 1]
+  definition cc.columns equals
+    [C.Column.NS1; C.Column.RS1; C.Column.FC1; C.Column.AT1]
+  definition cc.refers_to_other_provision equals false
+  definition cc.listed_in_footnote_10 equals true
+  assertion not cc.footnote_10_applies
+  assertion cc.outcome = S738_4.Outcome.LicenseRequired content
+    [S738_4.Ground.ChartColumn content C.Column.NS1;
+     S738_4.Ground.ChartColumn content C.Column.RS1]
+```
+
+## The generated chart
+
+Footnote 5 and § 738.3(b) say to refer to Switzerland for Liechtenstein. The
+two rows are identical in the chart; this test fails if a future chart
+separates them.
+
+```catala
+#[test] declaration scope LiechtensteinAsSwitzerland:
+  output ok condition
+
+scope LiechtensteinAsSwitzerland:
+  rule ok under condition
+    C.row of G.Country.Liechtenstein = C.row of G.Country.Switzerland
+  consequence fulfilled
+  assertion ok
+```
