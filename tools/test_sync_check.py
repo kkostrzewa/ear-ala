@@ -24,6 +24,11 @@ SNAPSHOT = """<DIV8 N="1.1" TYPE="SECTION"><HEAD>§ 1.1 Test.</HEAD>
 <P>(a) First paragraph.</P>
 <P>(b) Second paragraph.</P>
 <TABLE><TFOOT><TR><TD><sup>3</sup> A footnote.</TD></TR></TFOOT></TABLE>
+<EXTRACT><FP>1—One</FP><FP>2—Two</FP></EXTRACT>
+<TABLE><THEAD><TR><TH>Digits</TH><TH>Reason</TH></TR></THEAD>
+<TBODY><TR><TD>000-099</TD><TD>National Security (NS).</TD></TR>
+<TR><TD>100-199</TD><TD>Missile Technology (MT).</TD></TR></TBODY>
+<TFOOT><TR><TD><sup>4</sup> Another.</TD></TR></TFOOT></TABLE>
 </DIV8>"""
 
 CATALA = """# Test
@@ -168,6 +173,15 @@ class ParseTest(unittest.TestCase):
         with open(r.path("src/snap.xml"), "rb") as f:
             paras = sc.paragraphs(f.read())
         self.assertIn("A footnote.", paras)
+
+    def test_extracts_and_table_bodies_are_quotable(self):
+        r = Repo()
+        with open(r.path("src/snap.xml"), "rb") as f:
+            paras = sc.paragraphs(f.read())
+        self.assertIn("1—One 2—Two", paras)
+        self.assertIn("000-099 National Security (NS). 100-199 Missile Technology (MT).", paras,
+                      "body rows only: no header cells, no footnotes")
+        self.assertNotIn("1—One", paras, "an extract is one unit, not one per line")
 
 
 class CheckTest(unittest.TestCase):

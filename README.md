@@ -26,7 +26,8 @@ Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet. §§ 740.1 and
 740.2, the restrictions on all License Exceptions, are modelled (all but
 § 740.2(a)(2), which is circular, and the pointers in (b) and (d)): the model
 can say that a restriction bars a License Exception, but never yet that one
-is available. 353 tests pass.
+is available. §§ 738.1 and 738.2 (how an ECCN is built) are quoted, with a
+scope that checks an ECCN's shape. 369 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -60,6 +61,8 @@ ear/part_734/s734_9_k.catala_en     § 734.9(k), included by s734_9.catala_en
 ear/part_736/s736_2.catala_en       § 736.2: General Prohibitions One to Three, top-level scope
 ear/part_736/s736_1.catala_en       § 736.1, included by s736_2.catala_en (no code)
 ear/part_738/s738_4.catala_en       §§ 738.3, 738.4: reading the Commerce Country Chart
+ear/part_738/s738_2.catala_en       § 738.2: the structure of an ECCN
+ear/part_738/s738_1.catala_en       § 738.1, included by s738_2.catala_en
 ear/part_738/supp1_738_country_chart.catala_en    GENERATED Commerce Country Chart
 ear/part_740/s740_2.catala_en       § 740.2: restrictions on all License Exceptions
 ear/part_740/s740_1.catala_en       § 740.1, included by s740_2.catala_en
@@ -126,6 +129,16 @@ mean that no license is required: License Exceptions, General Prohibitions
 Four through Ten, license requirements an ECCN states outside the chart, and
 the rules the chart's footnotes point to are all outside it. `S734_9.ForeignDirectProductRules`
 can still be called on its own for the FDP question alone.
+
+`S738_2.EccnStructure` checks an ECCN against the structure § 738.2
+describes: a category from 0 to 9 and an entry number of three digits. It
+also reads the entry number against Table 1 to § 738.2(d)(1) and the
+unilateral patterns of (d)(1)(ii), and says whether the ECCN is in the 0Y521
+series (§ 738.1(a)(3)). It does not classify items, and it does not infer an
+item's Reasons for Control from its number. No other scope calls it yet, so
+an ECCN outside that structure is not rejected elsewhere.
+`S738_2.column_reason` gives the Reason for Control that a Country Chart
+column identifier names.
 
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such
@@ -514,6 +527,19 @@ concerns.
     of another agency) is coded as an input that bars every exception,
     although § 734.3(b)(1) already takes such items outside the EAR; this
     scope is not connected to § 734.3.
+
+§§ 738.1 and 738.2, the structure of the CCL
+69. § 738.2(d)(1) says the "second and third digits" of an ECCN identify the
+    type of controls, while Table 1 gives ranges of the "Last 3 digits". The
+    model reads Table 1 as ranges of the three-digit entry number, as the
+    table gives them. Table 1 has no row for 400 to 499 or 700 to 899; the
+    model returns "no row" there. The rows are not used to decide an item's
+    Reasons for Control, which (d)(1)(i) says are not mutually exclusive.
+70. § 738.2(d)(1)(ii) gives two patterns "for example": "99" as the second
+    and third digits (unilateral) and "2" then "9" (unilateral, nuclear
+    nonproliferation). The model codes only those two (entry numbers 990 to
+    999, and 290 to 299). It does not say whether other numbers, such as
+    980 to 989, are also unilateral.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
