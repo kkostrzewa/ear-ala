@@ -14,6 +14,8 @@ is what `tools/sync_check.py` compares the quotes against.
 | 15 CFR 734.9 | 2026-11-19 | 91 FR 74976 |
 | 15 CFR 740.1 | 2017-01-03 | not recorded yet |
 | 15 CFR 740.2 | 2026-12-15 | not recorded yet |
+| 15 CFR 740.3 | 2026-12-10 | 91 FR 80867 |
+| 15 CFR 740.4 | 2026-12-10 | 91 FR 80867 |
 | Supplement No. 1 to Part 740 | 2026-12-10 | not recorded yet |
 | 15 CFR 736.1 | 2017-01-03 | not recorded yet |
 | 15 CFR 736.2 | 2024-12-05 | not recorded yet |

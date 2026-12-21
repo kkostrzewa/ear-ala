@@ -28,11 +28,12 @@ on the user's input that BIS has informed them. Paragraphs (e) and (g) of
 740.2, the restrictions on all License Exceptions, are modelled (all but
 § 740.2(a)(2), which is circular, and the pointers in (b) and (d)): the model
 can say that a restriction bars a License Exception, but never yet that one
-is available. §§ 738.1 and 738.2 (how an ECCN is built) are quoted, with a
+is available. License Exceptions LVS (§ 740.3) and GBS (§ 740.4) have their
+own terms coded too, with the same limit. §§ 738.1 and 738.2 (how an ECCN is built) are quoted, with a
 scope that checks an ECCN's shape. § 742.1 is quoted, with a scope that
 returns the pointers to other Parts it gives. §§ 734.7, 734.8 and 734.10
 (published, fundamental research, patents and standards-related activity)
-are coded under § 734.3(b)(3). 409 tests pass.
+are coded under § 734.3(b)(3). 448 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -75,7 +76,9 @@ ear/part_738/s738_1.catala_en       § 738.1, included by s738_2.catala_en
 ear/part_738/supp1_738_country_chart.catala_en    GENERATED Commerce Country Chart
 ear/part_740/s740_2.catala_en       § 740.2: restrictions on all License Exceptions
 ear/part_740/s740_1.catala_en       § 740.1, included by s740_2.catala_en
-ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, D, E,
+ear/part_740/s740_3.catala_en       § 740.3: License Exception LVS
+ear/part_740/s740_4.catala_en       § 740.4: License Exception GBS
+ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, B, D, E,
                                     and the Country enumeration (every chart
                                     row, plus Crimea, the DNR and LNR regions
                                     of Ukraine and Hong Kong, which are on no
@@ -163,7 +166,8 @@ provision the user relies on (a section of Part 740 and its paragraph, such
 as § 740.9(a)(4)) and checks it against the restrictions of § 740.2. It
 returns the restrictions that bar it, and an availability of *not
 available* if any does, else *not modelled*. It never returns *available*:
-§ 740.2(a)(2) and each exception's own terms are not modelled. `S740_2.exception_route` says, for each general prohibition,
+§ 740.2(a)(2) is not modelled, and neither are the own terms of most
+exceptions. `S740_2.exception_route` says, for each general prohibition,
 whether § 740.1(a) lets a Part 740 exception overcome it (GP 1, 2, 3 and 8).
 It is not connected to `S736_2.GeneralProhibitions` yet. Facts that would
 come from Parts 742 and 746 (whether § 742.7 or § 742.11 reaches the item,
@@ -171,6 +175,15 @@ whether Part 746 lists the exception, the § 742.6(a)(6)(iii)(A)
 destinations), from Parts 744 and 748 (the Unverified List, the parties to
 the transaction) and from Part 774 (supplement no. 5's item-specific
 exceptions) are inputs until those Parts are modelled.
+
+`S740_3.LicenseExceptionLvs` and `S740_4.LicenseExceptionGbs` check License
+Exceptions LVS and GBS: their own terms (`unmet_terms` lists those not met)
+and, through `S740_2`, the restrictions of § 740.2. They return *not
+available* if an own term is not met or a restriction bars the exception,
+else *not modelled*, never *available*. LVS looks at one ECCN entry of one
+order; run it once per entry. GBS reads the Country Chart (`S738_4`) to see
+whether the chart indicates a license requirement for national security
+reasons only.
 
 These facts are **inputs**. The model does not decide them, and the answer is
 only as good as they are:
@@ -246,6 +259,13 @@ only as good as they are:
 | Whether 3E001 or 6E001 "technology" is for the commodities (a)(27) lists (`a27_technology_for_listed_commodities`) | § 740.2(a)(27) | "for" qualifiers; classification |
 | Whether the item is subject to the exclusive export control jurisdiction of another U.S. Government agency (`exclusive_jurisdiction_of_other_agency`) | § 740.2, note to (a) | the jurisdiction question |
 | Whether BIS has informed the exporter that a notice must be submitted before using any License Exception, and none has been (`bis_notice_required_not_submitted`) | § 740.2(c) | a fact |
+| The LVS value in the ECCN entry's "LVS" paragraph, or none (`lvs`) | § 740.3(a), (b), (d) | a CCL lookup; Part 774 is not modelled |
+| For the commodities in the order under the ECCN entry: actual selling price (`selling_price`), shipping charges (`shipping_charges`), current U.S. market price to the same type of purchaser (`market_price`) | § 740.3(c)(2) | facts; what to leave out of the prices is the user's call |
+| Whether there is an "order" with its kinds, quantities and selling prices finalized (`order_terms_finalized`) | § 740.3(c)(1) | a fact and a judgment |
+| Whether the order was split, misrepresented as several orders, or structured to meet the LVS value (`order_split_or_structured`), or LVS is used to evade license requirements by another device (`evasion`) | § 740.3(d)(1)(ii), (iii), (d)(4) | a judgment about intent |
+| Total value of exports this calendar year of commodities under the ECCN to the same ultimate or intermediate consignee, this shipment included (`annual_value_to_consignee`) | § 740.3(d)(2) | facts about past exports |
+| Whether a 5A002 item is a component or spare part controlled for "EI" reasons (`ei_component_or_spare_part`), and whether it is destined to support a commodity previously authorized (`supports_previously_authorized_commodity`) | § 740.3(d)(5) | a CCL lookup and a fact |
+| Whether the ECCN entry is identified by "GBS-Yes" on the CCL (`gbs_yes`) | § 740.4 | a CCL lookup; Part 774 is not modelled |
 
 The Country Groups (Supp. 1 to Part 740) and the Commerce Country Chart
 (Supp. 1 to Part 738) are not inputs. They are generated
@@ -255,7 +275,7 @@ region of Ukraine, for § 734.9(f); the so-called Donetsk People's Republic
 (DNR) and Luhansk People's Republic (LNR) regions of Ukraine, for
 § 740.2(a)(6); and Hong Kong, for § 740.2(a)(12), (a)(13), (a)(19) and
 (a)(20). They are in no group, except that Crimea takes Ukraine's Country
-Group A designations (footnote 4 to the A table).
+Group A and B designations (footnote 4 to the A table).
 
 ## Questions for legal review
 
@@ -625,6 +645,40 @@ concerns.
     .f (limited to technology for 9A515.a.4)". The model reads the
     parenthetical as limiting all three paragraphs, not only .f. That is the
     narrower reading of the exclusion.
+80. Footnote 4 to the Country Group A table says that "the designations for
+    Ukraine also apply to the Crimea region of Ukraine" for the whole
+    supplement, so the model puts Crimea in Country Group B too. § 740.4
+    excepts "Ukraine" from GBS; the model reads that literally, as not
+    excepting Crimea. The same footnote says no License Exceptions other
+    than those § 746.6(c) lists are available for Crimea, and § 740.2(a)(6)
+    bars them unless Part 746 lists them, so LVS and GBS to Crimea are still
+    not available unless the user says Part 746 lists them.
+81. § 740.3(d)(2) is headed "Restriction on annual value of LVS orders", but
+    its text limits "the total value of exports per calendar year to the
+    same ultimate or intermediate consignee of commodities classified under
+    a single ECCN". The model reads the text: all exports under that ECCN to
+    the consignee count, not only those made under LVS. The input
+    `annual_value_to_consignee` is described that way.
+82. § 740.4 requires that "the Commerce Country Chart ... indicates a license
+    requirement to the ultimate destination for national security reasons
+    only". The model reads the chart's marked columns and the two footnotes
+    it codes (7: RS Column 2; 10: firearms), and requires every ground to be
+    NS Column 1 or 2. Footnotes the model does not code, and other
+    provisions the ECCN's "License Requirements" section refers to, are not
+    read as reasons the chart indicates. A requirement on another ground
+    found there would make GBS unavailable, and the model would not see it.
+83. Country Group B is a list of names that are spelled differently from the
+    other Country Group tables and the Commerce Country Chart ("The
+    Bahamas", "Saint Lucia", "Sao Tome & Principe", "Seychelles"). The
+    generator maps them to the chart's rows (`B_ALIASES`), including the
+    list's own typo "Cote d'lvoire" (a lower-case L) as Cote d'Ivoire. The
+    so-called DNR and LNR regions of Ukraine are in no Country Group, so
+    they are not in Group B although Ukraine is; § 740.2(a)(6) bars LVS and
+    GBS there in any case.
+84. § 740.3(c)(2): net value is "the actual selling price ... less shipping
+    charges, or the current market price ..., whichever is the larger". The
+    model reads "less shipping charges" as qualifying the selling price
+    only, and compares the result with the market price.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

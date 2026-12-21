@@ -25,6 +25,7 @@ SNAPSHOT = """<DIV8 N="1.1" TYPE="SECTION"><HEAD>§ 1.1 Test.</HEAD>
 <P>(b) Second paragraph.</P>
 <TABLE><TFOOT><TR><TD><sup>3</sup> A footnote.</TD></TR></TFOOT></TABLE>
 <EXTRACT><FP>1—One</FP><FP>2—Two</FP></EXTRACT>
+<EXAMPLE><HED>Example to paragraph (a):</HED><PSPACE>An <I>example</I> text.</PSPACE></EXAMPLE>
 <TABLE><THEAD><TR><TH>Digits</TH><TH>Reason</TH></TR></THEAD>
 <TBODY><TR><TD>000-099</TD><TD>National Security (NS).</TD></TR>
 <TR><TD>100-199</TD><TD>Missile Technology (MT).</TD></TR></TBODY>
@@ -182,6 +183,13 @@ class ParseTest(unittest.TestCase):
         self.assertIn("000-099 National Security (NS). 100-199 Missile Technology (MT).", paras,
                       "body rows only: no header cells, no footnotes")
         self.assertNotIn("1—One", paras, "an extract is one unit, not one per line")
+
+    def test_examples_are_quotable(self):
+        r = Repo()
+        with open(r.path("src/snap.xml"), "rb") as f:
+            paras = sc.paragraphs(f.read())
+        self.assertIn("An example text.", paras, "the example's text, without its heading")
+        self.assertNotIn("Example to paragraph (a):", paras)
 
 
 class CheckTest(unittest.TestCase):

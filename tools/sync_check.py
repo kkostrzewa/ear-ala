@@ -142,7 +142,8 @@ def file_hash(path):
 
 
 def paragraphs(xml_bytes):
-    """Quotable units of a snapshot: each <P>, each table footnote, each
+    """Quotable units of a snapshot: each <P>, each <PSPACE> (the text of an
+    <EXAMPLE>, without its <HED> heading), each table footnote, each
     <EXTRACT> block, and each table body.
 
     A table footnote is a cell of a <TFOOT>, which begins with its number in
@@ -157,6 +158,7 @@ def paragraphs(xml_bytes):
     """
     root = ET.fromstring(xml_bytes)
     out = {normalize("".join(p.itertext())) for p in root.iter("P")}
+    out |= {normalize("".join(p.itertext())) for p in root.iter("PSPACE")}
     for ex in root.iter("EXTRACT"):
         out.add(normalize(" ".join("".join(c.itertext()) for c in ex)))
     for table in root.iter("TABLE"):

@@ -1,0 +1,367 @@
+# Tests: § 740.4, License Exception GBS
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S736_2
+
+> Using S738_4
+
+> Using S740_2
+
+> Using S740_4
+
+> Using Test_helpers as H
+
+Each test runs `S740_4.LicenseExceptionGbs` and asserts what the quoted text
+in `ear/part_740/s740_4.catala_en` says. Expected answers were worked out from
+the text, the Country Groups and the Country Chart before the tests were run.
+
+Unless a test says otherwise: an export to Brazil (Country Group B) of a
+2B001 commodity whose columns are taken as NS 2 and AT 1, identified as
+"GBS-Yes" (an input). Brazil's row marks NS 1 and NS 2 but not AT 1, so the
+chart indicates a license requirement for NS Column 2 only. Every other fact
+false.
+
+```catala-metadata
+declaration no_facts content S740_2.RestrictionFacts
+  equals S740_2.RestrictionFacts {
+    -- authorization_suspended_or_revoked: false
+    -- interception_item: false
+    -- interception_technology: false
+    -- consigned_to_usg_official_use: false
+    -- subject_to_742_7: false
+    -- mt_part_of_vehicle_or_replacement_quantities: false
+    -- mt_one_for_one_replacement: false
+    -- license_required_by_limited_sanction: false
+    -- listed_in_part_746: false
+    -- infrared_or_image_intensifier_technology: false
+    -- associated_3d_3e_software_or_technology: false
+    -- a9_ii_other_listed_item: false
+    -- destination_in_742_6_a6_iii_a: false
+    -- recipient_headquarters: []
+    -- subject_to_742_11: false
+    -- shipped_from: []
+    -- manufactured_in: []
+    -- item_specific_0y521_exception: false
+    -- contract_600_series_mde_value: $0
+    -- usg_end_user: false
+    -- party_on_unverified_list: false
+    -- hk_import_license_or_statement: false
+    -- hk_export_license_or_statement: false
+    -- usml_i_h_2_defense_article: false
+    -- eligible_for_740_24: false
+    -- firearms_value: $0
+    -- to_usg_personnel_or_agencies: false
+    -- nato_agency_official_use: false
+    -- uae_parties_approved_for_sta: false
+    -- a27_technology_for_listed_commodities: false
+    -- exclusive_jurisdiction_of_other_agency: false
+    -- bis_notice_required_not_submitted: false
+  }
+
+declaration suspended content S740_2.RestrictionFacts
+  equals no_facts but replace { -- authorization_suspended_or_revoked: true }
+```
+
+The base case: every own term is met.
+
+```catala
+#[test] declaration scope NationalSecurityOnly:
+  r scope S740_4.LicenseExceptionGbs
+
+scope NationalSecurityOnly:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.national_security_only
+  assertion r.unmet_terms = []
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+Germany's row does not mark NS Column 2, so the chart indicates no license requirement at all.
+
+```catala
+#[test] declaration scope NoChartRequirement:
+  r scope S740_4.LicenseExceptionGbs
+
+scope NoChartRequirement:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.chart_outcome = S738_4.Outcome.NoChartRequirement
+  assertion r.unmet_terms = [S740_4.GbsTerm.NotNationalSecurityOnly]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+The same, where the ECCN refers to another provision: still not a requirement the chart indicates (README question 82).
+
+```catala
+#[test] declaration scope SeeOtherProvision:
+  r scope S740_4.LicenseExceptionGbs
+
+scope SeeOtherProvision:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals true
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.chart_outcome = S738_4.Outcome.NoChartRequirementButSeeOtherProvision
+  assertion r.unmet_terms = [S740_4.GbsTerm.NotNationalSecurityOnly]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Columns NS 1, MT 1 and AT 1 to Brazil: NS 1 and MT 1 are marked, so not national security only.
+
+```catala
+#[test] declaration scope NationalSecurityAndMissileTechnology:
+  r scope S740_4.LicenseExceptionGbs
+
+scope NationalSecurityAndMissileTechnology:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS1; C.Column.MT1; C.Column.AT1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion not r.national_security_only
+  assertion r.unmet_terms = [S740_4.GbsTerm.NotNationalSecurityOnly]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+6A003.b.4.b (NS 1, RS 2 and AT 1 assumed) to India: NS Column 1 is marked, and footnote 7 adds RS Column 2, not a national security reason.
+
+```catala
+#[test] declaration scope Footnote7:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Footnote7:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.NS1; C.Column.RS2; C.Column.AT1]
+  definition r.destination equals G.Country.India
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.chart_outcome = S738_4.Outcome.LicenseRequired content [S738_4.Ground.ChartColumn content C.Column.NS1; S738_4.Ground.ChartFootnote content 7]
+  assertion not r.national_security_only
+```
+
+Sudan is in Country Group B but excepted.
+
+```catala
+#[test] declaration scope Sudan:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Sudan:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Sudan
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_destination
+  assertion r.unmet_terms = [S740_4.GbsTerm.DestinationNotEligible]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Syria is in Country Group B but excepted.
+
+```catala
+#[test] declaration scope Syria:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Syria:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Syria
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_destination
+  assertion r.unmet_terms = [S740_4.GbsTerm.DestinationNotEligible]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Ukraine is in Country Group B but excepted; its row marks NS 2.
+
+```catala
+#[test] declaration scope Ukraine:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Ukraine:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Ukraine
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_destination
+  assertion r.national_security_only
+  assertion r.unmet_terms = [S740_4.GbsTerm.DestinationNotEligible]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+China is not in Country Group B.
+
+```catala
+#[test] declaration scope China:
+  r scope S740_4.LicenseExceptionGbs
+
+scope China:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_destination
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+The Crimea region is in Country Group B (footnote 4 to the A table) and is not "Ukraine" (README question 80). It has no row in the chart, so no national security requirement is indicated, and § 740.2(a)(6) bars GBS unless Part 746 lists it.
+
+```catala
+#[test] declaration scope Crimea:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Crimea:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.CrimeaRegionOfUkraine
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.eligible_destination
+  assertion r.chart_outcome = S738_4.Outcome.NotOnChart
+  assertion r.unmet_terms = [S740_4.GbsTerm.NotNationalSecurityOnly]
+  assertion exists x among r.restrictions such that x = S740_2.Restriction.A6
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+The entry is not identified by "GBS-Yes".
+
+```catala
+#[test] declaration scope NotGbsYes:
+  r scope S740_4.LicenseExceptionGbs
+
+scope NotGbsYes:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals false
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = [S740_4.GbsTerm.NotGbsYesCommodity]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+2D001 "software" is not a commodity, even if "GBS-Yes" is entered.
+
+```catala
+#[test] declaration scope Software:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Software:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.D, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_commodity
+  assertion r.unmet_terms = [S740_4.GbsTerm.NotGbsYesCommodity]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+A reexport to Brazil.
+
+```catala
+#[test] declaration scope Reexport:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Reexport:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+A transfer (in-country) in Brazil, on the reexport terms (§ 740.1(a)).
+
+```catala
+#[test] declaration scope TransferInCountry:
+  r scope S740_4.LicenseExceptionGbs
+
+scope TransferInCountry:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.TransferInCountry
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+Every own term is met, but the authorization to use License Exceptions is suspended (§ 740.2(a)(1)).
+
+```catala
+#[test] declaration scope Suspended:
+  r scope S740_4.LicenseExceptionGbs
+
+scope Suspended:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.gbs_yes equals true
+  definition r.refers_to_other_provision equals false
+  definition r.listed_in_footnote_10 equals false
+  definition r.restriction_facts equals suspended
+  assertion r.unmet_terms = []
+  assertion r.restrictions = [S740_2.Restriction.A1]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```

@@ -27,6 +27,23 @@ snapshot_date = "2026-12-15"
 snapshot_file = "source/ecfr/2026-12-15/part740_s740.1.xml"
 ecfr_amended = "2017-01-03"
 ecfr_amended_cite = "not recorded yet"
+[[source]]
+id = "740.3"
+part = "740"
+section = "740.3"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part740_s740.3.xml"
+ecfr_amended = "2026-12-10"
+ecfr_amended_cite = "91 FR 80867"
+
+[[source]]
+id = "740.4"
+part = "740"
+section = "740.4"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part740_s740.4.xml"
+ecfr_amended = "2026-12-10"
+ecfr_amended_cite = "91 FR 80867"
 [[generated]]
 id = "supp1_740_groups_D_E"
 file = "supp1_740_country_groups.catala_en"
@@ -39,10 +56,10 @@ part = "740"
 appendix = "Supplement No. 1 to Part 740"
 source_file = "source/ecfr/2026-12-15/part740_supp1.xml"
 source_hash = "sha256:a9251e1571a8169e"
-output_hash = "sha256:474bf7efbff2ec30"
+output_hash = "sha256:1c4f58985d3735f8"
 ecfr_amended = "2026-12-10"
 in_force = "yes"
-drafting_notes = "Footnote 1 to the D table: where this list and the State Department's arms-embargo list differ, the State Department list controls. Not modelled. Country Group A is now generated too (for § 740.2(a)(15), (a)(16), (a)(23)); the id keeps its old name. Footnote 4 to the A table applied: the Crimea region takes Ukraine's designations (A:2 to A:4), decided with the maintainer, README question 61. Hong Kong added to EXTRA_DESTINATIONS in no group, decided with the maintainer, README question 60. The A table's United States row is not a destination and gets no constructor."
+drafting_notes = "Footnote 1 to the D table: where this list and the State Department's arms-embargo list differ, the State Department list controls. Not modelled. Country Groups A (for § 740.2(a)(15), (a)(16), (a)(23)) and B (for §§ 740.3, 740.4) are now generated too; the id keeps its old name. Group B is a list, not a table; its spellings are mapped to the chart constructors through B_ALIASES (README question 83), including the list's own typo \"Cote d'lvoire\". Footnote 4 also puts Crimea in Group B. Footnote 4 to the A table applied: the Crimea region takes Ukraine's designations (A:2 to A:4), decided with the maintainer, README question 61. Hong Kong added to EXTRA_DESTINATIONS in no group, decided with the maintainer, README question 60. The A table's United States row is not a destination and gets no constructor."
 
 [[paragraph]]
 cite = "740.1 introductory text"
@@ -1172,4 +1189,269 @@ guidance = []
 [[code]]
 file = "s740_2.catala_en"
 code_hash = "sha256:52d1aff9ae88dd83"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+
+[[paragraph]]
+cite = "740.3(a)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:d8be893f3e91539f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d8be893f3e91539f"
+code_hash = "sha256:65477ffb809bf239"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.1(a)", "code:s740_3.catala_en"]
+drafting_notes = "Eligible commodity: product group A, B or C and an LVS value on the CCL (input lvs). Reexport authority covers transfers (in-country) (§ 740.1(a), last sentence), so all three activities are covered. The scope runs § 740.2 with the provision § 740.3. Availability is NotAvailable or NotModelled, never Available, decided with the maintainer on 2026-12-21."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(b)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:f2b84ebd3c88c0bf"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f2b84ebd3c88c0bf"
+code_hash = "sha256:a98f5cdd4b01cf7b"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s740_3.catala_en", "740.3(d)(1)(i)"]
+drafting_notes = "Country Group B, generated, except Syria. Crimea takes Ukraine's Group B designation under footnote 4 to the A table (README question 80); § 740.2(a)(6) still bars LVS there unless Part 746 lists it. DNR and LNR regions are in no group, so not eligible (README question 83). The proviso is coded under (d)(1)(i)."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(c)(1)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:064435924f7bae9c"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:064435924f7bae9c"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_3.catala_en"]
+drafting_notes = "Input order_terms_finalized: whether there is an order as defined, with kinds, quantities and selling prices finalized. Term NotAnOrder."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(c)(2)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:afacf4d730c2f06e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:afacf4d730c2f06e"
+code_hash = "sha256:7469747dffb82ef3"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Net value = max(selling_price - shipping_charges, market_price). 'Less shipping charges' read as qualifying the selling price only (README question 84). Container value may be left out by the user; non-licensable content may not be subtracted (user's figures). Last sentence (SED notation) is documentation; not coded."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(c)(3)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:c9097acc14763723"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c9097acc14763723"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Definition of single shipment; the scope looks at one shipment."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(1)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:21f95bf3857be667"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:21f95bf3857be667"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Introduces (i) to (iii)."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(1)(i)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:20e63160b87f5e26"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:20e63160b87f5e26"
+code_hash = "sha256:fd2ef1d141d3f6a3"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_3.catala_en"]
+drafting_notes = "Net value <= LVS value ('does not exceed'). With no LVS value, only (a) is reported unmet."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(1)(ii)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:2d79a753d28c6ede"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2d79a753d28c6ede"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_3.catala_en"]
+drafting_notes = "Input order_split_or_structured (with (iii)). An eligible order split among shipments stays eligible: the value tested is the order's."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(1)(iii)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:64476a0fc9588602"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:64476a0fc9588602"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_3.catala_en"]
+drafting_notes = "Input order_split_or_structured (with (ii))."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(2)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:cfad4c19b260f19e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cfad4c19b260f19e"
+code_hash = "sha256:b4697f9c9c05ac7e"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_3.catala_en"]
+drafting_notes = "annual_value_to_consignee (input, this shipment included) <= 12 x LVS value. 'Total value of exports' read as all exports of commodities under the ECCN to the consignee in the calendar year, not only LVS exports, though the heading says 'LVS orders' (README question 81). The user aggregates shipments to the same ultimate consignee through several intermediate consignees."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(3)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:ae60d454ea623426"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ae60d454ea623426"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.3(d)(1)(i)"]
+drafting_notes = "The scope runs once per ECCN entry of an order; the test is (d)(1)(i)'s."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(3) Example"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:410e8d92f0788360"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:410e8d92f0788360"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.3(d)(1)(i)"]
+drafting_notes = "Quoted from the <EXAMPLE> (PSPACE). Tested by ExampleFirstEntry and ExampleSecondEntry."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(4)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:49114f2724d40001"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:49114f2724d40001"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_3.catala_en", "740.3(d)(1)(ii)"]
+drafting_notes = "Named devices are the (d)(1)(ii)-(iii) input; any other device is the input evasion."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(d)(5)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:27b51ebadebae5fe"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:27b51ebadebae5fe"
+code_hash = "sha256:728b1cb1a2d12a75"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_3.catala_en"]
+drafting_notes = "Classification must match 5A002; 'component or spare part controlled for EI reasons' is the input ei_component_or_spare_part (EI is not a chart column; a CCL lookup). Support of a previously authorized commodity: input supports_previously_authorized_commodity. Transfers (in-country) are covered through the reexport terms (§ 740.1(a))."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(e)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:c1a283521b5139d1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c1a283521b5139d1"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.3(b)"]
+drafting_notes = "destination is the new country of destination; same terms for all activities. No code of its own."
+guidance = []
+
+[[paragraph]]
+cite = "740.3(f)"
+source = "740.3"
+file = "s740_3.catala_en"
+text_hash = "sha256:e2c4ce2921fd19f5"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e2c4ce2921fd19f5"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Pointer to § 743.1 (reporting), not modelled."
+guidance = []
+
+[[paragraph]]
+cite = "740.4"
+source = "740.4"
+file = "s740_4.catala_en"
+text_hash = "sha256:5666fcb858055d3f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5666fcb858055d3f"
+code_hash = "sha256:c098d7838657ab9b"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s740_4.catala_en", "740.1(a)", "738.4(a)(2)(ii)(B)", "Supp. 1 to Part 738, footnote 7", "Supp. 1 to Part 738, footnote 10"]
+drafting_notes = "Terms: commodity (product group A-C) with 'GBS-Yes' on the CCL (input gbs_yes); destination in Country Group B except Sudan, Syria, Ukraine; Country Chart (S738_4.CountryChart, computed, decided with the maintainer on 2026-12-21) gives LicenseRequired with every ground NS1 or NS2. Coded footnote grounds (7: RS2; 10: firearms) are not NS reasons; uncoded footnotes and other provisions the ECCN refers to are not read as reasons the chart indicates (README question 82). Crimea is in Group B by footnote 4 and not excepted as 'Ukraine' (README question 80); § 740.2(a)(6) bars it unless Part 746 lists GBS. Transfers (in-country) through the reexport terms (§ 740.1(a)). Last sentence: pointer to § 743.1, not coded. Availability NotAvailable or NotModelled, never Available (decided 2026-12-21)."
+guidance = []
+
+[[code]]
+file = "s740_3.catala_en"
+code_hash = "sha256:fb742ea99f4fef2c"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+
+[[code]]
+file = "s740_4.catala_en"
+code_hash = "sha256:dad5180b0fb2f6af"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."

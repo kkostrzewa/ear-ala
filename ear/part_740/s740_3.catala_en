@@ -1,0 +1,329 @@
+# § 740.3 Shipments of limited value (LVS)
+
+> Module S740_3
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S736_2
+
+> Using S740_2
+
+Source: eCFR, 15 CFR 740.3, as of 2026-12-15. See `VERSION.md`.
+
+`LicenseExceptionLvs` checks License Exception LVS's own terms (§ 740.3) and
+the restrictions of § 740.2, which it runs as a sub-scope with the provision
+§ 740.3. As for every License Exception (issue #14), the answer is whether the
+exception is *available*, never that no license is needed.
+
+Decided with the user on 2026-12-21: the availability is `NotAvailable` when
+an own term of § 740.3 is not met or a restriction of § 740.2 bars LVS, and
+`NotModelled` otherwise. It is never `Available`, because § 740.2(a)(2) is
+not coded (README question 54) and the Parts that could still bar the
+exception (744, 746) are not modelled. `unmet_terms` lists the own terms
+that are not met.
+
+The scope looks at one ECCN entry of one order. An order with commodities
+under several entries is checked once for each entry (§ 740.3(d)(3)).
+
+## The facts § 740.3 needs
+
+Besides the classification, Country Chart columns, destination and activity
+that § 740.2 takes, and § 740.2's own facts (`restriction_facts`), these are
+inputs:
+
+* (a): the value limit in the "LVS" paragraph of the item's ECCN entry on the
+  CCL, or none if the entry has no LVS value (`lvs`). The CCL (Part 774) is
+  not modelled.
+* (c)(2): for the commodities in the same order that are controlled under
+  the same ECCN entry, their actual selling price (`selling_price`), the
+  shipping charges included in it (`shipping_charges`), and the current
+  market price of the commodities to the same type of purchaser in the
+  United States (`market_price`). The user may leave out the value of
+  containers, as (c)(2) allows, and may not subtract the value of content
+  that would not, if shipped separately, need a license.
+* (c)(1): whether there is an "order" as (c)(1) defines it, with the kinds
+  and quantities of the commodities and their selling prices finalized
+  (`order_terms_finalized`).
+* (d)(1)(ii) and (iii): whether the order was split, misrepresented as
+  several orders, or structured or adjusted to meet the LVS value limit
+  (`order_split_or_structured`).
+* (d)(2): the total value of the exports, in the calendar year, of
+  commodities classified under the ECCN to the same ultimate or intermediate
+  consignee, this shipment included (`annual_value_to_consignee`). The user
+  adds up the shipments to the same ultimate consignee made through
+  different intermediate consignees.
+* (d)(4): whether LVS is being used to evade license requirements by any
+  other device (`evasion`).
+* (d)(5): whether the item is a component or spare part controlled for "EI"
+  reasons under ECCN 5A002 (`ei_component_or_spare_part`; the classification
+  must also be 5A002), and whether it is destined to support a commodity
+  previously authorized for export or reexport
+  (`supports_previously_authorized_commodity`).
+
+```catala-metadata
+declaration enumeration LvsValue:
+  -- NoLvsValue
+  -- LvsLimit content money
+
+declaration structure LvsFacts:
+  data lvs content LvsValue
+  data selling_price content money
+  data shipping_charges content money
+  data market_price content money
+  data order_terms_finalized content boolean
+  data order_split_or_structured content boolean
+  data annual_value_to_consignee content money
+  data evasion content boolean
+  data ei_component_or_spare_part content boolean
+  data supports_previously_authorized_commodity content boolean
+
+declaration enumeration LvsTerm:
+  -- NotEligibleCommodity        # (a)
+  -- DestinationNotEligible      # (b), (e)
+  -- ValueLimitExceeded          # (b), (d)(1)(i), (d)(3)
+  -- NotAnOrder                  # (c)(1)
+  -- OrderSplitOrStructured      # (d)(1)(ii), (iii)
+  -- AnnualLimitExceeded         # (d)(2)
+  -- Evasion                     # (d)(4)
+  -- EncryptionPartNotSupporting # (d)(5)
+
+## A "commodity" is an item that is not "software" or "technology" (§ 772.1):
+## an item classified in product group A, B or C. EAR99 items have no LVS or
+## GBS entry on the CCL, so they do not need to be told apart here.
+declaration is_commodity content boolean
+  depends on c content T.Classification
+  equals
+    c with pattern T.Classification.Ccl content e and
+      (e.product_group = T.ProductGroup.A or
+       e.product_group = T.ProductGroup.B or
+       e.product_group = T.ProductGroup.C)
+
+declaration scope LicenseExceptionLvs:
+  input classification content T.Classification
+  input columns content list of C.Column
+  input destination content G.Country
+  input activity content S736_2.Activity
+  input facts content LvsFacts
+  input restriction_facts content S740_2.RestrictionFacts
+  restrictions_740_2 scope S740_2.RestrictionsOnLicenseExceptions
+  output eligible_commodity condition
+  output eligible_destination condition
+  output net_value content money
+  output within_value_limit content boolean
+  output within_annual_limit content boolean
+  output encryption_part_supporting condition
+  output unmet_terms content list of LvsTerm
+  output terms_met condition
+  output restrictions content list of S740_2.Restriction
+  output availability content S740_2.Availability
+```
+
+```catala
+scope LicenseExceptionLvs:
+  definition restrictions_740_2.provision equals S740_2.Provision {
+    -- section: 3
+    -- paragraph: []
+  }
+  definition restrictions_740_2.classification equals classification
+  definition restrictions_740_2.columns equals columns
+  definition restrictions_740_2.destination equals destination
+  definition restrictions_740_2.activity equals activity
+  definition restrictions_740_2.facts equals restriction_facts
+  definition restrictions equals restrictions_740_2.restrictions
+
+  definition unmet_terms equals
+    (if eligible_commodity then [] else [NotEligibleCommodity]) ++
+    (if eligible_destination then [] else [DestinationNotEligible]) ++
+    (if within_value_limit then [] else [ValueLimitExceeded]) ++
+    (if facts.order_terms_finalized then [] else [NotAnOrder]) ++
+    (if facts.order_split_or_structured then [OrderSplitOrStructured] else []) ++
+    (if within_annual_limit then [] else [AnnualLimitExceeded]) ++
+    (if facts.evasion then [Evasion] else []) ++
+    (if encryption_part_supporting then [] else [EncryptionPartNotSupporting])
+
+  rule terms_met under condition number of unmet_terms = 0
+  consequence fulfilled
+
+  definition availability equals
+    if terms_met and number of restrictions = 0
+    then S740_2.Availability.NotModelled
+    else S740_2.Availability.NotAvailable
+```
+
+#### § 740.3(a)
+
+(a) Scope. License Exception LVS authorizes the export and reexport in a single shipment of eligible commodities as identified by “LVS - $(value limit)” on the CCL.
+
+Eligible commodities are those whose ECCN entry has an LVS value on the CCL
+(the input `lvs`), and that are commodities, not "software" or
+"technology". The reexports this paragraph authorizes also authorize
+transfers (in-country) on the same terms (§ 740.1(a), last sentence), so all
+three activities are covered. "Single shipment" is defined in (c)(3); the
+scope looks at one shipment, so it needs no code.
+
+```catala
+scope LicenseExceptionLvs:
+  rule eligible_commodity under condition
+    is_commodity of classification and
+    (facts.lvs with pattern LvsValue.LvsLimit)
+  consequence fulfilled
+```
+
+#### § 740.3(b)
+
+(b) Eligible destinations. This License Exception is available for all destinations in Country Group B (see supplement no. 1 to part 740), except Syria, provided that the net value of the commodities included in the same order and controlled under the same ECCN entry on the CCL does not exceed the amount specified in the LVS paragraph for that entry.
+
+The destination test is here. The proviso is the same test as (d)(1)(i),
+coded there (`within_value_limit`). The destination is read from the
+generated Country Group B, in which the Crimea region of Ukraine takes
+Ukraine's designation (footnote 4 to the A table; README question 80).
+
+```catala
+scope LicenseExceptionLvs:
+  rule eligible_destination under condition
+    G.in_b of destination and destination != G.Country.Syria
+  consequence fulfilled
+```
+
+#### § 740.3(c)(1)
+
+(c) Definitions—(1) Order. The term order as used in this § 740.3 means a communication from a person in a foreign country, or that person's representative, expressing an intent to import commodities from the exporter. Although all of the details of the order need not be finally determined at the time of export, terms relating to the kinds and quantities of the commodities to be exported, as well as the selling prices of these commodities, must be finalized before the goods can be exported under License Exception LVS.
+
+Whether there is an order, and whether its kinds, quantities and selling
+prices are finalized, is the input `order_terms_finalized`. Without it, LVS
+is not available (the term `NotAnOrder`, in `unmet_terms` above).
+
+#### § 740.3(c)(2)
+
+(2) Net value: for LVS shipments. The actual selling price of the commodities that are included in the same order and are controlled under the same entry on the CCL, less shipping charges, or the current market price of the commodities to the same type of purchaser in the United States, whichever is the larger. In determining the actual selling price or the current market price of the commodity, the value of containers in which the commodity is being exported may be excluded. The value for LVS purposes is that of the controlled commodity that is being exported, and may not be reduced by subtracting the value of any content that would not, if shipped separately, be subject to licensing. Where the total value of the containers and their contents must be shown on Shipper's Export Declarations under one Schedule B Number, the exporter, in effecting a shipment under this License Exception, must indicate the “net value” of the contained commodity immediately below the description of the commodity.
+
+The net value is the larger of the selling price less shipping charges and
+the market price. "Less shipping charges" is read as qualifying the selling
+price only. The second and third sentences are about how the user works out
+the prices (see the inputs above). The last sentence is a documentation
+requirement and is not coded.
+
+```catala
+scope LicenseExceptionLvs:
+  definition net_value equals
+    if facts.selling_price - facts.shipping_charges > facts.market_price
+    then facts.selling_price - facts.shipping_charges
+    else facts.market_price
+```
+
+#### § 740.3(c)(3)
+
+(3) Single shipment. All commodities moving at the same time from one exporter to one consignee or intermediate consignee on the same exporting carrier even though these commodities will be forwarded to one or more ultimate consignees. Commodities being transported in this manner will be treated as a single shipment even if the commodities represent more than one order or are in separate containers.
+
+Definitional; the scope looks at one shipment. No code.
+
+#### § 740.3(d)(1)
+
+(d) Additional eligibility requirements and restrictions—(1) Eligible orders. To be eligible for this License Exception, orders must meet the following criteria:
+
+The criteria are (i) to (iii) below.
+
+#### § 740.3(d)(1)(i)
+
+(i) Orders must not exceed the applicable “LVS” dollar value limits. An order is eligible for shipment under LVS when the “net value” of the commodities controlled under the same entry on the CCL does not exceed the amount specified in the “LVS” paragraph for that entry. An LVS shipment may include more than one eligible order.
+
+"Does not exceed": a net value equal to the limit is within it. With no LVS
+value on the CCL, the commodity is not eligible at all ((a),
+`NotEligibleCommodity`), and this test and the annual one of (d)(2) are not
+also reported as unmet.
+
+```catala
+scope LicenseExceptionLvs:
+  definition within_value_limit equals
+    match facts.lvs with pattern
+    -- LvsValue.NoLvsValue: true
+    -- LvsValue.LvsLimit content limit: net_value <= limit
+```
+
+#### § 740.3(d)(1)(ii)
+
+(ii) Orders may not be split to meet the applicable LVS dollar limits. An order that exceeds the applicable LVS dollar value limit may not be misrepresented as two or more orders, or split among two or more shipments, to give the appearance of meeting the applicable LVS dollar value limit. However an order that meets all the LVS eligibility requirements, including the applicable LVS dollar value limit, may be split among two or more shipments.
+
+The input `order_split_or_structured` (with (iii)). The value tested in (i)
+is that of the whole order, not of the shipment, so an eligible order split
+among shipments stays eligible, as the last sentence says.
+
+#### § 740.3(d)(1)(iii)
+
+(iii) Orders must be legitimate. Exporters and consignees may not, either collectively or individually, structure or adjust orders to meet the applicable LVS dollar value limits.
+
+The input `order_split_or_structured` (with (ii)).
+
+#### § 740.3(d)(2)
+
+(2) Restriction on annual value of LVS orders. The total value of exports per calendar year to the same ultimate or intermediate consignee of commodities classified under a single ECCN may not exceed 12 times the LVS value limit for that ECCN; however, there is no restriction on the number of shipments provided that value is not exceeded. This annual value limit applies to shipments to the same ultimate consignee even though the shipments are made through more than one intermediate consignee. There is no restriction on the number of orders that may be included in a shipment, except that the annual value limit per ECCN must not be exceeded.
+
+The input `annual_value_to_consignee`, this shipment included, must not
+exceed 12 times the LVS value. "The total value of exports" is read as all
+exports of commodities under that ECCN to the consignee in the calendar
+year, not only those made under LVS (README question 81).
+
+```catala
+scope LicenseExceptionLvs:
+  definition within_annual_limit equals
+    match facts.lvs with pattern
+    -- LvsValue.NoLvsValue: true
+    -- LvsValue.LvsLimit content limit:
+         facts.annual_value_to_consignee <= limit * 12.0
+```
+
+#### § 740.3(d)(3)
+
+(3) Orders where two or more LVS dollar value limits apply. An order may include commodities that are controlled under more than one entry on the CCL. In this case, the net value of the entire order may exceed the LVS dollar value for any single entry on the CCL. However, the net value of the commodities controlled under each ECCN entry shall not exceed the LVS dollar value limit specified for that entry.
+
+The scope is run once for each ECCN entry in the order, with the prices of
+the commodities under that entry only. (d)(1)(i) holds the test.
+
+#### § 740.3(d)(3) Example
+
+An order includes commodities valued at $8,000. The order consists of commodities controlled under two ECCN entries, each having an LVS value limit of $5000. Commodities in the order controlled under one ECCN are valued at $3,500 while those controlled under the other ECCN are valued at $4,500. Since the net value of the commodities controlled under each entry falls within the LVS dollar value limits applicable to that entry, the order may be shipped under this License Exception.
+
+Tested in `tests/test_s740_3.catala_en`.
+
+#### § 740.3(d)(4)
+
+(4) Prohibition against evasion of license requirements. Any activity involving the use of this License Exception to evade license requirements is prohibited. Such devices include, but are not limited to, the splitting or structuring of orders to meet applicable LVS dollar value limits, as prohibited by paragraphs (d)(1) (ii) and (iii) of this section.
+
+The devices it names are the input of (d)(1)(ii) and (iii); any other device
+is the input `evasion`.
+
+#### § 740.3(d)(5)
+
+(5) Exports and reexports of encryption components or spare parts. For components or spare parts controlled for “EI” reasons under ECCN 5A002, exports and reexports under this License Exception must be destined to support a commodity previously authorized for export or reexport.
+
+The item must be classified under 5A002 and be a component or spare part
+controlled for EI reasons (the input `ei_component_or_spare_part`; EI is not
+a Country Chart column, so it is read from the CCL). The paragraph names
+exports and reexports; a transfer (in-country) is covered through the
+reexport terms (§ 740.1(a)).
+
+```catala
+scope LicenseExceptionLvs:
+  rule encryption_part_supporting under condition
+    not (facts.ei_component_or_spare_part and
+         T.matches of classification, T.entry of 5, T.ProductGroup.A, 2) or
+    facts.supports_previously_authorized_commodity
+  consequence fulfilled
+```
+
+#### § 740.3(e)
+
+(e) Reexports. Commodities may be reexported under this License Exception, provided that they could be exported from the United States to the new country of destination under LVS.
+
+`destination` is the new country of destination, and the same terms apply to
+an export, a reexport and a transfer (in-country). No code of its own.
+
+#### § 740.3(f)
+
+(f) Reporting requirements. See § 743.1 of the EAR for reporting requirements for exports of certain commodities under License Exception LVS.
+
+Not coded: a pointer to § 743.1 (reporting), which is not modelled.
