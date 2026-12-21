@@ -1,0 +1,336 @@
+# Tests: § 734.9(j), the Iran FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_j.catala_en` before the tests were run. They are not
+taken from BIS guidance.
+
+## Building blocks
+
+```catala
+## A 5A991 router, the direct product of U.S.-origin 5E991 technology.
+declaration router_from_5e991_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: H.eccn of 5, T.ProductGroup.A, 991
+    -- located_outside_us: true
+    -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    -- produced_by_plant_from: []
+    -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
+    -- for_items: []
+    -- kind: T.ItemKind.OtherKind
+    -- in_supp7_part746: false
+  }
+```
+
+## Prong (i): direct product of technology or software
+
+A 5A991 router, the direct product of U.S.-origin 5E991 technology, known to be headed to Iran.
+
+```catala
+#[test] declaration scope J_DirectProductToIran:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_DirectProductToIran:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.Iran]
+```
+
+Technology in Category 2 is outside "Categories 3 through 9".
+
+```catala
+#[test] declaration scope J_Category2Technology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_Category2Technology:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion not fdp.subject_to_ear
+```
+
+"Software" in Category 9 (9D991) counts.
+
+```catala
+#[test] declaration scope J_Category9Software:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_Category9Software:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.D, 991)]
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion fdp.subject_to_ear
+```
+
+A product group A entry, 5A991, is not "technology" or "software".
+
+```catala
+#[test] declaration scope J_Category5Equipment:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_Category5Equipment:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.A, 991)]
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion not fdp.subject_to_ear
+```
+
+Unlike (h), (i) and (k), prong (i) here requires U.S. origin.
+
+```catala
+#[test] declaration scope J_ForeignOriginTechnology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_ForeignOriginTechnology:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [(H.foreign_origin of (H.eccn of 5, T.ProductGroup.E, 991)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion not fdp.subject_to_ear
+```
+
+## Which items: (j)(1)(i)(B)
+
+An item in Category 2 (2B001) is outside the list, and not in supplement no. 7.
+
+```catala
+#[test] declaration scope J_Category2Item:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_Category2Item:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- classification: H.eccn of 2, T.ProductGroup.B, 1
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion not fdp.subject_to_ear
+```
+
+An EAR99 item identified in supplement no. 7 to part 746 qualifies.
+
+```catala
+#[test] declaration scope J_Ear99InSupp7:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_Ear99InSupp7:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- classification: T.Classification.Ear99
+      -- in_supp7_part746: true
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion fdp.subject_to_ear
+```
+
+An EAR99 item not in supplement no. 7 does not.
+
+```catala
+#[test] declaration scope J_Ear99NotInSupp7:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_Ear99NotInSupp7:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- classification: T.Classification.Ear99
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion not fdp.subject_to_ear
+```
+
+Foreign-produced "software" in a Category 3–9 ECCN (4D994) is itself a qualifying item.
+
+```catala
+#[test] declaration scope J_SoftwareAsItem:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_SoftwareAsItem:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- classification: H.eccn of 4, T.ProductGroup.D, 994
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion fdp.subject_to_ear
+```
+
+## Prong (ii): product of a plant
+
+A plant built with U.S.-origin 4D994 "software".
+
+```catala
+#[test] declaration scope J_PlantFromSoftware:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_PlantFromSoftware:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 4, T.ProductGroup.D, 994)]
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion fdp.subject_to_ear
+```
+
+Prong (ii) requires U.S. origin.
+
+```catala
+#[test] declaration scope J_PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_PlantForeignOrigin:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 5, T.ProductGroup.E, 991)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion not fdp.subject_to_ear
+```
+
+## Destination and end-use scope, (j)(2)
+
+Not known to be headed to Iran itself, but known to be incorporated into Category 3–9 equipment located in Iran.
+
+```catala
+#[test] declaration scope J_IncorporatedInIran:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_IncorporatedInIran:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    (H.known_destination of G.Country.Iran) but replace {
+      -- destinations_known: [G.Country.OtherCountry]
+      -- known_cat3to9_incorporation_locations: [G.Country.Iran]
+    }
+  assertion fdp.subject_to_ear
+```
+
+Incorporated into such equipment outside Iran.
+
+```catala
+#[test] declaration scope J_IncorporatedElsewhere:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_IncorporatedElsewhere:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    (H.known_destination of G.Country.Iran) but replace {
+      -- destinations_known: [G.Country.OtherCountry]
+      -- known_cat3to9_incorporation_locations: [G.Country.Russia]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+Nothing known about Iran. (j) turns on knowledge, not on the destination field.
+
+```catala
+#[test] declaration scope J_NothingKnown:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_NothingKnown:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    (H.known_destination of G.Country.Iran) but replace {
+      -- destinations_known: []
+    }
+  assertion not fdp.subject_to_ear
+```
+
+## End-user scope, (j)(3)
+
+Headed elsewhere, but the Government of Iran is known to be a party.
+
+```catala
+#[test] declaration scope J_GovernmentOfIranParty:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_GovernmentOfIranParty:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    (H.known_destination of G.Country.Iran) but replace {
+      -- destinations_known: [G.Country.OtherCountry]
+      -- known_government_parties: [G.Country.Iran]
+    }
+  assertion fdp.subject_to_ear
+```
+
+Another government as a party does not meet (j)(3).
+
+```catala
+#[test] declaration scope J_OtherGovernmentParty:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_OtherGovernmentParty:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    (H.known_destination of G.Country.Iran) but replace {
+      -- destinations_known: [G.Country.OtherCountry]
+      -- known_government_parties: [G.Country.Russia]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+The introductory text limits every rule to items located outside the United States.
+
+```catala
+#[test] declaration scope J_LocatedInUs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope J_LocatedInUs:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- located_outside_us: false
+    }
+  definition fdp.destination equals G.Country.Iran
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Iran
+  assertion not fdp.subject_to_ear
+```

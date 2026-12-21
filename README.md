@@ -8,12 +8,12 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-21):** six of the eleven Foreign-Direct Product (FDP) rules
-in § 734.9 are modelled: paragraph (b), the National Security rule; (c), the
-9x515 rule; (d), the "600 series" rule; (h), the advanced computing rule; (i),
-the "supercomputer" rule; and (k), the Semiconductor Manufacturing Equipment
-(SME) rule. 108 tests pass. Paragraphs (a), (e), (f), (g) and (j) are not
-modelled yet.
+**Status (2026-12-21):** seven of the eleven Foreign-Direct Product (FDP)
+rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
+the 9x515 rule; (d), the "600 series" rule; (h), the advanced computing rule;
+(i), the "supercomputer" rule; (j), the Iran rule; and (k), the Semiconductor
+Manufacturing Equipment (SME) rule. 125 tests pass. Paragraphs (a), (e), (f)
+and (g) are not modelled yet.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -32,6 +32,7 @@ ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
 ear/part_734/s734_9_d.catala_en     § 734.9(d), included by s734_9.catala_en
 ear/part_734/s734_9_h.catala_en     § 734.9(h), included by s734_9.catala_en
 ear/part_734/s734_9_i.catala_en     § 734.9(i), included by s734_9.catala_en
+ear/part_734/s734_9_j.catala_en     § 734.9(j), included by s734_9.catala_en
 ear/part_734/s734_9_k.catala_en     § 734.9(k), included by s734_9.catala_en
 ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
@@ -60,7 +61,7 @@ python3 tools/sync_check.py check --online
 ## What the model does and does not decide
 
 It answers one question: given facts about a foreign-produced item, do
-§ 734.9(b), (c), (d), (h), (i) or (k) make it subject to the EAR, and under which rule? It
+§ 734.9(b), (c), (d), (h), (i), (j) or (k) make it subject to the EAR, and under which rule? It
 stops there. Whether a license is needed is a later step (see `PLAN.md`).
 
 These facts are **inputs**. The model does not decide them, and the answer is
@@ -79,10 +80,13 @@ only as good as they are:
 | Whether the item is an integrated circuit, "computer", "electronic assembly" or "component" | (h) | a judgment under the § 772.1 definitions |
 | For each commodity the item contains: the technology behind the plant outside the United States that made it | (k) | a judgment about lineage |
 | The destination | (b), (c), (d) | these rules test the destination itself, with no "knowledge" standard |
-| The destinations there is "knowledge" of | (h), (k) | "knowledge" (§ 772.1) is a judgment |
+| The destinations there is "knowledge" of | (h), (j), (k) | "knowledge" (§ 772.1) is a judgment |
 | Knowledge of incorporation into a non-EAR99 "part", "component", "computer" or "equipment" | (h) | as above |
 | For "technology": known headquarters of its developer and the developer's ultimate parent, and whether it is for mask or wafer/die "production" | (h) | as above |
 | Where a "supercomputer" the item is known to be for, or for whose parts it is known to be used, is located or destined | (i) | "supercomputer" (§ 772.1) and the end use are judgments |
+| Whether the item is identified in supplement no. 7 to part 746 | (j) | a lookup by tariff code, not modelled |
+| Where a Category 3–9 or supplement no. 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is located or destined | (j) | "knowledge" |
+| The countries whose government is known to be a party to the transaction | (j) | "knowledge" |
 | Headquarters countries of every party to the transaction, and of their ultimate parents | (h) | a fact about the parties; Note 6 sets no knowledge standard |
 
 The Country Groups (Supp. 1 to Part 740) are not inputs. They are generated
@@ -155,6 +159,14 @@ concerns.
     whether that is deliberate.
 18. "The PRC" is read as the "China" entry of the Country Group table, which
     has no separate entry for Hong Kong.
+
+§ 734.9(j), Iran rule
+19. Prong (i) requires U.S.-origin technology, unlike (h), (i) and (k), whose
+    prong (i) requires only that it be "subject to the EAR". Encoded literally.
+20. (j)(1)(ii)(A) says "any plant", where (h), (i) and (k) say "any complete
+    plant". Read as the same.
+21. "Any ECCN in Categories 3 through 9" includes product groups D and E, so
+    foreign-produced "software" and "technology" can be caught items.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

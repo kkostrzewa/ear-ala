@@ -26,6 +26,7 @@ declaration board_from_3e001_technology content T.ForeignProducedItem
     -- contains_produced_by_foreign_plant_from: []
     -- for_items: []
     -- kind: T.ItemKind.OtherKind
+    -- in_supp7_part746: false
   }
 
 ## Known to be for use in a "supercomputer" in China.

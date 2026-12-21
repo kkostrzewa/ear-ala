@@ -90,13 +90,15 @@ weekly in CI. That is not set up yet.
    party facts to `Transaction`.
 6. **Done: § 734.9(i), the supercomputer rule.** No item test in the product
    scope. Added the known "supercomputer" locations to `Transaction`.
-7. **§ 734.9(f), (j).** Knowledge, destination and end-use tests.
-8. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
+7. **Done: § 734.9(j), the Iran rule.** Two alternative second tests. Added
+   `in_supp7_part746` to items and two knowledge facts to `Transaction`.
+8. **§ 734.9(f).** Knowledge, destination and end-use tests.
+9. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
    affiliates rule (90 FR 47211) is in force: it may have been suspended.
-9. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
+10. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
-10. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
+11. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
    license exceptions (Part 740).**
 
 ## Known issues in § 734.9 found so far
@@ -136,6 +138,8 @@ Found while building (d), and recorded in `sync.toml`:
 * Scopes cannot be called from top-level declarations, only from inside
   scopes. Tests use the scope under test as a sub-scope.
 * `field` and `number` are reserved words.
+* `f of x but replace {…}` parses as `f of (x but replace {…})`.
+  Parenthesise the call.
 * `List_en.sequence of a, b` excludes `b` (`sequence of 1, 2 = [1]`),
   although its doc comment gives an inclusive example.
 * Top-level declarations in a test file are private to it; helpers shared by

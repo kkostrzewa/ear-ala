@@ -15,7 +15,7 @@ citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
 Implemented so far: the introductory text and paragraphs (b), (c), (d), (h),
-(i) and (k). Paragraphs (a), (e), (f), (g) and (j) are not yet implemented.
+(i), (j) and (k). Paragraphs (a), (e), (f) and (g) are not yet implemented.
 
 #### § 734.9 introductory text
 
@@ -43,7 +43,7 @@ declaration enumeration FdpRule:
   -- RussiaBelarusMilitary     # (g), not yet implemented
   -- AdvancedComputing         # (h)
   -- Supercomputer             # (i)
-  -- Iran                      # (j), not yet implemented
+  -- Iran                      # (j)
   -- SemiconductorManufacturingEquipment  # (k)
 ```
 
@@ -115,11 +115,13 @@ scope FdpProductScope:
 
 > Include: s734_9_i.catala_en
 
+> Include: s734_9_j.catala_en
+
 > Include: s734_9_k.catala_en
 
 ## What the reexporter or transferor knows
 
-Some rules, such as (h), (i) and (k), apply only if there is "knowledge" (§ 772.1)
+Some rules, such as (h), (i), (j) and (k), apply only if there is "knowledge" (§ 772.1)
 of a fact about the transaction. Whether there is knowledge is a judgment, so
 the user supplies the facts known. `destinations_known` lists the
 destinations the item is known to be headed to. It is separate from
@@ -145,6 +147,14 @@ overhaul or refurbishing), and one where the item is known to be
 incorporated into, or used to develop or produce, a "part", "component" or
 "equipment" for it ((i)(2)(ii)).
 
+(j) adds two more. `known_cat3to9_incorporation_locations` lists the
+countries where a "part", "component" or "equipment" that the item is known to
+be incorporated into, or used to develop or produce, is located or to which it
+is destined, counting only those identified in supplement no. 7 to part 746 or
+specified in a Category 3–9 ECCN ((j)(2)(ii)). `known_government_parties`
+lists the countries whose government is known to be a party to any
+transaction involving the item ((j)(3)).
+
 ```catala-metadata
 declaration structure Transaction:
   data destinations_known content list of G.Country
@@ -154,6 +164,8 @@ declaration structure Transaction:
   data party_headquarters content list of G.Country
   data known_supercomputer_use_locations content list of G.Country
   data known_supercomputer_part_locations content list of G.Country
+  data known_cat3to9_incorporation_locations content list of G.Country
+  data known_government_parties content list of G.Country
 
 ## Macau or a destination in Country Group D:5, as (h) and (k) both say.
 declaration macau_or_d5 content boolean
@@ -178,6 +190,7 @@ declaration scope ForeignDirectProductRules:
   rule_d scope Rule600Series
   rule_h scope RuleAdvancedComputing
   rule_i scope RuleSupercomputer
+  rule_j scope RuleIran
   rule_k scope RuleSme
   output applicable_rules content list of FdpRule
   output subject_to_ear condition
@@ -195,6 +208,8 @@ scope ForeignDirectProductRules:
   definition rule_h.transaction equals transaction
   definition rule_i.item equals item
   definition rule_i.transaction equals transaction
+  definition rule_j.item equals item
+  definition rule_j.transaction equals transaction
   definition rule_k.item equals item
   definition rule_k.transaction equals transaction
 
@@ -206,6 +221,7 @@ scope ForeignDirectProductRules:
       (if rule_d.applies then [Series600] else []) ++
       (if rule_h.applies then [AdvancedComputing] else []) ++
       (if rule_i.applies then [Supercomputer] else []) ++
+      (if rule_j.applies then [Iran] else []) ++
       (if rule_k.applies then [SemiconductorManufacturingEquipment] else [])
 
   rule subject_to_ear under condition number of applicable_rules > 0

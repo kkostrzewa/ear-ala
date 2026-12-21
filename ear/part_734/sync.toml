@@ -700,6 +700,162 @@ drafting_notes = ""
 guidance = []
 
 [[paragraph]]
+cite = "734.9(j)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:84ffa96ea57e6ec1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:84ffa96ea57e6ec1"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Two alternative second tests: (j)(2) or (j)(3)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(1)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:28bb94469eb0a431"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:28bb94469eb0a431"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(1)(i)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:6925dfab57089608"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6925dfab57089608"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(1)(i)(A)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:0999983c3f90699c"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:0999983c3f90699c"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Requires U.S. origin and subject to the EAR, unlike (h)(1)(i), (i)(1)(i) and (k)(1)(i), which require only subject to the EAR. Any D or E entry in Categories 3-9."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(1)(i)(B)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:04779469a33f097f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:04779469a33f097f"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Supp. no. 7 to part 746 not modelled; in_supp7_part746 is an input. Category 3-9 ECCNs include groups D and E, so software and technology can be the item."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(1)(ii)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:7c7890e6c2a9e2e6"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7c7890e6c2a9e2e6"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(1)(ii)(A)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:d71db38e2939aac1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d71db38e2939aac1"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Says 'any plant', not 'any complete plant' as in (h), (i), (k); read as the same. Plant location outside the United States implied for a foreign-produced item. Software counts."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(1)(ii)(B)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:cf46628bd7143bea"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cf46628bd7143bea"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(2)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:322a63cf928b95c5"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:322a63cf928b95c5"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Knowledge standard; tested against Transaction facts, not the destination field."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(2)(i)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:3a6470ad41090e01"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:3a6470ad41090e01"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(2)(ii)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:bff497c6be867f13"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:bff497c6be867f13"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Whether the part, component or equipment is in supp. no. 7 or a Category 3-9 ECCN is folded into the user-supplied known_cat3to9_incorporation_locations."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(j)(3)"
+file = "s734_9_j.catala_en"
+text_hash = "sha256:158e3d0508cff16f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:158e3d0508cff16f"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Says 'A transaction meets the end-user scope' where (j)(2) says 'A foreign-produced item meets'; no effect. Knowledge of the 'reexporter or transferor' only; the 'Government of Iran' is not defined further here."
+guidance = []
+
+[[paragraph]]
 cite = "734.9(k)"
 file = "s734_9_k.catala_en"
 text_hash = "sha256:04ecb9edb467aa19"
@@ -803,5 +959,5 @@ depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Knowledge standard: tested against the user-supplied destinations_known, not the destination field. Macau named separately because it is not in D:5."
 guidance = []
 
-# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e), (f), (g), (j).
+# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e), (f), (g).
 # They get entries here when their slice is written.
