@@ -1,0 +1,529 @@
+# Tests: § 740.3, License Exception LVS
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S736_2
+
+> Using S740_2
+
+> Using S740_3
+
+> Using Test_helpers as H
+
+Each test runs `S740_3.LicenseExceptionLvs` for one ECCN entry of one order
+and asserts what the quoted text in `ear/part_740/s740_3.catala_en` says.
+Expected answers were worked out from the text and the Country Groups before
+the tests were run.
+
+Unless a test says otherwise: an export to Germany (Country Group B) of a
+2B001 commodity (NS 2 and AT 1 assumed), whose entry has an LVS value of
+$5,000; selling price $3,500, no shipping charges, market price $3,000; an
+order with its terms finalized; $3,500 exported to the consignee under the
+ECCN this year; every other fact false. The LVS values here are the user's
+inputs, not the CCL's.
+
+```catala-metadata
+declaration no_facts content S740_2.RestrictionFacts
+  equals S740_2.RestrictionFacts {
+    -- authorization_suspended_or_revoked: false
+    -- interception_item: false
+    -- interception_technology: false
+    -- consigned_to_usg_official_use: false
+    -- subject_to_742_7: false
+    -- mt_part_of_vehicle_or_replacement_quantities: false
+    -- mt_one_for_one_replacement: false
+    -- license_required_by_limited_sanction: false
+    -- listed_in_part_746: false
+    -- infrared_or_image_intensifier_technology: false
+    -- associated_3d_3e_software_or_technology: false
+    -- a9_ii_other_listed_item: false
+    -- destination_in_742_6_a6_iii_a: false
+    -- recipient_headquarters: []
+    -- subject_to_742_11: false
+    -- shipped_from: []
+    -- manufactured_in: []
+    -- item_specific_0y521_exception: false
+    -- contract_600_series_mde_value: $0
+    -- usg_end_user: false
+    -- party_on_unverified_list: false
+    -- hk_import_license_or_statement: false
+    -- hk_export_license_or_statement: false
+    -- usml_i_h_2_defense_article: false
+    -- eligible_for_740_24: false
+    -- firearms_value: $0
+    -- to_usg_personnel_or_agencies: false
+    -- nato_agency_official_use: false
+    -- uae_parties_approved_for_sta: false
+    -- a27_technology_for_listed_commodities: false
+    -- exclusive_jurisdiction_of_other_agency: false
+    -- bis_notice_required_not_submitted: false
+  }
+
+declaration suspended content S740_2.RestrictionFacts
+  equals no_facts but replace { -- authorization_suspended_or_revoked: true }
+
+declaration base_lvs content S740_3.LvsFacts
+  equals S740_3.LvsFacts {
+    -- lvs: S740_3.LvsValue.LvsLimit content $5,000
+    -- selling_price: $3,500
+    -- shipping_charges: $0
+    -- market_price: $3,000
+    -- order_terms_finalized: true
+    -- order_split_or_structured: false
+    -- annual_value_to_consignee: $3,500
+    -- evasion: false
+    -- ei_component_or_spare_part: false
+    -- supports_previously_authorized_commodity: false
+  }
+```
+
+## The example to paragraph (d)(3)
+
+An $8,000 order under two ECCN entries, each with an LVS value of $5,000:
+$3,500 under one, $4,500 under the other. The scope runs once per entry, and
+both are within their limits.
+
+The entry with $3,500.
+
+```catala
+#[test] declaration scope ExampleFirstEntry:
+  r scope S740_3.LicenseExceptionLvs
+
+scope ExampleFirstEntry:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = []
+  assertion r.net_value = $3,500
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+The entry with $4,500 (a 2B006 commodity).
+
+```catala
+#[test] declaration scope ExampleSecondEntry:
+  r scope S740_3.LicenseExceptionLvs
+
+scope ExampleSecondEntry:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 6
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- selling_price: $4,500 -- annual_value_to_consignee: $4,500 }
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = []
+  assertion r.net_value = $4,500
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+## Net value and the value limit ((b), (c)(2), (d)(1)(i))
+
+A net value equal to the limit does not exceed it.
+
+```catala
+#[test] declaration scope AtTheLimit:
+  r scope S740_3.LicenseExceptionLvs
+
+scope AtTheLimit:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- selling_price: $5,000 }
+  definition r.restriction_facts equals no_facts
+  assertion r.within_value_limit
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+One dollar over the limit.
+
+```catala
+#[test] declaration scope OverTheLimit:
+  r scope S740_3.LicenseExceptionLvs
+
+scope OverTheLimit:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- selling_price: $5,001 }
+  definition r.restriction_facts equals no_facts
+  assertion not r.within_value_limit
+  assertion r.unmet_terms = [S740_3.LvsTerm.ValueLimitExceeded]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Selling price $4,000 less $500 shipping is $3,500; the market price, $5,200, is larger and is the net value.
+
+```catala
+#[test] declaration scope MarketPriceLarger:
+  r scope S740_3.LicenseExceptionLvs
+
+scope MarketPriceLarger:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- selling_price: $4,000 -- shipping_charges: $500 -- market_price: $5,200 }
+  definition r.restriction_facts equals no_facts
+  assertion r.net_value = $5,200
+  assertion r.unmet_terms = [S740_3.LvsTerm.ValueLimitExceeded]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Selling price $5,400 less $500 shipping is $4,900, larger than the $3,000 market price, and within the limit.
+
+```catala
+#[test] declaration scope ShippingDeducted:
+  r scope S740_3.LicenseExceptionLvs
+
+scope ShippingDeducted:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- selling_price: $5,400 -- shipping_charges: $500 }
+  definition r.restriction_facts equals no_facts
+  assertion r.net_value = $4,900
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+## Eligible commodities (a)
+
+The entry has no LVS value on the CCL. Only (a) is reported, not the value limits.
+
+```catala
+#[test] declaration scope NoLvsValue:
+  r scope S740_3.LicenseExceptionLvs
+
+scope NoLvsValue:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- lvs: S740_3.LvsValue.NoLvsValue }
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = [S740_3.LvsTerm.NotEligibleCommodity]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+2E001 "technology" is not a commodity, even with an LVS value entered.
+
+```catala
+#[test] declaration scope Technology:
+  r scope S740_3.LicenseExceptionLvs
+
+scope Technology:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.E, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_commodity
+  assertion r.unmet_terms = [S740_3.LvsTerm.NotEligibleCommodity]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+## Eligible destinations (b), (e)
+
+Syria is in Country Group B but excepted.
+
+```catala
+#[test] declaration scope Syria:
+  r scope S740_3.LicenseExceptionLvs
+
+scope Syria:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Syria
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_destination
+  assertion r.unmet_terms = [S740_3.LvsTerm.DestinationNotEligible]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+China is not in Country Group B.
+
+```catala
+#[test] declaration scope China:
+  r scope S740_3.LicenseExceptionLvs
+
+scope China:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_destination
+  assertion r.unmet_terms = [S740_3.LvsTerm.DestinationNotEligible]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Hong Kong is in no Country Group (README question 60).
+
+```catala
+#[test] declaration scope HongKong:
+  r scope S740_3.LicenseExceptionLvs
+
+scope HongKong:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion not r.eligible_destination
+  assertion r.unmet_terms = [S740_3.LvsTerm.DestinationNotEligible]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Ukraine is in Country Group B and not excepted from LVS.
+
+```catala
+#[test] declaration scope UkraineEligible:
+  r scope S740_3.LicenseExceptionLvs
+
+scope UkraineEligible:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Ukraine
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion r.eligible_destination
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+The Crimea region takes Ukraine's Country Group B designation (footnote 4 to the A table; README question 80), but § 740.2(a)(6) bars LVS there unless Part 746 lists it.
+
+```catala
+#[test] declaration scope Crimea:
+  r scope S740_3.LicenseExceptionLvs
+
+scope Crimea:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.CrimeaRegionOfUkraine
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion r.eligible_destination
+  assertion r.unmet_terms = []
+  assertion exists x among r.restrictions such that x = S740_2.Restriction.A6
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+A reexport to Germany: the same terms as an export ((e)).
+
+```catala
+#[test] declaration scope Reexport:
+  r scope S740_3.LicenseExceptionLvs
+
+scope Reexport:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+A transfer (in-country) in Germany, on the reexport terms (§ 740.1(a)).
+
+```catala
+#[test] declaration scope TransferInCountry:
+  r scope S740_3.LicenseExceptionLvs
+
+scope TransferInCountry:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.TransferInCountry
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+## Orders (c)(1), (d)(1)(ii), (iii), (d)(4)
+
+No order with finalized terms.
+
+```catala
+#[test] declaration scope NotAnOrder:
+  r scope S740_3.LicenseExceptionLvs
+
+scope NotAnOrder:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- order_terms_finalized: false }
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = [S740_3.LvsTerm.NotAnOrder]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+An order split to meet the limit.
+
+```catala
+#[test] declaration scope SplitOrder:
+  r scope S740_3.LicenseExceptionLvs
+
+scope SplitOrder:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- order_split_or_structured: true }
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = [S740_3.LvsTerm.OrderSplitOrStructured]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+Another device to evade license requirements.
+
+```catala
+#[test] declaration scope Evasion:
+  r scope S740_3.LicenseExceptionLvs
+
+scope Evasion:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- evasion: true }
+  definition r.restriction_facts equals no_facts
+  assertion r.unmet_terms = [S740_3.LvsTerm.Evasion]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+## The annual limit (d)(2)
+
+$60,000 this year: 12 times $5,000, not exceeded.
+
+```catala
+#[test] declaration scope AnnualAtLimit:
+  r scope S740_3.LicenseExceptionLvs
+
+scope AnnualAtLimit:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- annual_value_to_consignee: $60,000 }
+  definition r.restriction_facts equals no_facts
+  assertion r.within_annual_limit
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+$60,001 this year.
+
+```catala
+#[test] declaration scope AnnualOverLimit:
+  r scope S740_3.LicenseExceptionLvs
+
+scope AnnualOverLimit:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- annual_value_to_consignee: $60,001 }
+  definition r.restriction_facts equals no_facts
+  assertion not r.within_annual_limit
+  assertion r.unmet_terms = [S740_3.LvsTerm.AnnualLimitExceeded]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+## Encryption components and spare parts (d)(5)
+
+A 5A002 component controlled for EI reasons, not destined to support a previously authorized commodity.
+
+```catala
+#[test] declaration scope EiPartNotSupporting:
+  r scope S740_3.LicenseExceptionLvs
+
+scope EiPartNotSupporting:
+  definition r.classification equals H.eccn of 5, T.ProductGroup.A, 2
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- ei_component_or_spare_part: true }
+  definition r.restriction_facts equals no_facts
+  assertion not r.encryption_part_supporting
+  assertion r.unmet_terms = [S740_3.LvsTerm.EncryptionPartNotSupporting]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+The same, destined to support a previously authorized commodity.
+
+```catala
+#[test] declaration scope EiPartSupporting:
+  r scope S740_3.LicenseExceptionLvs
+
+scope EiPartSupporting:
+  definition r.classification equals H.eccn of 5, T.ProductGroup.A, 2
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- ei_component_or_spare_part: true -- supports_previously_authorized_commodity: true }
+  definition r.restriction_facts equals no_facts
+  assertion r.encryption_part_supporting
+  assertion r.unmet_terms = []
+```
+
+The flag set for an item not classified under 5A002: (d)(5) does not apply.
+
+```catala
+#[test] declaration scope EiFlagNot5A002:
+  r scope S740_3.LicenseExceptionLvs
+
+scope EiFlagNot5A002:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs but replace { -- ei_component_or_spare_part: true }
+  definition r.restriction_facts equals no_facts
+  assertion r.encryption_part_supporting
+  assertion r.unmet_terms = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+## Restrictions of § 740.2
+
+Every own term is met, but the authorization to use License Exceptions is suspended (§ 740.2(a)(1)).
+
+```catala
+#[test] declaration scope Suspended:
+  r scope S740_3.LicenseExceptionLvs
+
+scope Suspended:
+  definition r.classification equals H.eccn of 2, T.ProductGroup.B, 1
+  definition r.columns equals [C.Column.NS2; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals base_lvs
+  definition r.restriction_facts equals suspended
+  assertion r.unmet_terms = []
+  assertion r.restrictions = [S740_2.Restriction.A1]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```

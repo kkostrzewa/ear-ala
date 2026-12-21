@@ -283,6 +283,22 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      read as exports only. README questions 60 to 68. Still to do in this
      slice: GP 4 to 10 (#108, #109), each exception's own terms, and
      connecting `S740_2` to `S736_2.GeneralProhibitions`.
+   * **Done (issue #111): §§ 740.3 and 740.4, License Exceptions LVS and
+     GBS**, in `ear/part_740/s740_3.catala_en` (module `S740_3`,
+     `LicenseExceptionLvs`) and `s740_4.catala_en` (`S740_4`,
+     `LicenseExceptionGbs`). Each checks the exception's own terms
+     (`unmet_terms`) and runs `S740_2` with its section as the provision.
+     Decided with the user on 2026-12-21: the availability is
+     `NotAvailable` when an own term is unmet or § 740.2 bars the exception,
+     and `NotModelled` otherwise, never `Available` (§ 740.2(a)(2) and Parts
+     744 and 746 are not modelled); and GBS's "national security reasons
+     only" is computed from `S738_4.CountryChart`, not taken as an input.
+     The generator now also emits Country Group B (a list in the
+     supplement, mapped to the chart's spellings by `B_ALIASES`); Crimea
+     takes Ukraine's Group B designation under footnote 4. `sync_check.py`
+     now accepts the text of an `<EXAMPLE>` (`<PSPACE>`) as a quote. The CCL
+     facts (LVS value, "GBS-Yes", EI reasons) are inputs. README questions
+     80 to 84.
 
 ## Known issues in § 734.9 found so far
 

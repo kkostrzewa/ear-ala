@@ -1,0 +1,158 @@
+# § 740.4 Shipments to Country Group B countries (GBS)
+
+> Module S740_4
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S738_4
+
+> Using S736_2
+
+> Using S740_2
+
+> Using S740_3
+
+Source: eCFR, 15 CFR 740.4, as of 2026-12-15. See `VERSION.md`.
+
+`LicenseExceptionGbs` checks License Exception GBS's own terms (§ 740.4) and
+the restrictions of § 740.2, which it runs as a sub-scope with the provision
+§ 740.4. As for LVS (`S740_3`), and decided with the user on 2026-12-21, the
+availability is `NotAvailable` when an own term is not met or a restriction
+of § 740.2 bars GBS, and `NotModelled` otherwise, never `Available`.
+
+Decided with the user on 2026-12-21: whether "the Commerce Country Chart ...
+indicates a license requirement to the ultimate destination for national
+security reasons only" is computed from the Country Chart (`S738_4`), not
+taken as an input.
+
+## The facts § 740.4 needs
+
+Besides what § 740.2 takes (`restriction_facts`), the inputs are the two
+facts the Country Chart takes beyond the item and destination
+(`refers_to_other_provision` and `listed_in_footnote_10`, see
+`S738_4.CountryChart`), and:
+
+* whether the item's ECCN entry is identified by "GBS-Yes" on the CCL
+  (`gbs_yes`). The CCL (Part 774) is not modelled.
+
+```catala-metadata
+declaration enumeration GbsTerm:
+  -- NotGbsYesCommodity          # "identified by 'GBS-Yes' on the CCL"
+  -- DestinationNotEligible      # Country Group B, except Sudan, Syria, Ukraine
+  -- NotNationalSecurityOnly     # "for national security reasons only"
+
+declaration is_ns_column content boolean
+  depends on g content S738_4.Ground
+  equals
+    match g with pattern
+    -- S738_4.Ground.ChartColumn content col:
+         col = C.Column.NS1 or col = C.Column.NS2
+    -- S738_4.Ground.ChartFootnote content n: false
+
+declaration scope LicenseExceptionGbs:
+  input classification content T.Classification
+  input columns content list of C.Column
+  input destination content G.Country
+  input activity content S736_2.Activity
+  input gbs_yes content boolean
+  input refers_to_other_provision content boolean
+  input listed_in_footnote_10 content boolean
+  input restriction_facts content S740_2.RestrictionFacts
+  chart scope S738_4.CountryChart
+  restrictions_740_2 scope S740_2.RestrictionsOnLicenseExceptions
+  output eligible_commodity condition
+  output eligible_destination condition
+  output national_security_only condition
+  output chart_outcome content S738_4.Outcome
+  output uncoded_chart_footnotes content list of integer
+  output unmet_terms content list of GbsTerm
+  output terms_met condition
+  output restrictions content list of S740_2.Restriction
+  output availability content S740_2.Availability
+```
+
+```catala
+scope LicenseExceptionGbs:
+  definition restrictions_740_2.provision equals S740_2.Provision {
+    -- section: 4
+    -- paragraph: []
+  }
+  definition restrictions_740_2.classification equals classification
+  definition restrictions_740_2.columns equals columns
+  definition restrictions_740_2.destination equals destination
+  definition restrictions_740_2.activity equals activity
+  definition restrictions_740_2.facts equals restriction_facts
+  definition restrictions equals restrictions_740_2.restrictions
+
+  definition chart.destination equals destination
+  definition chart.classification equals classification
+  definition chart.columns equals columns
+  definition chart.refers_to_other_provision equals refers_to_other_provision
+  definition chart.listed_in_footnote_10 equals listed_in_footnote_10
+  definition chart_outcome equals chart.outcome
+  definition uncoded_chart_footnotes equals
+    list of f among chart.footnotes_to_check such that
+      f != 5 and f != 7 and f != 10
+
+  definition unmet_terms equals
+    (if eligible_commodity then [] else [NotGbsYesCommodity]) ++
+    (if eligible_destination then [] else [DestinationNotEligible]) ++
+    (if national_security_only then [] else [NotNationalSecurityOnly])
+
+  rule terms_met under condition number of unmet_terms = 0
+  consequence fulfilled
+
+  definition availability equals
+    if terms_met and number of restrictions = 0
+    then S740_2.Availability.NotModelled
+    else S740_2.Availability.NotAvailable
+```
+
+#### § 740.4
+
+License Exception GBS authorizes exports and reexports to Country Group B (see supplement no. 1 to part 740), except Sudan, Syria, and Ukraine, of those commodities where the Commerce Country Chart (supplement no. 1 to part 738) indicates a license requirement to the ultimate destination for national security reasons only and identified by “GBS-Yes” on the CCL. See § 743.1 of the EAR for reporting requirements for exports of certain commodities under License Exception GBS.
+
+Three terms:
+
+* The item is a commodity (not "software" or "technology"; `S740_3.is_commodity`)
+  whose ECCN entry is identified by "GBS-Yes" on the CCL (the input
+  `gbs_yes`).
+* The destination is in Country Group B and is not Sudan, Syria or Ukraine.
+  The Crimea region of Ukraine is in Country Group B through footnote 4 to
+  the A table, and is not "Ukraine"; the code reads the exception literally
+  and does not extend it to Crimea. LVS and GBS to Crimea are still barred
+  by § 740.2(a)(6) unless Part 746 lists them (README question 80).
+* The Country Chart indicates a license requirement for national security
+  reasons only: its outcome is `LicenseRequired`, and every ground is NS
+  Column 1 or 2. A ground from a coded chart footnote (7, RS Column 2; 10,
+  firearms) is not a national security reason. A footnote the model does not
+  code (`uncoded_chart_footnotes`), and another provision the ECCN refers to,
+  are not read as reasons the chart indicates (README question 82).
+
+The reexports this paragraph authorizes also authorize transfers (in-country)
+on the same terms (§ 740.1(a), last sentence). The last sentence is a pointer
+to § 743.1 (reporting), which is not modelled.
+
+```catala
+scope LicenseExceptionGbs:
+  rule eligible_commodity under condition
+    S740_3.is_commodity of classification and gbs_yes
+  consequence fulfilled
+
+  rule eligible_destination under condition
+    G.in_b of destination and
+    destination != G.Country.Sudan and
+    destination != G.Country.Syria and
+    destination != G.Country.Ukraine
+  consequence fulfilled
+
+  rule national_security_only under condition
+    chart.outcome with pattern S738_4.Outcome.LicenseRequired content grounds and
+      (number of grounds > 0 and
+       (for all g among grounds we have is_ns_column of g))
+  consequence fulfilled
+```

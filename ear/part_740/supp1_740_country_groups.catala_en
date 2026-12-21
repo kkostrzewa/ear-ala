@@ -1,4 +1,4 @@
-# Supplement No. 1 to Part 740 — Country Groups (A, D and E only)
+# Supplement No. 1 to Part 740 — Country Groups (A, B, D and E; C is reserved)
 
 > Module Supp1_740_country_groups
 
@@ -13,8 +13,9 @@ Footnotes to the source tables, quoted:
 
 1 Country Group A:1 is a list of the Wassenaar Arrangement Participating States, except for Malta, Russia and Ukraine. 2 Country Group A:2 is a list of the Missile Technology Control Regime countries, except for Russia. 3 Country Group A:4 is a list of the Nuclear Suppliers Group countries, except for the People's Republic of China (PRC), Russia, and Belarus. 4 For purposes of this supplement, as well as any other EAR provision that references the Country Groups, the designations for Ukraine also apply to the Crimea region of Ukraine. See § 746.6(c) of the EAR for an exhaustive listing of license exceptions that are available for the Crimea region of Ukraine. No other EAR license exceptions are available for the Crimea region of Ukraine. The Crimea region of Ukraine includes the land territory in that region as well as any maritime area over which sovereignty, sovereign rights, or jurisdiction is claimed based on purported annexation of that land territory. 5 Consistent with § 740.2(a)(26), License Exception STA (see § 740.20) is only available to approved entities in the UAE. See supplement no. 8 to part 740 for a list of approved entities in the UAE eligible for License Exception STA.
 
-Footnote 4 to the A table is applied: the Crimea region of Ukraine is put
-in every group Ukraine is in (A:2, A:3, A:4).
+Footnote 4 to the A table, which covers the whole supplement, is applied:
+the Crimea region of Ukraine is put
+in every group Ukraine is in (A:2, A:3, A:4, B).
 
 ```catala-metadata
 declaration enumeration Country:
@@ -237,6 +238,7 @@ declaration enumeration CountryGroup:
   -- A4
   -- A5
   -- A6
+  -- B
   -- D1
   -- D2
   -- D3
@@ -487,6 +489,186 @@ declaration in_a6 content boolean
     -- Taiwan: true
     -- anything: false
 
+declaration in_b content boolean
+  depends on c content Country
+  equals
+    match c with pattern
+    -- Afghanistan: true
+    -- Albania: true
+    -- Algeria: true
+    -- Andorra: true
+    -- Angola: true
+    -- AntiguaAndBarbuda: true
+    -- Argentina: true
+    -- Aruba: true
+    -- Australia: true
+    -- Austria: true
+    -- BahamasThe: true
+    -- Bahrain: true
+    -- Bangladesh: true
+    -- Barbados: true
+    -- Belgium: true
+    -- Belize: true
+    -- Benin: true
+    -- Bhutan: true
+    -- Bolivia: true
+    -- BosniaAndHerzegovina: true
+    -- Botswana: true
+    -- Brazil: true
+    -- Brunei: true
+    -- Bulgaria: true
+    -- BurkinaFaso: true
+    -- Burundi: true
+    -- Cameroon: true
+    -- Canada: true
+    -- CapeVerde: true
+    -- CentralAfricanRepublic: true
+    -- Chad: true
+    -- Chile: true
+    -- Colombia: true
+    -- Comoros: true
+    -- CongoDemocraticRepublic: true
+    -- CongoRepublic: true
+    -- CostaRica: true
+    -- CoteDIvoire: true
+    -- Croatia: true
+    -- Curacao: true
+    -- Cyprus: true
+    -- CzechRepublic: true
+    -- Denmark: true
+    -- Djibouti: true
+    -- Dominica: true
+    -- DominicanRepublic: true
+    -- Ecuador: true
+    -- Egypt: true
+    -- ElSalvador: true
+    -- EquatorialGuinea: true
+    -- Eritrea: true
+    -- Estonia: true
+    -- Eswatini: true
+    -- Ethiopia: true
+    -- Fiji: true
+    -- Finland: true
+    -- France: true
+    -- Gabon: true
+    -- GambiaThe: true
+    -- Germany: true
+    -- Ghana: true
+    -- Greece: true
+    -- Grenada: true
+    -- Guatemala: true
+    -- Guinea: true
+    -- GuineaBissau: true
+    -- Guyana: true
+    -- Haiti: true
+    -- Honduras: true
+    -- Hungary: true
+    -- Iceland: true
+    -- India: true
+    -- Indonesia: true
+    -- Ireland: true
+    -- Israel: true
+    -- Italy: true
+    -- Jamaica: true
+    -- Japan: true
+    -- Jordan: true
+    -- Kenya: true
+    -- Kiribati: true
+    -- SouthKorea: true
+    -- Kosovo: true
+    -- Kuwait: true
+    -- Latvia: true
+    -- Lebanon: true
+    -- Lesotho: true
+    -- Liberia: true
+    -- Lithuania: true
+    -- Luxembourg: true
+    -- Madagascar: true
+    -- Malawi: true
+    -- Malaysia: true
+    -- Maldives: true
+    -- Mali: true
+    -- Malta: true
+    -- MarshallIslands: true
+    -- Mauritania: true
+    -- Mauritius: true
+    -- Mexico: true
+    -- MicronesiaFederatedStateOf: true
+    -- Monaco: true
+    -- Montenegro: true
+    -- Morocco: true
+    -- Mozambique: true
+    -- Namibia: true
+    -- Nauru: true
+    -- Nepal: true
+    -- Netherlands: true
+    -- NewZealand: true
+    -- Niger: true
+    -- Nigeria: true
+    -- NorthMacedonia: true
+    -- Norway: true
+    -- Oman: true
+    -- Pakistan: true
+    -- Palau: true
+    -- Panama: true
+    -- PapuaNewGuinea: true
+    -- Paraguay: true
+    -- Peru: true
+    -- Philippines: true
+    -- Poland: true
+    -- Portugal: true
+    -- Qatar: true
+    -- Romania: true
+    -- Rwanda: true
+    -- StKittsAndNevis: true
+    -- StLucia: true
+    -- StVincentAndTheGrenadines: true
+    -- Samoa: true
+    -- SanMarino: true
+    -- SaoTomeAndPrincipe: true
+    -- SaudiArabia: true
+    -- Senegal: true
+    -- Serbia: true
+    -- Seycheles: true
+    -- SierraLeone: true
+    -- Singapore: true
+    -- SintMaartenTheDutchTwoFifthsOfTheIslandOfSaintMartin: true
+    -- Slovakia: true
+    -- Slovenia: true
+    -- SolomonIslands: true
+    -- Somalia: true
+    -- SouthAfrica: true
+    -- SouthSudan: true
+    -- Spain: true
+    -- SriLanka: true
+    -- Sudan: true
+    -- Suriname: true
+    -- Sweden: true
+    -- Switzerland: true
+    -- Syria: true
+    -- Taiwan: true
+    -- Tanzania: true
+    -- Thailand: true
+    -- TimorLeste: true
+    -- Togo: true
+    -- Tonga: true
+    -- TrinidadAndTobago: true
+    -- Tunisia: true
+    -- Turkiye: true
+    -- Tuvalu: true
+    -- Uganda: true
+    -- Ukraine: true
+    -- UnitedArabEmirates: true
+    -- UnitedKingdom: true
+    -- Uruguay: true
+    -- Vanuatu: true
+    -- VaticanCity: true
+    -- WesternSahara: true
+    -- Zambia: true
+    -- Zimbabwe: true
+    -- CrimeaRegionOfUkraine: true  # footnote 4 to the A table
+    -- anything: false
+
 declaration in_d1 content boolean
   depends on c content Country
   equals
@@ -654,6 +836,7 @@ declaration in_country_group content boolean
     -- A4: in_a4 of c
     -- A5: in_a5 of c
     -- A6: in_a6 of c
+    -- B: in_b of c
     -- D1: in_d1 of c
     -- D2: in_d2 of c
     -- D3: in_d3 of c
