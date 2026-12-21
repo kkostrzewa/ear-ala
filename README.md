@@ -318,6 +318,14 @@ concerns.
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
 
+## Contributing
+
+Contributions are welcome, with or without an AI agent. `CLAUDE.md` holds the
+rules for both: claim a slice in its GitHub issue first, quote the regulation
+verbatim, keep `sync.toml` current, and open a pull request. The maintainer
+reviews and merges contributors' pull requests. A merged pull request is not
+a review of the legal reading; that is tracked in `reviewed_by`.
+
 ## License
 
 Apache License 2.0; see `LICENSE` and `NOTICE`. The quoted regulation text

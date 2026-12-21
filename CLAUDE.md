@@ -1,5 +1,11 @@
 # Instructions for agents working in this repository
 
+Kevin (GitHub `kkostrzewa`) is the maintainer. Other people may contribute,
+each with their own agent. Some rules below differ for the maintainer and
+for a contributor: before you commit, find out whose session this is
+(`gh api user --jq .login`, or ask the person you work for). If you cannot
+tell, follow the contributor rules.
+
 Read `PLAN.md` and `README.md` first. `PLAN.md` holds the design, the sync
 manifest fields and the Catala notes; this file holds the rules.
 
@@ -27,8 +33,10 @@ guesses. When in doubt, encode the text literally and record the doubt.
    paragraph's code sits under another quote, list that quote in its
    `depends_on`. Set `reviewed_by` truthfully: an agent writes
    `"Claude, <date>. Not yet reviewed by a person."` and never claims a
-   person's review. Only Kevin, or the lawyer through him, marks a paragraph
-   as reviewed by a person.
+   person's review. A contributor who checked the code themselves may
+   write `"<name> (contributor), <date>. Not yet reviewed by Kevin."` Only
+   Kevin, or the lawyer through him, marks a paragraph as reviewed by the
+   maintainer; an agent never writes that for him.
 3. **Judgment calls stay inputs, never computed.** These include ECCN
    classification and "specially designed", "direct product" lineage,
    "knowledge", Entity List membership and footnotes, and ITAR vs. EAR
@@ -39,10 +47,15 @@ guesses. When in doubt, encode the text literally and record the doubt.
    record it in two places: `drafting_notes` on the paragraph in `sync.toml`,
    and a numbered entry under "Questions for legal review" in `README.md`.
    Say which reading the code takes. Do not resolve such a question silently,
-   and do not treat it as settled until Kevin says it is.
+   and do not treat it as settled until Kevin says it is. A contributor's
+   agent raises it in the pull request; a contributor's answer does not
+   settle it.
 5. **Ask before choices that change the model's meaning.** If a reading
    decides most outcomes (as Note 6 to § 734.9(h) does), ask Kevin before
    building on it, and record in `PLAN.md` that it was decided with him.
+   A contributor's agent asks through the person it works for, who asks
+   Kevin (in the slice's issue or the pull request); it does not build on
+   the reading until he has answered.
 6. **Generate tables, never hand-edit them.** Country Groups and similar
    tables come from the pinned eCFR XML through the generators in `tools/`.
 
@@ -56,7 +69,9 @@ python3 -m unittest tools/test_sync_check.py
 ```
 
 All three must pass. Update the test count and status in `README.md` when they
-change.
+change. CI (`.github/workflows/checks.yml`) runs the same three on every push
+and pull request to `main`, but does not replace running them before you
+commit.
 
 ## Disclaimer: always keep it
 
@@ -73,14 +88,29 @@ This project must always say that it is not legal advice.
 
 ## Workflow
 
-Kevin works solo. For each piece of work:
+For each piece of work:
 
-1. Create its own branch from the latest `main`. One task per branch.
-2. Commit there, with the checks above passing.
-3. Open a pull request to `main` that says what changed, which paragraphs
-   were added or touched, and any new questions for legal review.
-4. Merge it yourself once the checks pass. Do not wait for Kevin's review:
-   GitHub does not let a PR's author approve it, so merging is the approval.
+1. **Claim it first.** Each slice in `PLAN.md` has, or gets, a GitHub issue.
+   Before starting, check that no one else is assigned to it or has said
+   they are working on it, then assign yourself or comment that you are.
+   Two people in the same Part will conflict in its `sync.toml`, so take
+   slices in different Parts where you can, and keep each one small.
+2. Create its own branch from the latest `main`. One task per branch.
+   A contributor without write access works on a fork.
+3. Commit there, with the checks above passing.
+4. Open a pull request to `main` that says what changed, which paragraphs
+   were added or touched, and any new questions for legal review. Link the
+   slice's issue.
+5. Who merges:
+   * **Maintainer's session:** merge it yourself once CI passes. GitHub
+     does not let a PR's author approve it, so merging is the approval.
+   * **Contributor's session:** never merge, even with write access. Kevin
+     reviews and merges. Address his review comments on the same branch.
+
+Before opening the pull request, bring the branch up to date with `main`.
+If `sync.toml` conflicts, do not pick one side's hashes: re-run
+`python3 tools/sync_check.py hashes FILE` on the merged files, check the
+code under each quote that changed, and set the hashes from that.
 
 Merging does not mean a person reviewed the legal reading. That is tracked
 separately, in `reviewed_by`.
