@@ -126,6 +126,14 @@ version than its `ecfr_amended`. Its limits:
 
 ## Slices
 
+Open work is tracked as GitHub issues: one per bite-sized slice (label
+`slice`, plus `part-NNN`), and the maintainer's scope decisions (label
+`needs-decision`): procedural provisions (#11), the large lists (#12),
+Part 760 (#13) and Part 732 orchestration (#14). Issues labelled `blocked`
+wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
+(slice 11), #52, #60, #67, #68, #27 and #30 (slice 12), #19 (slice 13), and
+#20, #22 and #14 (slice 14). Claim an issue before starting (`CLAUDE.md`).
+
 1. **Done: § 734.9(c), the 9x515 FDP rule.** Sets the patterns: quoted text,
    shared types, generated Country Groups, the reusable `FdpProductScope`,
    sync manifest, tests.
