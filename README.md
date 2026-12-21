@@ -23,9 +23,10 @@ the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
 rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
 Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
 Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet. §§ 740.1 and
-740.2(a)(1) to (a)(11), the first restrictions on all License Exceptions, are
-modelled: the model can say that a restriction bars a License Exception, but
-never yet that one is available. 280 tests pass.
+740.2, the restrictions on all License Exceptions, are modelled (all but
+§ 740.2(a)(2), which is circular, and the pointers in (b) and (d)): the model
+can say that a restriction bars a License Exception, but never yet that one
+is available. 353 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -60,12 +61,13 @@ ear/part_736/s736_2.catala_en       § 736.2: General Prohibitions One to Three,
 ear/part_736/s736_1.catala_en       § 736.1, included by s736_2.catala_en (no code)
 ear/part_738/s738_4.catala_en       §§ 738.3, 738.4: reading the Commerce Country Chart
 ear/part_738/supp1_738_country_chart.catala_en    GENERATED Commerce Country Chart
-ear/part_740/s740_2.catala_en       § 740.2(a)(1) to (a)(11): restrictions on all License Exceptions
+ear/part_740/s740_2.catala_en       § 740.2: restrictions on all License Exceptions
 ear/part_740/s740_1.catala_en       § 740.1, included by s740_2.catala_en
-ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E, and
-                                    the Country enumeration (every chart row,
-                                    plus Crimea and the DNR and LNR regions
-                                    of Ukraine, which are in no group)
+ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, D, E,
+                                    and the Country enumeration (every chart
+                                    row, plus Crimea, the DNR and LNR regions
+                                    of Ukraine and Hong Kong, which are on no
+                                    table)
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
@@ -127,16 +129,17 @@ can still be called on its own for the FDP question alone.
 
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such
-as § 740.9(a)(4)) and checks it against the restrictions of § 740.2(a)(1) to
-(a)(11). It returns the restrictions that bar it, and an availability of
-*not available* if any does, else *not modelled*. It never returns
-*available*: the rest of § 740.2 and each exception's own terms are not
-modelled. `S740_2.exception_route` says, for each general prohibition,
+as § 740.9(a)(4)) and checks it against the restrictions of § 740.2. It
+returns the restrictions that bar it, and an availability of *not
+available* if any does, else *not modelled*. It never returns *available*:
+§ 740.2(a)(2) and each exception's own terms are not modelled. `S740_2.exception_route` says, for each general prohibition,
 whether § 740.1(a) lets a Part 740 exception overcome it (GP 1, 2, 3 and 8).
 It is not connected to `S736_2.GeneralProhibitions` yet. Facts that would
 come from Parts 742 and 746 (whether § 742.7 or § 742.11 reaches the item,
 whether Part 746 lists the exception, the § 742.6(a)(6)(iii)(A)
-destinations) are inputs until those Parts are modelled.
+destinations), from Parts 744 and 748 (the Unverified List, the parties to
+the transaction) and from Part 774 (supplement no. 5's item-specific
+exceptions) are inputs until those Parts are modelled.
 
 These facts are **inputs**. The model does not decide them, and the answer is
 only as good as they are:
@@ -193,14 +196,28 @@ only as good as they are:
 | Whether the destination is specified in § 742.6(a)(6)(iii)(A) (`destination_in_742_6_a6_iii_a`) | § 740.2(a)(9)(ii) | § 742.6 is not modelled |
 | Headquarters countries of the entity the item goes to and of its ultimate parent (`recipient_headquarters`) | § 740.2(a)(9)(ii) | a fact about the parties |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
+| The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
+| Whether supplement no. 5 to part 774 identifies the exception relied on for the item's 0Y521 entry (`item_specific_0y521_exception`) | § 740.2(a)(14) | Part 774 is not modelled |
+| The value of "600 Series Major Defense Equipment" (§ 772.1) in the contract the items are sold under (`contract_600_series_mde_value`), and whether the export is to U.S. Government end users (`usg_end_user`) | § 740.2(a)(15), (a)(16) | applying the definition is a judgment; facts about the contract and end user |
+| Whether a party to the transaction (§ 748.5) is on the Unverified List (`party_on_unverified_list`) | § 740.2(a)(17) | a list lookup; who is a party is a judgment |
+| Whether the exporter or reexporter to Hong Kong has a Hong Kong import license or a written statement that none is required (`hk_import_license_or_statement`); the same for a Hong Kong export license when reexporting from Hong Kong (`hk_export_license_or_statement`) | § 740.2(a)(19), (a)(20) | facts |
+| Whether a USML Category I(h)(2) "(foreign) defense article" is incorporated, or known to be going to be, into the firearm (`usml_i_h_2_defense_article`) | § 740.2(a)(21) | ITAR jurisdiction and "knowledge" |
+| Whether the item is eligible for § 740.24 (`eligible_for_740_24`) | § 740.2(a)(22) | § 740.24 is not modelled |
+| The value of the semi-automatic firearms or shotguns in the contract or export (`firearms_value`); whether they go to personnel and agencies of the U.S. Government (`to_usg_personnel_or_agencies`) or are for official use by an agency of NATO (`nato_agency_official_use`) | § 740.2(a)(23) | facts about the transaction |
+| Whether the ultimate consignee and every end user in the UAE are approved for STA in supplement no. 8 to part 740 (`uae_parties_approved_for_sta`) | § 740.2(a)(26) | a list lookup, not modelled |
+| Whether 3E001 or 6E001 "technology" is for the commodities (a)(27) lists (`a27_technology_for_listed_commodities`) | § 740.2(a)(27) | "for" qualifiers; classification |
+| Whether the item is subject to the exclusive export control jurisdiction of another U.S. Government agency (`exclusive_jurisdiction_of_other_agency`) | § 740.2, note to (a) | the jurisdiction question |
+| Whether BIS has informed the exporter that a notice must be submitted before using any License Exception, and none has been (`bis_notice_required_not_submitted`) | § 740.2(c) | a fact |
 
 The Country Groups (Supp. 1 to Part 740) and the Commerce Country Chart
 (Supp. 1 to Part 738) are not inputs. They are generated
-from the pinned eCFR text. The generator also adds, in no group, destinations
-that a modelled rule names but the tables do not: so far the temporarily
-occupied Crimea region of Ukraine, for § 734.9(f), and the so-called Donetsk
-People's Republic (DNR) and Luhansk People's Republic (LNR) regions of
-Ukraine, for § 740.2(a)(6).
+from the pinned eCFR text. The generator also adds destinations that a
+modelled rule names but the tables do not: the temporarily occupied Crimea
+region of Ukraine, for § 734.9(f); the so-called Donetsk People's Republic
+(DNR) and Luhansk People's Republic (LNR) regions of Ukraine, for
+§ 740.2(a)(6); and Hong Kong, for § 740.2(a)(12), (a)(13), (a)(19) and
+(a)(20). They are in no group, except that Crimea takes Ukraine's Country
+Group A designations (footnote 4 to the A table).
 
 ## Questions for legal review
 
@@ -289,8 +306,10 @@ concerns.
     "technology" can be caught items.
 24. Unlike (j), the input technology or software may be in any Category,
     Category 0 included (e.g. 0E606 or 0E521).
-25. The temporarily occupied Crimea region of Ukraine is in no Country Group,
-    so the generator adds it to the `Country` enumeration by hand-kept list.
+25. The temporarily occupied Crimea region of Ukraine is in no Country Group
+    D or E, so the generator adds it to the `Country` enumeration by
+    hand-kept list. (Since question 61 it takes Ukraine's Country Group A
+    designations, which § 734.9(f) does not use.)
     The rest of Ukraine does not count. Whether a known destination of
     "Ukraine" without more is enough is left to the user's knowledge input.
 26. The incorporation limb of (f)(2) says the "part", "component" or
@@ -446,6 +465,55 @@ concerns.
     regions of Ukraine are added as destinations in no Country Group.
 59. (a)(11): a 0A919 classification is read as a "military commodity
     subject to ECCN 0A919".
+60. Hong Kong is named in (a)(12), (a)(13), (a)(19) and (a)(20), but it has no
+    row in the pinned Country Group tables or Commerce Country Chart (since
+    2020 BIS has not treated it apart from China; that rule is not in the
+    pinned text). Decided with the maintainer: Hong Kong is its own
+    destination, in no group. A user who enters Hong Kong gets no chart row
+    (GP 1 *not modelled*) and is not in Country Group D:5 for § 734.9.
+61. Footnote 4 to the Country Group A table says Ukraine's designations
+    "also apply to the Crimea region of Ukraine", for the supplement and any
+    EAR provision that references the Country Groups. Decided with the
+    maintainer: the generator applies it, so Crimea is in A:2, A:3 and A:4.
+    No modelled provision uses those groups yet.
+62. (a)(12)(i) and (ii) except items "destined to, or in, Country Group
+    D:5", read from the destination ("in" for a transfer (in-country)). So an
+    item shipped from or manufactured in D:5 and going elsewhere gets neither
+    exception, and an item to Hong Kong gets neither, because (i) and (ii)
+    name only D:5.
+63. (a)(13)'s third sentence ("Only the following license exceptions may be
+    used to export '600 series' items to destinations other than ... D:5 or
+    Hong Kong") is read literally, as exports only. Decided with the
+    maintainer. This differs from question 57, where (a)(5)(i)'s "to export"
+    is read as covering all three activities because its condition sentence
+    names none.
+64. (a)(15) and (a)(16) say "exports of": reexports and transfers
+    (in-country) are not caught. The exception needs both an export to "U.S.
+    Government end users" (an input) and § 740.11(b). "$14,000,000 or more"
+    and "$25,000,000 or more" are read as at least those amounts.
+65. (a)(19) and (a)(20): "controlled on the CCL for NS, MT, NP Column 1, or
+    CB reasons" is read from the item's Country Chart column identifiers (NS 1
+    or 2, MT 1, NP 1, CB 1 to 3). (a)(19) catches an export or reexport whose
+    destination is Hong Kong, not a transfer (in-country) within it; (a)(20)
+    catches a reexport shipped from Hong Kong.
+66. (a)(22): "is eligible for § 740.24" is an input. "License Exception IEC
+    is available as specified in § 740.24" is read as permitting any
+    paragraph of § 740.24.
+67. (a)(23): "semi-automatic firearms or shotguns controlled under ECCNs
+    0A506, 0A507, or 0A508" is read as any item in those entries; the user
+    enters the value of such items. The third exception ("where a license
+    exception would otherwise be available ... to a destination specified in
+    Country Groups A:5 or A:6 ... except Mexico, South Africa, or Turkey") is
+    read from the destination; whether the exception would otherwise be
+    available is its own terms, not modelled. "Turkey" is the table's
+    Türkiye.
+68. (c)'s second sentence (BIS may require a notice "before using any License
+    Exception") is coded as a restriction: none may be used until the notice
+    is submitted. Its first sentence, and (b), feed the (a)(1) input
+    (suspended or revoked). The note to paragraph (a) (exclusive jurisdiction
+    of another agency) is coded as an input that bars every exception,
+    although § 734.3(b)(1) already takes such items outside the EAR; this
+    scope is not connected to § 734.3.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
