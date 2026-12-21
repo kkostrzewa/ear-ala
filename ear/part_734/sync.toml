@@ -95,6 +95,33 @@ snapshot_file = "source/ecfr/2026-12-15/part734_s734.16.xml"
 ecfr_amended = "2017-01-03"
 ecfr_amended_cite = "not recorded yet"
 
+[[source]]
+id = "734.17"
+part = "734"
+section = "734.17"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part734_s734.17.xml"
+ecfr_amended = "2024-04-19"
+ecfr_amended_cite = "not recorded yet"
+
+[[source]]
+id = "734.18"
+part = "734"
+section = "734.18"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part734_s734.18.xml"
+ecfr_amended = "2024-05-30"
+ecfr_amended_cite = "not recorded yet"
+
+[[source]]
+id = "734.19"
+part = "734"
+section = "734.19"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part734_s734.19.xml"
+ecfr_amended = "2024-12-05"
+ecfr_amended_cite = "not recorded yet"
+
 [[paragraph]]
 cite = "734.9 introductory text"
 file = "s734_9.catala_en"
@@ -2876,7 +2903,7 @@ code_reviewed_against = "sha256:361ef2ee678bd7be"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = ["code:s734_13.catala_en"]
-drafting_notes = "Exceptions (§§ 734.17, 734.18) returned in exceptions_to_check; not modelled (issue #106). ActivityDefinitions is not connected to S736_2, decided with the maintainer on 2026-12-21 (issue #18)."
+drafting_notes = "§ 734.17 and § 734.18 applied in activity; Section734_17 stays in exceptions_to_check for a release of encryption source code (README question 88). ActivityDefinitions is not connected to S736_2, decided with the maintainer on 2026-12-21 (issue #18)."
 guidance = []
 
 [[paragraph]]
@@ -2996,7 +3023,7 @@ code_reviewed_against = "sha256:f4e4c31b17556f62"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = ["code:s734_13.catala_en"]
-drafting_notes = "Exceptions (§§ 734.18, 734.20) returned in exceptions_to_check; not modelled (issues #106, #107). Every prong requires item_subject_to_ear."
+drafting_notes = "§ 734.18 applied in activity; § 734.20 returned in exceptions_to_check, not modelled (issue #107). Every prong requires item_subject_to_ear."
 guidance = []
 
 [[paragraph]]
@@ -3116,7 +3143,7 @@ code_reviewed_against = "sha256:4691a6a22e25de6d"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = ["code:s734_13.catala_en"]
-drafting_notes = "Whether an act is a release is the user's judgment (the Release event). §§ 734.18, 734.19 returned in exceptions_to_check for a release."
+drafting_notes = "Whether an act is a release is the user's judgment (the Release event). Access only in the encrypted form of § 734.18(a)(5) is not a release (§ 734.18(c)). § 734.19 is modelled in S734_19."
 guidance = []
 
 [[paragraph]]
@@ -3161,7 +3188,7 @@ code_reviewed_against = "sha256:f58fc25b28ad1bda"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = []
-drafting_notes = "States when a release needs an authorization, not what a release is. Access information (§ 734.19) not modelled (issue #106)."
+drafting_notes = "States when a release needs an authorization, not what a release is. No 'knowledge' condition, unlike § 734.19(a) (README question 94)."
 guidance = []
 
 [[paragraph]]
@@ -3176,7 +3203,412 @@ code_reviewed_against = "sha256:c501581ca103da20"
 code_hash = "sha256:94e85e4ebe6e80e1"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = ["code:s734_13.catala_en"]
-drafting_notes = "EndUseOrUserChange in a foreign country is a transfer (in-country) there. Does not say 'subject to the EAR', so item_subject_to_ear is not consulted. The § 734.18(a)(3) exception is returned as Section734_18 in exceptions_to_check."
+drafting_notes = "EndUseOrUserChange in a foreign country is a transfer (in-country) there. Does not say 'subject to the EAR', so item_subject_to_ear is not consulted. The § 734.18(a)(3) exception is applied in activity."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(a)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:06ed6cfb93c57c72"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:06ed6cfb93c57c72"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.13(a)(2)"]
+drafting_notes = "Read as covering all encryption source code and object code (README question 89). 'Means' could displace § 734.13(a)(2), so that a release of encryption source code in the United States is no export; decided with the maintainer on 2026-12-21 (issue #106) that it stays an Export with Section734_17 in exceptions_to_check (README question 88)."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(a)(1)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:4a6e6e31bde71dc6"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4a6e6e31bde71dc6"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.13(a)(1)"]
+drafting_notes = "Same event and result as § 734.13(a)(1)."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(a)(2)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:e28d3c0506b70e6a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e28d3c0506b70e6a"
+code_hash = "sha256:b7aab70cfa96f8f1"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en"]
+drafting_notes = "Event EmbassyTransfer. No destination in the text; the embassy's or affiliate's country is used (decided with the maintainer on 2026-12-21; README question 91)."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(b)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:f2bf0e4f9331f48c"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f2bf0e4f9331f48c"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en"]
+drafting_notes = "EI control under 5D002 is an input (ei_controlled_5d002). 'Includes' read as adding to (a)."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(b)(1)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:ab12d3dd76a8df8e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ab12d3dd76a8df8e"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.13(a)(1)"]
+drafting_notes = "Downloading to a location abroad is entered as a Movement."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(b)(2)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:5a7e6bcacfcca680"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5a7e6bcacfcca680"
+code_hash = "sha256:bff7c0606f41393a"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.17(c)", "734.17(c)(1)", "734.17(c)(2)", "734.17(c)(3)"]
+drafting_notes = "Event MakingAvailable, read as about software in the United States (README question 89). Adequate precautions are an input. No destination in the text: destinations is empty and destination_not_stated holds (decided with the maintainer on 2026-12-21; README question 91). The last two sentences concern jurisdiction and are not coded."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(c)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:d9cd8e0ff9ddb53e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d9cd8e0ff9ddb53e"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.17(b)(2)"]
+drafting_notes = "'Shall include such measures as' read as requiring all three measures, besides adequate precautions (README question 90). Whether it is an Internet transfer of a § 740.17(b)(2) product is an input."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(c)(1)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:6de5bc7d59ce4ba4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6de5bc7d59ce4ba4"
+code_hash = "sha256:2b66feb7f403dd53"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en"]
+drafting_notes = "Input measures.address_check."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(c)(2)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:a4b501c4ba3321a2"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a4b501c4ba3321a2"
+code_hash = "sha256:3b9dde8a7a1dda17"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en"]
+drafting_notes = "Input measures.notice."
+guidance = []
+
+[[paragraph]]
+cite = "734.17(c)(3)"
+source = "734.17"
+file = "s734_17.catala_en"
+text_hash = "sha256:ea4e61e7973961f8"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ea4e61e7973961f8"
+code_hash = "sha256:f8117ba62f97f8d7"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en"]
+drafting_notes = "Input measures.acknowledgment."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:93c68f1ab452668d"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:93c68f1ab452668d"
+code_hash = "sha256:f92bdfdd3c7d7232"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.18(a)(1)", "734.18(a)(3)", "734.18(a)(5)"]
+drafting_notes = "Gives NoActivity, applied to § 734.17 as well, which makes no exception for it (decided with the maintainer on 2026-12-21; README question 92). (2) and (4) are not listed in not_an_activity_under, as they meet no definition anyway."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(1)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:67afae7dd51abbd4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:67afae7dd51abbd4"
+code_hash = "sha256:7ec9cc521e2dd639"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en"]
+drafting_notes = "Event LaunchIntoSpace; the launch only, not shipment to the launch site."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(2)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:7654a02e4eed3a2b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7654a02e4eed3a2b"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.13(a)(1)", "734.13(a)(2)"]
+drafting_notes = "Meets no definition; no code."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(3)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:7cc63ccdeecc7a8a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7cc63ccdeecc7a8a"
+code_hash = "sha256:4844f8d6ed0e3483"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.16"]
+drafting_notes = "Facts are inputs of EndUseOrUserChange."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(4)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:578fa95f38665c2a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:578fa95f38665c2a"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.13(a)(1)"]
+drafting_notes = "Place.UnitedStates includes the territories; no code."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(5)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:bb0b38c9c8879405"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:bb0b38c9c8879405"
+code_hash = "sha256:e5abd6aad689903a"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.18(a)(5)(i)", "734.18(a)(5)(ii)", "734.18(a)(5)(iii)", "734.18(a)(5)(iv)"]
+drafting_notes = "Applied to Movement, EmbassyTransfer and MakingAvailable, not to EndUseOrUserChange (README question 92)."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(5)(i)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:4cee176f365f1a77"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4cee176f365f1a77"
+code_hash = "sha256:862157e9bbcfa4fd"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.18(a)(5)"]
+drafting_notes = "Input."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(5)(ii)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:3e38cd63ab40be5c"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:3e38cd63ab40be5c"
+code_hash = "sha256:c393bd3a7136ce3a"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.18(a)(5)", "734.18(b)"]
+drafting_notes = "Two inputs, from the definition in (b)."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(5)(iii)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:8c7abf9304e65eb9"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:8c7abf9304e65eb9"
+code_hash = "sha256:e01f572669628b94"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.18(a)(5)"]
+drafting_notes = "Two alternative inputs. 'Or other' read as an alternative to the FIPS modules and the procedures together (README question 93)."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(5)(iv)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:c678804af4dd6c27"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c678804af4dd6c27"
+code_hash = "sha256:9d64f927467a9b7f"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_13.catala_en", "734.18(a)(5)", "supp1_740_groups_D_E"]
+drafting_notes = "Countries of intentional storage are an input; D:5 is looked up. Storage is not inferred from the final destination (README question 93)."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(a)(5)(iv) Note 1"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:96803ae73b86d5a8"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:96803ae73b86d5a8"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.18(a)(5)(iv)"]
+drafting_notes = "Transit countries are not consulted."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(b)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:57102c908da3a4ce"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:57102c908da3a4ce"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.18(a)(5)(ii)"]
+drafting_notes = "(i) and (ii) are inputs."
+guidance = []
+
+[[paragraph]]
+cite = "734.18(c)"
+source = "734.18"
+file = "s734_18.catala_en"
+text_hash = "sha256:48e09ba7f13aee81"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:48e09ba7f13aee81"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.18(a)(5)"]
+drafting_notes = "Not entered as a Release. Applied to MakingAvailable through (a)(5) (README question 92)."
+guidance = []
+
+[[paragraph]]
+cite = "734.19(a)"
+source = "734.19"
+file = "s734_19.catala_en"
+text_hash = "sha256:88cf0097ab38ca26"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:88cf0097ab38ca26"
+code_hash = "sha256:e7b810de8d4f7fc1"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_19.catala_en", "code:s734_13.catala_en", "734.18(a)(5)"]
+drafting_notes = "Own scope, decided with the maintainer on 2026-12-21 (issue #106). Takes the comparable transfer as an event, considered in unencrypted form, and 'knowledge' as an input. § 734.15(b) has no knowledge condition (README question 94)."
+guidance = []
+
+[[paragraph]]
+cite = "734.19(a) Note 1"
+source = "734.19"
+file = "s734_19.catala_en"
+text_hash = "sha256:15af6b3877c76f60"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:15af6b3877c76f60"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.19(a)"]
+drafting_notes = "Part of the knowledge judgment. Read as widening the releases (a) looks at, not the transfers that need an authorization (README question 94)."
+guidance = []
+
+[[paragraph]]
+cite = "734.19(b)"
+source = "734.19"
+file = "s734_19.catala_en"
+text_hash = "sha256:4ce5d73a668c16f8"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4ce5d73a668c16f8"
+code_hash = "sha256:54a13e063e588dcb"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_19.catala_en"]
+drafting_notes = "The key takes the corresponding item's classification; an EAR99 item's key is read as EAR99 (README question 95). Levels of authorization are not computed."
+guidance = []
+
+[[paragraph]]
+cite = "734.19(b) Note 2"
+source = "734.19"
+file = "s734_19.catala_en"
+text_hash = "sha256:b908620f09e1afbf"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b908620f09e1afbf"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.19(b)"]
+drafting_notes = "NotCoveredByParagraphB; such a key's own classification is not stated (README question 95)."
 guidance = []
 
 [[code]]
@@ -3196,5 +3628,10 @@ reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 
 [[code]]
 file = "s734_13.catala_en"
-code_hash = "sha256:a31a93e54de051ad"
+code_hash = "sha256:a1de9f4ed980530e"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+
+[[code]]
+file = "s734_19.catala_en"
+code_hash = "sha256:29bb0ba01e3705a9"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."

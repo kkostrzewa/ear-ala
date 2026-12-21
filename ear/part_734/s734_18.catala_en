@@ -1,0 +1,191 @@
+# § 734.18 Activities that are not exports, reexports, or transfers
+
+Source: eCFR, 15 CFR 734.18, as of 2026-12-15. See `VERSION.md`.
+
+Included in `s734_13.catala_en`, whose module holds the types and the code
+that combines §§ 734.13 to 734.18.
+
+#### § 734.18(a)
+
+(a) Activities that are not exports, reexports, or transfers. The following activities are not exports, reexports, or transfers:
+
+Decided with the user on 2026-12-21: an event one of these paragraphs describes
+is `NoActivity`, whatever definition in §§ 734.13 to 734.17 it meets.
+§ 734.17 does not itself make an exception for § 734.18; the model applies
+§ 734.18 to it too (README question 92). `not_an_activity_under` lists the
+paragraphs that apply, among those that need facts of their own: (1), (3) and
+(5). An event (2) or (4) describes meets no definition to begin with, so they
+are not listed.
+
+```catala
+scope ActivityDefinitions:
+  definition not_an_activity_under equals
+    (if launch_into_space
+     then [NonActivity.Section734_18_a_1] else []) ++
+    (if transfer_among_non_foreign_persons
+     then [NonActivity.Section734_18_a_3] else []) ++
+    (if protected_sending_or_storage
+     then [NonActivity.Section734_18_a_5] else [])
+```
+
+#### § 734.18(a)(1)
+
+(1) Launching a spacecraft, launch vehicle, payload, or other item into space.
+
+The event `LaunchIntoSpace`. It covers the launch only: sending the item to a
+launch site abroad is a `Movement`, and may be an export or reexport.
+
+```catala
+scope ActivityDefinitions:
+  rule launch_into_space under condition
+    event with pattern Event.LaunchIntoSpace
+  consequence fulfilled
+```
+
+#### § 734.18(a)(2)
+
+(2) Transmitting or otherwise transferring “technology” or “software” to a person in the United States who is not a foreign person from another person in the United States.
+
+No code. Such a transfer meets no definition: a `Movement` within the United
+States is not out of it, and § 734.13(a)(2) needs a foreign person.
+
+#### § 734.18(a)(3)
+
+(3) Transmitting or otherwise making a transfer (in-country) within the same foreign country of “technology” or “software” between or among only persons who are not “foreign persons,” so long as the transmission or transfer does not result in a release to a foreign person or to a person prohibited from receiving the “technology” or “software.”
+
+The facts are inputs of `EndUseOrUserChange`: that it concerns "technology" or
+"software", that no "foreign person" is among the persons it is between or
+among, and whether it results in a release to a foreign person or a person
+prohibited from receiving it. "Within the same foreign country" is part of
+the event.
+
+```catala
+scope ActivityDefinitions:
+  rule transfer_among_non_foreign_persons under condition
+    event with pattern Event.EndUseOrUserChange content c and
+      (c.technology_or_software and
+       c.no_foreign_person_involved and
+       not c.releases_to_foreign_or_prohibited_person)
+  consequence fulfilled
+```
+
+#### § 734.18(a)(4)
+
+(4) Shipping, moving, or transferring items between or among the United States, the District of Columbia, the Commonwealth of Puerto Rico, or the Commonwealth of the Northern Mariana Islands or any territory, dependency, or possession of the United States as listed in Schedule C, Classification Codes and Descriptions for U.S. Export Statistics, issued by the Bureau of the Census.
+
+No code. `Place.UnitedStates` includes all of these places, so a `Movement`
+between them is within the United States and meets no definition.
+
+#### § 734.18(a)(5)
+
+(5) Sending, taking, or storing “technology” or “software” that is:
+
+All of (i) to (iv) must hold. Applied to a `Movement` of "technology" or
+"software" and to the two events of § 734.17 (README question 92). It is not
+applied to `EndUseOrUserChange`: a change of end use or end user is not by
+itself "sending, taking, or storing". Storing alone is no event here, because
+it meets no definition; where the data is stored matters under (iv).
+
+If the means of decryption are given to someone later, § 734.19(a) (`S734_19`)
+applies to that.
+
+```catala
+scope ActivityDefinitions:
+  definition protection equals
+    match event with pattern
+    -- Movement content m:
+         (match m.item with pattern
+          -- Commodity: unprotected
+          -- TechnologyOrSoftware content p: p)
+    -- EmbassyTransfer content t: t.protection
+    -- MakingAvailable content a: a.protection
+    -- anything: unprotected
+
+  rule protected_sending_or_storage under condition
+    a5_unclassified and a5_end_to_end and a5_cryptography and
+    a5_not_stored_in_d5
+  consequence fulfilled
+```
+
+#### § 734.18(a)(5)(i)
+
+(i) Unclassified;
+
+An input.
+
+```catala
+scope ActivityDefinitions:
+  rule a5_unclassified under condition protection.unclassified
+  consequence fulfilled
+```
+
+#### § 734.18(a)(5)(ii)
+
+(ii) Secured using 'end-to-end encryption;'
+
+Defined in (b). Its two parts are inputs.
+
+```catala
+scope ActivityDefinitions:
+  rule a5_end_to_end under condition
+    protection.never_unencrypted_in_between and
+    not protection.decryption_means_given_to_third_party
+  consequence fulfilled
+```
+
+#### § 734.18(a)(5)(iii)
+
+(iii) Secured using cryptographic modules (hardware or “software”) compliant with Federal Information Processing Standards Publication 140-2 (FIPS 140-2) or its successors, supplemented by “software” implementation, cryptographic key management and other procedures and controls that are in accordance with guidance provided in current U.S. National Institute for Standards and Technology publications, or other equally or more effective cryptographic means; and
+
+Two alternatives, each an input: modules compliant with FIPS 140-2 or its
+successors, supplemented as described in accordance with NIST guidance; or
+other equally or more effective cryptographic means. "Or other" is read as an
+alternative to the modules and the procedures together (README question 93).
+
+```catala
+scope ActivityDefinitions:
+  rule a5_cryptography under condition
+    protection.fips_140_modules_and_nist_procedures or
+    protection.equally_effective_means
+  consequence fulfilled
+```
+
+#### § 734.18(a)(5)(iv)
+
+(iv) Not intentionally stored in a country listed in Country Group D:5 (see supplement no. 1 to part 740 of the EAR).
+
+The user lists the countries where the data is intentionally stored
+(`intentionally_stored_in`); the model looks each up in Country Group D:5. It
+does not infer storage from the final destination, even when that is a D:5
+country: whether the recipient's copy is "intentionally stored" there is the
+user's judgment (README question 93).
+
+```catala
+scope ActivityDefinitions:
+  rule a5_not_stored_in_d5 under condition
+    not (exists c among protection.intentionally_stored_in such that
+      G.in_d5 of c)
+  consequence fulfilled
+```
+
+#### § 734.18(a)(5)(iv) Note 1
+
+Data in-transit via the internet is not deemed to be stored.
+
+So the `transit` countries of a `Movement` are not consulted, and the user
+leaves them out of `intentionally_stored_in`.
+
+#### § 734.18(b)
+
+(b) Definitions. For purposes of this section, End-to-end encryption means (i) the provision of cryptographic protection of data such that the data is not in unencrypted form between an originator (or the originator's in-country security boundary) and an intended recipient (or the recipient's in-country security boundary), and (ii) the means of decryption are not provided to any third party. The originator and the recipient may be the same person.
+
+(i) is the input `never_unencrypted_in_between` and (ii) the input
+`decryption_means_given_to_third_party`. Coded under (a)(5)(ii).
+
+#### § 734.18(c)
+
+(c) Ability to access “technology” or “software” in encrypted form. The ability to access “technology” or “software” in encrypted form that satisfies the criteria set forth in paragraph (a)(5) of this section does not constitute the release or export of such “technology” or “software.”
+
+For a `Release`, no code: the user does not enter access to data only in this
+encrypted form as a release. For `MakingAvailable`, (a)(5) is applied, so
+making "software" accessible only in this form is not an export.

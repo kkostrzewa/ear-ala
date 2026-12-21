@@ -9,7 +9,8 @@ to 734.16.
 
 (a) Except as set forth in §§ 734.18 and 734.20, Reexport means:
 
-The exceptions are returned in `exceptions_to_check` (`s734_13.catala_en`).
+§ 734.18 is applied in `activity` (`s734_13.catala_en`); § 734.20, not modelled
+yet (issue #107), is returned in `exceptions_to_check`.
 Every alternative below requires the item, "technology" or source code to be
 subject to the EAR (the input `item_subject_to_ear`).
 

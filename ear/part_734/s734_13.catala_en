@@ -10,11 +10,18 @@
 
 > Include: s734_16.catala_en
 
-Source: eCFR, 15 CFR 734.13 to 734.16, as of 2026-12-15. See `VERSION.md`.
+> Include: s734_17.catala_en
+
+> Include: s734_18.catala_en
+
+Source: eCFR, 15 CFR 734.13 to 734.18, as of 2026-12-15. See `VERSION.md`.
 
 This module models the definitions of the activities the EAR controls:
 export (§ 734.13, this file), reexport (§ 734.14), release (§ 734.15) and
-transfer (in-country) (§ 734.16), each in its own file, included here.
+transfer (in-country) (§ 734.16), with the special definition of export for
+encryption software (§ 734.17) and the activities that are none of these
+(§ 734.18), each in its own file, included here. § 734.19 (access information
+and software keys) is a module of its own, `S734_19`.
 
 Decided with the user on 2026-12-21 (issue #18): `ActivityDefinitions`
 computes the activity, and the destination it counts as going to, from
@@ -22,13 +29,19 @@ structured facts about one event. It is **not connected** to
 `S736_2.GeneralProhibitions` yet, which still takes `activity` and
 `destination` as inputs. Connecting them is a later change.
 
+Decided with the user on 2026-12-21 (issue #106): an activity that § 734.18
+describes is `NoActivity`, and `not_an_activity_under` names the paragraph;
+a release of encryption source code in the United States stays an `Export`,
+with § 734.17 left in `exceptions_to_check` (README question 88).
+
 ## The event
 
 The user describes one event:
 
 * `Movement`: an actual shipment or transmission of an item, including the
   sending or taking of it, from one place to another, with the countries it
-  transits through on the way.
+  transits through on the way. For "technology" or "software", the user also
+  gives the facts § 734.18(a)(5) asks about (`Protection`).
 * `Release`: releasing or otherwise transferring "technology" or "software"
   to a person. Whether an act is a release (§ 734.15(a)) is the user's
   judgment, made in choosing this event. So is whether the recipient is a
@@ -39,10 +52,22 @@ The user describes one event:
   "space-based logistics, assembly or servicing of any spacecraft" (and so is
   not eligible for License Exception STA) is the user's judgment.
 * `EndUseOrUserChange`: a change in the end use or end user of an item,
-  in a foreign country.
+  in a foreign country, with the facts § 734.18(a)(3) asks about.
+* `EmbassyTransfer`: a transfer of "software" in the United States to an
+  embassy or affiliate of a foreign country (§ 734.17(a)(2)).
+* `MakingAvailable`: making "software" that is in the United States available
+  for transfer outside it (§ 734.17(b)(2)).
+* `LaunchIntoSpace`: launching a spacecraft, launch vehicle, payload or other
+  item into space (§ 734.18(a)(1)). Shipping the item to a launch site abroad
+  is a `Movement`.
 
 A place is either the United States or a foreign country. `G.Country` has no
-constructor for the United States, so `Place` adds one.
+constructor for the United States, so `Place` adds one. `UnitedStates`
+includes the District of Columbia, Puerto Rico, the Northern Mariana Islands
+and every other territory, dependency and possession (§§ 734.18(a)(4), 772.1).
+
+"Encryption source code" is a kind of `ReleasedContent` of its own, because
+§ 734.17 defines its export separately; `SourceCode` is any other source code.
 
 Whether the item, "technology" or source code is subject to the EAR is the
 input `item_subject_to_ear`. The definitions of reexport (§ 734.14) require
@@ -55,7 +80,28 @@ declaration enumeration Place:
   -- UnitedStates
   -- Abroad content G.Country
 
+## The facts § 734.18(a)(5) asks about "technology" or "software".
+declaration structure Protection:
+  data unclassified content boolean
+  ## (b)(i): not in unencrypted form between the originator (or its in-country
+  ## security boundary) and the intended recipient (or its boundary).
+  data never_unencrypted_in_between content boolean
+  ## (b)(ii).
+  data decryption_means_given_to_third_party content boolean
+  ## (a)(5)(iii): FIPS 140-2 (or successor) modules, supplemented as the
+  ## paragraph says in accordance with NIST guidance.
+  data fips_140_modules_and_nist_procedures content boolean
+  ## (a)(5)(iii): "other equally or more effective cryptographic means".
+  data equally_effective_means content boolean
+  ## (a)(5)(iv). Data in transit via the internet is not stored (Note 1).
+  data intentionally_stored_in content list of G.Country
+
+declaration enumeration MovedItem:
+  -- Commodity
+  -- TechnologyOrSoftware content Protection
+
 declaration structure Movement:
+  data item content MovedItem
   data origin content Place
   data final_destination content Place
   data transit content list of G.Country
@@ -63,6 +109,7 @@ declaration structure Movement:
 declaration enumeration ReleasedContent:
   -- Technology
   -- SourceCode
+  -- EncryptionSourceCode
   -- ObjectCode
 
 declaration structure Release:
@@ -78,11 +125,48 @@ declaration structure SpacecraftTransfer:
   ## Every country the recipient is in or a national of.
   data recipient_countries content list of G.Country
 
+declaration structure EndUseOrUserChange:
+  data country content G.Country
+  data technology_or_software content boolean
+  ## Every person the item is transmitted or transferred between or among is
+  ## someone who is not a "foreign person".
+  data no_foreign_person_involved content boolean
+  ## The transfer results in a release to a foreign person or to a person
+  ## prohibited from receiving the "technology" or "software".
+  data releases_to_foreign_or_prohibited_person content boolean
+
+declaration structure EmbassyTransfer:
+  ## Encryption source code or object code "software" (§ 772.1).
+  data encryption_software content boolean
+  data country content G.Country
+  data protection content Protection
+
+## The measures of § 734.17(c)(1) to (3).
+declaration structure InternetTransferMeasures:
+  data address_check content boolean
+  data notice content boolean
+  data acknowledgment content boolean
+
+declaration structure MakingAvailable:
+  ## Controlled for "EI" reasons under ECCN 5D002.
+  data ei_controlled_5d002 content boolean
+  ## Available over communications facilities accessible to persons outside
+  ## the United States.
+  data accessible_outside_us content boolean
+  data adequate_precautions content boolean
+  ## An Internet transfer of a product eligible under § 740.17(b)(2).
+  data internet_transfer_of_740_17_b2_product content boolean
+  data measures content InternetTransferMeasures
+  data protection content Protection
+
 declaration enumeration Event:
   -- Movement content Movement
   -- Release content Release
   -- SpacecraftTransfer content SpacecraftTransfer
-  -- EndUseOrUserChange content G.Country
+  -- EndUseOrUserChange content EndUseOrUserChange
+  -- EmbassyTransfer content EmbassyTransfer
+  -- MakingAvailable content MakingAvailable
+  -- LaunchIntoSpace
 
 declaration enumeration Activity:
   -- Export
@@ -90,13 +174,28 @@ declaration enumeration Activity:
   -- TransferInCountry
   -- NoActivity
 
-## The sections that the definitions make exceptions for. None is modelled
-## yet (§§ 734.17 to 734.19: issue #106; § 734.20: issue #107).
+## Sections that may still change the answer. § 734.17: only for a release of
+## encryption source code (README question 88). § 734.20 is not modelled yet
+## (issue #107).
 declaration enumeration ExceptionToCheck:
   -- Section734_17
-  -- Section734_18
-  -- Section734_19
   -- Section734_20
+
+## The paragraphs of § 734.18 that need facts of their own.
+declaration enumeration NonActivity:
+  -- Section734_18_a_1
+  -- Section734_18_a_3
+  -- Section734_18_a_5
+
+declaration unprotected content Protection
+  equals Protection {
+    -- unclassified: false
+    -- never_unencrypted_in_between: false
+    -- decryption_means_given_to_third_party: false
+    -- fips_140_modules_and_nist_procedures: false
+    -- equally_effective_means: false
+    -- intentionally_stored_in: []
+  }
 
 declaration in_place content boolean
   depends on p content Place, c content G.Country
@@ -115,20 +214,40 @@ declaration scope ActivityDefinitions:
   output reexport_a2 condition
   output reexport_a3 content list of G.Country
   output transfer_in_country condition
+  output embassy_transfer condition
+  output making_available condition
+  internal precaution_c1 condition
+  internal precaution_c2 condition
+  internal precaution_c3 condition
+  internal protection content Protection
+  internal a5_unclassified condition
+  internal a5_end_to_end condition
+  internal a5_cryptography condition
+  internal a5_not_stored_in_d5 condition
+  output launch_into_space condition
+  output transfer_among_non_foreign_persons condition
+  output protected_sending_or_storage condition
+  output not_an_activity_under content list of NonActivity
   output activity content Activity
   output deemed condition
   output destinations content list of G.Country
+  output destination_not_stated condition
   output exceptions_to_check content list of ExceptionToCheck
 ```
 
 The activity is the first that applies: export, then reexport, then transfer
 (in-country). One event can be only one of them, because an export starts in
-the United States and a reexport or transfer (in-country) abroad.
+the United States and a reexport or transfer (in-country) abroad. An event
+that § 734.18 describes is none of them, whichever definition it would
+otherwise meet: `export_a1` and the other outputs named after a definition say
+only that the definition's own words are met, before § 734.18 is applied.
 
 ```catala
 scope ActivityDefinitions:
   definition activity equals
-    if export_a1 or export_a2 or number of export_a3 > 0
+    if number of not_an_activity_under > 0 then Activity.NoActivity
+    else if export_a1 or export_a2 or number of export_a3 > 0
+      or embassy_transfer or making_available
     then Activity.Export
     else if reexport_a1 or reexport_a2 or number of reexport_a3 > 0
     then Activity.Reexport
@@ -139,43 +258,48 @@ scope ActivityDefinitions:
   consequence fulfilled
 
   definition destinations equals
-    match event with pattern
-    -- Movement content m:
-         (match m.final_destination with pattern
-          -- UnitedStates: []
-          -- Abroad content d:
-               if export_a1 or reexport_a1 then [d] else [])
-    -- Release content r:
-         if export_a2 or reexport_a2 then [r.recipient_country] else []
-    -- SpacecraftTransfer content s: export_a3 ++ reexport_a3
-    -- EndUseOrUserChange content c:
-         if transfer_in_country then [c] else []
+    if activity = Activity.NoActivity then []
+    else
+      match event with pattern
+      -- Movement content m:
+           (match m.final_destination with pattern
+            -- UnitedStates: []
+            -- Abroad content d: [d])
+      -- Release content r: [r.recipient_country]
+      -- SpacecraftTransfer content s: export_a3 ++ reexport_a3
+      -- EndUseOrUserChange content c: [c.country]
+      -- EmbassyTransfer content t: [t.country]
+      -- MakingAvailable content a: []
+      -- LaunchIntoSpace: []
+
+  rule destination_not_stated under condition
+    activity = Activity.Export and making_available
+  consequence fulfilled
 
   definition exceptions_to_check equals
     match activity with pattern
     -- Export:
-         (match event with pattern
-          -- Release content r: [Section734_17; Section734_18; Section734_19]
-          -- anything: [Section734_17; Section734_18])
-    -- Reexport:
-         (match event with pattern
-          -- Release content r: [Section734_18; Section734_19; Section734_20]
-          -- anything: [Section734_18; Section734_20])
-    -- TransferInCountry: [Section734_18]
+         if event with pattern Event.Release content r and
+           r.released = ReleasedContent.EncryptionSourceCode
+         then [Section734_17]
+         else []
+    -- Reexport: [Section734_20]
+    -- TransferInCountry: []
     -- NoActivity: []
 ```
 
-`exceptions_to_check` lists the sections that, by the definitions' own
-words ("Except as set forth in ..."), may make the activity no export,
-reexport or release after all. None of them is modelled yet, so an
-`Export` or `Reexport` here is subject to them.
+`exceptions_to_check` lists the sections that may make the activity no
+export or reexport after all, and that the model does not decide. When
+`destination_not_stated` holds, the event is an export but the text names no
+destination for it, so an empty `destinations` does not mean there is none
+(README question 91).
 
 #### § 734.13(a)
 
 (a) Except as set forth in § 734.17 or § 734.18, Export means:
 
-The exceptions are returned in `exceptions_to_check`, above. The three
-alternatives are (1) to (3) below.
+§ 734.17 is in `s734_17.catala_en` and § 734.18 in `s734_18.catala_en`; both
+feed `activity`, above. The three alternatives are (1) to (3) below.
 
 #### § 734.13(a)(1)
 

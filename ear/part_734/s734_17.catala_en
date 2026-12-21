@@ -1,0 +1,140 @@
+# § 734.17 Export of encryption source code and object code software
+
+Source: eCFR, 15 CFR 734.17, as of 2026-12-15. See `VERSION.md`.
+
+Included in `s734_13.catala_en`, whose module holds the types and the code
+that combines §§ 734.13 to 734.18.
+
+#### § 734.17(a)
+
+(a) For purposes of the EAR, the Export of encryption source code and object code “software” means:
+
+Whether "software" is encryption source code or object code is the user's
+judgment, applying § 772.1. (a) is read as covering all encryption source code
+and object code, because only (b) is limited to "software" controlled for "EI"
+reasons under ECCN 5D002 (README question 89).
+
+Read literally, "means" replaces the definition in § 734.13(a) for this
+"software", and a release of encryption source code to a foreign person in the
+United States, which (1) and (2) do not mention, would not be an export.
+Decided with the user on 2026-12-21: the model does not draw that conclusion.
+Such a release stays an `Export` under § 734.13(a)(2), and `Section734_17` is
+returned in `exceptions_to_check` (README question 88).
+
+#### § 734.17(a)(1)
+
+(1) An actual shipment, transfer, or transmission out of the United States (see also paragraph (b) of this section); or
+
+The same event as § 734.13(a)(1), a `Movement` out of the United States, with
+the same result. No code.
+
+#### § 734.17(a)(2)
+
+(2) A transfer of such “software” in the United States to an embassy or affiliate of a foreign country.
+
+The event `EmbassyTransfer`. "Such" software is encryption source code or
+object code. Whether the recipient is an embassy or "affiliate" of a foreign
+country is the user's judgment, made in choosing the event. The text names no
+destination; the model uses the country whose embassy or affiliate it is
+(README question 91).
+
+```catala
+scope ActivityDefinitions:
+  rule embassy_transfer under condition
+    event with pattern Event.EmbassyTransfer content t and
+      t.encryption_software
+  consequence fulfilled
+```
+
+#### § 734.17(b)
+
+(b) The export of encryption source code and object code “software” controlled for “EI” reasons under ECCN 5D002 on the Commerce Control List (see supplement no. 1 to part 774 of the EAR) includes:
+
+Whether the "software" is controlled for "EI" reasons under ECCN 5D002 is the
+input `ei_controlled_5d002`. "Includes" is read as adding to (a), not
+replacing it.
+
+#### § 734.17(b)(1)
+
+(1) Downloading, or causing the downloading of, such “software” to locations (including electronic bulletin boards, Internet file transfer protocol, and World Wide Web sites) outside the U.S., or
+
+Entered as a `Movement` out of the United States: downloading to a location
+abroad is a transmission there. No code.
+
+#### § 734.17(b)(2)
+
+(2) Making such “software” available for transfer outside the United States, over wire, cable, radio, electromagnetic, photo optical, photoelectric or other comparable communications facilities accessible to persons outside the United States, including transfers from electronic bulletin boards, internet file transfer protocol and World Wide websites, unless the person making the “software” available takes precautions adequate to prevent unauthorized transfer of such code. See § 742.15(b) of the EAR for additional requirements pursuant to which exports or reexports of encryption source code “software” are considered to be publicly available consistent with the provisions of § 734.3(b)(3). Publicly available encryption source code “software” and corresponding object code are not subject to the EAR, when the encryption source code “software” meets the additional requirements in § 742.15(b) of the EAR.
+
+The event `MakingAvailable`, for "software" in the United States (README
+question 89). Whether precautions are "adequate to prevent unauthorized
+transfer" is the input `adequate_precautions`; for the products (c) names, the
+measures in (c)(1) to (3) are required as well (README question 90). The text
+names no destination (`destination_not_stated`, README question 91).
+
+The last two sentences are about whether the item is subject to the EAR
+(§§ 734.3(b)(3), 742.15(b)), not whether there is an export. As for
+§ 734.13(a)(1), `item_subject_to_ear` is not consulted.
+
+```catala
+scope ActivityDefinitions:
+  rule making_available under condition
+    event with pattern Event.MakingAvailable content a and
+      (a.ei_controlled_5d002 and
+       a.accessible_outside_us and
+       not (a.adequate_precautions and
+            (not a.internet_transfer_of_740_17_b2_product or
+             (precaution_c1 and precaution_c2 and precaution_c3))))
+  consequence fulfilled
+```
+
+#### § 734.17(c)
+
+(c) Subject to the General Prohibitions described in part 736 of the EAR, such precautions for Internet transfers of products eligible for export under § 740.17(b)(2) of the EAR (encryption “software” products, certain encryption source code and general purpose encryption toolkits) shall include such measures as:
+
+Whether this is an Internet transfer of a product eligible for export under
+§ 740.17(b)(2) is an input; § 740.17 is not modelled. "Shall include such
+measures as" is read as requiring all three measures below, in addition to
+precautions that are adequate (README question 90). Coded under (b)(2).
+
+#### § 734.17(c)(1)
+
+(1) The access control system, either through automated means or human intervention, checks the address of every system outside of the U.S., Australia, Canada, or the United Kingdom requesting or receiving a transfer and verifies such systems do not have a domain name or internet address of a foreign government end-user (e.g., “.gov,” “.gouv,” “.mil” or similar addresses);
+
+An input: whether the access control system makes this check.
+
+```catala
+scope ActivityDefinitions:
+  rule precaution_c1 under condition
+    event with pattern Event.MakingAvailable content a and
+      a.measures.address_check
+  consequence fulfilled
+```
+
+#### § 734.17(c)(2)
+
+(2) The access control system provides every requesting or receiving party with notice that the transfer includes or would include cryptographic “software” subject to export controls under the Export Administration Regulations, and anyone receiving such a transfer cannot export the “software” without a license or other authorization; and
+
+An input: whether the access control system gives this notice.
+
+```catala
+scope ActivityDefinitions:
+  rule precaution_c2 under condition
+    event with pattern Event.MakingAvailable content a and
+      a.measures.notice
+  consequence fulfilled
+```
+
+#### § 734.17(c)(3)
+
+(3) Every party requesting or receiving a transfer of such “software” must acknowledge affirmatively that the “software” is not intended for use by a government end user, as defined in part 772 of the EAR, and he or she understands the cryptographic “software” is subject to export controls under the Export Administration Regulations and anyone receiving the transfer cannot export the “software” without a license or other authorization. BIS will consider acknowledgments in electronic form provided they are adequate to assure legal undertakings similar to written acknowledgments.
+
+An input: whether every party must make this acknowledgment, in a form that is
+adequate.
+
+```catala
+scope ActivityDefinitions:
+  rule precaution_c3 under condition
+    event with pattern Event.MakingAvailable content a and
+      a.measures.acknowledgment
+  consequence fulfilled
+```
