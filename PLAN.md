@@ -237,8 +237,19 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      permitted exceptions) are inputs for now; each becomes a sub-scope when
      its Part is modelled. § 772.1 "NATO" is quoted and coded literally.
      The DNR and LNR regions of Ukraine were added to `EXTRA_DESTINATIONS`.
-     README questions 53 to 59. Still to do in this slice: GP 4 to 10
-     (#108, #109), the rest of § 740.2 (#110) and each exception's terms.
+     README questions 53 to 59.
+   * **Done (issue #110): the rest of § 740.2**: (a)(12) to (a)(27), the
+     notes to (a)(14) and (a), and (b) to (d), in the same scope. (a)(24) is
+     [Reserved]; (b) and (d) are not coded (BIS's powers; a pointer to
+     § 746.3). New inputs for facts from Parts 744, 748 and 774 and the ITAR
+     (README inputs table). The generator now also emits Country Group A
+     (for (a)(15), (a)(16), (a)(23)). Decided with the user on 2026-12-21:
+     Hong Kong is its own destination in no group (it has no row in the
+     pinned tables); footnote 4 to the A table is applied, so Crimea takes
+     Ukraine's A designations; and (a)(13)'s third sentence ("to export") is
+     read as exports only. README questions 60 to 68. Still to do in this
+     slice: GP 4 to 10 (#108, #109), each exception's own terms, and
+     connecting `S740_2` to `S736_2.GeneralProhibitions`.
 
 ## Known issues in § 734.9 found so far
 

@@ -39,10 +39,10 @@ part = "740"
 appendix = "Supplement No. 1 to Part 740"
 source_file = "source/ecfr/2026-12-15/part740_supp1.xml"
 source_hash = "sha256:a9251e1571a8169e"
-output_hash = "sha256:f2e7dac294944bac"
+output_hash = "sha256:474bf7efbff2ec30"
 ecfr_amended = "2026-12-10"
 in_force = "yes"
-drafting_notes = "Footnote 1 to the D table: where this list and the State Department's arms-embargo list differ, the State Department list controls. Not modelled."
+drafting_notes = "Footnote 1 to the D table: where this list and the State Department's arms-embargo list differ, the State Department list controls. Not modelled. Country Group A is now generated too (for § 740.2(a)(15), (a)(16), (a)(23)); the id keeps its old name. Footnote 4 to the A table applied: the Crimea region takes Ukraine's designations (A:2 to A:4), decided with the maintainer, README question 61. Hong Kong added to EXTRA_DESTINATIONS in no group, decided with the maintainer, README question 60. The A table's United States row is not a destination and gets no constructor."
 
 [[paragraph]]
 cite = "740.1 introductory text"
@@ -158,10 +158,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:719f09f8b6dac650"
-code_hash = "sha256:7cf8f32466689b0a"
+code_hash = "sha256:1b0328dcc6f355cb"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = ["code:s740_2.catala_en"]
-drafting_notes = "Lists every restriction of (a)(1) to (a)(11) that bars the exception. availability is NotAvailable when one does, otherwise NotModelled: (a)(12) to the end (issue #110) and the exception's own terms are not modelled."
+drafting_notes = "Lists every restriction of § 740.2 that bars the exception. availability is NotAvailable when one does, otherwise NotModelled: (a)(2) and the exception's own terms are not modelled."
 guidance = []
 
 [[paragraph]]
@@ -674,7 +674,502 @@ depends_on = ["code:s740_2.catala_en"]
 drafting_notes = "A 0A919 classification read as a 'military commodity subject to ECCN 0A919'. README question 59."
 guidance = []
 
+[[paragraph]]
+cite = "740.2(a)(12)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:fe509ee938f69a3e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:fe509ee938f69a3e"
+code_hash = "sha256:897ad457768eb6f6"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(12)(i)", "740.2(a)(12)(ii)", "734.9(c)(1)(i)(A)", "772.1 600 series", "supp1_740_groups_D_E", "code:s740_2.catala_en"]
+drafting_notes = "9x515 from S734_9.is_9x515, 600 series from S772_1.is_600_series. Destination, shipped-from and manufactured-in countries tested against D:5 or Hong Kong (HongKong constructor in no group, decided with the maintainer; README question 60). (i) and (ii) read from the destination ('destined to, or in' D:5), so items shipped from or made in D:5 going elsewhere, and items to Hong Kong, get neither. README question 62."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(12)(i)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:03bb7cce54f602c3"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:03bb7cce54f602c3"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(12)"]
+drafting_notes = "§ 740.11(b)(2); coded under (a)(12)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(12)(ii)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:4ac3aaf82ae8d533"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4ac3aaf82ae8d533"
+code_hash = "sha256:c104b0e96e8c5a4d"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(12)"]
+drafting_notes = "1A613.c and .d under § 740.9(a)(11) or § 740.14(h)(2); the rule is under (a)(12)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:86bab82b35f1d6e3"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:86bab82b35f1d6e3"
+code_hash = "sha256:815b9c988f9bc79d"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)(i)", "740.2(a)(13)(ii)", "740.2(a)(13)(iii)", "740.2(a)(13)(iv)", "740.2(a)(13)(v)", "740.2(a)(13)(vi)", "740.2(a)(13)(vii)", "740.2(a)(5)(i)", "772.1 600 series", "supp1_740_groups_D_E", "code:s740_2.catala_en"]
+drafting_notes = "Three sentences, three restrictions. MT-controlled read as in (a)(5)(i) (MT Column 1). Third sentence: 'to export' read literally (exports only), decided with the maintainer; contrast README question 57. README question 63. The proviso to (vii) is STA's own terms, not modelled."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)(i)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:8711a02374f7ad85"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:8711a02374f7ad85"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)"]
+drafting_notes = "Entry of a13_allowed, under (a)(13)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)(ii)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:467fd394eb523f91"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:467fd394eb523f91"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)"]
+drafting_notes = "Entry of a13_allowed, under (a)(13)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)(iii)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:678881ec9cabbdfb"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:678881ec9cabbdfb"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)"]
+drafting_notes = "Entry of a13_allowed, under (a)(13)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)(iv)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:b4dc2d4b5c2f162f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b4dc2d4b5c2f162f"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)"]
+drafting_notes = "Entry of a13_allowed, under (a)(13)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)(v)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:6bf6882e26938a42"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6bf6882e26938a42"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)"]
+drafting_notes = "Entry of a13_allowed, under (a)(13)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)(vi)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:4d99d1ceafe13ea1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4d99d1ceafe13ea1"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)"]
+drafting_notes = "Entry of a13_allowed, under (a)(13)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(13)(vii)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:4a8e208773533fc4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4a8e208773533fc4"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(13)"]
+drafting_notes = "Entry of a13_allowed, under (a)(13)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(14)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:a4c5f724a4ae39b3"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a4c5f724a4ae39b3"
+code_hash = "sha256:1716da54e07f1381"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_2.catala_en"]
+drafting_notes = "0Y521 = category 0, entry 521, any product group. Item-specific exceptions in supplement no. 5 to part 774 are the input item_specific_0y521_exception (Part 774 not modelled)."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(14) Note"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:18913d6274019640"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:18913d6274019640"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(14)"]
+drafting_notes = "Explains (a)(14); covered by the input item_specific_0y521_exception. No code."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(15)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:d9c802b2eca7158f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d9c802b2eca7158f"
+code_hash = "sha256:1f4b1af837e77176"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "772.1 600 series", "code:s740_2.catala_en"]
+drafting_notes = "'Exports of': export only. 600 Series MDE contract value and U.S. Government end users are inputs; 'or more' read as at least. README question 64."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(16)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:504aed87bcf39c7a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:504aed87bcf39c7a"
+code_hash = "sha256:ce00a352693f13b9"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "772.1 600 series", "code:s740_2.catala_en"]
+drafting_notes = "As (a)(15), for A:5 and $25,000,000. README question 64."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(17)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:23d28284935ff7b4"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:23d28284935ff7b4"
+code_hash = "sha256:11637bbd45f5396c"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Parties (§ 748.5) and the Unverified List are the input party_on_unverified_list."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(18)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:62465112a71c7235"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:62465112a71c7235"
+code_hash = "sha256:9fbd30c5f60e7390"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(5)(i)", "734.9(c)(1)(i)(A)", "code:s740_2.catala_en"]
+drafting_notes = "9x515 MT items (MT Column 1) may not use § 740.20, any paragraph."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(19)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:cc5041b9554e180e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cc5041b9554e180e"
+code_hash = "sha256:dbfd7964dcb0de47"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(19)(i)", "740.2(a)(19)(ii)", "supp1_740_groups_D_E", "code:s740_2.catala_en"]
+drafting_notes = "'Controlled on the CCL for NS, MT, NP Column 1, or CB reasons' read from the column identifiers (NS1, NS2, MT1, NP1, CB1 to CB3). Export or reexport to Hong Kong; a transfer within Hong Kong is not covered. README question 65."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(19)(i)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:a8c6ad63e0419b22"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a8c6ad63e0419b22"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(19)"]
+drafting_notes = "Input hk_import_license_or_statement."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(19)(ii)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:423a0736234b0748"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:423a0736234b0748"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(19)"]
+drafting_notes = "Input hk_import_license_or_statement."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(20)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:2191aa9b9b8cc9fe"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2191aa9b9b8cc9fe"
+code_hash = "sha256:0e90fbe77a0abb36"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(20)(i)", "740.2(a)(20)(ii)", "740.2(a)(19)", "supp1_740_groups_D_E", "code:s740_2.catala_en"]
+drafting_notes = "Reexport shipped from Hong Kong (input shipped_from); reasons for control as in (a)(19). README question 65."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(20)(i)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:a1e0c98211a66a37"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a1e0c98211a66a37"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(20)"]
+drafting_notes = "Input hk_export_license_or_statement."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(20)(ii)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:e82cf2f46210abef"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e82cf2f46210abef"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["740.2(a)(20)"]
+drafting_notes = "Input hk_export_license_or_statement. 'rexported' is the text's typo, quoted as is."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(21)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:ace21f6d9f3b1d45"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ace21f6d9f3b1d45"
+code_hash = "sha256:08e6c7f6f3eb84e7"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_2.catala_en"]
+drafting_notes = "Reexport or transfer (in-country) only; an export is not named. The USML I(h)(2) incorporation (ITAR jurisdiction and 'knowledge') is the input usml_i_h_2_defense_article."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(22)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:41cc633bc3b0ed95"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:41cc633bc3b0ed95"
+code_hash = "sha256:cede85db4ee7d07e"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_2.catala_en"]
+drafting_notes = "Eligibility for § 740.24 is the input eligible_for_740_24. IEC permitted as all of § 740.24. README question 66."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(23)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:a6bf19b2c45d639e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a6bf19b2c45d639e"
+code_hash = "sha256:8804750e2505d4e7"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s740_2.catala_en"]
+drafting_notes = "'Semi-automatic firearms or shotguns controlled under 0A506, 0A507, or 0A508' read as any item in those entries; value is the input firearms_value. A:5/A:6 limb read from the destination, Turkey = Turkiye; 'would otherwise be available' is the exception's own terms. README question 67."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(25)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:4c21211ef8d5a5f4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4c21211ef8d5a5f4"
+code_hash = "sha256:140324ceb7120f50"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_2.catala_en"]
+drafting_notes = "(a)(24) is [Reserved] and not quoted. '740.9(a)(1)' etc. read as § 740.9(a)(1) etc. 2B999.h.2 set aside by paragraph match."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(26)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:6dd0cb3bf8e57f4f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6dd0cb3bf8e57f4f"
+code_hash = "sha256:2103c8fac2a363ab"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s740_2.catala_en"]
+drafting_notes = "Approval in supplement no. 8 to part 740 is the input uae_parties_approved_for_sta."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a)(27)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:46583aa197c8f46a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:46583aa197c8f46a"
+code_hash = "sha256:3f0ca5963a007b62"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_2.catala_en"]
+drafting_notes = "3E001 and 6E001 'for' qualifiers are the input a27_technology_for_listed_commodities. '6A005.d.7 and .e.4' read as 6A005.d.7 and 6A005.e.4."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(a) Note"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:936fae1bf92c47dd"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:936fae1bf92c47dd"
+code_hash = "sha256:935476cb410adab4"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Input exclusive_jurisdiction_of_other_agency; overlaps § 734.3(b)(1), not connected here. README question 68."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(b)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:5309ebd5aca82e88"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5309ebd5aca82e88"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "BIS's powers, not a test of the transaction. A suspension or revocation under it is the (a)(1) input."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(c)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:3b4d37bda4bdcc30"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:3b4d37bda4bdcc30"
+code_hash = "sha256:500de147eb31b276"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s740_2.catala_en"]
+drafting_notes = "First sentence feeds the (a)(1) input. Second sentence read as a restriction (input bis_notice_required_not_submitted). README question 68."
+guidance = []
+
+[[paragraph]]
+cite = "740.2(d)"
+source = "740.2"
+file = "s740_2.catala_en"
+text_hash = "sha256:439c7abf22a376a5"
+status = "stub"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:439c7abf22a376a5"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Pointer to § 746.3 (Iraq); Part 746 not modelled."
+guidance = []
+
 [[code]]
 file = "s740_2.catala_en"
-code_hash = "sha256:4f4f992f3e4ee1e6"
+code_hash = "sha256:52d1aff9ae88dd83"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."

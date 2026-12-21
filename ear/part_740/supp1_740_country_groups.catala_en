@@ -1,4 +1,4 @@
-# Supplement No. 1 to Part 740 — Country Groups (D and E only)
+# Supplement No. 1 to Part 740 — Country Groups (A, D and E only)
 
 > Module Supp1_740_country_groups
 
@@ -10,6 +10,11 @@ Footnotes to the source tables, quoted:
 1 Note to Country Group D:5: Countries subject to U.S. arms embargoes are identified by the State Department through notices published in the Federal Register. The list of arms embargoed destinations in this table is drawn from 22 CFR 126.1 and State Department Federal Register notices related to arms embargoes and will be amended when the State Department publishes subsequent notices. If there are any discrepancies between the list of countries in this table and the countries identified by the State Department as subject to a U.S. arms embargo (in the Federal Register), the State Department's list of countries subject to U.S. arms embargoes shall be controlling.
 
 1 In addition to the controls maintained by the Bureau of Industry and Security pursuant to the EAR, note that the Department of the Treasury administers:(a) A comprehensive embargo against Cuba and Iran; and (b) An embargo against certain persons, e.g., Specially Designated Terrorists (SDT), Foreign Terrorist Organizations (FTO), Specially Designated Global Terrorists (SDGT), and Specially Designated Narcotics Traffickers (SDNT). Please see part 744 of the EAR for controls maintained by the Bureau of Industry and Security on these and other persons. 2 The President made inapplicable with respect to Iraq provisions of law that apply to countries that have supported terrorism.
+
+1 Country Group A:1 is a list of the Wassenaar Arrangement Participating States, except for Malta, Russia and Ukraine. 2 Country Group A:2 is a list of the Missile Technology Control Regime countries, except for Russia. 3 Country Group A:4 is a list of the Nuclear Suppliers Group countries, except for the People's Republic of China (PRC), Russia, and Belarus. 4 For purposes of this supplement, as well as any other EAR provision that references the Country Groups, the designations for Ukraine also apply to the Crimea region of Ukraine. See § 746.6(c) of the EAR for an exhaustive listing of license exceptions that are available for the Crimea region of Ukraine. No other EAR license exceptions are available for the Crimea region of Ukraine. The Crimea region of Ukraine includes the land territory in that region as well as any maritime area over which sovereignty, sovereign rights, or jurisdiction is claimed based on purported annexation of that land territory. 5 Consistent with § 740.2(a)(26), License Exception STA (see § 740.20) is only available to approved entities in the UAE. See supplement no. 8 to part 740 for a list of approved entities in the UAE eligible for License Exception STA.
+
+Footnote 4 to the A table is applied: the Crimea region of Ukraine is put
+in every group Ukraine is in (A:2, A:3, A:4).
 
 ```catala-metadata
 declaration enumeration Country:
@@ -219,12 +224,19 @@ declaration enumeration Country:
   -- CrimeaRegionOfUkraine  # Temporarily occupied Crimea region of Ukraine (§ 734.9(f))
   -- DnrRegionOfUkraine  # So-called Donetsk People's Republic (DNR) region of Ukraine (§ 740.2(a)(6))
   -- LnrRegionOfUkraine  # So-called Luhansk People's Republic (LNR) region of Ukraine (§ 740.2(a)(6))
+  -- HongKong  # Hong Kong (§ 740.2(a)(12), (a)(13), (a)(19), (a)(20))
   ## Any destination not named above. § 738.3(b): a territory,
   ## possession, dependency or department of a listed country takes
   ## that country's row; enter the country, not OtherCountry.
   -- OtherCountry
 
 declaration enumeration CountryGroup:
+  -- A1
+  -- A2
+  -- A3
+  -- A4
+  -- A5
+  -- A6
   -- D1
   -- D2
   -- D3
@@ -232,6 +244,248 @@ declaration enumeration CountryGroup:
   -- D5
   -- E1
   -- E2
+
+declaration in_a1 content boolean
+  depends on c content Country
+  equals
+    match c with pattern
+    -- Argentina: true
+    -- Australia: true
+    -- Austria: true
+    -- Belgium: true
+    -- Bulgaria: true
+    -- Canada: true
+    -- Croatia: true
+    -- CzechRepublic: true
+    -- Denmark: true
+    -- Estonia: true
+    -- Finland: true
+    -- France: true
+    -- Germany: true
+    -- Greece: true
+    -- Hungary: true
+    -- Iceland: true
+    -- India: true
+    -- Ireland: true
+    -- Italy: true
+    -- Japan: true
+    -- SouthKorea: true
+    -- Latvia: true
+    -- Lithuania: true
+    -- Luxembourg: true
+    -- Mexico: true
+    -- Netherlands: true
+    -- NewZealand: true
+    -- Norway: true
+    -- Poland: true
+    -- Portugal: true
+    -- Romania: true
+    -- Slovakia: true
+    -- Slovenia: true
+    -- SouthAfrica: true
+    -- Spain: true
+    -- Sweden: true
+    -- Switzerland: true
+    -- Turkiye: true
+    -- UnitedKingdom: true
+    -- anything: false
+
+declaration in_a2 content boolean
+  depends on c content Country
+  equals
+    match c with pattern
+    -- Argentina: true
+    -- Australia: true
+    -- Austria: true
+    -- Belgium: true
+    -- Brazil: true
+    -- Bulgaria: true
+    -- Canada: true
+    -- CzechRepublic: true
+    -- Denmark: true
+    -- Finland: true
+    -- France: true
+    -- Germany: true
+    -- Greece: true
+    -- Hungary: true
+    -- Iceland: true
+    -- India: true
+    -- Ireland: true
+    -- Italy: true
+    -- Japan: true
+    -- SouthKorea: true
+    -- Luxembourg: true
+    -- Netherlands: true
+    -- NewZealand: true
+    -- Norway: true
+    -- Poland: true
+    -- Portugal: true
+    -- SouthAfrica: true
+    -- Spain: true
+    -- Sweden: true
+    -- Switzerland: true
+    -- Turkiye: true
+    -- Ukraine: true
+    -- UnitedKingdom: true
+    -- CrimeaRegionOfUkraine: true  # footnote 4 to the A table
+    -- anything: false
+
+declaration in_a3 content boolean
+  depends on c content Country
+  equals
+    match c with pattern
+    -- Argentina: true
+    -- Australia: true
+    -- Austria: true
+    -- Belgium: true
+    -- Bulgaria: true
+    -- Canada: true
+    -- Croatia: true
+    -- Cyprus: true
+    -- CzechRepublic: true
+    -- Denmark: true
+    -- Estonia: true
+    -- Finland: true
+    -- France: true
+    -- Germany: true
+    -- Greece: true
+    -- Hungary: true
+    -- Iceland: true
+    -- India: true
+    -- Ireland: true
+    -- Italy: true
+    -- Japan: true
+    -- SouthKorea: true
+    -- Latvia: true
+    -- Lithuania: true
+    -- Luxembourg: true
+    -- Malta: true
+    -- Mexico: true
+    -- Netherlands: true
+    -- NewZealand: true
+    -- Norway: true
+    -- Poland: true
+    -- Portugal: true
+    -- Romania: true
+    -- Slovakia: true
+    -- Slovenia: true
+    -- Spain: true
+    -- Sweden: true
+    -- Switzerland: true
+    -- Turkiye: true
+    -- Ukraine: true
+    -- UnitedKingdom: true
+    -- CrimeaRegionOfUkraine: true  # footnote 4 to the A table
+    -- anything: false
+
+declaration in_a4 content boolean
+  depends on c content Country
+  equals
+    match c with pattern
+    -- Argentina: true
+    -- Australia: true
+    -- Austria: true
+    -- Belgium: true
+    -- Brazil: true
+    -- Bulgaria: true
+    -- Canada: true
+    -- Croatia: true
+    -- Cyprus: true
+    -- CzechRepublic: true
+    -- Denmark: true
+    -- Estonia: true
+    -- Finland: true
+    -- France: true
+    -- Germany: true
+    -- Greece: true
+    -- Hungary: true
+    -- Iceland: true
+    -- Ireland: true
+    -- Italy: true
+    -- Japan: true
+    -- Kazakhstan: true
+    -- SouthKorea: true
+    -- Latvia: true
+    -- Lithuania: true
+    -- Luxembourg: true
+    -- Malta: true
+    -- Mexico: true
+    -- Netherlands: true
+    -- NewZealand: true
+    -- Norway: true
+    -- Poland: true
+    -- Portugal: true
+    -- Romania: true
+    -- Serbia: true
+    -- Slovakia: true
+    -- Slovenia: true
+    -- SouthAfrica: true
+    -- Spain: true
+    -- Sweden: true
+    -- Switzerland: true
+    -- Turkiye: true
+    -- Ukraine: true
+    -- UnitedKingdom: true
+    -- CrimeaRegionOfUkraine: true  # footnote 4 to the A table
+    -- anything: false
+
+declaration in_a5 content boolean
+  depends on c content Country
+  equals
+    match c with pattern
+    -- Argentina: true
+    -- Australia: true
+    -- Austria: true
+    -- Belgium: true
+    -- Bulgaria: true
+    -- Canada: true
+    -- Croatia: true
+    -- CzechRepublic: true
+    -- Denmark: true
+    -- Estonia: true
+    -- Finland: true
+    -- France: true
+    -- Germany: true
+    -- Greece: true
+    -- Hungary: true
+    -- Iceland: true
+    -- India: true
+    -- Ireland: true
+    -- Italy: true
+    -- Japan: true
+    -- SouthKorea: true
+    -- Latvia: true
+    -- Lithuania: true
+    -- Luxembourg: true
+    -- Netherlands: true
+    -- NewZealand: true
+    -- Norway: true
+    -- Poland: true
+    -- Portugal: true
+    -- Romania: true
+    -- Slovakia: true
+    -- Slovenia: true
+    -- Spain: true
+    -- Sweden: true
+    -- Switzerland: true
+    -- Turkiye: true
+    -- UnitedArabEmirates: true
+    -- UnitedKingdom: true
+    -- anything: false
+
+declaration in_a6 content boolean
+  depends on c content Country
+  equals
+    match c with pattern
+    -- Albania: true
+    -- Cyprus: true
+    -- Israel: true
+    -- Malta: true
+    -- Mexico: true
+    -- Singapore: true
+    -- SouthAfrica: true
+    -- Taiwan: true
+    -- anything: false
 
 declaration in_d1 content boolean
   depends on c content Country
@@ -394,6 +648,12 @@ declaration in_country_group content boolean
   depends on c content Country, g content CountryGroup
   equals
     match g with pattern
+    -- A1: in_a1 of c
+    -- A2: in_a2 of c
+    -- A3: in_a3 of c
+    -- A4: in_a4 of c
+    -- A5: in_a5 of c
+    -- A6: in_a6 of c
     -- D1: in_d1 of c
     -- D2: in_d2 of c
     -- D3: in_d3 of c

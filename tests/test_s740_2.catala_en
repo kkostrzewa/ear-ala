@@ -1,4 +1,4 @@
-# Tests: §§ 740.1 and 740.2(a)(1) to (a)(11), restrictions on all License Exceptions
+# Tests: §§ 740.1 and 740.2, restrictions on all License Exceptions
 
 > Using Ear_types as T
 
@@ -39,6 +39,23 @@ declaration no_facts content S740_2.RestrictionFacts
     -- destination_in_742_6_a6_iii_a: false
     -- recipient_headquarters: []
     -- subject_to_742_11: false
+    -- shipped_from: []
+    -- manufactured_in: []
+    -- item_specific_0y521_exception: false
+    -- contract_600_series_mde_value: $0
+    -- usg_end_user: false
+    -- party_on_unverified_list: false
+    -- hk_import_license_or_statement: false
+    -- hk_export_license_or_statement: false
+    -- usml_i_h_2_defense_article: false
+    -- eligible_for_740_24: false
+    -- firearms_value: $0
+    -- to_usg_personnel_or_agencies: false
+    -- nato_agency_official_use: false
+    -- uae_parties_approved_for_sta: false
+    -- a27_technology_for_listed_commodities: false
+    -- exclusive_jurisdiction_of_other_agency: false
+    -- bis_notice_required_not_submitted: false
   }
 
 declaration prov content S740_2.Provision
@@ -67,7 +84,7 @@ declaration numeral content T.ParagraphStep depends on n content integer
   equals T.ParagraphStep.Numeral content n
 ```
 
-No restriction in (a)(1) to (a)(11) applies. The exception is still not shown as available: the rest of § 740.2 and TMP's own terms are not modelled.
+No restriction in § 740.2 applies. The exception is still not shown as available: TMP's own terms are not modelled.
 
 ```catala
 #[test] declaration scope NothingApplies:
@@ -848,4 +865,1252 @@ scope ExceptionRoutes:
   assertion gp6 = S740_2.ExceptionRoute.Part746
   assertion gp8 = S740_2.ExceptionRoute.Part740
   assertion gp10 = S740_2.ExceptionRoute.NoException
+```
+
+## § 740.2(a)(12) to the end
+
+(a)(12): a "600 series" item exported to China (Country Group D:5) under TMP.
+
+```catala
+#[test] declaration scope A12To600SeriesChina:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12To600SeriesChina:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A12]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(12)(i): the same item under GOV, § 740.11(b)(2)(i), is excepted.
+
+```catala
+#[test] declaration scope A12GovToChina:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12GovToChina:
+  definition r.provision equals prov of 11, [lo of 2; ar of 2; ro of 1]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(12): to Hong Kong, GOV is not excepted: (i) names only Country Group D:5. The Hong Kong import license of (a)(19) is in hand.
+
+```catala
+#[test] declaration scope A12GovToHongKong:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12GovToHongKong:
+  definition r.provision equals prov of 11, [lo of 2; ar of 2; ro of 1]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- hk_import_license_or_statement: true }
+  assertion r.restrictions = [S740_2.Restriction.A12]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(12): a 9x515 item reexported to Germany, shipped from China.
+
+```catala
+#[test] declaration scope A12ShippedFromChina:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12ShippedFromChina:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 515
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts but replace { -- shipped_from: [G.Country.China] }
+  assertion r.restrictions = [S740_2.Restriction.A12]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(12)(i): the same under GOV is not excepted, because the destination is not in D:5.
+
+```catala
+#[test] declaration scope A12ShippedFromChinaGov:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12ShippedFromChinaGov:
+  definition r.provision equals prov of 11, [lo of 2; ar of 2; ro of 1]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 515
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts but replace { -- shipped_from: [G.Country.China] }
+  assertion r.restrictions = [S740_2.Restriction.A12]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(12): a "600 series" item manufactured in China, exported to Germany.
+
+```catala
+#[test] declaration scope A12ManufacturedInChina:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12ManufacturedInChina:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- manufactured_in: [G.Country.China] }
+  assertion r.restrictions = [S740_2.Restriction.A12]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(12)(i): a transfer (in-country) within China under GOV: the item is "in" D:5.
+
+```catala
+#[test] declaration scope A12TransferWithinChinaGov:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12TransferWithinChinaGov:
+  definition r.provision equals prov of 11, [lo of 2; ar of 2; ro of 1]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.TransferInCountry
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(12)(ii): 1A613.c to China under TMP, § 740.9(a)(11).
+
+```catala
+#[test] declaration scope A12ii1A613cTmpA11:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12ii1A613cTmpA11:
+  definition r.provision equals prov of 9, [lo of 1; ar of 11]
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.A, 613, [letter of 3]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(12)(ii): 1A613.d to China under BAG, § 740.14(h)(2).
+
+```catala
+#[test] declaration scope A12ii1A613dBag:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12ii1A613dBag:
+  definition r.provision equals prov of 14, [lo of 8; ar of 2]
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.A, 613, [letter of 4]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(12)(ii): 1A613.c to China under TMP, § 740.9(a)(4), is not excepted.
+
+```catala
+#[test] declaration scope A12ii1A613cOtherTmp:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12ii1A613cOtherTmp:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.A, 613, [letter of 3]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A12]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(12)(ii): 1A613.b is not named.
+
+```catala
+#[test] declaration scope A12ii1A613bBag:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A12ii1A613bBag:
+  definition r.provision equals prov of 14, [lo of 8; ar of 2]
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.A, 613, [letter of 2]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.China
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A12]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(13), first sentence: a "600 series" MT item under STA, § 740.20(c)(1)(ii), which (a)(5)(i)(G) and (a)(13)(vii) permit.
+
+```catala
+#[test] declaration scope A13StaMt600Series:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13StaMt600Series:
+  definition r.provision equals prov of 20, [lo of 3; ar of 1; ro of 2]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.MT1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A13Sta]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(13), first sentence: 9A610.a is excepted.
+
+```catala
+#[test] declaration scope A13Sta9A610a:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13Sta9A610a:
+  definition r.provision equals prov of 20, [lo of 3; ar of 1; ro of 2]
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 610, [letter of 1]
+  definition r.columns equals [C.Column.MT1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(13), second sentence: 9E619.c under TMP.
+
+```catala
+#[test] declaration scope A13GovOnly9E619c:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13GovOnly9E619c:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.E, 619, [letter of 3]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A13GovOnly]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(13), second sentence: 9E619.c under GOV, § 740.11(b)(2)(i).
+
+```catala
+#[test] declaration scope A13GovOnly9E619cGov:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13GovOnly9E619cGov:
+  definition r.provision equals prov of 11, [lo of 2; ar of 2; ro of 1]
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.E, 619, [letter of 3]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(13), second sentence: 9E619.a is not named.
+
+```catala
+#[test] declaration scope A13GovOnly9E619a:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13GovOnly9E619a:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.E, 619, [letter of 1]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(13), third sentence: export of a "600 series" item to Germany under AVS, § 740.15(b)(1), which is not listed.
+
+```catala
+#[test] declaration scope A13ListedAvs:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13ListedAvs:
+  definition r.provision equals prov of 15, [lo of 2; ar of 1]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A13Listed]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(13), third sentence: "to export" read literally, so a reexport is not limited by it.
+
+```catala
+#[test] declaration scope A13ListedAvsReexport:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13ListedAvsReexport:
+  definition r.provision equals prov of 15, [lo of 2; ar of 1]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(13)(iv): TSU is listed only for § 740.13(a), (b), (f) and (g).
+
+```catala
+#[test] declaration scope A13ListedTsuC:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13ListedTsuC:
+  definition r.provision equals prov of 13, [lo of 3]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A13Listed]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(13)(iv): § 740.13(f).
+
+```catala
+#[test] declaration scope A13ListedTsuF:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A13ListedTsuF:
+  definition r.provision equals prov of 13, [lo of 6]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(14): a 0A521 item under TMP.
+
+```catala
+#[test] declaration scope A14Tmp:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A14Tmp:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 521
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A14]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(14): a 0A521 item under GOV, § 740.11(b)(2)(ii).
+
+```catala
+#[test] declaration scope A14Gov:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A14Gov:
+  definition r.provision equals gov_b2ii
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 521
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(14): supplement no. 5 to part 774 identifies the exception for the item.
+
+```catala
+#[test] declaration scope A14ItemSpecific:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A14ItemSpecific:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 521
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- item_specific_0y521_exception: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(15): a "600 series" item exported to Israel (not in A:5) under a contract with $14,000,000 of "600 Series Major Defense Equipment".
+
+```catala
+#[test] declaration scope A15Israel14M:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A15Israel14M:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Israel
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $14,000,000 }
+  assertion r.restrictions = [S740_2.Restriction.A15]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(15): just under $14,000,000.
+
+```catala
+#[test] declaration scope A15IsraelBelow:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A15IsraelBelow:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Israel
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $13,999,999 }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(15): to U.S. Government end users under GOV, § 740.11(b)(2)(i).
+
+```catala
+#[test] declaration scope A15IsraelUsgGov:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A15IsraelUsgGov:
+  definition r.provision equals prov of 11, [lo of 2; ar of 2; ro of 1]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Israel
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $14,000,000 -- usg_end_user: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(15): U.S. Government end users, but not under GOV.
+
+```catala
+#[test] declaration scope A15IsraelUsgTmp:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A15IsraelUsgTmp:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Israel
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $14,000,000 -- usg_end_user: true }
+  assertion r.restrictions = [S740_2.Restriction.A15]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(15): only exports are named.
+
+```catala
+#[test] declaration scope A15IsraelReexport:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A15IsraelReexport:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Israel
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $14,000,000 }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(16): Germany is in A:5, so $14,000,000 is not enough.
+
+```catala
+#[test] declaration scope A16Germany14M:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A16Germany14M:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $14,000,000 }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(16): $25,000,000 to Germany.
+
+```catala
+#[test] declaration scope A16Germany25M:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A16Germany25M:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $25,000,000 }
+  assertion r.restrictions = [S740_2.Restriction.A16]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(17): a party is on the Unverified List.
+
+```catala
+#[test] declaration scope A17UnverifiedList:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A17UnverifiedList:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- party_on_unverified_list: true }
+  assertion r.restrictions = [S740_2.Restriction.A17]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(18): a 9x515 MT item under STA, § 740.20(c)(1)(ii).
+
+```catala
+#[test] declaration scope A18StaMt9x515:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A18StaMt9x515:
+  definition r.provision equals prov of 20, [lo of 3; ar of 1; ro of 2]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 515
+  definition r.columns equals [C.Column.MT1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A18]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(18): not MT-controlled.
+
+```catala
+#[test] declaration scope A18Sta9x515NotMt:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A18Sta9x515NotMt:
+  definition r.provision equals prov of 20, [lo of 3; ar of 1; ro of 2]
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 515
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(19): an NS-controlled item exported to Hong Kong with no import license or statement.
+
+```catala
+#[test] declaration scope A19ExportToHongKong:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A19ExportToHongKong:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A19]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(19)(ii): a written statement that no import license is required.
+
+```catala
+#[test] declaration scope A19WithStatement:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A19WithStatement:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- hk_import_license_or_statement: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(19): an item controlled only for AT reasons.
+
+```catala
+#[test] declaration scope A19AtOnly:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A19AtOnly:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(19): CB Column 2 is a CB reason.
+
+```catala
+#[test] declaration scope A19Cb2:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A19Cb2:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.CB2]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A19]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(19): a transfer (in-country) within Hong Kong is not an export or reexport to it.
+
+```catala
+#[test] declaration scope A19TransferInHongKong:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A19TransferInHongKong:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.TransferInCountry
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(20): an NS-controlled item reexported from Hong Kong to Germany with no Hong Kong export license or statement.
+
+```catala
+#[test] declaration scope A20ReexportFromHongKong:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A20ReexportFromHongKong:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts but replace { -- shipped_from: [G.Country.HongKong] }
+  assertion r.restrictions = [S740_2.Restriction.A20]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(20)(i): a Hong Kong export license.
+
+```catala
+#[test] declaration scope A20WithLicense:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A20WithLicense:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts but replace { -- shipped_from: [G.Country.HongKong] -- hk_export_license_or_statement: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(21): a 0A501 firearm reexported with a USML Category I(h)(2) article incorporated.
+
+```catala
+#[test] declaration scope A21Reexport:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A21Reexport:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 501
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts but replace { -- usml_i_h_2_defense_article: true }
+  assertion r.restrictions = [S740_2.Restriction.A21]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(21): an export is not named.
+
+```catala
+#[test] declaration scope A21Export:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A21Export:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 501
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- usml_i_h_2_defense_article: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(21): GOV, § 740.11(b)(2)(ii).
+
+```catala
+#[test] declaration scope A21Gov:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A21Gov:
+  definition r.provision equals gov_b2ii
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 501
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Reexport
+  definition r.facts equals no_facts but replace { -- usml_i_h_2_defense_article: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(22): an item eligible for § 740.24, under TMP § 740.9(a)(4).
+
+```catala
+#[test] declaration scope A22TmpA4:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A22TmpA4:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- eligible_for_740_24: true }
+  assertion r.restrictions = [S740_2.Restriction.A22]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(22): TMP § 740.9(a)(3) is permitted.
+
+```catala
+#[test] declaration scope A22TmpA3:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A22TmpA3:
+  definition r.provision equals prov of 9, [lo of 1; ar of 3]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- eligible_for_740_24: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(22): IEC, § 740.24.
+
+```catala
+#[test] declaration scope A22Iec:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A22Iec:
+  definition r.provision equals prov of 24, [lo of 2]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- eligible_for_740_24: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(23): $4,000,000 of 0A506 firearms to Germany (A:5).
+
+```catala
+#[test] declaration scope A23Germany:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23Germany:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $4,000,000 }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(23): Turkey is set aside although in A:5.
+
+```catala
+#[test] declaration scope A23Turkiye:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23Turkiye:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Turkiye
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $4,000,000 }
+  assertion r.restrictions = [S740_2.Restriction.A23]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(23): Mexico is set aside although in A:6.
+
+```catala
+#[test] declaration scope A23Mexico:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23Mexico:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Mexico
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $4,000,000 }
+  assertion r.restrictions = [S740_2.Restriction.A23]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(23): Brazil is in neither A:5 nor A:6.
+
+```catala
+#[test] declaration scope A23Brazil:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23Brazil:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $4,000,000 }
+  assertion r.restrictions = [S740_2.Restriction.A23]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(23): just under $4,000,000.
+
+```catala
+#[test] declaration scope A23BrazilBelow:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23BrazilBelow:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $3,999,999 }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(23): for official use by an agency of NATO.
+
+```catala
+#[test] declaration scope A23BrazilNato:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23BrazilNato:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $4,000,000 -- nato_agency_official_use: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(23): to U.S. Government personnel under GOV, § 740.11(b)(2)(i).
+
+```catala
+#[test] declaration scope A23BrazilUsgGov:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23BrazilUsgGov:
+  definition r.provision equals prov of 11, [lo of 2; ar of 2; ro of 1]
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $4,000,000 -- to_usg_personnel_or_agencies: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(23): U.S. Government personnel, but not under GOV.
+
+```catala
+#[test] declaration scope A23BrazilUsgTmp:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A23BrazilUsgTmp:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 0, T.ProductGroup.A, 506
+  definition r.columns equals [C.Column.FC1]
+  definition r.destination equals G.Country.Brazil
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- firearms_value: $4,000,000 -- to_usg_personnel_or_agencies: true }
+  assertion r.restrictions = [S740_2.Restriction.A23]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(25): 3A999 to Pakistan under TMP § 740.9(a)(3).
+
+```catala
+#[test] declaration scope A25Pakistan:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A25Pakistan:
+  definition r.provision equals prov of 9, [lo of 1; ar of 3]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 999
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.Pakistan
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A25]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(25): TMP § 740.9(a)(4) is permitted.
+
+```catala
+#[test] declaration scope A25PakistanTmpA4:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A25PakistanTmpA4:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 999
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.Pakistan
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(25): 2B999.h.2 is set aside.
+
+```catala
+#[test] declaration scope A25Pakistan2B999h2:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A25Pakistan2B999h2:
+  definition r.provision equals prov of 9, [lo of 1; ar of 3]
+  definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.B, 999, [letter of 8; numeral of 2]
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.Pakistan
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(25): 2B999.h.1 is not.
+
+```catala
+#[test] declaration scope A25Pakistan2B999h1:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A25Pakistan2B999h1:
+  definition r.provision equals prov of 9, [lo of 1; ar of 3]
+  definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.B, 999, [letter of 8; numeral of 1]
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.Pakistan
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A25]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(25): GOV § 740.11(c) is not permitted.
+
+```catala
+#[test] declaration scope A25PakistanGovC:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A25PakistanGovC:
+  definition r.provision equals prov of 11, [lo of 3]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 999
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.Pakistan
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A25]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(25): GOV § 740.11(d) is.
+
+```catala
+#[test] declaration scope A25PakistanGovD:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A25PakistanGovD:
+  definition r.provision equals prov of 11, [lo of 4]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 999
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.Pakistan
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(25): only Pakistan.
+
+```catala
+#[test] declaration scope A25Germany:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A25Germany:
+  definition r.provision equals prov of 9, [lo of 1; ar of 3]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 999
+  definition r.columns equals [C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(26): STA to the UAE, parties not approved.
+
+```catala
+#[test] declaration scope A26UaeSta:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A26UaeSta:
+  definition r.provision equals prov of 20, [lo of 3; ar of 1]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A26]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(26): the parties are approved entities in supplement no. 8.
+
+```catala
+#[test] declaration scope A26UaeStaApproved:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A26UaeStaApproved:
+  definition r.provision equals prov of 20, [lo of 3; ar of 1]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- uae_parties_approved_for_sta: true }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(26): only STA.
+
+```catala
+#[test] declaration scope A26UaeTmp:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A26UaeTmp:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(27): 3A004 under TMP.
+
+```catala
+#[test] declaration scope A27_3A004Tmp:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A27_3A004Tmp:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 4
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A27]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(27): 3A004 under STA § 740.20(c)(1)(ii), within (c)(1).
+
+```catala
+#[test] declaration scope A27_3A004Sta:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A27_3A004Sta:
+  definition r.provision equals prov of 20, [lo of 3; ar of 1; ro of 2]
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 4
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(27): 6A005.d.7.
+
+```catala
+#[test] declaration scope A27_6A005d7:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A27_6A005d7:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 5, [letter of 4; numeral of 7]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A27]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(27): 6A005.d.6 is not named.
+
+```catala
+#[test] declaration scope A27_6A005d6:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A27_6A005d6:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 5, [letter of 4; numeral of 6]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+(a)(27): 3E001 technology for 3A004 commodities.
+
+```catala
+#[test] declaration scope A27_3E001For3A004:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A27_3E001For3A004:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.E, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- a27_technology_for_listed_commodities: true }
+  assertion r.restrictions = [S740_2.Restriction.A27]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(a)(27): other 3E001 technology.
+
+```catala
+#[test] declaration scope A27_3E001Other:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A27_3E001Other:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.E, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
+Note to paragraph (a): exclusive jurisdiction of another agency.
+
+```catala
+#[test] declaration scope NoteToAExclusive:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope NoteToAExclusive:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- exclusive_jurisdiction_of_other_agency: true }
+  assertion r.restrictions = [S740_2.Restriction.NoteToA]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+(c): BIS required a notice, and none was submitted.
+
+```catala
+#[test] declaration scope ParagraphCNotice:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope ParagraphCNotice:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- bis_notice_required_not_submitted: true }
+  assertion r.restrictions = [S740_2.Restriction.ParagraphC]
+  assertion r.availability = S740_2.Availability.NotAvailable
+```
+
+## Country Groups: Crimea and Hong Kong
+
+Footnote 4 to the Country Group A table: the Crimea region of Ukraine takes
+Ukraine's designations (A:2, A:3 and A:4). Hong Kong is in no group.
+
+```catala
+#[test] declaration scope CountryGroupsCrimeaHongKong:
+  output crimea_a2 condition
+
+scope CountryGroupsCrimeaHongKong:
+  rule crimea_a2 under condition G.in_a2 of G.Country.CrimeaRegionOfUkraine
+  consequence fulfilled
+  assertion crimea_a2
+  assertion G.in_a4 of G.Country.CrimeaRegionOfUkraine
+  assertion not (G.in_a1 of G.Country.CrimeaRegionOfUkraine)
+  assertion not (G.in_a5 of G.Country.CrimeaRegionOfUkraine)
+  assertion not (G.in_d5 of G.Country.HongKong)
+  assertion not (G.in_a5 of G.Country.HongKong)
+  assertion G.in_a5 of G.Country.UnitedArabEmirates
+  assertion G.in_a6 of G.Country.Mexico
 ```
