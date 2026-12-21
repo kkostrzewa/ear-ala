@@ -201,6 +201,11 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    affiliates rule (90 FR 47211) is in force: it may have been suspended.
 12. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
+   **Done (issue #24): § 742.1**, in `ear/part_742/s742_1.catala_en`
+   (module `S742_1`). Only pointers: `Part742Coverage` returns Part 754 for
+   the Short Supply ECCNs, Part 746 for Cuba and Iran, and §§ 742.8, 742.19
+   and Part 746 for Iran and North Korea. Not called by any other scope; no
+   Part 742 license requirement is modelled. README questions 72 and 73.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).

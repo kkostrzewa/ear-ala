@@ -1,0 +1,151 @@
+# Sync manifest for Part 742. Fields are described in PLAN.md ("Sync tracking").
+# Checked by: python3 tools/sync_check.py check [--online]
+
+[[source]]
+id = "742.1"
+part = "742"
+section = "742.1"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part742_s742.1.xml"
+ecfr_amended = "2026-12-10"
+ecfr_amended_cite = "91 FR 80869"
+
+[[paragraph]]
+cite = "742.1 introductory text"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:592fbef28e1dd3d8"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:592fbef28e1dd3d8"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Definition of references; no test."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(a)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:d6d9c4ef323e36be"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d6d9c4ef323e36be"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Describes the Part. Part 742's license requirements are not modelled."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(b)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:93a044e63dcd8dd1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:93a044e63dcd8dd1"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["742.1(b)(1)"]
+drafting_notes = "SS and UN have no Country Chart column; (b)(1) is coded, (b)(2) is a pointer through the CCL."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(b)(1)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:4898a8671bc18835"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4898a8671bc18835"
+code_hash = "sha256:c9edeab4bc2439c4"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s742_1.catala_en"]
+drafting_notes = "Six ECCNs matched as whole entries. The 1C984 parenthetical is read as describing the entry (classification). The list is read as given; the CCL is not modelled. README question 72."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(b)(2)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:47243b23dc5d4711"
+status = "stub"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:47243b23dc5d4711"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Pointer to Part 746 through CCL entries; not modelled. S738_4 already asks whether an ECCN refers to another provision."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(c)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:7e7deeefd83aebcd"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7e7deeefd83aebcd"
+code_hash = "sha256:501f0e8c4bd39182"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s742_1.catala_en"]
+drafting_notes = "Only Cuba and Iran are named, though § 740.2(a)(6) also names North Korea, Crimea, DNR and LNR as sanctioned destinations. Encoded literally. README question 73."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(d)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:0f03ae4977f037f2"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:0f03ae4977f037f2"
+code_hash = "sha256:9743b64a4a20514c"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s742_1.catala_en"]
+drafting_notes = "§ 742.8 for Iran, § 742.19 for North Korea ('respectively'), Part 746 for both. Contract sanctity and the notice to Congress are licensing policy, not modelled."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(e)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:e84a60f0f85ac982"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e84a60f0f85ac982"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Part 744 not modelled; GP 4 to 10 are not modelled in S736_2."
+guidance = []
+
+[[paragraph]]
+cite = "742.1(f)"
+source = "742.1"
+file = "s742_1.catala_en"
+text_hash = "sha256:00890dcae1cef849"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:00890dcae1cef849"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Licensing policy for applications, not whether a license is required."
+guidance = []
+
+[[code]]
+file = "s742_1.catala_en"
+code_hash = "sha256:7fea56c921f89898"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."

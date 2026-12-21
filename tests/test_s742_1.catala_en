@@ -1,0 +1,121 @@
+# Tests: § 742.1, what Part 742 covers
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S742_1
+
+> Using Test_helpers as H
+
+Each test runs `S742_1.Part742Coverage` and asserts the pointers the quoted
+text in `ear/part_742/s742_1.catala_en` gives. Expected answers were worked
+out from the text before the tests were run.
+
+(b)(1): 1C980 refers the exporter to part 754.
+
+```catala
+#[test] declaration scope ShortSupply1C980:
+  c scope S742_1.Part742Coverage
+
+scope ShortSupply1C980:
+  definition c.classification equals H.eccn of 1, T.ProductGroup.C, 980
+  definition c.destination equals G.Country.Canada
+  assertion c.pointers = [S742_1.Pointer.Part754ShortSupply]
+```
+
+(b)(1): a paragraph of 1C984 is in the listed entry.
+
+```catala
+#[test] declaration scope ShortSupply1C984Paragraph:
+  c scope S742_1.Part742Coverage
+
+scope ShortSupply1C984Paragraph:
+  definition c.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 984, [T.ParagraphStep.Letter content 1]
+  definition c.destination equals G.Country.Canada
+  assertion c.pointers = [S742_1.Pointer.Part754ShortSupply]
+```
+
+(b)(1): 1C981 is not in the list.
+
+```catala
+#[test] declaration scope NotListed1C981:
+  c scope S742_1.Part742Coverage
+
+scope NotListed1C981:
+  definition c.classification equals H.eccn of 1, T.ProductGroup.C, 981
+  definition c.destination equals G.Country.Canada
+  assertion c.pointers = []
+```
+
+(c): Cuba.
+
+```catala
+#[test] declaration scope Cuba:
+  c scope S742_1.Part742Coverage
+
+scope Cuba:
+  definition c.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition c.destination equals G.Country.Cuba
+  assertion c.pointers = [S742_1.Pointer.Part746Embargo]
+```
+
+(c) and (d): Iran.
+
+```catala
+#[test] declaration scope Iran:
+  c scope S742_1.Part742Coverage
+
+scope Iran:
+  definition c.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition c.destination equals G.Country.Iran
+  assertion c.pointers = [S742_1.Pointer.Part746Embargo; S742_1.Pointer.Section742_8Iran; S742_1.Pointer.Part746IranNorthKorea]
+```
+
+(d): North Korea; (c) names only Cuba and Iran.
+
+```catala
+#[test] declaration scope NorthKorea:
+  c scope S742_1.Part742Coverage
+
+scope NorthKorea:
+  definition c.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition c.destination equals G.Country.NorthKorea
+  assertion c.pointers = [S742_1.Pointer.Section742_19NorthKorea; S742_1.Pointer.Part746IranNorthKorea]
+```
+
+Syria is named in neither (c) nor (d).
+
+```catala
+#[test] declaration scope Syria:
+  c scope S742_1.Part742Coverage
+
+scope Syria:
+  definition c.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition c.destination equals G.Country.Syria
+  assertion c.pointers = []
+```
+
+Nothing in § 742.1 points elsewhere.
+
+```catala
+#[test] declaration scope Ear99Germany:
+  c scope S742_1.Part742Coverage
+
+scope Ear99Germany:
+  definition c.classification equals T.Classification.Ear99
+  definition c.destination equals G.Country.Germany
+  assertion c.pointers = []
+```
+
+All pointers together.
+
+```catala
+#[test] declaration scope ShortSupplyToIran:
+  c scope S742_1.Part742Coverage
+
+scope ShortSupplyToIran:
+  definition c.classification equals H.eccn of 0, T.ProductGroup.A, 980
+  definition c.destination equals G.Country.Iran
+  assertion c.pointers = [S742_1.Pointer.Part754ShortSupply; S742_1.Pointer.Part746Embargo; S742_1.Pointer.Section742_8Iran; S742_1.Pointer.Part746IranNorthKorea]
+```
