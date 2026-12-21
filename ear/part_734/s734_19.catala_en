@@ -1,0 +1,166 @@
+# § 734.19 Access information and software keys
+
+> Module S734_19
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_13
+
+Source: eCFR, 15 CFR 734.19, as of 2026-12-15. See `VERSION.md`.
+
+Two scopes, decided with the user on 2026-12-21 (issue #106). Neither says
+that a transfer of access information or a software key is itself an export:
+§ 734.19 says which authorization it needs, by reference to the "technology",
+"software" or hardware it gives access to. No license requirement is modelled
+here, so the scopes say what to compare with, not whether a license is needed.
+Neither is called by another scope.
+
+`AccessInformation` (paragraph (a)) takes:
+
+* `comparable_transfer`: the event, as `S734_13` describes one, that
+  transferring the "technology" or "software" itself to the same person would
+  be. It is considered in unencrypted form, because that is what access
+  information gives (§ 772.1), so § 734.18(a)(5) is never applied to it, even
+  if the user describes the original encrypted sending;
+* `knowledge_of_unauthorized_release`: whether the transfer is made with
+  "knowledge" that it would result in a release without a required
+  authorization. A judgment.
+
+`SoftwareKey` (paragraph (b)) takes the corresponding item's classification
+and what the key does.
+
+```catala-metadata
+## The same event, with nothing protected under § 734.18(a)(5).
+declaration in_unencrypted_form content S734_13.Event
+  depends on e content S734_13.Event
+  equals
+    match e with pattern
+    -- Movement content m:
+         (match m.item with pattern
+          -- Commodity: e
+          -- TechnologyOrSoftware content p:
+               S734_13.Event.Movement content (m but replace {
+                 -- item: S734_13.MovedItem.TechnologyOrSoftware
+                     content S734_13.unprotected
+               }))
+    -- EmbassyTransfer content t:
+         S734_13.Event.EmbassyTransfer content (t but replace {
+           -- protection: S734_13.unprotected
+         })
+    -- MakingAvailable content a:
+         S734_13.Event.MakingAvailable content (a but replace {
+           -- protection: S734_13.unprotected
+         })
+    -- anything: e
+
+declaration scope AccessInformation:
+  input comparable_transfer content S734_13.Event
+  input item_subject_to_ear content boolean
+  input knowledge_of_unauthorized_release content boolean
+  transfer scope S734_13.ActivityDefinitions
+  output comparable_authorization_applies condition
+  output comparable_activity content S734_13.Activity
+  output comparable_deemed content boolean
+  output comparable_destinations content list of G.Country
+  output comparable_destination_not_stated content boolean
+  output exceptions_to_check content list of S734_13.ExceptionToCheck
+
+declaration enumeration KeyFunction:
+  ## Allows users the ability to use the "software" or hardware.
+  -- AllowsUse
+  ## Renews an existing "software" or hardware use license.
+  -- RenewsLicense
+  ## Unlocks dormant functionality in an item (Note 2).
+  -- UnlocksDormantFunctionality
+
+declaration enumeration KeyTreatment:
+  ## Classified and controlled as, and needing the same level of
+  ## authorization as, the corresponding item.
+  -- SameAsCorresponding content T.Classification
+  -- NotCoveredByParagraphB
+
+declaration scope SoftwareKey:
+  input corresponding_classification content T.Classification
+  input key_function content KeyFunction
+  output treatment content KeyTreatment
+```
+
+#### § 734.19(a)
+
+(a) To the extent an authorization would be required to transfer “technology” or “software,” a comparable authorization is required to transfer “access information” if done with “knowledge” that such transfer would result in the release of such “technology” or “software” without a required authorization.
+
+When the transferor has that "knowledge" and transferring the "technology" or
+"software" itself would be an export, reexport or transfer (in-country), a
+comparable authorization is required to the extent one would be for that
+transfer: `comparable_authorization_applies`, with the activity and
+destinations to look at. It does not say that one is needed.
+
+Without that "knowledge", (a) requires nothing. That is not a finding that no
+authorization is needed: § 734.15(b) covers acts that cause a release "through
+use of 'access information'" and has no "knowledge" condition (README question
+94).
+
+```catala
+scope AccessInformation:
+  definition transfer.event equals in_unencrypted_form of comparable_transfer
+  definition transfer.item_subject_to_ear equals item_subject_to_ear
+
+  rule comparable_authorization_applies under condition
+    knowledge_of_unauthorized_release and
+    not (transfer.activity = S734_13.Activity.NoActivity)
+  consequence fulfilled
+
+  definition comparable_activity equals
+    if comparable_authorization_applies then transfer.activity
+    else S734_13.Activity.NoActivity
+  definition comparable_deemed equals
+    comparable_authorization_applies and transfer.deemed
+  definition comparable_destinations equals
+    if comparable_authorization_applies then transfer.destinations else []
+  definition comparable_destination_not_stated equals
+    comparable_authorization_applies and transfer.destination_not_stated
+  definition exceptions_to_check equals
+    if comparable_authorization_applies then transfer.exceptions_to_check
+    else []
+```
+
+#### § 734.19(a) Note 1
+
+For purposes of this section, a release of “software” includes source code and object code.
+
+Part of the "knowledge" judgment: a release of object code counts. The note is
+read as widening which releases (a) looks at, not which transfers need an
+authorization, so if the comparable transfer is a `Release` of object code to a
+foreign person, which is not a deemed export or reexport (§§ 734.13(a)(2),
+734.14(a)(2)), no comparable authorization applies (README question 94).
+
+#### § 734.19(b)
+
+(b) Software keys, also called software license keys, that allow users the ability to use the “software” or hardware, or software keys that renew existing “software” or hardware use licenses, are classified and controlled under the same ECCNs on the CCL as the corresponding “software” or hardware to which they provide access. If authorization is required for the export, reexport, or transfer (in-country) of the “software” or hardware, the same level of authorization is required for the software key. If authorization is obtained for the export, reexport, or transfer (in-country) of the “software” or hardware, that authorization also applies to the corresponding software license key. If no authorization was required for the initial export of the “software” or hardware and the associated software key, but a license requirement is later imposed on the “software” or hardware, (e.g., a license requirement is imposed because the end user becomes listed on the Entity List in supplement no. 4 to part 744), then subsequent exports, reexports, or transfers (in-country) of both the “software” and hardware, and the associated software license key will be subject to the new license requirement.
+
+The first sentence gives the key the corresponding item's classification. The
+rest follows from it: the same level of authorization is required, an
+authorization for the item covers its key, and a license requirement imposed
+later applies to both. None of those is computed. An EAR99 item has no ECCN on
+the CCL; its key is read as EAR99 too (README question 95).
+
+```catala
+scope SoftwareKey:
+  definition treatment equals
+    match key_function with pattern
+    -- AllowsUse:
+         KeyTreatment.SameAsCorresponding content corresponding_classification
+    -- RenewsLicense:
+         KeyTreatment.SameAsCorresponding content corresponding_classification
+    -- UnlocksDormantFunctionality: KeyTreatment.NotCoveredByParagraphB
+```
+
+#### § 734.19(b) Note 2
+
+This paragraph does not apply to keys that unlock dormant functionality in an item. However, in some cases, changes to, or the addition of, features may impact the classification of the item.
+
+`NotCoveredByParagraphB`: the model says nothing about how such a key is
+classified. Whether a change of features changes the item's classification is
+the user's judgment (README question 95).

@@ -33,10 +33,11 @@ own terms coded too, with the same limit. §§ 738.1 and 738.2 (how an ECCN is b
 scope that checks an ECCN's shape. § 742.1 is quoted, with a scope that
 returns the pointers to other Parts it gives. §§ 734.7, 734.8 and 734.10
 (published, fundamental research, patents and standards-related activity)
-are coded under § 734.3(b)(3). §§ 734.13 to 734.16 (export, reexport,
-release, transfer (in-country)) are coded in a scope that computes the
-activity from facts about one event; it is not connected to the top level
-yet. 472 tests pass.
+are coded under § 734.3(b)(3). §§ 734.13 to 734.18 (export, reexport,
+release, transfer (in-country), encryption software, and activities that are
+none of these) are coded in a scope that computes the activity from facts
+about one event; it is not connected to the top level yet. § 734.19 (access
+information and software keys) has two scopes of its own. 514 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -65,6 +66,9 @@ ear/part_734/s734_13.catala_en      § 734.13: export; activity definitions (top
 ear/part_734/s734_14.catala_en      § 734.14: reexport, included by s734_13.catala_en
 ear/part_734/s734_15.catala_en      § 734.15: release, included by s734_13.catala_en
 ear/part_734/s734_16.catala_en      § 734.16: transfer (in-country), included by s734_13.catala_en
+ear/part_734/s734_17.catala_en      § 734.17: export of encryption software, included by s734_13.catala_en
+ear/part_734/s734_18.catala_en      § 734.18: activities that are not exports, included by s734_13.catala_en
+ear/part_734/s734_19.catala_en      § 734.19: access information and software keys
 ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top level
 ear/part_734/s734_9_a.catala_en     § 734.9(a), included by s734_9.catala_en
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
@@ -151,16 +155,28 @@ Four through Ten, license requirements an ECCN states outside the chart, and
 the rules the chart's footnotes point to are all outside it. `S734_9.ForeignDirectProductRules`
 can still be called on its own for the FDP question alone.
 
-`S734_13.ActivityDefinitions` reads §§ 734.13 to 734.16: from facts about one
-event (a shipment or transmission, a release, a spacecraft transfer, or a
-change of end use or end user abroad) it says whether the event is an
-export, a reexport, a transfer (in-country) or none of them, whether it is a
-deemed export or reexport, and the destinations it counts as going to (the
-final destination; for a release, the person's most recent country of
-citizenship or permanent residency). It also lists the sections the
-definitions make exceptions for (§§ 734.17 to 734.20), none of which is
-modelled yet. It is not connected to `S736_2.GeneralProhibitions`, which
+`S734_13.ActivityDefinitions` reads §§ 734.13 to 734.18: from facts about one
+event (a shipment or transmission, a release, a spacecraft transfer, a change
+of end use or end user abroad, a transfer of encryption software to an embassy
+or affiliate, making encryption software available abroad, or a launch into
+space) it says whether the event is an export, a reexport, a transfer
+(in-country) or none of them, whether it is a deemed export or reexport, and
+the destinations it counts as going to (the final destination; for a release,
+the person's most recent country of citizenship or permanent residency). When
+§ 734.18 makes it none of them, `not_an_activity_under` names the paragraph.
+`destination_not_stated` marks an export for which the text names no
+destination. `exceptions_to_check` lists what is left to check: § 734.20 (not
+modelled yet) for a reexport, and § 734.17 for a release of encryption source
+code (question 88). It is not connected to `S736_2.GeneralProhibitions`, which
 still takes the activity and destination as inputs.
+
+`S734_19.AccessInformation` says, for a transfer of "access information" (such
+as a decryption key or password) made with "knowledge" that it would result in
+an unauthorized release, which activity and destinations a "comparable
+authorization" follows. It does not say whether an authorization is needed, and
+when it returns nothing, § 734.15(b) may still apply (question 94).
+`S734_19.SoftwareKey` gives a software license key the classification of the
+software or hardware it is for.
 
 `S738_2.EccnStructure` checks an ECCN against the structure § 738.2
 describes: a category from 0 to 9 and an entry number of three digits. It
@@ -239,10 +255,16 @@ only as good as they are:
 | The patent documents the "technology" is contained in, and whether an invention secrecy order covers it | § 734.10(a), § 734.3(b)(3)(iv) | facts about the documents |
 | Whether it is released for a "standards-related activity"; anti-terrorism-only control; the conditions of (b)(1)(iii) and (iv) beyond the ECCN paragraph; whether the standard is, or is intended to be, "published" | § 734.10(b) | judgments; the CCL's reasons for control are not modelled |
 | Whether the item was developed or produced from U.S. encryption items exported under License Exception ENC (§ 740.17(a)) | § 734.3, note to (a)(4) | § 740.17 is not modelled |
-| The event (`event`): a shipment or transmission (where from, final destination, transit countries), a release of "technology", source code or object code, a transfer of registration, control or ownership of a spacecraft, or a change of end use or end user abroad | §§ 734.13 to 734.16 | whether an act is a "release" or a change of end use or user is a judgment |
+| The event (`event`): a shipment or transmission (where from, final destination, transit countries), a release of "technology", source code or object code, a transfer of registration, control or ownership of a spacecraft, a change of end use or end user abroad, a transfer of "software" in the United States to an embassy or affiliate of a foreign country, making "software" available for transfer abroad, or a launch into space | §§ 734.13 to 734.18 | whether an act is a "release" or a change of end use or user, and who is an "affiliate" of a foreign country, are judgments |
 | Whether the recipient of a release is a "foreign person" (`recipient_foreign_person`), and their most recent country of citizenship or permanent residency (`recipient_country`) | §§ 734.13(a)(2), (b), 734.14(a)(2), (b) | § 772.1 definition; facts about the person |
 | Whether a spacecraft provides space-based logistics, assembly or servicing of any spacecraft (`logistics_assembly_or_servicing`), and every country the recipient is in or a national of (`recipient_countries`) | §§ 734.13(a)(3), 734.14(a)(3) | a technical judgment; facts about the recipient |
 | Whether the item, "technology" or source code is subject to the EAR (`item_subject_to_ear`) | §§ 734.13(a)(3), 734.14 | what `S734_3` computes, not connected yet |
+| Whether "software" is encryption source code or object code (`encryption_software`, `EncryptionSourceCode`), and whether it is controlled for "EI" reasons under ECCN 5D002 (`ei_controlled_5d002`) | § 734.17 | § 772.1 definitions; classification |
+| Whether "software" made available is accessible to persons outside the United States; whether the precautions are adequate to prevent unauthorized transfer; whether it is an Internet transfer of a § 740.17(b)(2) product; whether each measure of (c)(1) to (3) is in place | § 734.17(b)(2), (c) | adequacy is a judgment; § 740.17 is not modelled |
+| Whether a change of end use or end user concerns "technology" or "software", involves no "foreign person", and results in a release to a foreign or prohibited person | § 734.18(a)(3) | facts about the parties; § 772.1 definition |
+| For "technology" or "software" sent, taken or made available (`Protection`): whether it is unclassified, is never unencrypted between originator and recipient, has its means of decryption given to a third party, and is secured by FIPS 140-2 modules with the NIST procedures or by equally effective means; and the countries where it is intentionally stored | § 734.18(a)(5), (b) | technical judgments; "intentionally" is a judgment |
+| The transfer of the "technology" or "software" that a transfer of access information is compared with (`comparable_transfer`), and whether there is "knowledge" that it would result in an unauthorized release | § 734.19(a) | "knowledge" |
+| The classification of the software or hardware a software key is for, and whether the key allows use, renews a license or unlocks dormant functionality | § 734.19(b) | classification; a fact about the key |
 | Whether the foreign-made item is a commodity, software or technology, and its total value | § 734.3(a)(3), § 734.4 | EAR99 has no product group to read it from; values follow supplement no. 2 to part 734 |
 | Each piece of U.S.-origin content: classification, kind, value, and whether it is "controlled" | § 734.3(a)(3), § 734.4 | "controlled" depends on whether it would need a license to the destination (supplement no. 2 to part 734), which needs the Commerce Country Chart |
 | For content: AT-only software, integrated circuit, memory circuit, and its License Exception ENC history | § 734.4(a)(1), (a)(8), (a)(9), (b), notes to (c)(1) and (d)(1) | CCL lookups and facts about how it was exported |
@@ -723,6 +745,56 @@ concerns.
     that destination. The model takes the final destination as the
     destination and does not use the transit countries, reading "a
     destination identified in the EAR" as any destination.
+88. § 734.13(a) defines export "[e]xcept as set forth in § 734.17", and
+    § 734.17(a) says the export of encryption source code and object code
+    "means" two things, neither of them a release to a foreign person in the
+    United States. Is such a release of encryption source code still a deemed
+    export under § 734.13(a)(2)? Read literally, no. But § 740.17 excludes
+    from License Exception ENC the "release of source code or technology to
+    any national of" an E:1 or E:2 country, and § 740.17(f) speaks of "deemed
+    exports", though both could be about technology or releases abroad. The
+    model keeps it an export and returns § 734.17 as a section to check,
+    because wrongly answering "no export" is the more harmful mistake.
+89. § 734.17(a) does not say which encryption software it covers, while (b) is
+    limited to "software" controlled for "EI" reasons under ECCN 5D002. The
+    model applies (a)(2), transfers to an embassy or affiliate, to all
+    encryption source code and object code, and (b)(2) only to 5D002 "EI"
+    software. (b)(2) does not say where the "software" or the person making
+    it available must be; the model reads it as about "software" in the
+    United States, as an export starts there.
+90. § 734.17(c): for products eligible under § 740.17(b)(2), precautions
+    "shall include such measures as" (1) to (3). Is each measure required, or
+    are they examples? The model requires all three, and also that the
+    precautions be adequate under (b)(2).
+91. § 734.17 names no destination for its exports. For a transfer in the
+    United States to an embassy or affiliate, the model uses the country whose
+    embassy or affiliate it is. For making software available abroad it gives
+    no destination and says so (`destination_not_stated`).
+92. § 734.17 makes no exception for § 734.18, though § 734.13(a) excepts both.
+    The model applies § 734.18(a)(5) to the exports of § 734.17 too, because
+    § 734.18(a) says without limit that its activities "are not exports", and
+    applies it to software made available only in encrypted form, on the
+    strength of (c). It does not apply (a)(5) to a change of end use or end
+    user, which is not by itself "[s]ending, taking, or storing".
+93. § 734.18(a)(5): (iv) asks whether the data is "[n]ot intentionally stored"
+    in a D:5 country. The user lists where it is stored; when the final
+    destination is a D:5 country, the model does not assume that the
+    recipient's copy is stored there. In (iii), "or other equally or more
+    effective cryptographic means" is read as an alternative to the FIPS
+    140-2 modules and the NIST procedures together, not to the modules alone.
+94. § 734.19(a) requires a "comparable authorization" for transferring access
+    information only with "knowledge" that an unauthorized release would
+    result, but § 734.15(b) requires one for any act causing a release
+    "through use of 'access information'", with no such condition. The model
+    applies the condition to (a) only and quotes § 734.15(b) without coding
+    it. Note 1 to (a) counts object code as released "software"; the model
+    reads it as widening the releases (a) looks at, so where releasing object
+    code to a foreign person is not itself a deemed export or reexport, no
+    comparable authorization applies.
+95. § 734.19(b) classifies a software key "under the same ECCNs on the CCL" as
+    the corresponding item. An EAR99 item has no ECCN; the model reads its key
+    as EAR99. Note 2 takes keys that unlock dormant functionality out of (b)
+    without saying how they are classified; the model gives no answer.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

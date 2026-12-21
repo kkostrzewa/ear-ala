@@ -10,8 +10,11 @@ to 734.16.
 (a) Except as set forth in §§ 734.18 and 734.19, “technology” and “software” are “released” through:
 
 Whether an act is a release is the user's judgment, made in describing the
-event as a `Release` (`s734_13.catala_en`). §§ 734.18 and 734.19 are returned
-in `exceptions_to_check` for a release.
+event as a `Release` (`s734_13.catala_en`). By § 734.18(c), the ability to
+access "technology" or "software" only in an encrypted form that meets
+§ 734.18(a)(5) is not a release, so it should not be entered as one. § 734.19
+is modelled in `S734_19`; it adds a requirement and takes nothing out of
+"release".
 
 #### § 734.15(a)(1)
 
@@ -33,5 +36,6 @@ Not coded. It says when a release needs an authorization (as much as an
 export or reexport to that person would), not what a release is. A release
 to oneself through "access information" is still described as a `Release`;
 whether the authorization is required follows from the activity and
-destination computed for it. "Access information" (§ 734.19) is not
-modelled (issue #106).
+destination computed for it. This paragraph has no "knowledge" condition;
+§ 734.19(a), on transferring "access information", has one (README question
+94).

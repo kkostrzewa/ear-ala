@@ -205,6 +205,20 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    inputs. The exceptions of §§ 734.17 to 734.20 are returned as pointers
    (`exceptions_to_check`) until issues #106 and #107 model them.
    README questions 85 to 87.
+   **Done (issue #106): §§ 734.17 to 734.19.** §§ 734.17 and 734.18 are in
+   `s734_17.catala_en` and `s734_18.catala_en`, included in `S734_13`;
+   § 734.19 is the module `S734_19`. Decided with the user on 2026-12-21:
+   (1) a release of encryption source code to a foreign person in the United
+   States stays an `Export`, with `Section734_17` in `exceptions_to_check`,
+   although § 734.17(a) read literally does not list it; (2) an activity
+   § 734.18 describes is `NoActivity`, with the paragraph in
+   `not_an_activity_under`, and § 734.18 also applies to the exports of
+   § 734.17; (3) § 734.19 has scopes of its own (`AccessInformation`,
+   `SoftwareKey`), because it says which authorization is needed and not that
+   there is an export; (4) an embassy or affiliate transfer goes to its
+   country, and making software available has no stated destination
+   (`destination_not_stated`). `Movement` and `EndUseOrUserChange` carry new
+   facts. § 734.20 is left (issue #107). README questions 88 to 95.
 10. **Done: §§ 738.3, 738.4 and the Commerce Country Chart.** The chart is
    generated (`tools/gen_country_chart.py`), and the `Country` enumeration
    now has one constructor per chart row, generated with the Country Groups

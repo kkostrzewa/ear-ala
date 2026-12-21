@@ -1,0 +1,327 @@
+# Tests: § 734.19, access information and software keys
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_13
+
+> Using S734_19
+
+Expected answers were worked out from the text quoted in
+`ear/part_734/s734_19.catala_en` before the tests were run.
+
+## Access information (§ 734.19(a))
+
+The decryption key for technology sent encrypted to China is given to the recipient there, knowing of the unauthorized release: compare with an export to China. The encryption facts do not take it out.
+
+```catala
+#[test] declaration scope KeyToRecipientAbroad:
+  r scope S734_19.AccessInformation
+
+scope KeyToRecipientAbroad:
+  definition r.comparable_transfer equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.China
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.Export
+  assertion r.comparable_destinations = [G.Country.China]
+  assertion not r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+The same without that knowledge: (a) requires nothing.
+
+```catala
+#[test] declaration scope KeyWithoutKnowledge:
+  r scope S734_19.AccessInformation
+
+scope KeyWithoutKnowledge:
+  definition r.comparable_transfer equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.China
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals false
+  assertion not r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.NoActivity
+  assertion r.comparable_destinations = []
+  assertion not r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+A password given in the United States to a foreign person from India, revealing technology: compare with a deemed export to India.
+
+```catala
+#[test] declaration scope PasswordToForeignPerson:
+  r scope S734_19.AccessInformation
+
+scope PasswordToForeignPerson:
+  definition r.comparable_transfer equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.India
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.Export
+  assertion r.comparable_destinations = [G.Country.India]
+  assertion r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+Given to someone who is not a foreign person: transferring the technology itself would be no export.
+
+```catala
+#[test] declaration scope PasswordToNonForeignPerson:
+  r scope S734_19.AccessInformation
+
+scope PasswordToNonForeignPerson:
+  definition r.comparable_transfer equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: false
+      -- recipient_country: G.Country.India
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion not r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.NoActivity
+  assertion r.comparable_destinations = []
+  assertion not r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+Object code released in the United States to a foreign person: not a deemed export, so nothing to compare with (README question 94).
+
+```catala
+#[test] declaration scope PasswordObjectCode:
+  r scope S734_19.AccessInformation
+
+scope PasswordObjectCode:
+  definition r.comparable_transfer equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.ObjectCode
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.India
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion not r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.NoActivity
+  assertion r.comparable_destinations = []
+  assertion not r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+Between Germany and Japan: compare with a reexport.
+
+```catala
+#[test] declaration scope KeyAbroad:
+  r scope S734_19.AccessInformation
+
+scope KeyAbroad:
+  definition r.comparable_transfer equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.Abroad content G.Country.Germany
+      -- final_destination: S734_13.Place.Abroad content G.Country.Japan
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.Reexport
+  assertion r.comparable_destinations = [G.Country.Japan]
+  assertion not r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_20]
+```
+
+The same for technology not subject to the EAR: not a reexport.
+
+```catala
+#[test] declaration scope KeyAbroadNotSubject:
+  r scope S734_19.AccessInformation
+
+scope KeyAbroadNotSubject:
+  definition r.comparable_transfer equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.Abroad content G.Country.Germany
+      -- final_destination: S734_13.Place.Abroad content G.Country.Japan
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals false
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion not r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.NoActivity
+  assertion r.comparable_destinations = []
+  assertion not r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+Encryption software at an embassy of France, sent encrypted: compare with an export to France.
+
+```catala
+#[test] declaration scope KeyToEmbassy:
+  r scope S734_19.AccessInformation
+
+scope KeyToEmbassy:
+  definition r.comparable_transfer equals
+    S734_13.Event.EmbassyTransfer content S734_13.EmbassyTransfer {
+      -- encryption_software: true
+      -- country: G.Country.France
+      -- protection: S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.Export
+  assertion r.comparable_destinations = [G.Country.France]
+  assertion not r.comparable_deemed
+  assertion not r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+5D002 EI software posted encrypted, and the key made available too: compare with an export with no destination stated.
+
+```catala
+#[test] declaration scope KeyPosted:
+  r scope S734_19.AccessInformation
+
+scope KeyPosted:
+  definition r.comparable_transfer equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: false
+      -- internet_transfer_of_740_17_b2_product: false
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: false
+        -- notice: false
+        -- acknowledgment: false
+      }
+      -- protection: S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  definition r.knowledge_of_unauthorized_release equals true
+  assertion r.comparable_authorization_applies
+  assertion r.comparable_activity = S734_13.Activity.Export
+  assertion r.comparable_destinations = []
+  assertion not r.comparable_deemed
+  assertion r.comparable_destination_not_stated
+  assertion r.exceptions_to_check = []
+```
+
+## Software keys (§ 734.19(b))
+
+A key that allows use of 5D002 software is 5D002.
+
+```catala
+#[test] declaration scope LicenseKey:
+  r scope S734_19.SoftwareKey
+
+scope LicenseKey:
+  definition r.corresponding_classification equals T.Classification.Ccl content (T.entry of 5, T.ProductGroup.D, 2)
+  definition r.key_function equals S734_19.KeyFunction.AllowsUse
+  assertion r.treatment = S734_19.KeyTreatment.SameAsCorresponding content (T.Classification.Ccl content (T.entry of 5, T.ProductGroup.D, 2))
+```
+
+So is a key that renews a license for it.
+
+```catala
+#[test] declaration scope RenewalKey:
+  r scope S734_19.SoftwareKey
+
+scope RenewalKey:
+  definition r.corresponding_classification equals T.Classification.Ccl content (T.entry of 5, T.ProductGroup.D, 2)
+  definition r.key_function equals S734_19.KeyFunction.RenewsLicense
+  assertion r.treatment = S734_19.KeyTreatment.SameAsCorresponding content (T.Classification.Ccl content (T.entry of 5, T.ProductGroup.D, 2))
+```
+
+A key for EAR99 software is read as EAR99 (README question 95).
+
+```catala
+#[test] declaration scope Ear99Key:
+  r scope S734_19.SoftwareKey
+
+scope Ear99Key:
+  definition r.corresponding_classification equals T.Classification.Ear99
+  definition r.key_function equals S734_19.KeyFunction.AllowsUse
+  assertion r.treatment = S734_19.KeyTreatment.SameAsCorresponding content T.Classification.Ear99
+```
+
+A key that unlocks dormant functionality is outside (b) (Note 2).
+
+```catala
+#[test] declaration scope DormantFunctionalityKey:
+  r scope S734_19.SoftwareKey
+
+scope DormantFunctionalityKey:
+  definition r.corresponding_classification equals T.Classification.Ccl content (T.entry of 5, T.ProductGroup.D, 2)
+  definition r.key_function equals S734_19.KeyFunction.UnlocksDormantFunctionality
+  assertion r.treatment = S734_19.KeyTreatment.NotCoveredByParagraphB
+```

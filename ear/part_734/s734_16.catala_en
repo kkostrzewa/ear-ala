@@ -11,8 +11,8 @@ Except as set forth in § 734.18(a)(3), a Transfer (in-country) is a change in e
 
 A change in end use or end user in a foreign country (the event
 `EndUseOrUserChange`) is a transfer (in-country), in that country. Whether
-there was such a change is the user's judgment. § 734.18 is returned in
-`exceptions_to_check` (only its (a)(3) applies here). Unlike the
+there was such a change is the user's judgment. § 734.18(a)(3)
+(`s734_18.catala_en`) is applied in `activity`. Unlike the
 definitions of reexport, this one does not say "subject to the EAR", so
 `item_subject_to_ear` is not consulted.
 

@@ -1,11 +1,11 @@
-# Tests: §§ 734.13 to 734.16, export, reexport, release, transfer (in-country)
+# Tests: §§ 734.13 to 734.18, export, reexport, release, transfer (in-country)
 
 > Using Supp1_740_country_groups as G
 
 > Using S734_13
 
 Each test runs `S734_13.ActivityDefinitions` for one event and asserts what
-the quoted text in `ear/part_734/s734_13.catala_en` to `s734_16.catala_en`
+the quoted text in `ear/part_734/s734_13.catala_en` to `s734_18.catala_en`
 says. Expected answers were worked out from the text and the Country Groups
 before the tests were run. Unless a test says otherwise, the item is subject
 to the EAR.
@@ -21,6 +21,7 @@ A shipment from the United States to Germany through the Netherlands: an export 
 scope ExportShipment:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.UnitedStates
       -- final_destination: S734_13.Place.Abroad content G.Country.Germany
       -- transit: [G.Country.Netherlands]
@@ -29,7 +30,7 @@ scope ExportShipment:
   assertion r.activity = S734_13.Activity.Export
   assertion r.destinations = [G.Country.Germany]
   assertion not r.deemed
-  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_17; S734_13.ExceptionToCheck.Section734_18]
+  assertion r.exceptions_to_check = []
 ```
 
 From the United States to China through Japan: an export to China, not Japan.
@@ -41,6 +42,7 @@ From the United States to China through Japan: an export to China, not Japan.
 scope ExportThroughTransit:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.UnitedStates
       -- final_destination: S734_13.Place.Abroad content G.Country.China
       -- transit: [G.Country.Japan]
@@ -60,6 +62,7 @@ An export does not require the item to be subject to the EAR (§ 734.13(a)(1)).
 scope ExportNotSubject:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.UnitedStates
       -- final_destination: S734_13.Place.Abroad content G.Country.Germany
       -- transit: []
@@ -79,6 +82,7 @@ From Germany to China: a reexport to China.
 scope ReexportShipment:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.Abroad content G.Country.Germany
       -- final_destination: S734_13.Place.Abroad content G.Country.China
       -- transit: []
@@ -87,7 +91,7 @@ scope ReexportShipment:
   assertion r.activity = S734_13.Activity.Reexport
   assertion r.destinations = [G.Country.China]
   assertion not r.deemed
-  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_18; S734_13.ExceptionToCheck.Section734_20]
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_20]
 ```
 
 The same, for an item not subject to the EAR: no reexport.
@@ -99,6 +103,7 @@ The same, for an item not subject to the EAR: no reexport.
 scope ReexportNotSubject:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.Abroad content G.Country.Germany
       -- final_destination: S734_13.Place.Abroad content G.Country.China
       -- transit: []
@@ -119,6 +124,7 @@ From Germany back to Germany through France: not "to another foreign country".
 scope SameForeignCountry:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.Abroad content G.Country.Germany
       -- final_destination: S734_13.Place.Abroad content G.Country.Germany
       -- transit: [G.Country.France]
@@ -138,6 +144,7 @@ From Germany to the United States: neither an export nor a reexport.
 scope IntoTheUnitedStates:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.Abroad content G.Country.Germany
       -- final_destination: S734_13.Place.UnitedStates
       -- transit: []
@@ -157,6 +164,7 @@ Within the United States: not "out of" it.
 scope WithinTheUnitedStates:
   definition r.event equals
     S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.Commodity
       -- origin: S734_13.Place.UnitedStates
       -- final_destination: S734_13.Place.UnitedStates
       -- transit: []
@@ -187,7 +195,7 @@ scope DeemedExport:
   assertion r.activity = S734_13.Activity.Export
   assertion r.destinations = [G.Country.China]
   assertion r.deemed
-  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_17; S734_13.ExceptionToCheck.Section734_18; S734_13.ExceptionToCheck.Section734_19]
+  assertion r.exceptions_to_check = []
 ```
 
 Source code, the same way.
@@ -268,7 +276,7 @@ scope DeemedReexport:
   assertion r.activity = S734_13.Activity.Reexport
   assertion r.destinations = [G.Country.India]
   assertion r.deemed
-  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_18; S734_13.ExceptionToCheck.Section734_19; S734_13.ExceptionToCheck.Section734_20]
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_20]
 ```
 
 Released in Germany to a foreign person whose country is Germany: not "of a country other than" Germany.
@@ -456,12 +464,17 @@ A change of end user in Germany.
 
 scope TransferInCountry:
   definition r.event equals
-    S734_13.Event.EndUseOrUserChange content G.Country.Germany
+    S734_13.Event.EndUseOrUserChange content S734_13.EndUseOrUserChange {
+      -- country: G.Country.Germany
+      -- technology_or_software: false
+      -- no_foreign_person_involved: false
+      -- releases_to_foreign_or_prohibited_person: false
+    }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.TransferInCountry
   assertion r.destinations = [G.Country.Germany]
   assertion not r.deemed
-  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_18]
+  assertion r.exceptions_to_check = []
 ```
 
 § 734.16 does not say "subject to the EAR".
@@ -472,9 +485,814 @@ scope TransferInCountry:
 
 scope TransferInCountryNotSubject:
   definition r.event equals
-    S734_13.Event.EndUseOrUserChange content G.Country.Germany
+    S734_13.Event.EndUseOrUserChange content S734_13.EndUseOrUserChange {
+      -- country: G.Country.Germany
+      -- technology_or_software: false
+      -- no_foreign_person_involved: false
+      -- releases_to_foreign_or_prohibited_person: false
+    }
   definition r.item_subject_to_ear equals false
   assertion r.activity = S734_13.Activity.TransferInCountry
   assertion r.destinations = [G.Country.Germany]
   assertion not r.deemed
+```
+
+## Encryption source code and object code (§ 734.17)
+
+Encryption source code released in the United States to a foreign person from China: still a deemed export, with § 734.17 left to check (README question 88).
+
+```catala
+#[test] declaration scope EncryptionSourceDeemedExport:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptionSourceDeemedExport:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.EncryptionSourceCode
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.China]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_17]
+  assertion r.deemed
+  assertion not r.destination_not_stated
+```
+
+The same release in Germany is a deemed reexport; § 734.17 is about exports only.
+
+```catala
+#[test] declaration scope EncryptionSourceReleaseAbroad:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptionSourceReleaseAbroad:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.EncryptionSourceCode
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.destinations = [G.Country.China]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_20]
+  assertion r.deemed
+  assertion not r.destination_not_stated
+```
+
+Encryption software transferred in the United States to an embassy of France: an export, to France ((a)(2)).
+
+```catala
+#[test] declaration scope EmbassyTransferExport:
+  r scope S734_13.ActivityDefinitions
+
+scope EmbassyTransferExport:
+  definition r.event equals
+    S734_13.Event.EmbassyTransfer content S734_13.EmbassyTransfer {
+      -- encryption_software: true
+      -- country: G.Country.France
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.France]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Other software transferred to the embassy: § 734.17(a)(2) does not apply.
+
+```catala
+#[test] declaration scope EmbassyTransferOtherSoftware:
+  r scope S734_13.ActivityDefinitions
+
+scope EmbassyTransferOtherSoftware:
+  definition r.event equals
+    S734_13.Event.EmbassyTransfer content S734_13.EmbassyTransfer {
+      -- encryption_software: false
+      -- country: G.Country.France
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Encryption software sent to the embassy in the form § 734.18(a)(5) describes: not an export.
+
+```catala
+#[test] declaration scope EmbassyTransferEncrypted:
+  r scope S734_13.ActivityDefinitions
+
+scope EmbassyTransferEncrypted:
+  definition r.event equals
+    S734_13.Event.EmbassyTransfer content S734_13.EmbassyTransfer {
+      -- encryption_software: true
+      -- country: G.Country.France
+      -- protection: S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_5]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+5D002 EI software put on a site open to persons abroad without precautions: an export, with no destination stated ((b)(2)).
+
+```catala
+#[test] declaration scope MakingAvailableExport:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableExport:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: false
+      -- internet_transfer_of_740_17_b2_product: false
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: false
+        -- notice: false
+        -- acknowledgment: false
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion r.destination_not_stated
+```
+
+With adequate precautions, for a product § 734.17(c) does not name: not an export.
+
+```catala
+#[test] declaration scope MakingAvailablePrecautions:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailablePrecautions:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: true
+      -- internet_transfer_of_740_17_b2_product: false
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: false
+        -- notice: false
+        -- acknowledgment: false
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Software not controlled for EI reasons under 5D002: (b) does not apply.
+
+```catala
+#[test] declaration scope MakingAvailableNotEi:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableNotEi:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: false
+      -- accessible_outside_us: true
+      -- adequate_precautions: false
+      -- internet_transfer_of_740_17_b2_product: false
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: false
+        -- notice: false
+        -- acknowledgment: false
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Facilities not accessible to persons outside the United States: not an export.
+
+```catala
+#[test] declaration scope MakingAvailableNotAccessible:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableNotAccessible:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: false
+      -- adequate_precautions: false
+      -- internet_transfer_of_740_17_b2_product: false
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: false
+        -- notice: false
+        -- acknowledgment: false
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+A § 740.17(b)(2) product with adequate precautions and all three measures of (c): not an export.
+
+```catala
+#[test] declaration scope MakingAvailableMeasuresAllMet:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableMeasuresAllMet:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: true
+      -- internet_transfer_of_740_17_b2_product: true
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: true
+        -- notice: true
+        -- acknowledgment: true
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+The same without the address check of (c)(1): an export (README question 90).
+
+```catala
+#[test] declaration scope MakingAvailableNoAddressCheck:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableNoAddressCheck:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: true
+      -- internet_transfer_of_740_17_b2_product: true
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: false
+        -- notice: true
+        -- acknowledgment: true
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion r.destination_not_stated
+```
+
+The same without the notice of (c)(2): an export (README question 90).
+
+```catala
+#[test] declaration scope MakingAvailableNoNotice:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableNoNotice:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: true
+      -- internet_transfer_of_740_17_b2_product: true
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: true
+        -- notice: false
+        -- acknowledgment: true
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion r.destination_not_stated
+```
+
+The same without the acknowledgment of (c)(3): an export (README question 90).
+
+```catala
+#[test] declaration scope MakingAvailableNoAcknowledgment:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableNoAcknowledgment:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: true
+      -- internet_transfer_of_740_17_b2_product: true
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: true
+        -- notice: true
+        -- acknowledgment: false
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion r.destination_not_stated
+```
+
+All three measures, but the precautions are not adequate: an export.
+
+```catala
+#[test] declaration scope MakingAvailableMeasuresNotAdequate:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableMeasuresNotAdequate:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: false
+      -- internet_transfer_of_740_17_b2_product: true
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: true
+        -- notice: true
+        -- acknowledgment: true
+      }
+      -- protection: S734_13.unprotected
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion r.destination_not_stated
+```
+
+Available only in the encrypted form of § 734.18(a)(5): not an export (§ 734.18(c)).
+
+```catala
+#[test] declaration scope MakingAvailableEncrypted:
+  r scope S734_13.ActivityDefinitions
+
+scope MakingAvailableEncrypted:
+  definition r.event equals
+    S734_13.Event.MakingAvailable content S734_13.MakingAvailable {
+      -- ei_controlled_5d002: true
+      -- accessible_outside_us: true
+      -- adequate_precautions: false
+      -- internet_transfer_of_740_17_b2_product: false
+      -- measures: S734_13.InternetTransferMeasures {
+        -- address_check: false
+        -- notice: false
+        -- acknowledgment: false
+      }
+      -- protection: S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_5]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+## Activities that are not exports, reexports, or transfers (§ 734.18)
+
+A launch into space ((a)(1)).
+
+```catala
+#[test] declaration scope Launch:
+  r scope S734_13.ActivityDefinitions
+
+scope Launch:
+  definition r.event equals
+    S734_13.Event.LaunchIntoSpace
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_1]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Technology passed between persons in Germany none of whom is a foreign person: not a transfer (in-country) ((a)(3)).
+
+```catala
+#[test] declaration scope TransferAmongNonForeignPersons:
+  r scope S734_13.ActivityDefinitions
+
+scope TransferAmongNonForeignPersons:
+  definition r.event equals
+    S734_13.Event.EndUseOrUserChange content S734_13.EndUseOrUserChange {
+      -- country: G.Country.Germany
+      -- technology_or_software: true
+      -- no_foreign_person_involved: true
+      -- releases_to_foreign_or_prohibited_person: false
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_3]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+The same, but it results in a release to a foreign or prohibited person: a transfer (in-country).
+
+```catala
+#[test] declaration scope TransferReleasesToForeignPerson:
+  r scope S734_13.ActivityDefinitions
+
+scope TransferReleasesToForeignPerson:
+  definition r.event equals
+    S734_13.Event.EndUseOrUserChange content S734_13.EndUseOrUserChange {
+      -- country: G.Country.Germany
+      -- technology_or_software: true
+      -- no_foreign_person_involved: true
+      -- releases_to_foreign_or_prohibited_person: true
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.TransferInCountry
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+A foreign person is among those involved: a transfer (in-country).
+
+```catala
+#[test] declaration scope TransferInvolvesForeignPerson:
+  r scope S734_13.ActivityDefinitions
+
+scope TransferInvolvesForeignPerson:
+  definition r.event equals
+    S734_13.Event.EndUseOrUserChange content S734_13.EndUseOrUserChange {
+      -- country: G.Country.Germany
+      -- technology_or_software: true
+      -- no_foreign_person_involved: false
+      -- releases_to_foreign_or_prohibited_person: false
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.TransferInCountry
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+(a)(3) covers only technology and software.
+
+```catala
+#[test] declaration scope TransferOfCommodityAmongNonForeignPersons:
+  r scope S734_13.ActivityDefinitions
+
+scope TransferOfCommodityAmongNonForeignPersons:
+  definition r.event equals
+    S734_13.Event.EndUseOrUserChange content S734_13.EndUseOrUserChange {
+      -- country: G.Country.Germany
+      -- technology_or_software: false
+      -- no_foreign_person_involved: true
+      -- releases_to_foreign_or_prohibited_person: false
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.TransferInCountry
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Technology sent to Germany end-to-end encrypted, through China and stored in Germany: not an export. Transit through a D:5 country is not storage (Note 1).
+
+```catala
+#[test] declaration scope EncryptedSending:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedSending:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: [G.Country.Germany]
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: [G.Country.China]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_5]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+The same from Germany to Japan: not a reexport.
+
+```catala
+#[test] declaration scope EncryptedReexport:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedReexport:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.Abroad content G.Country.Germany
+      -- final_destination: S734_13.Place.Abroad content G.Country.Japan
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_5]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Not FIPS 140-2, but equally effective means ((a)(5)(iii)).
+
+```catala
+#[test] declaration scope EncryptedEquallyEffective:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedEquallyEffective:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: false
+        -- equally_effective_means: true
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_5]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Sent to China and not entered as stored there: not an export. The model does not infer storage from the destination (README question 93).
+
+```catala
+#[test] declaration scope EncryptedToD5NotStored:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedToD5NotStored:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.China
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_18_a_5]
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Intentionally stored in China, a D:5 country: (a)(5)(iv) fails.
+
+```catala
+#[test] declaration scope EncryptedStoredInD5:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedStoredInD5:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: [G.Country.Germany; G.Country.China]
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Classified technology: (a)(5)(i) fails.
+
+```catala
+#[test] declaration scope EncryptedClassified:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedClassified:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: false
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Decrypted on the way: (a)(5)(ii) fails.
+
+```catala
+#[test] declaration scope EncryptedNotEndToEnd:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedNotEndToEnd:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: false
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+The means of decryption are given to a third party: (a)(5)(ii) fails.
+
+```catala
+#[test] declaration scope EncryptedKeyToThirdParty:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedKeyToThirdParty:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: true
+        -- fips_140_modules_and_nist_procedures: true
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
+```
+
+Neither kind of cryptography: (a)(5)(iii) fails.
+
+```catala
+#[test] declaration scope EncryptedWeakCryptography:
+  r scope S734_13.ActivityDefinitions
+
+scope EncryptedWeakCryptography:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- item: S734_13.MovedItem.TechnologyOrSoftware content S734_13.Protection {
+        -- unclassified: true
+        -- never_unencrypted_in_between: true
+        -- decryption_means_given_to_third_party: false
+        -- fips_140_modules_and_nist_procedures: false
+        -- equally_effective_means: false
+        -- intentionally_stored_in: []
+      }
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.Germany]
+  assertion r.not_an_activity_under = []
+  assertion r.exceptions_to_check = []
+  assertion not r.deemed
+  assertion not r.destination_not_stated
 ```
