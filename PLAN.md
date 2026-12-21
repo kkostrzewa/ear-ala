@@ -186,8 +186,29 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).
-14. **Part 736 (General Prohibitions), Part 732 orchestration, and
-   license exceptions (Part 740).**
+14. **Part 736 (General Prohibitions), the top-level scope, and license
+   exceptions (Part 740).** Decided with the user on 2026-12-21 (issue #14):
+   * The top-level scope is anchored in § 736.2, not Part 732. It evaluates
+     the ten general prohibitions, each through the Part it points to
+     (GP 1: § 738.4 and Part 742; GP 2: § 734.4; GP 3: § 734.9; GP 4 to 10:
+     Parts 744 and 746 and denial orders).
+   * Part 732 is not quoted or coded. § 732.1(a)(1) and (a)(3) call it
+     suggested steps and an overview of "certain requirements … though not
+     all of them", and it is stale (it still refers to Shipper's Export
+     Declarations and the U.S. Customs Service). The trace and the web page
+     may follow its order of steps, citing § 732.1(a)(2) in commentary.
+   * Each general prohibition's outcome has three values: applies, does not
+     apply, or not modelled. "Nothing found" must never read as "no license
+     required" while parts of the EAR are not modelled.
+   * The top-level scope lives in `ear/part_736/`, next to the § 736.2
+     quotes.
+   * License Exceptions are modelled as "is exception X available" under
+     § 740.2 and the exception's own terms, not as a verdict that no license
+     is needed. § 732.1(e) notes they generally do not overcome GP 4 to 10.
+   * Found while deciding: § 736.2(a)(1) refers to "§§ 746.5 and 746.10" for
+     Russia and Belarus, both [Reserved] in the snapshot; the rules are now
+     in § 746.8. Record it in `drafting_notes` and the README questions when
+     § 736.2(a) is quoted (issue #20).
 
 ## Known issues in § 734.9 found so far
 
