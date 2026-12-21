@@ -217,6 +217,8 @@ declaration enumeration Country:
   -- Zambia  # Zambia
   ## Not in Supp. 1 to Part 740; named by a provision. In no group.
   -- CrimeaRegionOfUkraine  # Temporarily occupied Crimea region of Ukraine (§ 734.9(f))
+  -- DnrRegionOfUkraine  # So-called Donetsk People's Republic (DNR) region of Ukraine (§ 740.2(a)(6))
+  -- LnrRegionOfUkraine  # So-called Luhansk People's Republic (LNR) region of Ukraine (§ 740.2(a)(6))
   ## Any destination not named above. § 738.3(b): a territory,
   ## possession, dependency or department of a listed country takes
   ## that country's row; enter the country, not OtherCountry.

@@ -21,3 +21,17 @@ reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
 depends_on = []
 drafting_notes = "'xY6zz' read as entry numbers 600-699 in any category and product group, .y paragraphs included."
 guidance = []
+
+[[paragraph]]
+cite = "772.1 NATO"
+file = "s772_1.catala_en"
+text_hash = "sha256:ed183f67689b2ecd"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15"
+code_reviewed_against = "sha256:ed183f67689b2ecd"
+code_hash = "sha256:287f311add93d89b"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E"]
+drafting_notes = "Listing omits Finland, Sweden, Montenegro and North Macedonia, current NATO members. Encoded literally. 'Turkey' is the Turkiye constructor; the United States has no constructor."
+guidance = []

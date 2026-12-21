@@ -1,0 +1,75 @@
+# § 740.1 Introduction
+
+Source: eCFR, 15 CFR 740.1, as of 2026-12-15. See `VERSION.md`.
+
+Included in `s740_2.catala_en`, whose module holds the code for both
+sections.
+
+#### § 740.1 introductory text
+
+In this part, references to the EAR are references to 15 CFR chapter VII, subchapter C.
+
+#### § 740.1(a)
+
+(a) Scope. A “License Exception” is an authorization contained in this part that allows you to export or reexport under stated conditions, items subject to the Export Administration Regulations (EAR) that would otherwise require a license under General Prohibition One, Two, Three, or Eight, as indicated under one or more of the Export Control Classification Numbers (ECCNs) in the Commerce Control List (CCL) in supplement no. 1 to part 774 of the EAR and items subject to the EAR that would require a license based on the embargo policies described in part 746 of the EAR. If your export or reexport is subject to General Prohibition Six for embargoed destinations, refer to part 746 of the EAR to determine the availability of any License Exceptions. Special commodity controls apply to short supply items. License Exceptions for items listed on the CCL as controlled for Short Supply reasons are found in part 754 of the EAR. If your export or reexport is subject to General Prohibition Five, consult part 744 of the EAR. If your export or reexport is subject to General Prohibitions Four, Seven, Nine, or Ten, then no License Exceptions apply. Any license exception authorizing reexports also authorizes in-country transfers, provided the terms and conditions for reexports under that license exception are met.
+
+The paragraph says which general prohibitions a License Exception in Part 740
+can overcome. `exception_route` encodes that, for each of the ten general
+prohibitions:
+
+* One, Two, Three and Eight: the License Exceptions of Part 740;
+* Six (embargoes): whatever Part 746 makes available;
+* Five (end uses and end users): Part 744 decides;
+* Four, Seven, Nine and Ten: none.
+
+§ 736.2(b) says something different: that Part 740's License Exceptions
+"apply only to General Prohibitions One ..., Two ..., and Three". It does not
+name Eight. This paragraph does, and so does General Prohibition Eight itself
+("unless a license exception or license authorizes such an export"). The
+model follows this paragraph (see the README questions).
+
+Short supply controls (Part 754) are not a general prohibition and are not
+modelled. The last sentence (an exception that authorizes reexports also
+authorizes transfers (in-country) on the same terms) is for the scopes of the
+individual License Exceptions, which are not modelled yet.
+
+```catala-metadata
+declaration enumeration ExceptionRoute:
+  -- Part740       # License Exceptions in Part 740
+  -- Part746       # only what Part 746 lists for the destination
+  -- Part744       # Part 744 decides
+  -- NoException   # no License Exception applies
+
+declaration exception_route content ExceptionRoute
+  depends on general_prohibition content integer
+  equals
+    if general_prohibition = 1 or general_prohibition = 2 or
+       general_prohibition = 3 or general_prohibition = 8
+    then ExceptionRoute.Part740
+    else if general_prohibition = 6 then ExceptionRoute.Part746
+    else if general_prohibition = 5 then ExceptionRoute.Part744
+    else ExceptionRoute.NoException
+```
+
+#### § 740.1(b)
+
+(b) Certification. By using any of the License Exceptions you are certifying that the terms, provisions, and conditions for the use of the License Exception described in the EAR have been met. Please refer to part 758 of the EAR for clearance of shipments and documenting the use of License Exceptions.
+
+#### § 740.1(c)
+
+(c) License Exception symbols. Each License Exception bears a three letter symbol that will be used for export clearance purposes (see paragraph (d) of this section).
+
+#### § 740.1(d)
+
+(d) Electronic Export Information (EEI) filing. You must enter on any required EEI filing the correct License Code that corresponds to the appropriate license exception symbol (e.g., LVS, GBS, CIV) and the correct Export Control Classification Number (ECCN) (e.g., 4A003, 5A002) for all exports of items under a license exception. Items temporarily in the United States meeting the provisions of License Exception TMP, under § 740.9(b)(3), are excepted from this requirement. See § 758.1 of the EAR and 15 CFR part 30 of the FTR for EEI requirements.
+
+#### § 740.1(e)
+
+(e) Destination Control Statement. You may be required to enter an appropriate Destination Control Statement on commercial documents in accordance with Destination Control Statement requirements of § 758.6 of the EAR.
+
+#### § 740.1(f)
+
+(f) Recordkeeping. Records of transactions involving exports under any of the License Exceptions must be maintained in accordance with the recordkeeping requirements of part 762 of the EAR.
+
+Certification, symbols, Electronic Export Information, the Destination Control
+Statement and recordkeeping are procedural (Parts 758 and 762). Not modelled.

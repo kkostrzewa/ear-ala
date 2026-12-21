@@ -219,8 +219,26 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      turns on something not modelled (another provision the ECCN refers to,
      an uncoded chart footnote, the license requirements GP 3 points to), the
      prohibition is not modelled. Added the input `activity` (export,
-     reexport, transfer (in-country)). README questions 46 to 52. Still to do
-     in this slice: GP 4 to 10 (#108, #109) and License Exceptions.
+     reexport, transfer (in-country)). README questions 46 to 52.
+   * **Done (issue #22): §§ 740.1 and 740.2(a)(1) to (a)(11)** in
+     `ear/part_740/s740_2.catala_en` (§ 740.1 in `s740_1.catala_en`,
+     included). `exception_route` gives, from § 740.1(a), the Part each
+     general prohibition can be overcome under (Part 740 for GP 1, 2, 3 and
+     8). `RestrictionsOnLicenseExceptions` takes the License Exception
+     provision relied on (section and paragraph path), classification,
+     Country Chart columns, destination, activity and facts, and returns
+     the restrictions that bar it. Availability is *not available* or *not
+     modelled*, never *available*, until the rest of § 740.2 (#110) and
+     each exception's own terms are modelled. (a)(2) is not coded
+     (circular, README question 54). Not connected to
+     `S736_2.GeneralProhibitions` yet. The facts that Parts 742 and 746
+     would supply (§ 742.7, § 742.11, the § 742.6(a)(6)(iii)(A)
+     destinations, the Russia/Belarus limited sanctions, Part 746's lists of
+     permitted exceptions) are inputs for now; each becomes a sub-scope when
+     its Part is modelled. § 772.1 "NATO" is quoted and coded literally.
+     The DNR and LNR regions of Ukraine were added to `EXTRA_DESTINATIONS`.
+     README questions 53 to 59. Still to do in this slice: GP 4 to 10
+     (#108, #109), the rest of § 740.2 (#110) and each exception's terms.
 
 ## Known issues in § 734.9 found so far
 

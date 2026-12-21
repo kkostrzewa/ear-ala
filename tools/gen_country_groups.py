@@ -31,6 +31,10 @@ OUT = "ear/part_740/supp1_740_country_groups.catala_en"
 EXTRA_DESTINATIONS = [
     ("CrimeaRegionOfUkraine",
      "Temporarily occupied Crimea region of Ukraine", "§ 734.9(f)"),
+    ("DnrRegionOfUkraine",
+     "So-called Donetsk People's Republic (DNR) region of Ukraine", "§ 740.2(a)(6)"),
+    ("LnrRegionOfUkraine",
+     "So-called Luhansk People's Republic (LNR) region of Ukraine", "§ 740.2(a)(6)"),
 ]
 
 
