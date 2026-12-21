@@ -22,7 +22,10 @@ rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
 the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
 rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
 Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
-232 tests pass. Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet.
+Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet. §§ 740.1 and
+740.2(a)(1) to (a)(11), the first restrictions on all License Exceptions, are
+modelled: the model can say that a restriction bars a License Exception, but
+never yet that one is available. 280 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -57,9 +60,12 @@ ear/part_736/s736_2.catala_en       § 736.2: General Prohibitions One to Three,
 ear/part_736/s736_1.catala_en       § 736.1, included by s736_2.catala_en (no code)
 ear/part_738/s738_4.catala_en       §§ 738.3, 738.4: reading the Commerce Country Chart
 ear/part_738/supp1_738_country_chart.catala_en    GENERATED Commerce Country Chart
+ear/part_740/s740_2.catala_en       § 740.2(a)(1) to (a)(11): restrictions on all License Exceptions
+ear/part_740/s740_1.catala_en       § 740.1, included by s740_2.catala_en
 ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E, and
                                     the Country enumeration (every chart row,
-                                    plus Crimea, which is in no group)
+                                    plus Crimea and the DNR and LNR regions
+                                    of Ukraine, which are in no group)
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
@@ -95,7 +101,8 @@ a destination, and whether it is an export, a reexport or a transfer
 (in-country)) it returns, for each of the ten general prohibitions of
 § 736.2(b), *applies*, *does not apply* or *not modelled*. *Applies* means a
 license is needed unless a License Exception or other authorization overcomes
-it; License Exceptions are not modelled yet. *Not modelled* is never "no
+it; whether a License Exception is available is not modelled yet (see
+`S740_2` below). *Not modelled* is never "no
 license required". GP 1 is read through the Commerce Country Chart, GP 2
 through de minimis, and GP 3 through the FDP rules, as described below. GP 3
 is *not modelled* whenever § 734.9 catches the item, because the license
@@ -117,6 +124,19 @@ mean that no license is required: License Exceptions, General Prohibitions
 Four through Ten, license requirements an ECCN states outside the chart, and
 the rules the chart's footnotes point to are all outside it. `S734_9.ForeignDirectProductRules`
 can still be called on its own for the FDP question alone.
+
+`S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
+provision the user relies on (a section of Part 740 and its paragraph, such
+as § 740.9(a)(4)) and checks it against the restrictions of § 740.2(a)(1) to
+(a)(11). It returns the restrictions that bar it, and an availability of
+*not available* if any does, else *not modelled*. It never returns
+*available*: the rest of § 740.2 and each exception's own terms are not
+modelled. `S740_2.exception_route` says, for each general prohibition,
+whether § 740.1(a) lets a Part 740 exception overcome it (GP 1, 2, 3 and 8).
+It is not connected to `S736_2.GeneralProhibitions` yet. Facts that would
+come from Parts 742 and 746 (whether § 742.7 or § 742.11 reaches the item,
+whether Part 746 lists the exception, the § 742.6(a)(6)(iii)(A)
+destinations) are inputs until those Parts are modelled.
 
 These facts are **inputs**. The model does not decide them, and the answer is
 only as good as they are:
@@ -159,12 +179,28 @@ only as good as they are:
 | The item's Country Chart column identifiers (e.g. NS Column 2, AT Column 1), for its own ECCN paragraph | § 738.4(a)(2)(i) | read from the ECCN's "License Requirements" section; part 774 is not modelled |
 | Whether the ECCN's "License Requirements" section refers to another provision of the EAR | § 738.4(a)(1), (a)(2)(ii)(B) | a CCL lookup |
 | Whether the item is in the list of ECCNs in footnote 10 to the chart (firearms to Australia and the United Kingdom) | supp. no. 1 to part 738, footnote 10 | some entries turn on facts the classification does not carry |
+| The License Exception provision relied on: its section of Part 740 and paragraph path (e.g. § 740.9(a)(4)) | § 740.2(a) | which exception and paragraph to use is the user's choice; their terms are not modelled |
+| Whether the user's authorization to use License Exceptions has been suspended or revoked (`authorization_suspended_or_revoked`) | § 740.2(a)(1) | a fact |
+| Whether the item is one "primarily useful for surreptitious interception" controlled under the listed ECCNs (`interception_item`), or the "technology" the second sentence names (`interception_technology`) | § 740.2(a)(3) | the list nests "for" qualifiers; classification |
+| Whether the item is consigned to and for the official use of a U.S. Government agency (`consigned_to_usg_official_use`) | § 740.2(a)(3) | a fact |
+| Whether the item is subject to the license requirements of § 742.7 (`subject_to_742_7`) | § 740.2(a)(4) | § 742.7 is not modelled |
+| Whether an MT-controlled item goes as part of a spacecraft, manned aircraft, land vehicle or marine vehicle, or in quantities appropriate for replacement parts (`mt_part_of_vehicle_or_replacement_quantities`) | § 740.2(a)(5)(ii) | a fact about the transaction |
+| Whether a 2A001 or 2A101 commodity goes as a one-for-one replacement for equipment previously legally exported (`mt_one_for_one_replacement`) | § 740.2(a)(5)(ii) | a fact |
+| Whether a license is required based on the limited sanctions on Russia or Belarus (`license_required_by_limited_sanction`), and whether Part 746 lists the License Exception for the destination (`listed_in_part_746`) | § 740.2(a)(6) | Part 746 is not modelled |
+| Whether 6E001 or 6E002 "technology" is technology that (a)(7)(i) or (ii) describes (`infrared_or_image_intensifier_technology`) | § 740.2(a)(7) | a technical judgment |
+| Whether 3D or 3E software or technology is "associated" with the listed 3B items (`associated_3d_3e_software_or_technology`) | § 740.2(a)(9)(i) | a judgment |
+| Whether the item is (a)(9)(ii)(A)'s associated software and technology, or is listed in (B) (`a9_ii_other_listed_item`) | § 740.2(a)(9)(ii) | classification and "for" qualifiers |
+| Whether the destination is specified in § 742.6(a)(6)(iii)(A) (`destination_in_742_6_a6_iii_a`) | § 740.2(a)(9)(ii) | § 742.6 is not modelled |
+| Headquarters countries of the entity the item goes to and of its ultimate parent (`recipient_headquarters`) | § 740.2(a)(9)(ii) | a fact about the parties |
+| Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 
 The Country Groups (Supp. 1 to Part 740) and the Commerce Country Chart
 (Supp. 1 to Part 738) are not inputs. They are generated
 from the pinned eCFR text. The generator also adds, in no group, destinations
-that a modelled rule names but the tables do not: so far only the temporarily
-occupied Crimea region of Ukraine, for (f).
+that a modelled rule names but the tables do not: so far the temporarily
+occupied Crimea region of Ukraine, for § 734.9(f), and the so-called Donetsk
+People's Republic (DNR) and Luhansk People's Republic (LNR) regions of
+Ukraine, for § 740.2(a)(6).
 
 ## Questions for legal review
 
@@ -382,6 +418,34 @@ concerns.
     it is not of U.S. origin (GP 1), the note is not de minimis (GP 2), and
     it is not subject to the EAR "pursuant to § 734.9" (GP 3). Encoded
     literally: GP 1 to 3 do not apply to it. § 740.17 is not modelled.
+
+§§ 740.1 and 740.2, restrictions on License Exceptions
+53. § 740.1(a) says Part 740 exceptions overcome General Prohibitions One,
+    Two, Three and Eight; § 736.2(b) names only GP 1 to 3 as ones a License
+    Exception can overcome. The model follows § 740.1(a) (GP 8's own text
+    also contemplates exceptions).
+54. § 740.2(a)(2) is circular as written: an export subject to a general
+    prohibition that "is not eligible for a License Exception". Not coded;
+    it needs GP 4 to 10 and each exception's own terms.
+55. (a)(3)'s first sentence is read as one test: an item "primarily useful
+    for surreptitious interception" and controlled under the listed ECCNs.
+    It is an input, because the list nests "for" qualifiers. The proviso for
+    items consigned to a U.S. Government agency is read as covering the
+    first sentence only, not the second (5E001.a technology, 5E980).
+56. (a)(4)(i) points to the § 772.1 listing of NATO members, which omits
+    Finland, Sweden, Montenegro and North Macedonia. Encoded literally, so
+    (a)(4) bars License Exceptions to those four.
+57. (a)(5): "controlled for MT reasons" is read as MT Column 1 being among
+    the item's Country Chart column identifiers. (a)(5)(i)'s "to export" is
+    read as covering reexports and transfers (in-country) too, because the
+    condition sentence names no activity.
+58. (a)(6): the first limb ("the export or reexport ... to a sanctioned
+    destination") is read as not catching transfers (in-country). The second
+    limb (a license required by the limited sanctions on Russia or Belarus)
+    names no activity and is read as catching all three. The DNR and LNR
+    regions of Ukraine are added as destinations in no Country Group.
+59. (a)(11): a 0A919 classification is read as a "military commodity
+    subject to ECCN 0A919".
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

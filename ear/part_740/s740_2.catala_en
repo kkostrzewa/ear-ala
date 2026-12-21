@@ -1,0 +1,810 @@
+# § 740.2 Restrictions on all License Exceptions
+
+> Module S740_2
+
+> Using List_en
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S772_1
+
+> Using S734_9
+
+> Using S736_2
+
+> Include: s740_1.catala_en
+
+Source: eCFR, 15 CFR 740.2, as of 2026-12-15. See `VERSION.md`.
+
+§ 740.2(a) lists conditions under which no License Exception, or only some of
+them, may be used. This file models § 740.2(a)(1) to (a)(11). Paragraphs
+(a)(12) to the end of (a), and (b) to (d), are issue #110.
+
+License Exceptions are modelled as "is exception X available" (decided in
+issue #14), not as a verdict that no license is needed. Whether an exception
+is available needs two things: its own terms (its section of Part 740, not
+modelled yet), and no restriction in § 740.2. `RestrictionsOnLicenseExceptions`
+answers only the second, and only for (a)(1) to (a)(11). Its `availability`
+is `NotAvailable` when one of those restrictions bars the exception, and
+`NotModelled` otherwise. It is never `Available` until the rest of § 740.2
+and the exception's own terms are modelled.
+
+## The License Exception provision relied on
+
+Several restrictions allow only some License Exceptions, often only some
+paragraphs of them ("License Exception TMP (§ 740.9(a)(1), (a)(3) through
+(8) ..."). So the input is the provision of Part 740 the user relies on: the
+section (9 for § 740.9) and its paragraph path, down to the paragraph that
+authorizes the transaction. A permitted provision covers every paragraph
+below it, as an ECCN paragraph does in `T.matches`. A provision given less
+precisely than the restriction (§ 740.9 with no paragraph, where only
+§ 740.9(a)(4) is permitted) does not match.
+
+Paragraph steps: `Lo` for (a), (b), ... numbered from 1; `Ar` for (1), (2),
+...; `Ro` for (i), (ii), ... numbered from 1; `Up` for (A), (B), ...
+numbered from 1; `NoteTo` for a numbered note to the paragraph above it.
+License Exceptions NAC and ACA share § 740.8, and are not told apart.
+
+```catala-metadata
+declaration enumeration CfrStep:
+  -- Lo content integer
+  -- Ar content integer
+  -- Ro content integer
+  -- Up content integer
+  -- NoteTo content integer
+
+declaration structure Provision:
+  data section content integer
+  data paragraph content list of CfrStep
+
+## A permitted provision. `excluding` is one paragraph below it that is not
+## permitted, or [] for none.
+declaration structure Allowed:
+  data section content integer
+  data paragraph content list of CfrStep
+  data excluding content list of CfrStep
+
+declaration cfr_starts_with content boolean
+  depends on path content list of CfrStep, prefix content list of CfrStep
+  equals
+    number of prefix <= number of path and
+    (for all i among List_en.sequence of 1, (number of prefix + 1) we have
+       List_en.nth_element of path, i = List_en.nth_element of prefix, i)
+
+declaration within content boolean
+  depends on p content Provision, a content Allowed
+  equals
+    p.section = a.section and
+    cfr_starts_with of p.paragraph, a.paragraph and
+    not (number of a.excluding > 0 and cfr_starts_with of p.paragraph, a.excluding)
+
+declaration within_any content boolean
+  depends on p content Provision, allowed content list of Allowed
+  equals exists a among allowed such that within of p, a
+
+declaration at content Allowed
+  depends on s content integer, path content list of CfrStep
+  equals Allowed {
+    -- section: s
+    -- paragraph: path
+    -- excluding: []
+  }
+
+declaration eccn_para content T.Eccn
+  depends on cat content integer, grp content T.ProductGroup, num content integer,
+    path content list of T.ParagraphStep
+  equals T.Eccn {
+    -- category: cat
+    -- product_group: grp
+    -- entry_number: num
+    -- paragraph: path
+  }
+```
+
+## The facts § 740.2(a)(1) to (a)(11) needs
+
+Besides the provision relied on, the item's classification, its Country Chart
+column identifiers, the destination and the activity (export, reexport or
+transfer (in-country), as in `S736_2`), these facts are inputs:
+
+* (a)(1): whether the user's authorization to use License Exceptions has been
+  suspended or revoked.
+* (a)(3): whether the item is one that (a)(3)'s first sentence describes, or
+  the "technology" its second sentence names; and whether it is consigned to
+  and for the official use of a U.S. Government agency. The ECCN list nests
+  "for" qualifiers three deep, so it is the user's call, like footnote 10 to
+  the Country Chart.
+* (a)(4): whether the item is subject to the license requirements of § 742.7
+  (not modelled).
+* (a)(5)(ii): whether the MT-controlled item goes "as part of a spacecraft,
+  manned aircraft, land vehicle or marine vehicle or in quantities appropriate
+  for replacement parts"; and whether a 2A001 or 2A101 commodity goes as a
+  "one-for-one replacement for equipment previously legally exported".
+* (a)(6): whether a license is required based on the limited sanctions on
+  Russia or Belarus, and whether Part 746 lists the License Exception for the
+  destination (Part 746 is not modelled).
+* (a)(7): whether the 6E001 or 6E002 "technology" is technology that (a)(7)(i)
+  or (ii) describes (a technical judgment).
+* (a)(9)(i): whether 3D or 3E software or technology is "associated" with the
+  listed 3B items.
+* (a)(9)(ii): whether the item is (A)'s "associated software and technology"
+  or is listed in (B); whether the destination is specified in
+  § 742.6(a)(6)(iii)(A) (not modelled); and the headquarters countries of the
+  entity the item goes to and of its ultimate parent.
+* (a)(10): whether the commodity is subject to the license requirements of
+  § 742.11 (not modelled).
+
+```catala-metadata
+declaration structure RestrictionFacts:
+  data authorization_suspended_or_revoked content boolean
+  data interception_item content boolean
+  data interception_technology content boolean
+  data consigned_to_usg_official_use content boolean
+  data subject_to_742_7 content boolean
+  data mt_part_of_vehicle_or_replacement_quantities content boolean
+  data mt_one_for_one_replacement content boolean
+  data license_required_by_limited_sanction content boolean
+  data listed_in_part_746 content boolean
+  data infrared_or_image_intensifier_technology content boolean
+  data associated_3d_3e_software_or_technology content boolean
+  data a9_ii_other_listed_item content boolean
+  data destination_in_742_6_a6_iii_a content boolean
+  data recipient_headquarters content list of G.Country
+  data subject_to_742_11 content boolean
+
+declaration enumeration Restriction:
+  -- A1      # (a)(1)
+  -- A3      # (a)(3)
+  -- A4      # (a)(4)
+  -- A5i     # (a)(5)(i)
+  -- A5ii    # (a)(5)(ii)
+  -- A6      # (a)(6)
+  -- A7      # (a)(7)
+  -- A8      # (a)(8)
+  -- A9i     # (a)(9)(i)
+  -- A9ii    # (a)(9)(ii)
+  -- A9iiNote1  # Note 1 to (a)(9)(ii)
+  -- A10     # (a)(10)
+  -- A11     # (a)(11)
+
+declaration enumeration Availability:
+  -- Available      # not produced until § 740.2 and the exception's own terms are modelled
+  -- NotAvailable
+  -- NotModelled
+
+declaration scope RestrictionsOnLicenseExceptions:
+  input provision content Provision
+  input classification content T.Classification
+  input columns content list of C.Column
+  input destination content G.Country
+  input activity content S736_2.Activity
+  input facts content RestrictionFacts
+  output a1 condition
+  output a3 condition
+  output a4 condition
+  output mt_controlled condition
+  output a5_i condition
+  output a5_ii condition
+  output a6 condition
+  output a7 condition
+  output a8 condition
+  output a9_i condition
+  output a9_ii_item condition
+  output a9_ii_place condition
+  output a9_ii condition
+  output a9_ii_note_1 condition
+  output a10 condition
+  output a11 condition
+  output restrictions content list of Restriction
+  output barred condition
+  output availability content Availability
+```
+
+#### § 740.2(a)
+
+(a) You may not use any License Exception if any one or more of the following apply:
+
+`restrictions` lists every paragraph that bars the License Exception relied
+on. It is barred if any does.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  definition restrictions equals
+    (if a1 then [A1] else []) ++
+    (if a3 then [A3] else []) ++
+    (if a4 then [A4] else []) ++
+    (if a5_i then [A5i] else []) ++
+    (if a5_ii then [A5ii] else []) ++
+    (if a6 then [A6] else []) ++
+    (if a7 then [A7] else []) ++
+    (if a8 then [A8] else []) ++
+    (if a9_i then [A9i] else []) ++
+    (if a9_ii then [A9ii] else []) ++
+    (if a9_ii_note_1 then [A9iiNote1] else []) ++
+    (if a10 then [A10] else []) ++
+    (if a11 then [A11] else [])
+
+  rule barred under condition number of restrictions > 0
+  consequence fulfilled
+
+  definition availability equals
+    if barred then Availability.NotAvailable else Availability.NotModelled
+```
+
+#### § 740.2(a)(1)
+
+(1) Your authorization to use a License Exception has been suspended or revoked, or your intended export does not qualify for a License Exception.
+
+The first limb is the input `authorization_suspended_or_revoked`. The second
+("does not qualify for a License Exception") is the exception's own terms,
+which are for the scope of each exception, not modelled yet.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a1 under condition facts.authorization_suspended_or_revoked
+  consequence fulfilled
+```
+
+#### § 740.2(a)(2)
+
+(2) The export or reexport is subject to one of the ten General Prohibitions, is not eligible for a License Exception, and has not been authorized by BIS.
+
+Not coded. Which general prohibitions a License Exception can overcome is
+§ 740.1(a) (`exception_route`). Whether "the export or reexport is subject to
+one of the ten General Prohibitions" needs General Prohibitions Four to Ten,
+which are not modelled, and "is not eligible for a License Exception" turns on
+the exception's own terms.
+
+#### § 740.2(a)(3)
+
+(3) The item is primarily useful for surreptitious interception of wire, oral, or electronic communications, or related software, controlled under ECCNs 5A001.f.1, 5A980, 5D001 (for 5A001.f.1 or for 5E001.a (for 5A001.f.1, or for 5D001.a (for 5A001.f.1))), or 5D980, unless the item is consigned to and for the official use of an agency of the U.S. Government (see § 740.11(b)(2)(ii) of this part, Governments (GOV)). No license exceptions apply for 5E001.a (for 5A001.f.1, or for 5D001.a (for 5A001.f.1)) or for 5E980.
+
+The first sentence is read as one test: an item "primarily useful for
+surreptitious interception ..." that is controlled under the listed ECCNs
+(the input `interception_item`). It does not bar the exception if the item is
+consigned to and for the official use of a U.S. Government agency. The second
+sentence (5E001.a for those items, and 5E980) has no such proviso
+(`interception_technology`).
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a3 under condition
+    (facts.interception_item and not facts.consigned_to_usg_official_use) or
+    facts.interception_technology
+  consequence fulfilled
+```
+
+#### § 740.2(a)(4)
+
+(4) The item being exported or reexported is subject to the license requirements described in § 742.7 of the EAR and the export or reexport is not:
+
+Only an export or a reexport is named, so a transfer (in-country) is not
+barred by (a)(4). The four alternatives are (i) to (iv) below.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a4 under condition
+    facts.subject_to_742_7 and
+    (activity = S736_2.Activity.Export or activity = S736_2.Activity.Reexport) and
+    not (a4_i_destination of destination) and
+    not (within_any of provision, a4_ii_to_iv_allowed)
+  consequence fulfilled
+```
+
+#### § 740.2(a)(4)(i)
+
+(i) Being made to Australia, India, Japan, New Zealand, or a NATO (North Atlantic Treaty Organization) member state (see NATO membership listing in § 772.1 of the EAR):
+
+NATO member states are those of the § 772.1 listing, which the text points to
+(`S772_1.nato_member`). That listing omits four current members (see the
+README questions). (i) ends with a colon where (ii) and (iii) end with a
+semicolon; read as a list like the others.
+
+```catala-metadata
+declaration a4_i_destination content boolean
+  depends on d content G.Country
+  equals
+    d = G.Country.Australia or d = G.Country.India or d = G.Country.Japan or
+    d = G.Country.NewZealand or S772_1.nato_member of d
+```
+
+#### § 740.2(a)(4)(ii)
+
+(ii) Authorized by § 740.11(b)(2)(ii) (official use by personnel and agencies of the U.S. government);
+
+#### § 740.2(a)(4)(iii)
+
+(iii) Authorized by § 740.14(e) of the EAR; or
+
+#### § 740.2(a)(4)(iv)
+
+(iv) Authorized by § 740.20 of the EAR (License Exception STA).
+
+```catala-metadata
+declaration a4_ii_to_iv_allowed content list of Allowed
+  equals [
+    (at of 11, [Lo content 2; Ar content 2; Ro content 2]);   # (ii) § 740.11(b)(2)(ii)
+    (at of 14, [Lo content 5]);                               # (iii) § 740.14(e)
+    (at of 20, []) ]                                          # (iv) § 740.20, STA
+```
+
+#### § 740.2(a)(5)(i)
+
+(5)(i) The item is controlled for missile technology (MT) reasons. Only the following license exceptions may be used to export MT-controlled items to destinations other than those identified in Country Groups D:4 or D:5 (see supplement no. 1 to part 740 of the EAR):
+
+"Controlled for missile technology (MT) reasons" is read from the item's
+Country Chart column identifiers: MT Column 1 among them. The second sentence
+says "to export"; (a)(5)(ii) says "exported, reexported, or transferred
+(in-country)". Read as covering every transaction, because the condition in
+the first sentence ("The item is controlled for missile technology (MT)
+reasons") names none (see the README questions). For destinations outside
+Country Groups D:4 and D:5, only (A) to (G) below may be used.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule mt_controlled under condition
+    exists col among columns such that col = C.Column.MT1
+  consequence fulfilled
+
+  rule a5_i under condition
+    mt_controlled and
+    not (G.in_d4 of destination or G.in_d5 of destination) and
+    not (within_any of provision, a5_i_allowed)
+  consequence fulfilled
+```
+
+```catala-metadata
+declaration a5_i_allowed content list of Allowed
+  equals a5_i_a ++ a5_i_b ++ a5_i_c ++ a5_i_d ++ a5_i_e ++ a5_i_f ++ a5_i_g
+```
+
+#### § 740.2(a)(5)(i)(A)
+
+(A) License Exception TMP (§ 740.9(a)(1), (a)(3) through (8), and (a)(10), (b)(1) through (b)(3), and Notes 2, 3, and 4 to paragraph (b) of the EAR);
+
+"Notes 2, 3, and 4 to paragraph (b)" are the notes to § 740.9(b).
+
+```catala-metadata
+declaration a5_i_a content list of Allowed
+  equals [
+    (at of 9, [Lo content 1; Ar content 1]);
+    (at of 9, [Lo content 1; Ar content 3]);
+    (at of 9, [Lo content 1; Ar content 4]);
+    (at of 9, [Lo content 1; Ar content 5]);
+    (at of 9, [Lo content 1; Ar content 6]);
+    (at of 9, [Lo content 1; Ar content 7]);
+    (at of 9, [Lo content 1; Ar content 8]);
+    (at of 9, [Lo content 1; Ar content 10]);
+    (at of 9, [Lo content 2; Ar content 1]);
+    (at of 9, [Lo content 2; Ar content 2]);
+    (at of 9, [Lo content 2; Ar content 3]);
+    (at of 9, [Lo content 2; NoteTo content 2]);
+    (at of 9, [Lo content 2; NoteTo content 3]);
+    (at of 9, [Lo content 2; NoteTo content 4]) ]
+```
+
+#### § 740.2(a)(5)(i)(B)
+
+(B) License Exception RPL (§ 740.10 of the EAR);
+
+```catala-metadata
+declaration a5_i_b content list of Allowed equals [ (at of 10, []) ]
+```
+
+#### § 740.2(a)(5)(i)(C)
+
+(C) License Exception GOV (§ 740.11(b)(2) of the EAR);
+
+```catala-metadata
+declaration a5_i_c content list of Allowed
+  equals [ (at of 11, [Lo content 2; Ar content 2]) ]
+```
+
+#### § 740.2(a)(5)(i)(D)
+
+(D) License Exception TSU (§ 740.13(a) through (c), and (g) of the EAR);
+
+```catala-metadata
+declaration a5_i_d content list of Allowed
+  equals [
+    (at of 13, [Lo content 1]);
+    (at of 13, [Lo content 2]);
+    (at of 13, [Lo content 3]);
+    (at of 13, [Lo content 7]) ]
+```
+
+#### § 740.2(a)(5)(i)(E)
+
+(E) License Exception AVS (§ 740.15(b)(1) through (b)(4), (c)(1), (2), (e), and (f) of the EAR);
+
+"(c)(1), (2)" is read as § 740.15(c)(1) and (c)(2).
+
+```catala-metadata
+declaration a5_i_e content list of Allowed
+  equals [
+    (at of 15, [Lo content 2; Ar content 1]);
+    (at of 15, [Lo content 2; Ar content 2]);
+    (at of 15, [Lo content 2; Ar content 3]);
+    (at of 15, [Lo content 2; Ar content 4]);
+    (at of 15, [Lo content 3; Ar content 1]);
+    (at of 15, [Lo content 3; Ar content 2]);
+    (at of 15, [Lo content 5]);
+    (at of 15, [Lo content 6]) ]
+```
+
+#### § 740.2(a)(5)(i)(F)
+
+(F) License Exception APR (§ 740.16(c) through (f) of the EAR); and
+
+```catala-metadata
+declaration a5_i_f content list of Allowed
+  equals [
+    (at of 16, [Lo content 3]);
+    (at of 16, [Lo content 4]);
+    (at of 16, [Lo content 5]);
+    (at of 16, [Lo content 6]) ]
+```
+
+#### § 740.2(a)(5)(i)(G)
+
+(G) License Exception STA (§ 740.20(c)(1)(ii) of the EAR).
+
+```catala-metadata
+declaration a5_i_g content list of Allowed
+  equals [ (at of 20, [Lo content 3; Ar content 1; Ro content 2]) ]
+```
+
+#### § 740.2(a)(5)(ii)
+
+(ii) The item is controlled for missile technology (MT) reasons. Only the following license exceptions may be used to export MT-controlled items described in paragraphs (a)(5)(ii)(A) and (B) of this section to destinations identified in Country Groups D:4 or D:5 (see supplement no. 1 to part 740 of the EAR), provided the terms and conditions in parts 740 and 746 as applicable are met:
+
+To Country Group D:4 or D:5, an MT-controlled item may use a License Exception
+only if it is an item of (A) or (B) below and goes under one of the provisions
+they name. Every other MT-controlled item has none there. The proviso (the
+terms of Parts 740 and 746) is the exception's own terms and Part 746, not
+modelled.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a5_ii under condition
+    mt_controlled and
+    (G.in_d4 of destination or G.in_d5 of destination) and
+    not (
+      (T.matches_any of classification, a5_ii_a_items and
+       facts.mt_part_of_vehicle_or_replacement_quantities and
+       within_any of provision, a5_ii_a_allowed) or
+      (T.matches_any of classification, a5_ii_b_items and
+       facts.mt_one_for_one_replacement and
+       within_any of provision, a5_ii_b_allowed))
+  consequence fulfilled
+```
+
+#### § 740.2(a)(5)(ii)(A)
+
+(A) MT-controlled items described in ECCNs 6A008, 7A001, 7A002, 7A004, 7A101, 7A102, 7A103, 7A104, 7A105, 7B001, 7D001, 7D002, 7D003, 7D101, 7D102, 7E003, 7E101 or 9A515, may be exported, reexported, or transferred (in-country) as part of a spacecraft, manned aircraft, land vehicle or marine vehicle or in quantities appropriate for replacement parts for such applications under § 740.9(a)(4) (License Exception TMP for kits consisting of replacement parts), § 740.10 (License Exception RPL), § 740.13 (License Exception TSU), or § 740.15(b) (License Exception AVS for equipment and spare parts for permanent use on a vessel, aircraft or spacecraft, excluding paragraph (b)(2)(ii)), and
+
+```catala-metadata
+declaration a5_ii_a_items content list of T.Eccn
+  equals [
+    T.entry of 6, T.ProductGroup.A, 8;
+    T.entry of 7, T.ProductGroup.A, 1;
+    T.entry of 7, T.ProductGroup.A, 2;
+    T.entry of 7, T.ProductGroup.A, 4;
+    T.entry of 7, T.ProductGroup.A, 101;
+    T.entry of 7, T.ProductGroup.A, 102;
+    T.entry of 7, T.ProductGroup.A, 103;
+    T.entry of 7, T.ProductGroup.A, 104;
+    T.entry of 7, T.ProductGroup.A, 105;
+    T.entry of 7, T.ProductGroup.B, 1;
+    T.entry of 7, T.ProductGroup.D, 1;
+    T.entry of 7, T.ProductGroup.D, 2;
+    T.entry of 7, T.ProductGroup.D, 3;
+    T.entry of 7, T.ProductGroup.D, 101;
+    T.entry of 7, T.ProductGroup.D, 102;
+    T.entry of 7, T.ProductGroup.E, 3;
+    T.entry of 7, T.ProductGroup.E, 101;
+    T.entry of 9, T.ProductGroup.A, 515 ]
+
+declaration a5_ii_a_allowed content list of Allowed
+  equals [
+    (at of 9, [Lo content 1; Ar content 4]);
+    (at of 10, []);
+    (at of 13, []);
+    Allowed {
+      -- section: 15
+      -- paragraph: [Lo content 2]
+      -- excluding: [Lo content 2; Ar content 2; Ro content 2]
+    } ]
+```
+
+#### § 740.2(a)(5)(ii)(B)
+
+(B) MT-controlled commodities described in ECCNs 2A001 or 2A101 may be exported, reexported, or transferred (in-country) under § 740.9(a)(4) (License Exception TMP) or § 740.10 (License Exception RPL) as one-for-one replacement for equipment previously legally exported, reexported, or transferred (in-country).
+
+```catala-metadata
+declaration a5_ii_b_items content list of T.Eccn
+  equals [ T.entry of 2, T.ProductGroup.A, 1; T.entry of 2, T.ProductGroup.A, 101 ]
+
+declaration a5_ii_b_allowed content list of Allowed
+  equals [ (at of 9, [Lo content 1; Ar content 4]); (at of 10, []) ]
+```
+
+#### § 740.2(a)(6)
+
+(6) The export or reexport is to a sanctioned destination (Cuba, Iran, North Korea, Crimea region of Ukraine, and the so-called Donetsk People's Republic (DNR) and Luhansk People's Republic (LNR) regions of Ukraine) or a license is required based on a limited sanction (Russia or Belarus) unless a license exception or portion thereof is specifically listed in the license exceptions paragraph pertaining to a particular sanctioned country in part 746 of the EAR.
+
+The sanctioned destinations are those named, read from the destination. The
+DNR and LNR regions of Ukraine are in no Country Group, so the generator adds
+them to the `Country` enumeration, like the Crimea region. The first limb
+names "the export or reexport", so a transfer (in-country) is not caught by
+it. The second limb (a license required by the limited sanctions on Russia or
+Belarus) names no activity, and is the input
+`license_required_by_limited_sanction` because § 746.8 is not modelled.
+Whether Part 746 lists the exception is the input `listed_in_part_746`.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a6 under condition
+    (((activity = S736_2.Activity.Export or activity = S736_2.Activity.Reexport) and
+      (destination = G.Country.Cuba or destination = G.Country.Iran or
+       destination = G.Country.NorthKorea or
+       destination = G.Country.CrimeaRegionOfUkraine or
+       destination = G.Country.DnrRegionOfUkraine or
+       destination = G.Country.LnrRegionOfUkraine)) or
+     facts.license_required_by_limited_sanction) and
+    not facts.listed_in_part_746
+  consequence fulfilled
+```
+
+#### § 740.2(a)(7)
+
+(7) With the exception of License Exception GOV (§ 740.11(b)(2)), license exceptions are not available for the following 6E001 or 6E002 technology:
+
+The item must be classified 6E001 or 6E002, and the user decides whether it
+is "technology" that (i) or (ii) describes. Only § 740.11(b)(2) may be used.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a7 under condition
+    T.matches_any of classification,
+      [T.entry of 6, T.ProductGroup.E, 1; T.entry of 6, T.ProductGroup.E, 2] and
+    facts.infrared_or_image_intensifier_technology and
+    not (within_any of provision, [ (at of 11, [Lo content 2; Ar content 2]) ])
+  consequence fulfilled
+```
+
+#### § 740.2(a)(7)(i)
+
+(i) Technology required for the “development” or “production” of photon detector, microbolometer detector, pyroelectric, or multispectral detector, infrared focal plane arrays (IRFPAs), described in ECCN 6A002, having a peak response within the wavelength range exceeding 900 nm but not exceeding 30,000 nm, excluding lead sulfide or lead selenide IRFPAs having a peak response within the wavelength range exceeding 1,000 nm but not exceeding 5,000 nm and not exceeding 16 detector elements; or
+
+#### § 740.2(a)(7)(ii)
+
+(ii) Technology required for the “development” or “production” of third generation or greater (e.g., Electron Bombarded Active Pixel Sensor (EBAPS)) image intensifier tubes described in ECCN 6A002.
+
+Both are the input `infrared_or_image_intensifier_technology`.
+
+#### § 740.2(a)(8)
+
+(8) The item is controlled under ECCNs 2A983, 2A984, 2D983, 2D984, 2E983 or 2E984 and the License Exception is other than:
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a8 under condition
+    T.matches_any of classification, a8_items and
+    not (within_any of provision, a8_allowed)
+  consequence fulfilled
+```
+
+```catala-metadata
+declaration a8_items content list of T.Eccn
+  equals [
+    T.entry of 2, T.ProductGroup.A, 983;
+    T.entry of 2, T.ProductGroup.A, 984;
+    T.entry of 2, T.ProductGroup.D, 983;
+    T.entry of 2, T.ProductGroup.D, 984;
+    T.entry of 2, T.ProductGroup.E, 983;
+    T.entry of 2, T.ProductGroup.E, 984 ]
+
+declaration a8_allowed content list of Allowed
+  equals a8_i ++ a8_ii ++ a8_iii
+```
+
+#### § 740.2(a)(8)(i)
+
+(i) RPL, under the provisions of § 740.10, including § 740.10(a)(3)(v), which prohibits exports and reexports of replacement parts to countries in Country Group E:1 (see Supplement 1 to part 740));
+
+All of § 740.10. The mention of § 740.10(a)(3)(v) points to a term of RPL
+itself, which is for RPL's own scope.
+
+```catala-metadata
+declaration a8_i content list of Allowed equals [ (at of 10, []) ]
+```
+
+#### § 740.2(a)(8)(ii)
+
+(ii) GOV, restricted to eligibility under the provisions of § 740.11(b)(2)(ii); or
+
+```catala-metadata
+declaration a8_ii content list of Allowed
+  equals [ (at of 11, [Lo content 2; Ar content 2; Ro content 2]) ]
+```
+
+#### § 740.2(a)(8)(iii)
+
+(iii) TSU, under the provisions of § 740.13(a) and (c).
+
+```catala-metadata
+declaration a8_iii content list of Allowed
+  equals [ (at of 13, [Lo content 1]); (at of 13, [Lo content 3]) ]
+```
+
+#### § 740.2(a)(9)(i)
+
+(9)(i) The item is controlled under ECCN 3B001.a.4, c, d, f.1, f.5, f.6, k to n, p.2, p.4, r, 3B002.c, 3B993, 3B994, or associated software and technology in ECCN 3D001, 3D002, 3D003, 3D992, 3D993, 3D994, 3E001, 3E992, 3E993, or 3E994 and is being exported, exported from abroad, reexported, or transferred (in-country) to or within either Macau or a destination specified in Country Group D:5 of supplement no. 1 to this part, and the license exception is other than License Exception GOV, restricted to eligibility under the provisions of § 740.11(b).
+
+The listed 3B paragraphs are matched from the classification ("k to n" is
+written out). The "associated software and technology" in the listed 3D and
+3E entries needs the user's input `associated_3d_3e_software_or_technology`,
+with a classification in one of those entries. All four activities are
+named; "to or within" is read from the destination. Only § 740.11(b) may be
+used.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a9_i under condition
+    (T.matches_any of classification, a9_i_items or
+     (T.matches_any of classification, a9_i_software_technology_entries and
+      facts.associated_3d_3e_software_or_technology)) and
+    S734_9.macau_or_d5 of destination and
+    not (within_any of provision, [ (at of 11, [Lo content 2]) ])
+  consequence fulfilled
+```
+
+```catala-metadata
+declaration a9_i_items content list of T.Eccn
+  equals [
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 4];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 5];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 6];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 11];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 12];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 13];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 14];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 2];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 4];
+    eccn_para of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 18];
+    eccn_para of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 3];
+    T.entry of 3, T.ProductGroup.B, 993;
+    T.entry of 3, T.ProductGroup.B, 994 ]
+
+declaration a9_i_software_technology_entries content list of T.Eccn
+  equals [
+    T.entry of 3, T.ProductGroup.D, 1;
+    T.entry of 3, T.ProductGroup.D, 2;
+    T.entry of 3, T.ProductGroup.D, 3;
+    T.entry of 3, T.ProductGroup.D, 992;
+    T.entry of 3, T.ProductGroup.D, 993;
+    T.entry of 3, T.ProductGroup.D, 994;
+    T.entry of 3, T.ProductGroup.E, 1;
+    T.entry of 3, T.ProductGroup.E, 992;
+    T.entry of 3, T.ProductGroup.E, 993;
+    T.entry of 3, T.ProductGroup.E, 994 ]
+```
+
+#### § 740.2(a)(9)(ii)
+
+(ii) The item is identified in paragraph (a)(9)(ii)(A) or (B) of this section, is being exported, reexported, or transferred (in-country) to or within a destination specified in § 742.6(a)(6)(iii)(A), excluding the United Arab Emirates, or to an entity headquartered in or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5, wherever located, and the license exception is other than: TMP, restricted to eligibility under the provisions of § 740.9(a)(6); NAC/ACA, under the provisions of § 740.8; RPL, under the provisions of § 740.10; GOV, restricted to eligibility under the provisions of § 740.11(b); TSU under the provisions of § 740.13(a) and (c); HBM under the provisions of § 740.25; or ACM under the provisions of § 740.28. Items restricted to eligibility only for the foregoing license exceptions are:
+
+Two places count: a destination specified in § 742.6(a)(6)(iii)(A) other than
+the United Arab Emirates (the input `destination_in_742_6_a6_iii_a`, since
+§ 742.6 is not modelled), or an entity headquartered in Macau or Country
+Group D:5, or whose ultimate parent is (from `recipient_headquarters`, the
+headquarters countries of the entity the item goes to and of its ultimate
+parent). The permitted provisions are the seven listed.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a9_ii_place under condition
+    (facts.destination_in_742_6_a6_iii_a and
+     destination != G.Country.UnitedArabEmirates) or
+    (exists hq among facts.recipient_headquarters such that
+       S734_9.macau_or_d5 of hq)
+  consequence fulfilled
+
+  rule a9_ii under condition
+    a9_ii_item and a9_ii_place and not (within_any of provision, a9_ii_allowed)
+  consequence fulfilled
+```
+
+```catala-metadata
+declaration a9_ii_allowed content list of Allowed
+  equals [
+    (at of 9, [Lo content 1; Ar content 6]);   # TMP
+    (at of 8, []);                             # NAC/ACA
+    (at of 10, []);                            # RPL
+    (at of 11, [Lo content 2]);                # GOV
+    (at of 13, [Lo content 1]);                # TSU
+    (at of 13, [Lo content 3]);
+    (at of 25, []);                            # HBM
+    (at of 28, []) ]                           # ACM
+```
+
+#### § 740.2(a)(9)(ii)(A)
+
+(A) Controlled under ECCNs 3A090, 4A090, or associated software and technology in 3D001, 3E001, 4D090, and 4E001;
+
+3A090 and 4A090 are matched from the classification. The "associated software
+and technology" is the user's input `a9_ii_other_listed_item`.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a9_ii_item under condition
+    T.matches_any of classification,
+      [T.entry of 3, T.ProductGroup.A, 90; T.entry of 4, T.ProductGroup.A, 90] or
+    facts.a9_ii_other_listed_item
+  consequence fulfilled
+```
+
+#### § 740.2(a)(9)(ii)(B)
+
+(B) An integrated circuit, “electronic assembly” or “component” or related software or technology specified in ECCNs 3A001.z.4; 3D001 (for “software” for commodities controlled by 3A001.z.4, 3A090); 3E001 (for “technology” for commodities controlled by 3A001.z.4); 4A003.z; 4A004.z; 4A005.z; 4D001 (for “software” for commodities controlled by 4A003.z, 4A004.z, and 4A005.z); and 4E001 (for “technology” for commodities controlled by 4A003.z, 4A004.z, 4A005.z); 5A002.z; 5A004.z; 5A992.z; 5D002.z; 5D992.z; 5E002 (for “technology” for commodities controlled by 5A002.z or 5A004.z); “software” specified by 5D002 (for 5A002.z or 5A004.z commodities)); 5E992 (for “technology” for commodities controlled by 5A992.z or “software” controlled by 5D992.z).
+
+The list qualifies most entries by ".z" paragraphs and by what "software" or
+"technology" is for, so whether the item is in it is the user's input
+`a9_ii_other_listed_item`, as for (A)'s software and technology.
+
+#### § 740.2(a)(9)(ii) Note 1
+
+ECCN 3A090.c requires a license for exports, reexports, and transfers (in-country) to or within Macau or destinations specified in Country Group D:5, but is still included within the scope of this paragraph because it generally shares the same EAR license exception eligibility as other 3A090 commodities, except for NAC/ACA, under the provisions of § 740.8, for which ECCN 3A090.c is not eligible. An export, reexport, or transfer (in-country) of an ECCN 3A090.c commodity to a destination specified in Country Groups D:1 or D:4 that is not specified in Country Group D:5, may be made under the No License Required (NLR) designation, provided no part 744 or 746 license requirements are applicable.
+
+Within (a)(9)(ii), a 3A090.c commodity may not use NAC/ACA (§ 740.8). The
+last sentence (No License Required to D:1 or D:4 outside D:5) is about the
+license requirement, not License Exceptions; not modelled here.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a9_ii_note_1 under condition
+    a9_ii_place and
+    T.matches of classification,
+      (eccn_para of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) and
+    provision.section = 8
+  consequence fulfilled
+```
+
+#### § 740.2(a)(10)
+
+(10) The commodity being exported or reexported is subject to the license requirements of § 742.11 of the EAR.
+
+"Exported or reexported": a transfer (in-country) is not named. Whether the
+commodity is subject to § 742.11 is the input `subject_to_742_11`.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a10 under condition
+    facts.subject_to_742_11 and
+    (activity = S736_2.Activity.Export or activity = S736_2.Activity.Reexport)
+  consequence fulfilled
+```
+
+#### § 740.2(a)(11)
+
+(11) The item is a “military commodity” subject to ECCN 0A919, except that such military commodities may be reexported in accordance with § 740.11(b)(2)(ii) (official use by personnel and agencies of the U.S. Government).
+
+Read from the classification: a 0A919 item is a "military commodity subject
+to ECCN 0A919". Only a reexport under § 740.11(b)(2)(ii) is excepted.
+
+```catala
+scope RestrictionsOnLicenseExceptions:
+  rule a11 under condition
+    T.matches of classification, (T.entry of 0, T.ProductGroup.A, 919) and
+    not (activity = S736_2.Activity.Reexport and
+         within of provision, (at of 11, [Lo content 2; Ar content 2; Ro content 2]))
+  consequence fulfilled
+```

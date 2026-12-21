@@ -4,6 +4,8 @@
 
 > Using Ear_types as T
 
+> Using Supp1_740_country_groups as G
+
 Source: eCFR, 15 CFR 772.1, as of 2026-12-15. See `VERSION.md`.
 
 Only the definitions that implemented provisions use are quoted here. Terms
@@ -25,4 +27,50 @@ declaration is_600_series content boolean
   equals
     c with pattern T.Classification.Ccl content e and
       (e.entry_number >= 600 and e.entry_number <= 699)
+```
+
+#### § 772.1 NATO
+
+NATO (North Atlantic Treaty Organization). A strategic defensive organization that consists of the following member nations: Albania, Belgium, Bulgaria, Canada, Croatia, Czech Republic, Denmark, Estonia, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Lithuania, Luxembourg, the Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Turkey, the United Kingdom, and the United States.
+
+Used by § 740.2(a)(4)(i), which points to "NATO membership listing in
+§ 772.1". The list is encoded as written. It does not name Finland (a member
+since 2023), Sweden (2024), Montenegro (2017) or North Macedonia (2020), so
+the model does not treat them as NATO member states (see the README
+questions). "Turkey" is the `Turkiye` constructor of the Country Group table.
+"The United States" has no constructor: it is never a destination.
+
+```catala-metadata
+declaration nato_member content boolean
+  depends on c content G.Country
+  equals
+    match c with pattern
+    -- G.Country.Albania: true
+    -- G.Country.Belgium: true
+    -- G.Country.Bulgaria: true
+    -- G.Country.Canada: true
+    -- G.Country.Croatia: true
+    -- G.Country.CzechRepublic: true
+    -- G.Country.Denmark: true
+    -- G.Country.Estonia: true
+    -- G.Country.France: true
+    -- G.Country.Germany: true
+    -- G.Country.Greece: true
+    -- G.Country.Hungary: true
+    -- G.Country.Iceland: true
+    -- G.Country.Italy: true
+    -- G.Country.Latvia: true
+    -- G.Country.Lithuania: true
+    -- G.Country.Luxembourg: true
+    -- G.Country.Netherlands: true
+    -- G.Country.Norway: true
+    -- G.Country.Poland: true
+    -- G.Country.Portugal: true
+    -- G.Country.Romania: true
+    -- G.Country.Slovakia: true
+    -- G.Country.Slovenia: true
+    -- G.Country.Spain: true
+    -- G.Country.Turkiye: true
+    -- G.Country.UnitedKingdom: true
+    -- anything: false
 ```
