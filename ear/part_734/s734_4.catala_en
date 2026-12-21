@@ -618,7 +618,7 @@ of the foreign-made item. "10% or less" is `<= 0.10`.
 ```catala
 scope DeMinimis:
   definition counted_content_value equals
-    sum money of
+    Money.sum of
       (map each c among
          (list of c among content_in_scope such that not (is_public_source_code of c))
        to c.value)
