@@ -1,8 +1,0 @@
-Ear_types.o: Ear_types.c Ear_types.h Stdlib_en.h List_en.h
-Test_helpers.o: Test_helpers.c Test_helpers.h Stdlib_en.h Ear_types.h
-S772_1.o: S772_1.c S772_1.h Stdlib_en.h Ear_types.h
-Supp1_740_country_groups.o: Supp1_740_country_groups.c Supp1_740_country_groups.h Stdlib_en.h
-S734_9.o: S734_9.c S734_9.h Stdlib_en.h S772_1.h Supp1_740_country_groups.h Ear_types.h
-
-ear.a: Ear_types.o Test_helpers.o S772_1.o Supp1_740_country_groups.o S734_9.o
-ear.so: Ear_types.o Test_helpers.o S772_1.o Supp1_740_country_groups.o S734_9.o libcatala.so

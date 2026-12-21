@@ -1,5 +1,0 @@
-(library
- (name libcatala)
- (public_name ear-ala.libcatala)
- (wrapped false)
- (libraries zarith catala.dates_calc))
