@@ -27,10 +27,15 @@ Besides the facts § 734.4 and § 734.9 take, § 734.3 needs:
   "developed or produced from U.S.-origin encryption items exported pursuant
   to License Exception ENC" that § 740.17(a) makes subject to the EAR (note to
   (a)(4)). § 740.17 is not modelled.
-* `exclusions`: which of the exclusions in (b) the user finds apply. Each is a
-  judgment (for example whether information is "published", or whether an
-  item is exclusively controlled by another agency, which for the ITAR is the
-  jurisdiction question this model leaves as an input).
+* `exclusions`: which of the other exclusions in (b) the user finds apply.
+  Each is a judgment (for example whether an item is exclusively controlled
+  by another agency, which for the ITAR is the jurisdiction question this
+  model leaves as an input).
+* `published`, `fundamental_research`, `patents` and `standards`: the facts
+  §§ 734.7, 734.8 and 734.10 need. The exclusions in (b)(3)(i), (ii) and (iv)
+  are computed from them, so the exceptions in those sections (for example
+  § 734.7(b) and (c)) apply automatically. The judgments in them stay
+  inputs; see each section's file.
 
 "Items in the United States" in (a)(1) is read from the item's
 `located_outside_us`, the same fact § 734.9 uses.
@@ -44,19 +49,101 @@ declaration enumeration Exclusion:
   -- PatentApplicationUnderPto         # (b)(1)(v)
   -- ForeignMilitarySale               # (b)(1)(vi)
   -- PrintedMatter                     # (b)(2)
-  -- Published                         # (b)(3)(i)
-  -- FundamentalResearch               # (b)(3)(ii)
   -- CatalogCourse                     # (b)(3)(iii)
-  -- PatentInformation                 # (b)(3)(iv)
   -- NonProprietarySystemDescription   # (b)(3)(v)
   -- TelemetryData                     # (b)(3)(vi)
   -- PublicEncryptionObjectCode        # note to (b)(2) and (b)(3)
   -- NotTechnology                     # note to (b)(3)
 
+declaration enumeration SubmissionRecipient:
+  -- NotSubmitted
+  -- CoAuthorsEditorsOrReviewers       # § 734.7(a)(5)(i)
+  -- FundamentalResearchers            # § 734.7(a)(5)(ii)
+  -- OpenConferenceOrganizers          # § 734.7(a)(5)(iii)
+
+declaration structure PublishedFacts:
+  data unclassified content boolean                     # § 734.7(a)
+  data made_public_without_restriction content boolean  # § 734.7(a)(1)-(4)
+  data submitted_to content SubmissionRecipient         # § 734.7(a)(5)
+  data submitted_for_publication content boolean        # § 734.7(a)(5)
+  data firearm_files_posted_online content boolean      # § 734.7(c)
+
+declaration enumeration PrepublicationReview:
+  -- NoReview
+  -- PatentRightsOnly                  # § 734.8(b)(1)
+  -- SponsorProprietaryOnly            # § 734.8(b)(2)
+  -- FederalAgencyOrFfrdc              # § 734.8(b)(3)
+  -- VoluntaryUsgReviewComplied        # § 734.8 Note 2 to (b)
+  -- OtherReview
+
+declaration structure FundamentalResearchFacts:
+  data arises_from_fundamental_research content boolean    # § 734.8(a), (c)
+  data free_to_publish_apart_from_review content boolean   # § 734.8(b)
+  data prepublication_review content PrepublicationReview  # § 734.8(b)
+
+declaration enumeration PatentDocument:
+  -- PatentOrOpenApplication                # § 734.10(a)(1)
+  -- ForeignOriginApplicationForExecution   # § 734.10(a)(2)
+  -- ApplicationAuthorizedForForeignFiling  # § 734.10(a)(3)
+  -- ApplicationForInventorSignature        # § 734.10(a)(4)
+
+declaration structure PatentFacts:
+  data contained_in content list of PatentDocument
+  data invention_secrecy_order content boolean      # § 734.3(b)(3)(iv)
+
+declaration structure StandardsFacts:
+  data released_for_standards_related_activity content boolean  # § 734.10(b)
+  data anti_terrorism_only content boolean                      # (b)(1)(ii)
+  data cryptographic_paragraph_conditions content boolean       # (b)(1)(iii)
+  data for_9a515_a_4 content boolean                            # (b)(1)(iv)
+  data standard_published content boolean                       # (b)(2)(i)
+  data intent_standard_published content boolean                # (b)(2)(ii)
+
 declaration structure ScopeFacts:
   data us_origin content boolean
   data from_enc_items content boolean
   data exclusions content list of Exclusion
+  data published content PublishedFacts
+  data fundamental_research content FundamentalResearchFacts
+  data patents content PatentFacts
+  data standards content StandardsFacts
+```
+
+Defaults for an item that §§ 734.7, 734.8 and 734.10 do not reach, for
+callers and tests to start from with `but replace`:
+
+```catala-metadata
+declaration not_published content PublishedFacts
+  equals PublishedFacts {
+    -- unclassified: true
+    -- made_public_without_restriction: false
+    -- submitted_to: NotSubmitted
+    -- submitted_for_publication: false
+    -- firearm_files_posted_online: false
+  }
+
+declaration no_fundamental_research content FundamentalResearchFacts
+  equals FundamentalResearchFacts {
+    -- arises_from_fundamental_research: false
+    -- free_to_publish_apart_from_review: false
+    -- prepublication_review: NoReview
+  }
+
+declaration no_patent content PatentFacts
+  equals PatentFacts {
+    -- contained_in: []
+    -- invention_secrecy_order: false
+  }
+
+declaration no_standards_activity content StandardsFacts
+  equals StandardsFacts {
+    -- released_for_standards_related_activity: false
+    -- anti_terrorism_only: false
+    -- cryptographic_paragraph_conditions: false
+    -- for_9a515_a_4: false
+    -- standard_published: false
+    -- intent_standard_published: false
+  }
 
 declaration enumeration Ground:
   -- InUnitedStates           # (a)(1)
@@ -97,6 +184,16 @@ declaration scope ItemsSubjectToEar:
   output no_de_minimis_reasons content list of S734_4.NoDeMinimisLevel
   output us_content_share content decimal
   output bundled_software_needs_own_assessment condition
+  output published condition
+  output fundamental_research condition
+  output patent_information condition
+  output standards_related_activity condition
+  internal a5_submitted condition
+  internal s734_7_b_remains_subject condition
+  internal s734_7_c_remains_subject condition
+  internal intended_to_be_published condition
+  internal b1_eligible_item condition
+  internal b2_published_standard condition
 
 declaration has content boolean
   depends on f content ScopeFacts, e content Exclusion
@@ -348,7 +445,7 @@ scope ItemsSubjectToEar:
 
 ```catala
 scope ItemsSubjectToEar:
-  rule excluded under condition has of facts, Published
+  rule excluded under condition published
   consequence fulfilled
 ```
 
@@ -358,7 +455,7 @@ scope ItemsSubjectToEar:
 
 ```catala
 scope ItemsSubjectToEar:
-  rule excluded under condition has of facts, FundamentalResearch
+  rule excluded under condition fundamental_research
   consequence fulfilled
 ```
 
@@ -378,7 +475,7 @@ scope ItemsSubjectToEar:
 
 ```catala
 scope ItemsSubjectToEar:
-  rule excluded under condition has of facts, PatentInformation
+  rule excluded under condition patent_information or standards_related_activity
   consequence fulfilled
 ```
 
@@ -456,3 +553,9 @@ A caution about relying on BIS determinations. It adds no test.
 About authorizations under the ITAR for items subject to the EAR, which is a
 licensing question. The model stops at "subject to the EAR", so this is not
 encoded.
+
+> Include: s734_7.catala_en
+
+> Include: s734_8.catala_en
+
+> Include: s734_10.catala_en

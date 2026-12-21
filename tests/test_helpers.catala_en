@@ -152,5 +152,9 @@ declaration foreign_made content S734_3.ScopeFacts
     -- us_origin: false
     -- from_enc_items: false
     -- exclusions: []
+    -- published: S734_3.not_published
+    -- fundamental_research: S734_3.no_fundamental_research
+    -- patents: S734_3.no_patent
+    -- standards: S734_3.no_standards_activity
   }
 ```

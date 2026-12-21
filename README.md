@@ -30,7 +30,9 @@ on the user's input that BIS has informed them. Paragraphs (e) and (g) of
 can say that a restriction bars a License Exception, but never yet that one
 is available. §§ 738.1 and 738.2 (how an ECCN is built) are quoted, with a
 scope that checks an ECCN's shape. § 742.1 is quoted, with a scope that
-returns the pointers to other Parts it gives. 383 tests pass.
+returns the pointers to other Parts it gives. §§ 734.7, 734.8 and 734.10
+(published, fundamental research, patents and standards-related activity)
+are coded under § 734.3(b)(3). 409 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -52,6 +54,9 @@ they cannot check that the reading is right.
 common/ear_types.catala_en          shared types: ECCNs, items, technology
 ear/part_734/s734_3.catala_en       § 734.3: items subject to the EAR (top level)
 ear/part_734/s734_4.catala_en       § 734.4: de minimis U.S. content
+ear/part_734/s734_7.catala_en       § 734.7: published, included by s734_3.catala_en
+ear/part_734/s734_8.catala_en       § 734.8: fundamental research, included by s734_3.catala_en
+ear/part_734/s734_10.catala_en      § 734.10: patents, standards-related activity, included by s734_3.catala_en
 ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top level
 ear/part_734/s734_9_a.catala_en     § 734.9(a), included by s734_9.catala_en
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
@@ -195,7 +200,13 @@ only as good as they are:
 | Where a CCL or supplement no. 6 or 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is produced or destined | (f) | "knowledge" |
 | Headquarters countries of every party to the transaction, and of their ultimate parents | (h) | a fact about the parties; Note 6 sets no knowledge standard |
 | Whether the item is of U.S. origin | § 734.3(a)(2) | a fact |
-| Which exclusions in § 734.3(b) apply (exclusive control by another agency, printed matter, published, fundamental research, and the rest) | § 734.3(b) | each is a judgment; exclusive ITAR control is the jurisdiction question |
+| Which exclusions in § 734.3(b) apply, other than (b)(3)(i), (ii) and (iv) (exclusive control by another agency, printed matter, catalog courses, and the rest) | § 734.3(b) | each is a judgment; exclusive ITAR control is the jurisdiction question |
+| Whether the "technology" or "software" is unclassified, and whether it has been made available to the public without restrictions upon further dissemination (`published`) | § 734.7(a), (a)(1)–(4) | a judgment; (a)(1) to (a)(4) are examples |
+| To whom it was submitted, and whether with the intention that it be made publicly available if accepted | § 734.7(a)(5) | a fact about the submission and the submitter's intent |
+| Whether it is firearm production "software" or "technology" posted on the internet in a format ready for CNC or additive manufacturing equipment | § 734.7(c) | a judgment; the ECCNs named are the firearm's |
+| Whether it arises during or results from fundamental research; whether the researchers are free to publish it apart from any prepublication review; the kind of prepublication review | § 734.8 | judgments, applying the definition in (c) and the notes |
+| The patent documents the "technology" is contained in, and whether an invention secrecy order covers it | § 734.10(a), § 734.3(b)(3)(iv) | facts about the documents |
+| Whether it is released for a "standards-related activity"; anti-terrorism-only control; the conditions of (b)(1)(iii) and (iv) beyond the ECCN paragraph; whether the standard is, or is intended to be, "published" | § 734.10(b) | judgments; the CCL's reasons for control are not modelled |
 | Whether the item was developed or produced from U.S. encryption items exported under License Exception ENC (§ 740.17(a)) | § 734.3, note to (a)(4) | § 740.17 is not modelled |
 | Whether the foreign-made item is a commodity, software or technology, and its total value | § 734.3(a)(3), § 734.4 | EAR99 has no product group to read it from; values follow supplement no. 2 to part 734 |
 | Each piece of U.S.-origin content: classification, kind, value, and whether it is "controlled" | § 734.3(a)(3), § 734.4 | "controlled" depends on whether it would need a license to the destination (supplement no. 2 to part 734), which needs the Commerce Country Chart |
@@ -577,6 +588,43 @@ concerns.
     regions of Ukraine). The model follows § 742.1(c) literally: only Cuba
     and Iran get the Part 746 pointer under (c); North Korea gets one under
     (d).
+
+§§ 734.7, 734.8 and 734.10, published, fundamental research, patents
+74. § 734.7(a) says unclassified "technology" or "software" is "published"
+    when made available to the public without restriction "such as through"
+    (a)(1) to (a)(5). The model reads the list as examples: whether the item
+    was made available without restriction is one input, and (a)(5)
+    (submission to co-authors, researchers or conference organizers with
+    the intent to publish) is a route of its own. Neither § 734.7 nor
+    § 734.8 nor § 734.10(a) is limited in the model to items that are
+    "technology" or "software"; the user is trusted on that.
+75. § 734.7(b), read literally, keeps published 5D002 *source code* subject
+    to the EAR even when it meets § 742.15(b); only the object code gets out.
+    The note to § 734.3(b)(2) and (b)(3) excludes the object code too, and
+    says nothing about the source code (see question 30). The model follows
+    (b) literally. The object-code judgment is the same input as the note's
+    (`PublicEncryptionObjectCode`).
+76. § 734.7(c) names "software" or "technology" for the production of a
+    firearm "controlled under ECCNs 0A501, 0A506, 0A507, or 0A509". The
+    model reads the ECCNs as the firearm's, so (c) is one input and is not
+    read from the item's own classification (for example 0D501 or 0E501).
+77. § 734.8(c) defines fundamental research as research for which "the
+    researchers have not accepted restrictions for proprietary or national
+    security reasons", while Note 3 to § 734.8(b) says research under
+    government-imposed national security controls "qualifies" once the
+    controls are satisfied and the researchers are free to publish. The
+    model leaves "arises during or results from fundamental research" as
+    one input and does not code the definition's parts, so it takes no
+    side; the user applies both.
+78. § 734.3(b)(3)(iv)'s proviso "unless covered by an invention secrecy
+    order" is applied only to patents and open applications
+    (§ 734.10(a)(1)), the clause it sits in. The applications in
+    § 734.10(a)(2) to (a)(4) are excluded whatever the secrecy order input
+    says.
+79. § 734.10(b)(1)(iv): "technology classified under ECCN 9E515.a, .b, or
+    .f (limited to technology for 9A515.a.4)". The model reads the
+    parenthetical as limiting all three paragraphs, not only .f. That is the
+    narrower reading of the exclusion.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
