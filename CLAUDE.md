@@ -18,8 +18,14 @@ guesses. When in doubt, encode the text literally and record the doubt.
    Never paraphrase, tidy or "fix" a quote, including its typos.
 2. **Keep the sync manifest current.** Every quoted paragraph has an entry in
    its Part's `sync.toml` (fields in `PLAN.md`, "Sync tracking"). When you
-   write or change code under a quote, set `code_reviewed_against` to the
-   quote's `text_hash`. Set `reviewed_by` truthfully: an agent writes
+   write or change code under a quote, check it against the quote, then set
+   `code_reviewed_against` to the quote's `text_hash` and `code_hash` to the
+   code's hash (`python3 tools/sync_check.py hashes FILE`). Do the same for
+   the file's `[[code]]` entry when you change code under no quote, and for
+   `output_hash` when you regenerate a table. Never update a hash without
+   checking the code it covers: the hashes record what was reviewed. Where a
+   paragraph's code sits under another quote, list that quote in its
+   `depends_on`. Set `reviewed_by` truthfully: an agent writes
    `"Claude, <date>. Not yet reviewed by a person."` and never claims a
    person's review. Only Kevin, or the lawyer through him, marks a paragraph
    as reviewed by a person.
@@ -46,9 +52,10 @@ guesses. When in doubt, encode the text literally and record the doubt.
 eval "$(opam env --switch=catala)"   # Catala 1.3.2; install with tools/setup_catala.sh
 clerk test
 python3 tools/sync_check.py check
+python3 -m unittest tools/test_sync_check.py
 ```
 
-Both must pass. Update the test count and status in `README.md` when they
+All three must pass. Update the test count and status in `README.md` when they
 change.
 
 ## Disclaimer: always keep it

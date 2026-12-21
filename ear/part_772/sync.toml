@@ -16,6 +16,7 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15"
 code_reviewed_against = "sha256:1d89cf956863c18d"
+code_hash = "sha256:1ac9d07d88347251"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
 depends_on = []
 drafting_notes = "'xY6zz' read as entry numbers 600-699 in any category and product group, .y paragraphs included."

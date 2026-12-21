@@ -35,7 +35,8 @@ Three things can drift apart:
 
 1. **The law and our quote.** BIS amended the text. Detected automatically.
 2. **Our quote and our code.** One changed without re-checking the other.
-   Detected automatically.
+   Detected automatically: the quote, the code under it, the code under no
+   quote, and each generated table are hashed (see below).
 3. **Our reading and BIS guidance** (FAQs, advisory opinions). Tracked by
    hand, with dates.
 
@@ -52,16 +53,34 @@ quoted paragraph has:
 | `status` | `implemented`, `input` (judgment by design), `stub` or `out_of_scope` |
 | `in_force` | whether the paragraph is in force, set by hand, with `in_force_source`. Text can be suspended without being changed |
 | `code_reviewed_against` | the `text_hash` the code was last checked against |
+| `code_hash` | hash of the code under the quote (its fenced blocks, up to the next heading) as last checked. Empty code has a hash too |
 | `reviewed_by` | who did that check, and when |
-| `depends_on` | other manifest entries it relies on, e.g. a Country Group table |
+| `depends_on` | other manifest entries it relies on: a generated table, a `code:<file>` entry, or another paragraph whose code implements this one (as § 738.4(a)(2)(ii)(B) holds the code for (a)(2) to (ii)(A)). Propagates through chains |
 | `drafting_notes` | open questions and apparent drafting errors in the text |
 | `guidance` | links to BIS guidance, each with the date it was read |
 
-Generated tables have a `[[generated]]` entry with the hash of the source XML.
+Generated tables have a `[[generated]]` entry with the hash of the source XML
+(`source_hash`) and of the generated file itself (`output_hash`), so a
+generator change that alters the output is caught too.
+
+Code under no quote (shared types, scopes such as `FdpProductScope`, helpers
+such as `content_counts`) has one `[[code]]` entry per file, with `file`,
+`code_hash` and `reviewed_by`. Its id for `depends_on` is `code:<file>`. A
+hand-written file with such code and no entry fails the check. A paragraph
+whose own logic sits under no quote should list that file's `code:` entry in
+`depends_on`; most do not yet, so a change there is flagged on the `[[code]]`
+entry only, and the reviewer decides which paragraphs it touches.
+
+Code is compared with its whitespace collapsed: reflowing is not a change,
+but editing a comment inside a code block is. Commentary outside code blocks
+is not hashed.
 
 `tools/sync_check.py check` verifies offline that each quote matches its hash
-and appears word for word in the pinned snapshot, and that the code was
-reviewed against the current quote. With `--online` it also asks the eCFR
+and appears word for word in the pinned snapshot, that the code was
+reviewed against the current quote, and that no code or generated table has
+changed since it was last reviewed. `python3 tools/sync_check.py hashes FILE`
+prints the hashes to copy into the manifest after a review.
+`tools/test_sync_check.py` tests the checker itself. With `--online` it also asks the eCFR
 versioner API whether the section has been amended since the snapshot, and
 whether each quote still appears in today's text. `depends_on` propagates a
 change in, say, a Country Group to every paragraph that uses it.
