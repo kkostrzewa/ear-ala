@@ -40,10 +40,66 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:8de958f191e137fa"
-code_hash = "sha256:8f6eec77e3ba03df"
+code_hash = "sha256:8e721d20ed4d2fbc"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
-depends_on = []
+depends_on = ["734.9(a)(1)(i)"]
 drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(a)(1)"
+file = "s734_9_a.catala_en"
+text_hash = "sha256:310159f8fb18f5a1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:310159f8fb18f5a1"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["734.9(a)(1)(i)"]
+drafting_notes = "Introduces the definitions; single quotation marks mark § 734.9-specific terms. (a)(1)(ii) is [Reserved] and not quoted."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(a)(1)(i)"
+file = "s734_9_a.catala_en"
+text_hash = "sha256:8d284501f88acfa8"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:8d284501f88acfa8"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Whether equipment is a 'major component' of the plant is a judgment folded into the plant-lineage inputs (produced_by_plant_from, contains_produced_by_foreign_plant_from). No code. Listed in depends_on of the plant prongs of (b) to (k) and the introductory text."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(a)(2)"
+file = "s734_9_a.catala_en"
+text_hash = "sha256:e6c3441c37057c46"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e6c3441c37057c46"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Model certification is not required and decides nothing; supplement no. 1 to part 734 not modelled."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(a)(3)"
+file = "s734_9_a.catala_en"
+text_hash = "sha256:6f2f64d9cd0adbbf"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6f2f64d9cd0adbbf"
+code_hash = "sha256:96bda5ee2578863a"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s734_9.catala_en"]
+drafting_notes = "Decided with the maintainer: a BIS notice is the input Transaction.informed_by_bis_subject_to_ear and its own ground, FdpRule.IsInformed, for items located outside the United States. The license requirements a notice states are not modelled (GP 3 not modelled). README question 71."
 guidance = []
 
 [[paragraph]]
@@ -126,7 +182,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:addda2ea03da7dea"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
-depends_on = ["734.9(b)(1)(ii)(A)", "734.9(b)(1)(ii)(B)"]
+depends_on = ["734.9(b)(1)(ii)(A)", "734.9(b)(1)(ii)(B)", "734.9(a)(1)(i)"]
 drafting_notes = ""
 guidance = []
 
@@ -252,7 +308,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:addda2ea03da7dea"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
-depends_on = ["734.9(c)(1)(ii)(A)", "734.9(c)(1)(ii)(B)"]
+depends_on = ["734.9(c)(1)(ii)(A)", "734.9(c)(1)(ii)(B)", "734.9(a)(1)(i)"]
 drafting_notes = ""
 guidance = []
 
@@ -392,7 +448,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:9d2f7fa7e765c136"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
-depends_on = ["734.9(d)(1)(ii)(A)", "734.9(d)(1)(ii)(B)"]
+depends_on = ["734.9(d)(1)(ii)(A)", "734.9(d)(1)(ii)(B)", "734.9(a)(1)(i)"]
 drafting_notes = "Says 'Foreign-produced items ... if they meet' (plural), unlike the singular in parallel paragraphs. No effect on meaning."
 guidance = []
 
@@ -517,7 +573,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:0833325425b5b943"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
-depends_on = ["734.9(f)(1)(ii)(A)", "734.9(f)(1)(ii)(B)"]
+depends_on = ["734.9(f)(1)(ii)(A)", "734.9(f)(1)(ii)(B)", "734.9(a)(1)(i)"]
 drafting_notes = ""
 guidance = []
 
@@ -671,7 +727,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:c23d6c1034d5c586"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
-depends_on = ["734.9(h)(1)(ii)(A)", "734.9(h)(1)(ii)(B)(2)"]
+depends_on = ["734.9(h)(1)(ii)(A)", "734.9(h)(1)(ii)(B)(2)", "734.9(a)(1)(i)"]
 drafting_notes = ""
 guidance = []
 
@@ -853,7 +909,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:31664f16e938abb5"
 code_hash = "sha256:7342089778cec115"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
-depends_on = []
+depends_on = ["734.9(a)(1)(i)"]
 drafting_notes = "Omits 4D993, which (i)(1)(i) includes. Encoded literally: a plant built with 4D993 software does not meet this prong. Unresolved whether deliberate. Plant location outside the United States implied for a foreign-produced item."
 guidance = []
 
@@ -979,7 +1035,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:7c7890e6c2a9e2e6"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
-depends_on = ["734.9(j)(1)(ii)(A)", "734.9(j)(1)(ii)(B)"]
+depends_on = ["734.9(j)(1)(ii)(A)", "734.9(j)(1)(ii)(B)", "734.9(a)(1)(i)"]
 drafting_notes = ""
 guidance = []
 
@@ -1119,7 +1175,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:40a3688caf743391"
 code_hash = "sha256:e3b0c44298fc1c14"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
-depends_on = ["734.9(k)(1)(ii)(A)", "734.9(k)(1)(ii)(B)"]
+depends_on = ["734.9(k)(1)(ii)(A)", "734.9(k)(1)(ii)(B)", "734.9(a)(1)(i)"]
 drafting_notes = ""
 guidance = []
 
@@ -1147,7 +1203,7 @@ in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph k
 code_reviewed_against = "sha256:c10c1636280ab947"
 code_hash = "sha256:99592ce79a4c0ac8"
 reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
-depends_on = []
+depends_on = ["734.9(a)(1)(i)"]
 drafting_notes = "The location of the contained commodity's plant outside the United States is carried by the input contains_produced_by_foreign_plant_from, not tested. Says 'made in the U.S.' where (A) says 'United States'. No effect."
 guidance = []
 
@@ -2217,5 +2273,5 @@ reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 
 [[code]]
 file = "s734_9.catala_en"
-code_hash = "sha256:c5a7e945497ee043"
+code_hash = "sha256:d5aca0bfc74b696f"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."

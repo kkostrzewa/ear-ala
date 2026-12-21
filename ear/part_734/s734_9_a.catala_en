@@ -1,0 +1,52 @@
+# § 734.9(a) Definitions, model certification, and is-informed authority
+
+Included by `s734_9.catala_en`.
+
+#### § 734.9(a)(1)
+
+(a) Definitions, model certification, and is-informed authority—(1) Definitions. The terms defined in this paragraph are specific to § 734.9 of the EAR. These terms are indicated by single quotation marks. Terms that are in double quotation marks are defined in part 772 of the EAR.
+
+The terms in single quotation marks are those of (a)(1)(i); the model's
+commentary keeps the regulation's quotation marks.
+
+#### § 734.9(a)(1)(i)
+
+(i) Major component. A major component of a plant located outside the United States means “equipment” that is essential to the “production” of an item, including testing “equipment.”
+
+Whether a piece of "equipment" is a 'major component' of the plant that
+produced the item is a judgment. It is part of the user's input on the
+item's plant lineage (`produced_by_plant_from`, and for the "contains" prong
+of (k) `contains_produced_by_foreign_plant_from`): the user lists the
+"technology" or "software" that the complete plant, or a 'major component'
+of it, is a "direct product" of. No code. (a)(1)(ii) is "[Reserved]" and is
+not quoted.
+
+#### § 734.9(a)(2)
+
+(2) Model certification. Exporters, reexporters, and transferors may obtain a written certification from a supplier that asserts an item being provided would be subject to the EAR if future transactions meet the destination or end user scope of one or more of the Foreign Direct Product (FDP) rules under § 734.9. The model certificate described by BIS in supplement no. 1 to part 734 is not required under the EAR, but through its provision, the certificate may assist exporters, reexporters, and transferors with the process of resolving potential red flags regarding whether an item is subject to the EAR based on § 734.9. The model certificate provided by BIS contemplates signature by an official or designated employee of the certifying company and inclusion of all the information described in paragraph (b) of supplement no. 1 to part 734. While this certificate is expected to be useful for a company to understand the application of the EAR to an item, BIS does not view this as the only step to be completed during a company's due diligence process. See supplement no. 1 to part 734 and supplement no. 3 to part 732 of the EAR.
+
+Not coded. A supplier's certification may help resolve red flags but is "not
+required" and does not decide whether an item is subject to the EAR.
+Supplement no. 1 to part 734 is not modelled.
+
+#### § 734.9(a)(3)
+
+(3) Jurisdiction and license requirements for persons informed by BIS. BIS may inform persons, either individually by specific notice or through amendment to the EAR, that foreign-produced items located outside the United States are subject to the EAR pursuant to § 734.9, and of any license requirements that apply to such items. Specific notice will be given only by, or at the direction of, the Principal Deputy Assistant Secretary for Strategic Trade and Technology Security or the Deputy Assistant Secretary for Strategic Trade. When such notice is provided orally, it will be followed by written notice within two working days signed by one of those officials or their designee. The absence of BIS notification does not excuse the exporter from compliance with other requirements of this section.
+
+Decided with the maintainer: a BIS notice that the foreign-produced item is
+subject to the EAR under § 734.9 is the input
+`informed_by_bis_subject_to_ear` (on `Transaction`), and makes the item
+subject to the EAR under § 734.9 as its own ground (`FdpRule.IsInformed`),
+whether or not paragraphs (b) to (k) catch it. Like every FDP rule it reaches
+only items located outside the United States (the introductory text). The
+license requirements such a notice may state are not modelled, so General
+Prohibition Three is *not modelled* for such an item. Who gave the notice,
+and whether an oral notice was confirmed in writing, are for the user. The
+last sentence (no notice does not excuse compliance) adds no test: the other
+paragraphs apply anyway.
+
+```catala
+scope ForeignDirectProductRules:
+  rule informed_by_bis under condition transaction.informed_by_bis_subject_to_ear
+  consequence fulfilled
+```

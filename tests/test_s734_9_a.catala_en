@@ -1,0 +1,87 @@
+# Tests: § 734.9(a)(3), items BIS has informed the person are subject to the EAR
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+Each test runs `S734_9.ForeignDirectProductRules` and asserts what the quoted
+text in `ear/part_734/s734_9_a.catala_en` says. Expected answers were worked
+out from the text before the tests were run.
+
+```catala-metadata
+declaration informed content S734_9.Transaction
+  equals H.nothing_known but replace { -- informed_by_bis_subject_to_ear: true }
+
+## A foreign-made 3A001 item with no U.S. lineage: no rule of (b) to (k)
+## reaches it.
+declaration plain_item content T.ForeignProducedItem
+  equals H.foreign_item of (H.eccn of 3, T.ProductGroup.A, 1)
+
+## A foreign-made 9A515 part, a "direct product" of U.S.-origin 9E515
+## "technology": § 734.9(c) catches it to China.
+declaration part_9a515 content T.ForeignProducedItem
+  equals (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace {
+    -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)]
+  }
+```
+
+BIS has informed the person that the item is subject to the EAR under
+§ 734.9. No other rule reaches it; (a)(3) does.
+
+```catala
+#[test] declaration scope InformedOnly:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope InformedOnly:
+  definition fdp.item equals plain_item
+  definition fdp.destination equals G.Country.Canada
+  definition fdp.transaction equals informed
+  assertion fdp.applicable_rules = [S734_9.FdpRule.IsInformed]
+  assertion fdp.subject_to_ear
+```
+
+The same item, with no notice: not subject to the EAR under § 734.9.
+
+```catala
+#[test] declaration scope NotInformed:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope NotInformed:
+  definition fdp.item equals plain_item
+  definition fdp.destination equals G.Country.Canada
+  definition fdp.transaction equals H.nothing_known
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+(a)(3) speaks of "foreign-produced items located outside the United States";
+an item in the United States is not caught by it.
+
+```catala
+#[test] declaration scope InformedItemInUs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope InformedItemInUs:
+  definition fdp.item equals plain_item but replace { -- located_outside_us: false }
+  definition fdp.destination equals G.Country.Canada
+  definition fdp.transaction equals informed
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+A notice and a rule of (b) to (k) together: both are listed.
+
+```catala
+#[test] declaration scope InformedAndNineX515:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope InformedAndNineX515:
+  definition fdp.item equals part_9a515
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals informed
+  assertion fdp.applicable_rules = [S734_9.FdpRule.NineX515; S734_9.FdpRule.IsInformed]
+```

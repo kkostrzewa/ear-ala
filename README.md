@@ -22,12 +22,14 @@ rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
 the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
 rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
 Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
-Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet. §§ 740.1 and
+§ 734.9(a) is quoted: its is-informed authority ((a)(3)) is a further ground,
+on the user's input that BIS has informed them. Paragraphs (e) and (g) of
+§ 734.9 are not modelled yet. §§ 740.1 and
 740.2, the restrictions on all License Exceptions, are modelled (all but
 § 740.2(a)(2), which is circular, and the pointers in (b) and (d)): the model
 can say that a restriction bars a License Exception, but never yet that one
 is available. §§ 738.1 and 738.2 (how an ECCN is built) are quoted, with a
-scope that checks an ECCN's shape. 369 tests pass.
+scope that checks an ECCN's shape. 374 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -50,6 +52,7 @@ common/ear_types.catala_en          shared types: ECCNs, items, technology
 ear/part_734/s734_3.catala_en       § 734.3: items subject to the EAR (top level)
 ear/part_734/s734_4.catala_en       § 734.4: de minimis U.S. content
 ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top level
+ear/part_734/s734_9_a.catala_en     § 734.9(a), included by s734_9.catala_en
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
 ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
 ear/part_734/s734_9_d.catala_en     § 734.9(d), included by s734_9.catala_en
@@ -117,7 +120,8 @@ are always *not modelled*.
 Underneath, the model answers one question: is an item "subject to the EAR" under § 734.3, and
 on which grounds? Those are: being in the United States, U.S. origin, U.S.
 content with no de minimis level or above the de minimis levels of § 734.4,
-the FDP rules of § 734.9 ((b), (c), (d), (f), (h), (i), (j) and (k)), and the
+the FDP rules of § 734.9 ((b), (c), (d), (f), (h), (i), (j) and (k)), a BIS
+notice that the item is subject to the EAR under § 734.9 ((a)(3)), and the
 note on items made from encryption items exported under License Exception
 ENC; less the exclusions in § 734.3(b). It stops there. Whether a license is
 needed is a later step (see `PLAN.md`).
@@ -162,7 +166,8 @@ only as good as they are:
 | Whether the transaction is an export (from the United States), a reexport (including an "export from abroad") or a transfer (in-country) | § 736.2(b)(1) to (b)(3) | follows the definitions in §§ 734.13 to 734.16, not modelled |
 | The item's ECCN | all | classification needs engineering judgment |
 | Whether the item is located outside the United States | all | a fact |
-| What "technology" or "software" the item, or the plant that made it, is a "direct product" of | all | a judgment about lineage |
+| What "technology" or "software" the item, or the plant that made it, is a "direct product" of. A plant counts through a 'major component' of it too: "equipment" essential to the "production" of an item, including testing "equipment" (§ 734.9(a)(1)(i)) | all | a judgment about lineage; whether equipment is a 'major component' is a judgment |
+| Whether BIS has informed the person, by specific notice or by amending the EAR, that the item is subject to the EAR under § 734.9 (`informed_by_bis_subject_to_ear`) | § 734.9(a)(3) | a fact about BIS's notice, outside the regulation's text |
 | Whether that technology or software is of U.S. origin | all | a fact |
 | Whether it "requires a written assurance" (Supp. 2 to Part 748 (o)(3)(i); § 740.6) | (b) | depends on how it was exported, not only on its ECCN |
 | Whether the item's ECCN carries national security controls | (b) | stands in for the Commerce Control List (Part 774), not modelled yet |
@@ -540,6 +545,16 @@ concerns.
     nonproliferation). The model codes only those two (entry numbers 990 to
     999, and 290 to 299). It does not say whether other numbers, such as
     980 to 989, are also unilateral.
+
+§ 734.9(a), definitions and is-informed authority
+71. § 734.9(a)(3) lets BIS inform persons that foreign-produced items are
+    subject to the EAR "pursuant to § 734.9". Decided with the maintainer: it
+    is read as a ground of its own (`IsInformed`), on the user's input, that
+    makes the item subject to the EAR under § 734.9 whether or not (b) to
+    (k) reach it, for items located outside the United States. So GP 3 is
+    *not modelled* for such an item, and § 734.3(a)(4)/(a)(5) treat it as
+    caught by § 734.9. The license requirements a notice may state are not
+    modelled.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

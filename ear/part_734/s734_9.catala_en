@@ -45,6 +45,7 @@ declaration enumeration FdpRule:
   -- Supercomputer             # (i)
   -- Iran                      # (j)
   -- SemiconductorManufacturingEquipment  # (k)
+  -- IsInformed                # (a)(3): BIS has informed the person
 ```
 
 ## The shape every product scope shares
@@ -104,6 +105,8 @@ scope FdpProductScope:
   rule met under condition direct_product_prong or plant_prong or contains_prong
   consequence fulfilled
 ```
+
+> Include: s734_9_a.catala_en
 
 > Include: s734_9_b.catala_en
 
@@ -175,6 +178,7 @@ declaration structure Transaction:
   data known_cat3to9_incorporation_locations content list of G.Country
   data known_government_parties content list of G.Country
   data known_ccl_or_supp6_7_incorporation_locations content list of G.Country
+  data informed_by_bis_subject_to_ear content boolean
 
 ## Macau or a destination in Country Group D:5, as (h) and (k) both say.
 declaration macau_or_d5 content boolean
@@ -202,6 +206,7 @@ declaration scope ForeignDirectProductRules:
   rule_i scope RuleSupercomputer
   rule_j scope RuleIran
   rule_k scope RuleSme
+  output informed_by_bis condition
   output applicable_rules content list of FdpRule
   output subject_to_ear condition
 ```
@@ -235,7 +240,8 @@ scope ForeignDirectProductRules:
       (if rule_h.applies then [AdvancedComputing] else []) ++
       (if rule_i.applies then [Supercomputer] else []) ++
       (if rule_j.applies then [Iran] else []) ++
-      (if rule_k.applies then [SemiconductorManufacturingEquipment] else [])
+      (if rule_k.applies then [SemiconductorManufacturingEquipment] else []) ++
+      (if informed_by_bis then [IsInformed] else [])
 
   rule subject_to_ear under condition number of applicable_rules > 0
   consequence fulfilled
