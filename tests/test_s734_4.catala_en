@@ -1,0 +1,578 @@
+# Tests: § 734.4, de minimis U.S. content
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_4
+
+> Using Test_helpers as H
+
+Each test runs the de minimis scope on one foreign-made item and asserts what
+the quoted text in `ear/part_734/s734_4.catala_en` says. The expected answers
+were worked out from the text before the tests were run. Unless a test says
+otherwise, the item is a foreign-made commodity worth $1,000.
+
+Controlled U.S. 3A001 content worth 10 % of a foreign commodity, reexported to Iran (E:1). Exactly 10 % is "10% or less", so (c) excludes it; (d) is not available for E:1.
+
+```catala
+#[test] declaration scope TenPercentToIran:
+  dm scope S734_4.DeMinimis
+
+scope TenPercentToIran:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $100
+  assertion dm.ten_percent_rule
+  assertion not dm.twenty_five_percent_rule_available
+  assertion dm.excluded
+  assertion dm.us_content_share = 0.1
+```
+
+11 % to Iran: above 10 %, and the 25 % rule does not reach E:1.
+
+```catala
+#[test] declaration scope ElevenPercentToIran:
+  dm scope S734_4.DeMinimis
+
+scope ElevenPercentToIran:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $110
+  assertion not dm.excluded
+```
+
+Exactly 25 % to a country outside E:1 and E:2: (d) excludes it, (c) does not.
+
+```catala
+#[test] declaration scope TwentyFivePercentElsewhere:
+  dm scope S734_4.DeMinimis
+
+scope TwentyFivePercentElsewhere:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $250
+  assertion not dm.ten_percent_rule
+  assertion dm.twenty_five_percent_rule
+  assertion dm.excluded
+```
+
+25.1 % is above both levels.
+
+```catala
+#[test] declaration scope AboveTwentyFivePercent:
+  dm scope S734_4.DeMinimis
+
+scope AboveTwentyFivePercent:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $251
+  assertion not dm.excluded
+  assertion not dm.no_de_minimis_level
+```
+
+Content the user marks as not controlled is not counted.
+
+```catala
+#[test] declaration scope UncontrolledContentNotCounted:
+  dm scope S734_4.DeMinimis
+
+scope UncontrolledContentNotCounted:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [(H.us_content of S734_4.Form.Commodity, T.Classification.Ear99, $900) but replace { -- controlled: false }] }
+  assertion dm.us_content_share = 0.0
+  assertion dm.excluded
+```
+
+Foreign technology commingled with 5 % U.S. technology: excluded only once the one-time report is filed ((c)(3)).
+
+```catala
+#[test] declaration scope TechnologyNeedsReport:
+  dm scope S734_4.DeMinimis
+
+scope TechnologyNeedsReport:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- form: S734_4.Form.Technology -- us_content: [H.us_content of S734_4.Form.Technology, (H.eccn of 3, T.ProductGroup.E, 1), $50] }
+  assertion not dm.excluded
+```
+
+Same, with the report filed.
+
+```catala
+#[test] declaration scope TechnologyWithReport:
+  dm scope S734_4.DeMinimis
+
+scope TechnologyWithReport:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- form: S734_4.Form.Technology -- one_time_report_filed: true -- us_content: [H.us_content of S734_4.Form.Technology, (H.eccn of 3, T.ProductGroup.E, 1), $50] }
+  assertion dm.ten_percent_rule
+```
+
+U.S. technology behind a foreign commodity is not de minimis content (that is § 734.9's question).
+
+```catala
+#[test] declaration scope TechnologyContentInCommodityIgnored:
+  dm scope S734_4.DeMinimis
+
+scope TechnologyContentInCommodityIgnored:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [H.us_content of S734_4.Form.Technology, (H.eccn of 3, T.ProductGroup.E, 1), $900] }
+  assertion dm.us_content_share = 0.0
+```
+
+(a)(1): a computer above 4A003.b with a U.S. 3A001 semiconductor, to a Computer Tier 3 destination.
+
+```catala
+#[test] declaration scope ComputerTier3:
+  dm scope S734_4.DeMinimis
+
+scope ComputerTier3:
+  definition dm.item equals
+    (H.foreign_item of (H.eccn of 4, T.ProductGroup.A, 3)) but replace { -- kind: T.ItemKind.Computer }
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    (H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $10) but replace { -- app_exceeds_4a003b: true -- destination_computer_tier3: true }
+  assertion dm.a1_high_performance_computer
+  assertion dm.no_de_minimis_level
+  assertion not dm.excluded
+```
+
+Same, but the semiconductor is a memory circuit: (a)(1) does not apply.
+
+```catala
+#[test] declaration scope ComputerTier3MemoryOnly:
+  dm scope S734_4.DeMinimis
+
+scope ComputerTier3MemoryOnly:
+  definition dm.item equals
+    (H.foreign_item of (H.eccn of 4, T.ProductGroup.A, 3)) but replace { -- kind: T.ItemKind.Computer }
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- app_exceeds_4a003b: true -- destination_computer_tier3: true -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $10) but replace { -- memory_circuit: true }] }
+  assertion not dm.a1_high_performance_computer
+  assertion dm.excluded
+```
+
+(a)(1) second limb: above 4A994.b with a U.S. 4A994.j interconnect, to Cuba.
+
+```catala
+#[test] declaration scope ComputerInterconnectToCuba:
+  dm scope S734_4.DeMinimis
+
+scope ComputerInterconnectToCuba:
+  definition dm.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace { -- kind: T.ItemKind.Computer }
+  definition dm.destination equals G.Country.Cuba
+  definition dm.facts equals
+    (H.commodity_with of (H.eccn_paragraph of 4, T.ProductGroup.A, 994, [T.ParagraphStep.Letter content 10]), $10) but replace { -- app_exceeds_4a994b: true }
+  assertion dm.a1_high_performance_computer
+```
+
+Same computer elsewhere: (a)(1) does not apply.
+
+```catala
+#[test] declaration scope ComputerInterconnectToOther:
+  dm scope S734_4.DeMinimis
+
+scope ComputerInterconnectToOther:
+  definition dm.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace { -- kind: T.ItemKind.Computer }
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    (H.commodity_with of (H.eccn_paragraph of 4, T.ProductGroup.A, 994, [T.ParagraphStep.Letter content 10]), $10) but replace { -- app_exceeds_4a994b: true }
+  assertion not dm.a1_high_performance_computer
+```
+
+(a)(2): foreign technology with U.S. 5E002 technology, any amount.
+
+```catala
+#[test] declaration scope EncryptionTechnology:
+  dm scope S734_4.DeMinimis
+
+scope EncryptionTechnology:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- form: S734_4.Form.Technology -- one_time_report_filed: true -- us_content: [H.us_content of S734_4.Form.Technology, (H.eccn of 5, T.ProductGroup.E, 2), $1] }
+  assertion dm.a2_encryption_technology
+  assertion not dm.excluded
+```
+
+(a)(3): 3B993.f.1 equipment for advanced-node IC production.
+
+```catala
+#[test] declaration scope AdvancedNodeEquipment:
+  dm scope S734_4.DeMinimis
+
+scope AdvancedNodeEquipment:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 993, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1])
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    (H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- for_advanced_node_ic_production: true }
+  assertion dm.a3_advanced_node_equipment
+```
+
+Same, but the first exporting country lists the commodity: (a)(3) does not apply.
+
+```catala
+#[test] declaration scope AdvancedNodeEquipmentListedAbroad:
+  dm scope S734_4.DeMinimis
+
+scope AdvancedNodeEquipmentListedAbroad:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 993, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1])
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    (H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- for_advanced_node_ic_production: true -- first_exporting_country_controls_it: true }
+  assertion not dm.a3_advanced_node_equipment
+  assertion dm.excluded
+```
+
+(a)(4): foreign technology drawn from U.S. 9E003.h.
+
+```catala
+#[test] declaration scope Technology9E003h:
+  dm scope S734_4.DeMinimis
+
+scope Technology9E003h:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- form: S734_4.Form.Technology -- one_time_report_filed: true -- us_content: [H.us_content of S734_4.Form.Technology, (H.eccn_paragraph of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 8]), $1] }
+  assertion dm.a4_technology_9e003
+```
+
+9E003.a.7 is not in the (a)(4) list.
+
+```catala
+#[test] declaration scope Technology9E003a7:
+  dm scope S734_4.DeMinimis
+
+scope Technology9E003a7:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- form: S734_4.Form.Technology -- one_time_report_filed: true -- us_content: [H.us_content of S734_4.Form.Technology, (H.eccn_paragraph of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 7]), $1] }
+  assertion not dm.a4_technology_9e003
+  assertion dm.excluded
+```
+
+(a)(5): a "military commodity" with U.S. 0A919.a.1 content, to China (D:5).
+
+```catala
+#[test] declaration scope MilitaryCommodity0A919ToChina:
+  dm scope S734_4.DeMinimis
+
+scope MilitaryCommodity0A919ToChina:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    (H.commodity_with of (H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]), $1) but replace { -- military_commodity: true }
+  assertion dm.a5_military_commodity_0a919
+```
+
+Same, outside D:5.
+
+```catala
+#[test] declaration scope MilitaryCommodity0A919Elsewhere:
+  dm scope S734_4.DeMinimis
+
+scope MilitaryCommodity0A919Elsewhere:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    (H.commodity_with of (H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]), $1) but replace { -- military_commodity: true }
+  assertion not dm.a5_military_commodity_0a919
+```
+
+(a)(6)(i): U.S. 9A515.a content, to China (D:5).
+
+```catala
+#[test] declaration scope NineX515aToChina:
+  dm scope S734_4.DeMinimis
+
+scope NineX515aToChina:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.commodity_with of (H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 1]), $1
+  assertion dm.a6_i_9x515_or_600_series_a_to_x
+  assertion not dm.a6_ii_9x515_or_600_series_y
+```
+
+(a)(6)(ii): U.S. 0A606.y content, to China.
+
+```catala
+#[test] declaration scope Series600yToChina:
+  dm scope S734_4.DeMinimis
+
+scope Series600yToChina:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.commodity_with of (H.eccn_paragraph of 0, T.ProductGroup.A, 606, [T.ParagraphStep.Letter content 25; T.ParagraphStep.Numeral content 1]), $1
+  assertion dm.a6_ii_9x515_or_600_series_y
+  assertion not dm.a6_i_9x515_or_600_series_a_to_x
+```
+
+The same .y content to Venezuela, which is in D:5 but not E:1 or E:2 and is not named: (a)(6)(i) covers only .a to .x, so neither applies.
+
+```catala
+#[test] declaration scope Series600yToVenezuela:
+  dm scope S734_4.DeMinimis
+
+scope Series600yToVenezuela:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Venezuela
+  definition dm.facts equals
+    H.commodity_with of (H.eccn_paragraph of 0, T.ProductGroup.A, 606, [T.ParagraphStep.Letter content 25; T.ParagraphStep.Numeral content 1]), $1
+  assertion not dm.a6_ii_9x515_or_600_series_y
+  assertion not dm.a6_i_9x515_or_600_series_a_to_x
+```
+
+9A515.a content to Venezuela (D:5): (a)(6)(i) applies.
+
+```catala
+#[test] declaration scope NineX515aToVenezuela:
+  dm scope S734_4.DeMinimis
+
+scope NineX515aToVenezuela:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Venezuela
+  definition dm.facts equals
+    H.commodity_with of (H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 1]), $1
+  assertion dm.a6_i_9x515_or_600_series_a_to_x
+```
+
+Content classified only as 9A515, with no paragraph, is caught by neither (a)(6)(i) nor (ii).
+
+```catala
+#[test] declaration scope NineX515WholeEntry:
+  dm scope S734_4.DeMinimis
+
+scope NineX515WholeEntry:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.commodity_with of (H.eccn of 9, T.ProductGroup.A, 515), $1
+  assertion not dm.a6_i_9x515_or_600_series_a_to_x
+  assertion not dm.a6_ii_9x515_or_600_series_y
+```
+
+(a)(8): a 3B001.c commodity with a U.S. 3A001 integrated circuit, to China.
+
+```catala
+#[test] declaration scope Sme3B001cWithUsIcToChina:
+  dm scope S734_4.DeMinimis
+
+scope Sme3B001cWithUsIcToChina:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- integrated_circuit: true }] }
+  assertion dm.a8_sme_with_us_ic
+  assertion not dm.a9_footnote5_with_us_ic
+```
+
+Same, excluded from the § 742.4(a)(4) license requirement: (a)(8) does not apply.
+
+```catala
+#[test] declaration scope Sme3B001cExcludedBy742:
+  dm scope S734_4.DeMinimis
+
+scope Sme3B001cExcludedBy742:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.no_us_content but replace { -- excluded_by_742_4a4_or_742_6a6: true -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- integrated_circuit: true }] }
+  assertion not dm.a8_sme_with_us_ic
+```
+
+An EAR99 integrated circuit is not "specified under Category 3, 4, or 5".
+
+```catala
+#[test] declaration scope Sme3B001cEar99Ic:
+  dm scope S734_4.DeMinimis
+
+scope Sme3B001cEar99Ic:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [(H.us_content of S734_4.Form.Commodity, T.Classification.Ear99, $1) but replace { -- integrated_circuit: true }] }
+  assertion not dm.a8_sme_with_us_ic
+```
+
+(a)(9): a 3B001.e commodity (not in the (a)(8) list) with a U.S. integrated circuit, to a Footnote 5 entity anywhere.
+
+```catala
+#[test] declaration scope Footnote5Entity:
+  dm scope S734_4.DeMinimis
+
+scope Footnote5Entity:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- to_footnote5_entity: true -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- integrated_circuit: true }] }
+  assertion dm.a9_footnote5_with_us_ic
+```
+
+A 3B001.c commodity is excepted from (a)(9) even for a Footnote 5 entity.
+
+```catala
+#[test] declaration scope Footnote5ListedItemExcepted:
+  dm scope S734_4.DeMinimis
+
+scope Footnote5ListedItemExcepted:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- to_footnote5_entity: true -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- integrated_circuit: true }] }
+  assertion not dm.a9_footnote5_with_us_ic
+  assertion not dm.a8_sme_with_us_ic
+```
+
+(a)(9) second limb: a facility in China known to produce advanced-node logic.
+
+```catala
+#[test] declaration scope Footnote5KnownAdvancedNodeInChina:
+  dm scope S734_4.DeMinimis
+
+scope Footnote5KnownAdvancedNodeInChina:
+  definition dm.item equals
+    H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])
+  definition dm.destination equals G.Country.China
+  definition dm.facts equals
+    H.no_us_content but replace { -- known_advanced_node_logic_or_dram_production: true -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- integrated_circuit: true }] }
+  assertion dm.a9_footnote5_with_us_ic
+```
+
+(b): U.S. 5A002 content with no ENC authorization: no de minimis level.
+
+```catala
+#[test] declaration scope Cat5Part2NoEnc:
+  dm scope S734_4.DeMinimis
+
+scope Cat5Part2NoEnc:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.commodity_with of (H.eccn of 5, T.ProductGroup.A, 2), $1
+  assertion dm.b_category5_part2_requirements_unmet
+  assertion not dm.excluded
+```
+
+(b)(1)(iii): ENC under § 740.17(b)(2) does not help for Iran (E:1).
+
+```catala
+#[test] declaration scope Cat5Part2EncB2ToIran:
+  dm scope S734_4.DeMinimis
+
+scope Cat5Part2EncB2ToIran:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 5, T.ProductGroup.A, 2), $1) but replace { -- encryption_authorization: S734_4.EncryptionAuthorization.EncAfterClassificationB2 }] }
+  assertion dm.b_category5_part2_requirements_unmet
+```
+
+Same, outside E:1 and E:2: the 10 % rule is available.
+
+```catala
+#[test] declaration scope Cat5Part2EncB2Elsewhere:
+  dm scope S734_4.DeMinimis
+
+scope Cat5Part2EncB2Elsewhere:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.OtherCountry
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 5, T.ProductGroup.A, 2), $1) but replace { -- encryption_authorization: S734_4.EncryptionAuthorization.EncAfterClassificationB2 }] }
+  assertion not dm.b_category5_part2_requirements_unmet
+  assertion dm.ten_percent_rule
+```
+
+(b)(1)(i): publicly available 5D002 source code meets (b)(1) and is not counted.
+
+```catala
+#[test] declaration scope PublicSourceCodeNotCounted:
+  dm scope S734_4.DeMinimis
+
+scope PublicSourceCodeNotCounted:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.no_us_content but replace { -- form: S734_4.Form.Software -- us_content: [(H.us_content of S734_4.Form.Software, (H.eccn of 5, T.ProductGroup.D, 2), $900) but replace { -- encryption_authorization: S734_4.EncryptionAuthorization.PubliclyAvailableSourceCode }] }
+  assertion dm.us_content_share = 0.0
+  assertion dm.ten_percent_rule
+```
+
+Note (3) to (c)(1): bundled 4D001 software that is not AT-only. The commodity is excluded, but the software needs its own assessment.
+
+```catala
+#[test] declaration scope BundledSoftwareNotAtOnly:
+  dm scope S734_4.DeMinimis
+
+scope BundledSoftwareNotAtOnly:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [H.us_content of S734_4.Form.Software, (H.eccn of 4, T.ProductGroup.D, 1), $50] }
+  assertion dm.ten_percent_rule
+  assertion dm.bundled_software_needs_own_assessment
+```
+
+Same software, AT-only: no separate assessment.
+
+```catala
+#[test] declaration scope BundledSoftwareAtOnly:
+  dm scope S734_4.DeMinimis
+
+scope BundledSoftwareAtOnly:
+  definition dm.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition dm.destination equals G.Country.Iran
+  definition dm.facts equals
+    H.no_us_content but replace { -- us_content: [(H.us_content of S734_4.Form.Software, (H.eccn of 4, T.ProductGroup.D, 1), $50) but replace { -- at_only: true }] }
+  assertion dm.ten_percent_rule
+  assertion not dm.bundled_software_needs_own_assessment
+```

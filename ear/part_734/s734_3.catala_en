@@ -1,0 +1,458 @@
+# § 734.3 Items subject to the EAR
+
+> Module S734_3
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_4
+
+> Using S734_9
+
+Source: eCFR, 15 CFR 734.3, as of 2026-12-15. See `VERSION.md`.
+
+§ 734.3 is the jurisdiction question: is an item "subject to the EAR"?
+Paragraph (a) lists the ways an item becomes subject to the EAR; paragraph (b)
+lists items that are not, whatever (a) says. The de minimis rules (§ 734.4)
+and the Foreign-Direct Product rules (§ 734.9) are sub-scopes, called from
+(a)(3), (a)(4) and (a)(5).
+
+## The facts § 734.3 needs
+
+Besides the facts § 734.4 and § 734.9 take, § 734.3 needs:
+
+* `us_origin`: whether the item is of U.S. origin. A fact.
+* `from_enc_items`: whether the item is a foreign-manufactured item
+  "developed or produced from U.S.-origin encryption items exported pursuant
+  to License Exception ENC" that § 740.17(a) makes subject to the EAR (note to
+  (a)(4)). § 740.17 is not modelled.
+* `exclusions`: which of the exclusions in (b) the user finds apply. Each is a
+  judgment (for example whether information is "published", or whether an
+  item is exclusively controlled by another agency, which for the ITAR is the
+  jurisdiction question this model leaves as an input).
+
+"Items in the United States" in (a)(1) is read from the item's
+`located_outside_us`, the same fact § 734.9 uses.
+
+```catala-metadata
+declaration enumeration Exclusion:
+  -- ExclusivelyState                  # (b)(1)(i)
+  -- ExclusivelyTreasuryOfac           # (b)(1)(ii)
+  -- ExclusivelyNrc                    # (b)(1)(iii)
+  -- ExclusivelyDoe                    # (b)(1)(iv)
+  -- PatentApplicationUnderPto         # (b)(1)(v)
+  -- ForeignMilitarySale               # (b)(1)(vi)
+  -- PrintedMatter                     # (b)(2)
+  -- Published                         # (b)(3)(i)
+  -- FundamentalResearch               # (b)(3)(ii)
+  -- CatalogCourse                     # (b)(3)(iii)
+  -- PatentInformation                 # (b)(3)(iv)
+  -- NonProprietarySystemDescription   # (b)(3)(v)
+  -- TelemetryData                     # (b)(3)(vi)
+  -- PublicEncryptionObjectCode        # note to (b)(2) and (b)(3)
+  -- NotTechnology                     # note to (b)(3)
+
+declaration structure ScopeFacts:
+  data us_origin content boolean
+  data from_enc_items content boolean
+  data exclusions content list of Exclusion
+
+declaration enumeration Ground:
+  -- InUnitedStates           # (a)(1)
+  -- UsOrigin                 # (a)(2)
+  -- NoDeMinimisLevel         # (a)(3)(i)
+  -- AboveDeMinimis           # (a)(3)(ii)
+  -- ForeignDirectProduct     # (a)(4), (a)(5)
+  -- EncryptionFromEnc        # note to (a)(4)
+```
+
+## Putting it together
+
+`grounds` lists every paragraph of (a) that makes the item subject to the
+EAR, and `excluded` says whether (b) takes it out. The item is subject to the
+EAR when there is a ground and no exclusion. The other outputs pass on what
+§ 734.9 and § 734.4 found, for callers that need the detail.
+
+```catala-metadata
+declaration scope ItemsSubjectToEar:
+  input item content T.ForeignProducedItem
+  input destination content G.Country
+  input transaction content S734_9.Transaction
+  input facts content ScopeFacts
+  input de_minimis_facts content S734_4.DeMinimisFacts
+  fdp scope S734_9.ForeignDirectProductRules
+  de_minimis scope S734_4.DeMinimis
+  output a1_in_united_states condition
+  output a2_us_origin condition
+  output a3_foreign_made_with_controlled_us_content condition
+  output a3_i_no_de_minimis_level condition
+  output a3_ii_above_de_minimis condition
+  output a4_a5_foreign_direct_product condition
+  output enc_note_applies condition
+  output grounds content list of Ground
+  output excluded condition
+  output subject_to_ear condition
+  output fdp_rules content list of S734_9.FdpRule
+  output no_de_minimis_reasons content list of S734_4.NoDeMinimisLevel
+  output us_content_share content decimal
+  output bundled_software_needs_own_assessment condition
+
+declaration has content boolean
+  depends on f content ScopeFacts, e content Exclusion
+  equals exists x among f.exclusions such that x = e
+```
+
+```catala
+scope ItemsSubjectToEar:
+  definition fdp.item equals item
+  definition fdp.destination equals destination
+  definition fdp.transaction equals transaction
+  definition de_minimis.item equals item
+  definition de_minimis.destination equals destination
+  definition de_minimis.facts equals de_minimis_facts
+
+  definition grounds equals
+    (if a1_in_united_states then [InUnitedStates] else []) ++
+    (if a2_us_origin then [UsOrigin] else []) ++
+    (if a3_i_no_de_minimis_level then [NoDeMinimisLevel] else []) ++
+    (if a3_ii_above_de_minimis then [AboveDeMinimis] else []) ++
+    (if a4_a5_foreign_direct_product then [ForeignDirectProduct] else []) ++
+    (if enc_note_applies then [EncryptionFromEnc] else [])
+
+  rule subject_to_ear under condition
+    number of grounds > 0 and not excluded
+  consequence fulfilled
+
+  definition fdp_rules equals fdp.applicable_rules
+  definition no_de_minimis_reasons equals de_minimis.no_level_reasons
+  definition us_content_share equals de_minimis.us_content_share
+  rule bundled_software_needs_own_assessment under condition
+    a3_foreign_made_with_controlled_us_content and
+    de_minimis.bundled_software_needs_own_assessment
+  consequence fulfilled
+```
+
+## § 734.3(a) Items subject to the EAR
+
+#### § 734.3(a)
+
+(a) Except for items excluded in paragraph (b) of this section, the following items are subject to the EAR:
+
+"Except for items excluded in paragraph (b)" is encoded in `subject_to_ear`
+above: an exclusion in (b) wins over every ground in (a).
+
+#### § 734.3(a)(1)
+
+(1) All items in the United States, including in a U.S. Foreign Trade Zone or moving intransit through the United States from one foreign country to another;
+
+```catala
+scope ItemsSubjectToEar:
+  rule a1_in_united_states under condition not item.located_outside_us
+  consequence fulfilled
+```
+
+#### § 734.3(a)(2)
+
+(2) All U.S. origin items wherever located;
+
+```catala
+scope ItemsSubjectToEar:
+  rule a2_us_origin under condition facts.us_origin
+  consequence fulfilled
+```
+
+#### § 734.3(a)(3)
+
+(3) Foreign-made commodities that incorporate controlled U.S.-origin commodities, foreign-made commodities that are ‘bundled’ with controlled U.S.-origin software, foreign-made software that is commingled with controlled U.S.-origin software, and foreign-made technology that is commingled with controlled U.S.-origin technology:
+
+The item must be foreign-made and contain at least one piece of controlled
+U.S.-origin content of a kind this paragraph pairs with it. `content_counts`
+in § 734.4 encodes the pairs; "controlled" is the user's input.
+
+```catala
+scope ItemsSubjectToEar:
+  rule a3_foreign_made_with_controlled_us_content under condition
+    not facts.us_origin and
+    (exists c among de_minimis_facts.us_content such that
+       S734_4.content_counts of de_minimis_facts.form, c)
+  consequence fulfilled
+```
+
+#### § 734.3(a)(3)(i)
+
+(i) In any quantity, as described in § 734.4(a) of this part; or
+
+```catala
+scope ItemsSubjectToEar:
+  rule a3_i_no_de_minimis_level under condition
+    a3_foreign_made_with_controlled_us_content and de_minimis.no_de_minimis_level
+  consequence fulfilled
+```
+
+#### § 734.3(a)(3)(ii)
+
+(ii) In quantities exceeding the de minimis levels, as described in § 734.4(c) or § 734.4(d) of this part;
+
+The content exceeds the de minimis levels when there is a level (so (i) does
+not apply) and neither the 10 % rule of § 734.4(c) nor the 25 % rule of
+§ 734.4(d) excludes the reexport.
+
+```catala
+scope ItemsSubjectToEar:
+  rule a3_ii_above_de_minimis under condition
+    a3_foreign_made_with_controlled_us_content and
+    not de_minimis.no_de_minimis_level and not de_minimis.excluded
+  consequence fulfilled
+```
+
+#### § 734.3(a)(4)
+
+(4) Certain foreign-produced “direct products” of specified “technology” and “software,” as described in § 734.9 of the EAR; and
+
+(a)(4) is the "direct product" prong of § 734.9 and (a)(5) its plant prong.
+The model's § 734.9 scope answers both together, including the third
+"contains" prong of § 734.9(k), which § 734.9's introductory text names but
+neither (a)(4) nor (a)(5) does. Read as: "as described in § 734.9" takes in
+all of § 734.9. The item must be foreign-produced.
+
+```catala
+scope ItemsSubjectToEar:
+  rule a4_a5_foreign_direct_product under condition
+    not facts.us_origin and fdp.subject_to_ear
+  consequence fulfilled
+```
+
+#### § 734.3(a)(4) Note
+
+Certain foreign-manufactured items developed or produced from U.S.-origin encryption items exported pursuant to License Exception ENC are subject to the EAR. See § 740.17(a) of the EAR.
+
+§ 740.17(a) is not modelled, so whether it applies is the input
+`from_enc_items`.
+
+```catala
+scope ItemsSubjectToEar:
+  rule enc_note_applies under condition
+    not facts.us_origin and facts.from_enc_items
+  consequence fulfilled
+```
+
+#### § 734.3(a)(5)
+
+(5) Certain foreign-produced products of a complete plant or any major component of a plant that is a “direct product” of specified “technology” or “software” as described in § 734.9 of the EAR.
+
+Encoded with (a)(4), in `a4_a5_foreign_direct_product`.
+
+## § 734.3(b) Items not subject to the EAR
+
+Each exclusion is a judgment the user makes and lists in `exclusions`. The
+code under each paragraph only gives it effect.
+
+#### § 734.3(b)
+
+(b) The following are not subject to the EAR:
+
+#### § 734.3(b)(1)
+
+(1) Items that are exclusively controlled for export or reexport by the following departments and agencies of the U.S. Government which regulate exports or reexports for national security or foreign policy purposes:
+
+#### § 734.3(b)(1)(i)
+
+(i) Department of State. The International Traffic in Arms Regulations (22 CFR parts 120-130) administered by the Directorate of Defense Trade Controls relate to defense articles and defense services on the U.S. Munitions List (22 CFR part 121). Section 38 of the Arms Export Control Act (22 U.S.C. 2778). (Also see paragraph (b)(1)(vi) of this section).
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, ExclusivelyState
+  consequence fulfilled
+```
+
+#### § 734.3(b)(1)(i) Note
+
+If a defense article or service is controlled by the U.S. Munitions List set forth in the International Traffic in Arms Regulations, its export and temporary import is regulated by the Department of State. The President has delegated the authority to control defense articles and services for purposes of permanent import to the Attorney General. The defense articles and services controlled by the Secretary of State and the Attorney General collectively comprise the U.S. Munitions List under the Arms Export Control Act (AECA). As the Attorney General exercises independent delegated authority to designate defense articles and services for purposes of permanent import controls, the permanent import control list administered by the Department of Justice has been separately labeled the U.S. Munitions Import List (27 CFR Part 447) to distinguish it from the list set out in the International Traffic in Arms Regulations. In carrying out the functions delegated to the Attorney General pursuant to the AECA, the Attorney General shall be guided by the views of the Secretary of State on matters affecting world peace, and the external security and foreign policy of the United States.
+
+Background on the ITAR and the U.S. Munitions Import List. It adds no test.
+
+#### § 734.3(b)(1)(ii)
+
+(ii) Treasury Department, Office of Foreign Assets Control (OFAC). Regulations administered by OFAC implement broad controls and embargo transactions with certain foreign countries. These regulations include controls on exports and reexports to certain countries (31 CFR chapter V). Trading with the Enemy Act (50 U.S.C. app. section 1 et seq.), and International Emergency Economic Powers Act (50 U.S.C. 1701, et seq.)
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, ExclusivelyTreasuryOfac
+  consequence fulfilled
+```
+
+#### § 734.3(b)(1)(iii)
+
+(iii) U.S. Nuclear Regulatory Commission (NRC). Regulations administered by NRC control the export and reexport of commodities related to nuclear reactor vessels (10 CFR part 110). Atomic Energy Act of 1954, as amended (42 U.S.C. part 2011 et seq.).
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, ExclusivelyNrc
+  consequence fulfilled
+```
+
+#### § 734.3(b)(1)(iv)
+
+(iv) Department of Energy (DOE). Regulations administered by DOE control the export and reexport of technology related to the production of special nuclear materials (10 CFR part 810). Atomic Energy Act of 1954, as amended (42 U.S.C. section 2011 et seq.).
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, ExclusivelyDoe
+  consequence fulfilled
+```
+
+#### § 734.3(b)(1)(v)
+
+(v) Patent and Trademark Office (PTO). Regulations administered by PTO provide for the export to a foreign country of unclassified technology in the form of a patent application or an amendment, modification, or supplement thereto or division thereof (37 CFR part 5). BIS has delegated authority under the Export Administration Act to the PTO to approve exports and reexports of such technology which is subject to the EAR. Exports and reexports of such technology not approved under PTO regulations must comply with the EAR.
+
+This paragraph itself calls the technology "subject to the EAR" and says that
+exports not approved under PTO regulations must comply with the EAR. Read as:
+only technology in a patent application, or an amendment, modification,
+supplement or division of one, whose export is approved under the PTO's
+regulations (37 CFR part 5) is excluded.
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, PatentApplicationUnderPto
+  consequence fulfilled
+```
+
+#### § 734.3(b)(1)(vi)
+
+(vi) Department of Defense (DoD) and Department of State Foreign Military Sales (FMS) Program. Items that are subject to the EAR that are sold, leased or loaned by the Department of Defense to a foreign country or international organization under the FMS Program of the Arms Export Control Act pursuant to a Letter of Offer and Acceptance (LOA) authorizing such transfers are not “subject to the EAR,” but rather, are subject to the authority of the Arms Export Control Act.
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, ForeignMilitarySale
+  consequence fulfilled
+```
+
+#### § 734.3(b)(2)
+
+(2) Prerecorded phonograph records reproducing in whole or in part, the content of printed books, pamphlets, and miscellaneous publications, including newspapers and periodicals; printed books, pamphlets, and miscellaneous publications including bound newspapers and periodicals; children's picture and painting books; newspaper and periodicals, unbound, excluding waste; music books; sheet music; calendars and calendar blocks, paper; maps, hydrographical charts, atlases, gazetteers, globe covers, and globes (terrestrial and celestial); exposed and developed microfilm reproducing, in whole or in part, the content of any of the above; exposed and developed motion picture film and soundtrack; and advertising printed matter exclusively related thereto.
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, PrintedMatter
+  consequence fulfilled
+```
+
+#### § 734.3(b)(3)
+
+(3) Information and “software” that:
+
+#### § 734.3(b)(3)(i)
+
+(i) Are published, as described in § 734.7;
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, Published
+  consequence fulfilled
+```
+
+#### § 734.3(b)(3)(ii)
+
+(ii) Arise during, or result from, fundamental research, as described in § 734.8;
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, FundamentalResearch
+  consequence fulfilled
+```
+
+#### § 734.3(b)(3)(iii)
+
+(iii) Are released by instruction in a catalog course or associated teaching laboratory of an academic institution;
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, CatalogCourse
+  consequence fulfilled
+```
+
+#### § 734.3(b)(3)(iv)
+
+(iv) Appear in patents or open (published) patent applications available from or at any patent office, unless covered by an invention secrecy order, or are otherwise patent information or are for a standards-related activity as described in § 734.10;
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, PatentInformation
+  consequence fulfilled
+```
+
+#### § 734.3(b)(3)(v)
+
+(v) Are non-proprietary system descriptions; or
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, NonProprietarySystemDescription
+  consequence fulfilled
+```
+
+#### § 734.3(b)(3)(vi)
+
+(vi) Are telemetry data as defined in Note 2 to Category 9, Product Group E (see supplement no. 1 to part 774 of the EAR).
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, TelemetryData
+  consequence fulfilled
+```
+
+#### § 734.3(b)(2) and (b)(3) Note
+
+A printed book or other printed material setting forth encryption source code is not itself subject to the EAR (see § 734.3(b)(2)). However, notwithstanding § 734.3(b)(2), encryption source code in electronic form or media (e.g., computer diskette or CD ROM) remains subject to the EAR (see § 734.17)). Publicly available encryption object code “software” classified under ECCN 5D002 is not subject to the EAR when the corresponding source code meets the criteria specified in § 742.15(b) of the EAR.
+
+The first two sentences explain (b)(2): printed encryption source code is
+excluded, the same code in electronic form is not. The user applies that when
+choosing `PrintedMatter`. The third sentence is an exclusion of its own,
+encoded here. The item must be classified 5D002; whether it is publicly
+available and its source code meets § 742.15(b) is the user's judgment.
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition
+    has of facts, PublicEncryptionObjectCode and
+    T.matches of item.classification, (T.entry of 5, T.ProductGroup.D, 2)
+  consequence fulfilled
+```
+
+#### § 734.3(b)(3) Note
+
+Except as set forth in part 760 of this title, information that is not within the scope of the definition of “technology” (see § 772.1 of the EAR) is not subject to the EAR.
+
+Whether information is within the definition of "technology" is a judgment.
+Part 760 (restrictive trade practices or boycotts) is not modelled, so its
+exception is not applied.
+
+```catala
+scope ItemsSubjectToEar:
+  rule excluded under condition has of facts, NotTechnology
+  consequence fulfilled
+```
+
+## § 734.3(c) to (e)
+
+#### § 734.3(c)
+
+(c) “Items subject to the EAR” consist of the items listed on the Commerce Control List (CCL) in part 774 of the EAR and all other items which meet the definition of that term. For ease of reference and classification purposes, items subject to the EAR which are not listed on the CCL are designated as “EAR99.” Items subject to temporary CCL controls are classified under the ECCN 0Y521 series (i.e., 0A521, 0B521, 0C521, 0D521, and 0E521) pursuant to § 742.6(a)(8) of the EAR, while a determination is made as to whether classification under a revised or new ECCN, or an EAR99 designation, is appropriate.
+
+Definitional. In the model an item with no ECCN is classified `Ear99`, as
+everywhere else. Temporary 0Y521 classifications are ordinary ECCN inputs.
+
+#### § 734.3(d)
+
+(d) Commodity classification determinations and advisory opinions issued by BIS are not, and may not be relied upon as, determinations that the items in question are “subject to the EAR,” as described in § 748.3 of the EAR.
+
+A caution about relying on BIS determinations. It adds no test.
+
+#### § 734.3(e)
+
+(e) Items subject to the EAR may be exported, reexported, or transferred in country under licenses, agreements, or other approvals from the Department of State's Directorate of Defense Trade Controls pursuant to §§ 120.5(b) and 126.6(c) of the International Traffic in Arms Regulations (ITAR) (22 CFR 120.5(b) and 126.6(c)). Exports, reexports, or in-country transfers not in accordance with the terms and conditions of a license, agreement, or other approval under § 120.5(b) of the ITAR requires separate authorization from BIS. Exports, reexports, or in-country transfers of items subject to the EAR under a Foreign Military Sales case that exceed the scope of § 126.6(c) of the ITAR or the scope of actions made by the Department of State's Office of Regional Security and Arms Transfers require separate authorization from BIS.
+
+About authorizations under the ITAR for items subject to the EAR, which is a
+licensing question. The model stops at "subject to the EAR", so this is not
+encoded.

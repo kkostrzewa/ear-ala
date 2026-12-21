@@ -39,11 +39,14 @@ Three things can drift apart:
 3. **Our reading and BIS guidance** (FAQs, advisory opinions). Tracked by
    hand, with dates.
 
-Each Part has a `sync.toml`. Each quoted paragraph has:
+Each Part has a `sync.toml`, with one `[[source]]` table per quoted section
+(the pinned snapshot file and the eCFR's latest amendment at the time). Each
+quoted paragraph has:
 
 | Field | Meaning |
 |---|---|
 | `cite` | the paragraph, e.g. `734.9(c)(2)` |
+| `source` | the `[[source]]` id of its section, e.g. `734.4`; defaults to the first |
 | `file` | the Catala file that quotes it |
 | `text_hash` | hash of the normalized quote |
 | `status` | `implemented`, `input` (judgment by design), `stub` or `out_of_scope` |
@@ -97,12 +100,22 @@ weekly in CI. That is not set up yet.
    to `Transaction`. Crimea is in no Country Group, so the generator now adds
    a hand-kept list of named destinations (`EXTRA_DESTINATIONS`) to the
    `Country` enumeration, in no group; decided with the user.
-9. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
+9. **Done: § 734.3 and § 734.4, items subject to the EAR and de minimis.**
+   § 734.3 is the new top level for jurisdiction; it calls § 734.9 for
+   (a)(4) and (a)(5) and § 734.4 for (a)(3). Every judgment stays an input,
+   including which § 734.3(b) exclusions apply and whether U.S. content is
+   "controlled" (supplement no. 2 to part 734, not modelled). The model only
+   does the percentage arithmetic. Part 734's `sync.toml` now has one
+   `[[source]]` per section; a paragraph names its section in `source`.
+10. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
    affiliates rule (90 FR 47211) is in force: it may have been suspended.
-10. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
+11. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
-11. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
+12. **Supplement no. 2 to part 734** (de minimis calculation), which would
+   replace the "controlled" content input with a computation once the
+   Commerce Country Chart (§ 738.4) is modelled.
+13. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
    license exceptions (Part 740).**
 
 ## Known issues in § 734.9 found so far

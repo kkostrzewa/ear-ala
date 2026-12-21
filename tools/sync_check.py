@@ -96,17 +96,20 @@ def check(online):
     for mpath in manifests:
         base = os.path.dirname(mpath)
         m = tomllib.load(open(mpath, "rb"))
-        snap = open(m["source"]["snapshot_file"], "rb").read()
-        snap_paras = paragraphs(snap)
-        current_paras = None
-        if online and "section" in m["source"]:
-            src = m["source"]
-            latest = latest_version(src["part"], src.get("section"))
-            if latest and latest > src["ecfr_amended"]:
-                states[src["id"]] = ["amended_since"]
-            today = fetch(f"{ECFR}/full/{latest}/title-15.xml?part={src['part']}&section={src['section']}")
-            current_paras = paragraphs(today)
+        # A Part may quote several sections: [[source]], one per section.
+        # Each paragraph names its section in `source`; the first is the default.
+        sources = m["source"] if isinstance(m["source"], list) else [m["source"]]
+        snap_paras, current_paras = {}, {}
+        for src in sources:
+            snap_paras[src["id"]] = paragraphs(open(src["snapshot_file"], "rb").read())
+            if online and "section" in src:
+                latest = latest_version(src["part"], src.get("section"))
+                if latest and latest > src["ecfr_amended"]:
+                    states[src["id"]] = ["amended_since"]
+                today = fetch(f"{ECFR}/full/{latest}/title-15.xml?part={src['part']}&section={src['section']}")
+                current_paras[src["id"]] = paragraphs(today)
         for p in m.get("paragraph", []):
+            sid = p.get("source", sources[0]["id"])
             q = quotes(os.path.join(base, p["file"])).get(p["cite"])
             st = []
             if q is None:
@@ -114,9 +117,9 @@ def check(online):
             else:
                 if digest(q) != p["text_hash"]:
                     st.append("quote_edited")
-                if normalize(q) not in snap_paras:
+                if normalize(q) not in snap_paras[sid]:
                     st.append("not_in_snapshot")
-                if current_paras is not None and normalize(q) not in current_paras:
+                if sid in current_paras and normalize(q) not in current_paras[sid]:
                     st.append("law_changed")
             if p.get("code_reviewed_against") != p["text_hash"] and p.get("status") == "implemented":
                 st.append("code_unreviewed")

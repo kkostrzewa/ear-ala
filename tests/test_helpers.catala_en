@@ -8,6 +8,10 @@
 
 > Using S734_9
 
+> Using S734_4
+
+> Using S734_3
+
 ```catala-metadata
 declaration eccn content T.Classification
   depends on cat content integer, grp content T.ProductGroup, num content integer
@@ -80,4 +84,72 @@ declaration nothing_known content S734_9.Transaction
 declaration known_destination content S734_9.Transaction
   depends on d content G.Country
   equals nothing_known but replace { -- destinations_known: [d] }
+```
+
+## Items and facts for § 734.3 and § 734.4
+
+```catala-metadata
+## A foreign-produced item outside the United States, with no lineage.
+declaration foreign_item content T.ForeignProducedItem
+  depends on c content T.Classification
+  equals T.ForeignProducedItem {
+    -- classification: c
+    -- located_outside_us: true
+    -- direct_product_of: []
+    -- produced_by_plant_from: []
+    -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
+    -- for_items: []
+    -- kind: T.ItemKind.OtherKind
+    -- in_supp7_part746: false
+    -- in_supp6_part746: false
+  }
+
+## A foreign-made commodity worth $1,000 with no U.S. content and no special facts.
+declaration no_us_content content S734_4.DeMinimisFacts
+  equals S734_4.DeMinimisFacts {
+    -- form: S734_4.Form.Commodity
+    -- total_value: $1,000
+    -- us_content: []
+    -- app_exceeds_4a003b: false
+    -- app_exceeds_4a994b: false
+    -- destination_computer_tier3: false
+    -- for_advanced_node_ic_production: false
+    -- first_exporting_country_controls_it: false
+    -- military_commodity: false
+    -- excluded_by_742_4a4_or_742_6a6: false
+    -- to_footnote5_entity: false
+    -- known_advanced_node_logic_or_dram_production: false
+    -- one_time_report_filed: false
+  }
+
+## Controlled U.S.-origin content of the given form, classification and value.
+declaration us_content content S734_4.UsOriginContent
+  depends on f content S734_4.Form, c content T.Classification, v content money
+  equals S734_4.UsOriginContent {
+    -- classification: c
+    -- form: f
+    -- value: v
+    -- controlled: true
+    -- at_only: false
+    -- integrated_circuit: false
+    -- memory_circuit: false
+    -- encryption_authorization: S734_4.EncryptionAuthorization.NoEncryptionAuthorization
+  }
+
+## A foreign-made commodity worth $1,000 with one piece of controlled
+## U.S.-origin commodity content.
+declaration commodity_with content S734_4.DeMinimisFacts
+  depends on c content T.Classification, v content money
+  equals no_us_content but replace {
+    -- us_content: [us_content of S734_4.Form.Commodity, c, v]
+  }
+
+## Foreign-made, not from ENC items, no exclusions.
+declaration foreign_made content S734_3.ScopeFacts
+  equals S734_3.ScopeFacts {
+    -- us_origin: false
+    -- from_enc_items: false
+    -- exclusions: []
+  }
 ```

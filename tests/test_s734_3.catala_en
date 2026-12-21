@@ -1,0 +1,276 @@
+# Tests: § 734.3, items subject to the EAR
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_4
+
+> Using S734_9
+
+> Using S734_3
+
+> Using Test_helpers as H
+
+Each test runs the top-level § 734.3 scope, which calls § 734.4 and § 734.9,
+and asserts what the quoted text in `ear/part_734/s734_3.catala_en` says. The
+expected answers were worked out from the text before the tests were run.
+
+(a)(1): any item in the United States, here an EAR99 foreign-made item.
+
+```catala
+#[test] declaration scope ItemInUnitedStates:
+  s scope S734_3.ItemsSubjectToEar
+
+scope ItemInUnitedStates:
+  definition s.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace { -- located_outside_us: false }
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.subject_to_ear
+  assertion s.grounds = [S734_3.Ground.InUnitedStates]
+```
+
+(a)(2): a U.S.-origin item abroad.
+
+```catala
+#[test] declaration scope UsOriginAbroad:
+  s scope S734_3.ItemsSubjectToEar
+
+scope UsOriginAbroad:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace { -- us_origin: true }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.grounds = [S734_3.Ground.UsOrigin]
+```
+
+A foreign-made item abroad with no U.S. content or lineage is not subject to the EAR.
+
+```catala
+#[test] declaration scope ForeignItemNoUsContent:
+  s scope S734_3.ItemsSubjectToEar
+
+scope ForeignItemNoUsContent:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.subject_to_ear
+  assertion s.grounds = []
+```
+
+(a)(3)(ii): 30 % controlled U.S. content, outside E:1 and E:2.
+
+```catala
+#[test] declaration scope AboveDeMinimis:
+  s scope S734_3.ItemsSubjectToEar
+
+scope AboveDeMinimis:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made
+  definition s.de_minimis_facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $300
+  assertion s.grounds = [S734_3.Ground.AboveDeMinimis]
+  assertion s.subject_to_ear
+```
+
+20 % to the same place: the 25 % rule excludes it.
+
+```catala
+#[test] declaration scope WithinDeMinimis:
+  s scope S734_3.ItemsSubjectToEar
+
+scope WithinDeMinimis:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made
+  definition s.de_minimis_facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $200
+  assertion not s.subject_to_ear
+  assertion s.a3_foreign_made_with_controlled_us_content
+```
+
+(a)(3)(i): any amount of U.S. 9A515.a content to China.
+
+```catala
+#[test] declaration scope NoDeMinimisLevel:
+  s scope S734_3.ItemsSubjectToEar
+
+scope NoDeMinimisLevel:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.China
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made
+  definition s.de_minimis_facts equals
+    H.commodity_with of (H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 1]), $1
+  assertion s.grounds = [S734_3.Ground.NoDeMinimisLevel]
+```
+
+(b)(3)(i): published software is not subject to the EAR, even above de minimis.
+
+```catala
+#[test] declaration scope PublishedExclusion:
+  s scope S734_3.ItemsSubjectToEar
+
+scope PublishedExclusion:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace { -- exclusions: [S734_3.Exclusion.Published] }
+  definition s.de_minimis_facts equals
+    H.no_us_content but replace { -- form: S734_4.Form.Software -- us_content: [H.us_content of S734_4.Form.Software, (H.eccn of 4, T.ProductGroup.D, 1), $900] }
+  assertion s.excluded
+  assertion not s.subject_to_ear
+  assertion s.grounds = [S734_3.Ground.AboveDeMinimis]
+```
+
+(b)(1)(i): a U.S.-origin item exclusively controlled by the State Department.
+
+```catala
+#[test] declaration scope StateExclusionOverUsOrigin:
+  s scope S734_3.ItemsSubjectToEar
+
+scope StateExclusionOverUsOrigin:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace { -- us_origin: true -- exclusions: [S734_3.Exclusion.ExclusivelyState] }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.subject_to_ear
+```
+
+(a)(4): a 9A515 item, the direct product of U.S. 9E515 technology, to China. § 734.9(c) applies.
+
+```catala
+#[test] declaration scope ForeignDirectProduct:
+  s scope S734_3.ItemsSubjectToEar
+
+scope ForeignDirectProduct:
+  definition s.item equals
+    (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace { -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)] }
+  definition s.destination equals G.Country.China
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.grounds = [S734_3.Ground.ForeignDirectProduct]
+  assertion s.fdp_rules = [S734_9.FdpRule.NineX515]
+```
+
+A U.S.-origin item is subject under (a)(2) only; (a)(4) is for foreign-produced items.
+
+```catala
+#[test] declaration scope UsOriginNotFdp:
+  s scope S734_3.ItemsSubjectToEar
+
+scope UsOriginNotFdp:
+  definition s.item equals
+    (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace { -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)] }
+  definition s.destination equals G.Country.China
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace { -- us_origin: true }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.grounds = [S734_3.Ground.UsOrigin]
+```
+
+Note to (a)(4): a foreign item developed from U.S. encryption items exported under ENC.
+
+```catala
+#[test] declaration scope EncNote:
+  s scope S734_3.ItemsSubjectToEar
+
+scope EncNote:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace { -- from_enc_items: true }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.grounds = [S734_3.Ground.EncryptionFromEnc]
+```
+
+Note to (b)(2) and (b)(3): publicly available 5D002 object code.
+
+```catala
+#[test] declaration scope PublicObjectCode5D002:
+  s scope S734_3.ItemsSubjectToEar
+
+scope PublicObjectCode5D002:
+  definition s.item equals
+    H.foreign_item of (H.eccn of 5, T.ProductGroup.D, 2)
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace { -- us_origin: true -- exclusions: [S734_3.Exclusion.PublicEncryptionObjectCode] }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.subject_to_ear
+```
+
+The same exclusion does not reach software outside 5D002.
+
+```catala
+#[test] declaration scope PublicObjectCodeNot5D002:
+  s scope S734_3.ItemsSubjectToEar
+
+scope PublicObjectCodeNot5D002:
+  definition s.item equals
+    H.foreign_item of (H.eccn of 4, T.ProductGroup.D, 1)
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace { -- us_origin: true -- exclusions: [S734_3.Exclusion.PublicEncryptionObjectCode] }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.subject_to_ear
+```
+
+An item can be subject on several grounds at once: here (a)(3)(ii) and (a)(4).
+
+```catala
+#[test] declaration scope SeveralGrounds:
+  s scope S734_3.ItemsSubjectToEar
+
+scope SeveralGrounds:
+  definition s.item equals
+    (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace { -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)] }
+  definition s.destination equals G.Country.Iran
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made
+  definition s.de_minimis_facts equals
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $300
+  assertion s.grounds = [S734_3.Ground.AboveDeMinimis; S734_3.Ground.ForeignDirectProduct]
+```
