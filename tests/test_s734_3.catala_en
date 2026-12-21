@@ -140,7 +140,10 @@ scope PublishedExclusion:
   definition s.destination equals G.Country.OtherCountry
   definition s.transaction equals H.nothing_known
   definition s.facts equals
-    H.foreign_made but replace { -- exclusions: [S734_3.Exclusion.Published] }
+    H.foreign_made but replace {
+      -- published: S734_3.not_published but replace {
+           -- made_public_without_restriction: true }
+    }
   definition s.de_minimis_facts equals
     H.no_us_content but replace { -- form: S734_4.Form.Software -- us_content: [H.us_content of S734_4.Form.Software, (H.eccn of 4, T.ProductGroup.D, 1), $900] }
   assertion s.excluded

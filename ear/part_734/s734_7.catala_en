@@ -1,0 +1,137 @@
+# § 734.7 Published
+
+Included by `s734_3.catala_en`.
+
+Source: eCFR, 15 CFR 734.7, as of 2026-12-15. See `VERSION.md`.
+
+§ 734.3(b)(3)(i) excludes information and "software" that are "published, as
+described in § 734.7". This file computes `published` from the facts in
+`ScopeFacts.published`; § 734.3(b)(3)(i) then uses it. Paragraphs (b) and (c)
+take items back out of "published", so they apply whenever the exclusion is
+claimed.
+
+#### § 734.7(a)
+
+(a) Except as set forth in paragraphs (b) and (c) of this section, unclassified “technology” or “software” is “published,” and is thus not “technology” or “software” subject to the EAR, when it has been made available to the public without restrictions upon its further dissemination such as through any of the following:
+
+Paragraph (a) has three parts: the "technology" or "software" is
+unclassified; it has been made available to the public without restrictions
+upon its further dissemination; and neither (b) nor (c) applies. The means in
+(a)(1) to (a)(5) are examples ("such as"), not a closed list. Whether
+something has been made available without restriction is the user's
+judgment (`made_public_without_restriction`), which (a)(1) to (a)(4) guide.
+Paragraph (a)(5) is coded as its own route, because it treats a submission to
+a few people as publication even though the public has not yet seen it.
+
+`unclassified` means not classified for national security purposes. Whether
+the item is "technology" or "software" at all is left to the user, as it is
+for the rest of § 734.3(b)(3).
+
+```catala
+scope ItemsSubjectToEar:
+  rule published under condition
+    facts.published.unclassified and
+    (facts.published.made_public_without_restriction or a5_submitted) and
+    not s734_7_b_remains_subject and
+    not s734_7_c_remains_subject
+  consequence fulfilled
+```
+
+#### § 734.7(a)(1)
+
+(1) Subscriptions available without restriction to any individual who desires to obtain or purchase the published information;
+
+An example of (a); the user weighs it in `made_public_without_restriction`.
+
+#### § 734.7(a)(2)
+
+(2) Libraries or other public collections that are open and available to the public, and from which the public can obtain tangible or intangible documents;
+
+An example of (a); see (a)(1).
+
+#### § 734.7(a)(3)
+
+(3) Unlimited distribution at a conference, meeting, seminar, trade show, or exhibition, generally accessible to the interested public;
+
+An example of (a); see (a)(1).
+
+#### § 734.7(a)(4)
+
+(4) Public dissemination (i.e., unlimited distribution) in any form (e.g., not necessarily in published form), including posting on the Internet on sites available to the public; or
+
+An example of (a); see (a)(1).
+
+#### § 734.7(a)(5)
+
+(5) Submission of a written composition, manuscript, presentation, computer-readable dataset, formula, imagery, algorithms, or some other representation of knowledge with the intention that such information will be made publicly available if accepted for publication or presentation:
+
+The submission counts when it goes to one of the recipients in (a)(5)(i) to
+(iii) (`submitted_to`) with the intention that the information will be made
+publicly available if accepted (`submitted_for_publication`). Both are
+inputs.
+
+```catala
+scope ItemsSubjectToEar:
+  rule a5_submitted under condition
+    facts.published.submitted_for_publication and
+    not (facts.published.submitted_to = NotSubmitted)
+  consequence fulfilled
+```
+
+#### § 734.7(a)(5)(i)
+
+(i) To domestic or foreign co-authors, editors, or reviewers of journals, magazines, newspapers or trade publications;
+
+`submitted_to` is `CoAuthorsEditorsOrReviewers`.
+
+#### § 734.7(a)(5)(ii)
+
+(ii) To researchers conducting fundamental research; or
+
+`submitted_to` is `FundamentalResearchers`.
+
+#### § 734.7(a)(5)(iii)
+
+(iii) To organizers of open conferences or other open gatherings.
+
+`submitted_to` is `OpenConferenceOrganizers`.
+
+#### § 734.7(b)
+
+(b) Published encryption software classified under ECCN 5D002 remains subject to the EAR unless it is publicly available encryption object code software classified under ECCN 5D002 and the corresponding source code meets the criteria specified in § 742.15(b) of the EAR.
+
+The item's classification decides whether it is 5D002 "software". Whether it
+is "publicly available encryption object code" whose source code meets
+§ 742.15(b) is the same judgment as the third sentence of the note to
+§ 734.3(b)(2) and (b)(3), so the same input is used: the
+`PublicEncryptionObjectCode` exclusion. When that input is given, the note
+excludes the item anyway, so (b) changes the outcome only for 5D002 software
+that is published but is not such object code.
+
+```catala
+scope ItemsSubjectToEar:
+  rule s734_7_b_remains_subject under condition
+    T.matches of item.classification, (T.entry of 5, T.ProductGroup.D, 2) and
+    not (has of facts, PublicEncryptionObjectCode)
+  consequence fulfilled
+```
+
+#### § 734.7(c)
+
+(c) The following remains subject to the EAR: “software” or “technology” for the production of a firearm, or firearm frame or receiver, controlled under ECCNs 0A501, 0A506, 0A507, or 0A509, that is made available by posting on the internet in an electronic format, such as AMF or G-code, and is ready for insertion into a computer numerically controlled machine tool, additive manufacturing equipment, or any other equipment that makes use of the “software” or “technology” to produce the firearm frame or receiver or complete firearm.
+
+Whether the "software" or "technology" is for producing a firearm, frame or
+receiver controlled under one of the four ECCNs, and was posted on the
+internet in a format ready for a computer numerically controlled machine tool
+or additive manufacturing equipment, is one input
+(`firearm_files_posted_online`). The model does not read it from the item's
+classification: the ECCNs named are those of the firearm, not of the
+"software" or "technology", which is classified elsewhere (for example under
+0D501 or 0E501).
+
+```catala
+scope ItemsSubjectToEar:
+  rule s734_7_c_remains_subject under condition
+    facts.published.firearm_files_posted_online
+  consequence fulfilled
+```

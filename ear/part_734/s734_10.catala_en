@@ -1,0 +1,210 @@
+# § 734.10 Patents and standards-related activity
+
+Included by `s734_3.catala_en`.
+
+Source: eCFR, 15 CFR 734.10, as of 2026-12-15. See `VERSION.md`.
+
+§ 734.3(b)(3)(iv) excludes information and "software" that appear in patents
+or open patent applications "unless covered by an invention secrecy order, or
+are otherwise patent information or are for a standards-related activity as
+described in § 734.10". This file computes `patent_information` (paragraph
+(a)) and `standards_related_activity` (paragraph (b)).
+
+#### § 734.10(a)
+
+(a) Patents. “Technology” is not subject to the EAR if it is contained in any of the following:
+
+The documents in (a)(1) to (a)(4) are a closed list ("any of the
+following"). The user lists the ones the "technology" is contained in
+(`patents.contained_in`).
+
+#### § 734.10(a)(1)
+
+(1) A patent or an open (published) patent application available from or at any patent office;
+
+This is the first clause of § 734.3(b)(3)(iv), which adds "unless covered by
+an invention secrecy order". The model applies that proviso here, to (a)(1)
+only: the proviso sits in § 734.3(b)(3)(iv)'s clause about patents and open
+applications, and the applications in (a)(2) to (a)(4) are not yet open.
+
+```catala
+scope ItemsSubjectToEar:
+  rule patent_information under condition
+    (exists d among facts.patents.contained_in such that
+       d = PatentOrOpenApplication) and
+    not facts.patents.invention_secrecy_order
+  consequence fulfilled
+```
+
+#### § 734.10(a)(2)
+
+(2) A published patent or patent application prepared wholly from foreign-origin “technology” where the application is being sent to the foreign inventor to be executed and returned to the United States for subsequent filing in the U.S. Patent and Trademark Office;
+
+```catala
+scope ItemsSubjectToEar:
+  rule patent_information under condition
+    exists d among facts.patents.contained_in such that
+      d = ForeignOriginApplicationForExecution
+  consequence fulfilled
+```
+
+#### § 734.10(a)(3)
+
+(3) A patent application, or an amendment, modification, supplement or division of an application, and authorized for filing in a foreign country in accordance with the regulations of the Patent and Trademark Office, 37 CFR part 5; or
+
+```catala
+scope ItemsSubjectToEar:
+  rule patent_information under condition
+    exists d among facts.patents.contained_in such that
+      d = ApplicationAuthorizedForForeignFiling
+  consequence fulfilled
+```
+
+#### § 734.10(a)(4)
+
+(4) A patent application when sent to a foreign country before or within six months after the filing of a United States patent application for the purpose of obtaining the signature of an inventor who was in the United States when the invention was made or who is a co-inventor with a person residing in the United States.
+
+```catala
+scope ItemsSubjectToEar:
+  rule patent_information under condition
+    exists d among facts.patents.contained_in such that
+      d = ApplicationForInventorSignature
+  consequence fulfilled
+```
+
+#### § 734.10(b)
+
+(b) Standards-related activity. A standards-related activity includes the development, adoption, or application of a standard (i.e., any document or other writing that provides, for common and repeated use, rules, guidelines, technical or other characteristics for products or related processes and production methods), including but not limited to conformity assessment procedures. A “standards-related activity” includes an action taken for the purpose of developing, promulgating, revising, amending, issuing or reissuing, interpreting, implementing or otherwise maintaining or applying such a standard. When released for a “standards-related activity,” “technology” or “software” is not subject to the EAR provided it meets at least one condition in both paragraphs (b)(1) and (2) of this section:
+
+Whether the release is for a "standards-related activity" is the user's
+judgment (`released_for_standards_related_activity`), applying the first two
+sentences. The exclusion then needs one condition from (b)(1) and one from
+(b)(2).
+
+```catala
+scope ItemsSubjectToEar:
+  rule standards_related_activity under condition
+    facts.standards.released_for_standards_related_activity and
+    b1_eligible_item and b2_published_standard
+  consequence fulfilled
+```
+
+#### § 734.10(b)(1)
+
+(1) The “technology” or “software” is:
+
+#### § 734.10(b)(1)(i)
+
+(i) Designated EAR99;
+
+Read from the item's classification.
+
+```catala
+scope ItemsSubjectToEar:
+  rule b1_eligible_item under condition
+    item.classification with pattern T.Classification.Ear99
+  consequence fulfilled
+```
+
+#### § 734.10(b)(1)(ii)
+
+(ii) Controlled on the CCL for anti-terrorism reasons only; or
+
+The model does not hold each ECCN's reasons for control, so this is an input
+(`anti_terrorism_only`).
+
+```catala
+scope ItemsSubjectToEar:
+  rule b1_eligible_item under condition facts.standards.anti_terrorism_only
+  consequence fulfilled
+```
+
+#### § 734.10(b)(1)(iii)
+
+(iii) For the following ECCN “items” level paragraphs of “technology” or “software” specifically for the “development,” “production,” or “use” of cryptographic functionality once the release is for a “standards-related activity:” “software” that is classified under ECCN 5D002.b or 5D002.c.1 (for equipment specified in ECCN 5A002.a and 5A002.c only); “technology” that is classified under ECCN 5E002 (for equipment specified in ECCN 5A002.a, .b and .c); and “technology” for software controlled under ECCN 5D002.b or .c.1 (for equipment specified in ECCN 5A002.a and .c only) when the release is for a “standards-related activity;” or
+
+The classification must be 5D002.b, 5D002.c.1 or 5E002. The rest (that the
+"technology" or "software" is specifically for the cryptographic
+functionality of the equipment the paragraph names, and, for 5E002, that it
+is "technology" for the equipment or software named) is one input,
+`cryptographic_paragraph_conditions`.
+
+```catala
+scope ItemsSubjectToEar:
+  rule b1_eligible_item under condition
+    T.matches_any of item.classification, [
+      T.Eccn { -- category: 5 -- product_group: T.ProductGroup.D
+               -- entry_number: 2 -- paragraph: [T.ParagraphStep.Letter content 2] };
+      T.Eccn { -- category: 5 -- product_group: T.ProductGroup.D
+               -- entry_number: 2
+               -- paragraph: [T.ParagraphStep.Letter content 3;
+                              T.ParagraphStep.Numeral content 1] };
+      T.entry of 5, T.ProductGroup.E, 2
+    ] and
+    facts.standards.cryptographic_paragraph_conditions
+  consequence fulfilled
+```
+
+#### § 734.10(b)(1)(iv)
+
+(iv) “Software” that is classified under ECCN 9D515 (other than 9D515.d or .e); and “technology” classified under ECCN 9E515.a, .b, or .f (limited to technology for 9A515.a.4), when the release is for a “standards-related activity;” and
+
+The "software" half is read from the classification: 9D515, other than
+9D515.d and 9D515.e. The "technology" half needs 9E515.a, .b or .f and an
+input, `for_9a515_a_4`. The model reads "(limited to technology for
+9A515.a.4)" as limiting all three paragraphs, not only .f. That is the
+narrower reading of the exclusion; it is logged for legal review.
+
+```catala
+scope ItemsSubjectToEar:
+  rule b1_eligible_item under condition
+    T.matches of item.classification, (T.entry of 9, T.ProductGroup.D, 515) and
+    not (T.matches_any of item.classification, [
+      T.Eccn { -- category: 9 -- product_group: T.ProductGroup.D
+               -- entry_number: 515 -- paragraph: [T.ParagraphStep.Letter content 4] };
+      T.Eccn { -- category: 9 -- product_group: T.ProductGroup.D
+               -- entry_number: 515 -- paragraph: [T.ParagraphStep.Letter content 5] }
+    ])
+  consequence fulfilled
+
+scope ItemsSubjectToEar:
+  rule b1_eligible_item under condition
+    T.matches_any of item.classification, [
+      T.Eccn { -- category: 9 -- product_group: T.ProductGroup.E
+               -- entry_number: 515 -- paragraph: [T.ParagraphStep.Letter content 1] };
+      T.Eccn { -- category: 9 -- product_group: T.ProductGroup.E
+               -- entry_number: 515 -- paragraph: [T.ParagraphStep.Letter content 2] };
+      T.Eccn { -- category: 9 -- product_group: T.ProductGroup.E
+               -- entry_number: 515 -- paragraph: [T.ParagraphStep.Letter content 6] }
+    ] and
+    facts.standards.for_9a515_a_4
+  consequence fulfilled
+```
+
+#### § 734.10(b)(2)
+
+(2) The “standards-related activity:”
+
+#### § 734.10(b)(2)(i)
+
+(i) Is for a “published” standard; or
+
+Whether the standard is "published" is the user's judgment
+(`standard_published`), applying § 734.7.
+
+```catala
+scope ItemsSubjectToEar:
+  rule b2_published_standard under condition facts.standards.standard_published
+  consequence fulfilled
+```
+
+#### § 734.10(b)(2)(ii)
+
+(ii) Occurs with the intent that the resulting standard will be “published.”
+
+```catala
+scope ItemsSubjectToEar:
+  rule b2_published_standard under condition
+    facts.standards.intent_standard_published
+  consequence fulfilled
+```

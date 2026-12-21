@@ -186,7 +186,10 @@ scope Gp1NotSubjectToEar:
   definition gp.activity equals S736_2.Activity.Export
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals
-    us_origin_facts but replace { -- exclusions: [S734_3.Exclusion.Published] }
+    us_origin_facts but replace {
+      -- published: S734_3.not_published but replace {
+           -- made_public_without_restriction: true }
+    }
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
   assertion not gp.subject_to_ear

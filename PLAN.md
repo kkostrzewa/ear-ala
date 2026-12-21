@@ -178,6 +178,18 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    "controlled" (supplement no. 2 to part 734, not modelled). The model only
    does the percentage arithmetic. Part 734's `sync.toml` now has one
    `[[source]]` per section; a paragraph names its section in `source`.
+   **Done (issue #17): §§ 734.7, 734.8 and 734.10**, in
+   `ear/part_734/s734_7.catala_en`, `s734_8.catala_en` and
+   `s734_10.catala_en`, included by `s734_3.catala_en`. Decided with the
+   user on 2026-12-21: the `Published`, `FundamentalResearch` and
+   `PatentInformation` labels are dropped from `Exclusion`; `ScopeFacts`
+   carries structured facts (`published`, `fundamental_research`,
+   `patents`, `standards`) and § 734.3(b)(3)(i), (ii) and (iv) are computed
+   from them, so § 734.7(b) and (c) and the conditions of § 734.10(b) apply
+   automatically. The judgments (made public without restriction, arises
+   from fundamental research, free to publish, the kind of prepublication
+   review, released for a standards-related activity) stay inputs.
+   README questions 74 to 79.
 10. **Done: §§ 738.3, 738.4 and the Commerce Country Chart.** The chart is
    generated (`tools/gen_country_chart.py`), and the `Country` enumeration
    now has one constructor per chart row, generated with the Country Groups

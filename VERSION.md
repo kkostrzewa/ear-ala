@@ -8,6 +8,9 @@ is what `tools/sync_check.py` compares the quotes against.
 |---|---|---|
 | 15 CFR 734.3 | 2024-07-18 | not recorded yet |
 | 15 CFR 734.4 | 2026-12-10 | not recorded yet |
+| 15 CFR 734.7 | 2024-05-30 | not recorded yet |
+| 15 CFR 734.8 | 2017-01-03 | not recorded yet |
+| 15 CFR 734.10 | 2024-10-23 | not recorded yet |
 | 15 CFR 734.9 | 2026-11-19 | 91 FR 74976 |
 | 15 CFR 740.1 | 2017-01-03 | not recorded yet |
 | 15 CFR 740.2 | 2026-12-15 | not recorded yet |

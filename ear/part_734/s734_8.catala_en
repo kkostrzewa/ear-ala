@@ -1,0 +1,149 @@
+# § 734.8 "Technology" or "software" that arises during, or results from, fundamental research
+
+Included by `s734_3.catala_en`.
+
+Source: eCFR, 15 CFR 734.8, as of 2026-12-15. See `VERSION.md`.
+
+§ 734.3(b)(3)(ii) excludes information and "software" that "arise during, or
+result from, fundamental research, as described in § 734.8". This file
+computes `fundamental_research` from the facts in
+`ScopeFacts.fundamental_research`.
+
+#### § 734.8(a)
+
+(a) Fundamental research. “Technology” or “software” that arises during, or results from, fundamental research and is intended to be published is not subject to the EAR.
+
+Two conditions: the "technology" or "software" arises during or results from
+fundamental research (`arises_from_fundamental_research`, the user's
+judgment, applying the definition in (c) and the notes), and it is intended
+to be published, which (b) works out.
+
+```catala
+scope ItemsSubjectToEar:
+  rule fundamental_research under condition
+    facts.fundamental_research.arises_from_fundamental_research and
+    intended_to_be_published
+  consequence fulfilled
+```
+
+#### § 734.8(a) Note 1
+
+This paragraph does not apply to “technology” or “software” subject to the EAR that is released to conduct fundamental research. (See § 734.7(a)(5)(ii) for information released to researchers that is “published.”)
+
+"Technology" or "software" given to researchers so that they can do the
+research does not arise from it; the user answers
+`arises_from_fundamental_research` false for it. It may still be "published"
+under § 734.7(a)(5)(ii).
+
+#### § 734.8(a) Note 2
+
+There are instances in the conduct of research where a researcher, institution or company may decide to restrict or protect the release or publication of “technology” or “software” contained in research results. Once a decision is made to maintain such “technology” or “software” as restricted or proprietary, the “technology” or “software,” if within the scope of § 734.3(a), becomes subject to the EAR.
+
+Once a decision is made to keep the results restricted or proprietary, the
+researchers are not free to publish them, so `free_to_publish_apart_from_review`
+is false and (b) gives "not intended to be published".
+
+#### § 734.8(b)
+
+(b) Prepublication review. “Technology” or “software” that arises during, or results, from fundamental research is intended to be published to the extent that the researchers are free to publish the “technology” or “software” contained in the research without restriction. “Technology” or “software” that arises during or results from fundamental research subject to prepublication review is still intended to be published when:
+
+The first sentence: intended to be published when the researchers are free
+to publish without restriction. The second: a prepublication review of one of
+the kinds in (b)(1) to (b)(3) does not count as a restriction. Note 2 to (b)
+adds a fourth kind. So the model asks two things: whether the researchers
+are free to publish apart from any prepublication review
+(`free_to_publish_apart_from_review`), and what review, if any, applies
+(`prepublication_review`). Any other review (`OtherReview`) leaves the
+results not intended to be published until it is over; once it is, the user
+answers `NoReview`.
+
+```catala
+scope ItemsSubjectToEar:
+  rule intended_to_be_published under condition
+    facts.fundamental_research.free_to_publish_apart_from_review and
+    facts.fundamental_research.prepublication_review = NoReview
+  consequence fulfilled
+```
+
+#### § 734.8(b)(1)
+
+(1) Prepublication review is conducted solely to ensure that publication would not compromise patent rights, so long as the review causes no more than a temporary delay in publication of the research results;
+
+Whether the delay is only temporary is part of the user's choice of
+`PatentRightsOnly`.
+
+```catala
+scope ItemsSubjectToEar:
+  rule intended_to_be_published under condition
+    facts.fundamental_research.free_to_publish_apart_from_review and
+    facts.fundamental_research.prepublication_review = PatentRightsOnly
+  consequence fulfilled
+```
+
+#### § 734.8(b)(2)
+
+(2) Prepublication review is conducted by a sponsor of research solely to insure that the publication would not inadvertently divulge proprietary information that the sponsor has furnished to the researchers; or
+
+```catala
+scope ItemsSubjectToEar:
+  rule intended_to_be_published under condition
+    facts.fundamental_research.free_to_publish_apart_from_review and
+    facts.fundamental_research.prepublication_review = SponsorProprietaryOnly
+  consequence fulfilled
+```
+
+#### § 734.8(b)(3)
+
+(3) With respect to research conducted by scientists or engineers working for a Federal agency or a Federally Funded Research and Development Center (FFRDC), the review is conducted within any appropriate system devised by the agency or the FFRDC to control the release of information by such scientists and engineers.
+
+```catala
+scope ItemsSubjectToEar:
+  rule intended_to_be_published under condition
+    facts.fundamental_research.free_to_publish_apart_from_review and
+    facts.fundamental_research.prepublication_review = FederalAgencyOrFfrdc
+  consequence fulfilled
+```
+
+#### § 734.8(b) Note 1
+
+Although “technology” or “software” arising during or resulting from fundamental research is not considered intended to be published if researchers accept restrictions on its publication, such “technology” or “software” will nonetheless qualify as “technology” or “software” arising during or resulting from fundamental research once all such restrictions have expired or have been removed.
+
+Restrictions that have expired or been removed no longer restrict: the user
+answers `free_to_publish_apart_from_review` true once they have.
+
+#### § 734.8(b) Note 2
+
+Research that is voluntarily subjected to U.S. government prepublication review is considered “intended to be published” when the research is released consistent with the prepublication review and any resulting controls.
+
+`VoluntaryUsgReviewComplied` is for research voluntarily put through U.S.
+government prepublication review and released consistently with that review
+and its resulting controls.
+
+```catala
+scope ItemsSubjectToEar:
+  rule intended_to_be_published under condition
+    facts.fundamental_research.free_to_publish_apart_from_review and
+    facts.fundamental_research.prepublication_review = VoluntaryUsgReviewComplied
+  consequence fulfilled
+```
+
+#### § 734.8(b) Note 3
+
+“Technology” or “software” resulting from U.S. government funded research that is subject to government-imposed access and dissemination or other specific national security controls qualifies as “technology” or “software” resulting from fundamental research, provided that all government-imposed national security controls have been satisfied and the researchers are free to publish the “technology” or “software” contained in the research without restriction. Examples of specific national security controls include requirements for prepublication review by the Government, with right to withhold permission for publication; restrictions on prepublication dissemination of information to non-U.S. citizens or other categories of persons; or restrictions on participation of non-U.S. citizens or other categories of persons in the research. A general reference to one or more export control laws or regulations or a general reminder that the Government retains the right to classify is not a specific national security control.
+
+Government-imposed national security controls, such as a government review
+with a right to withhold permission, are `OtherReview` until they "have been
+satisfied". Once they have and the researchers are free to publish, the user
+answers `NoReview` and `free_to_publish_apart_from_review` true. Note 3 also
+says such research still "qualifies as" fundamental research, which bears on
+`arises_from_fundamental_research`; see the definition in (c).
+
+#### § 734.8(c)
+
+(c) Fundamental research definition. Fundamental research means research in science, engineering, or mathematics, the results of which ordinarily are published and shared broadly within the research community, and for which the researchers have not accepted restrictions for proprietary or national security reasons.
+
+The definition is applied by the user in `arises_from_fundamental_research`.
+It is not split into separate inputs because Note 3 to (b) lets research with
+government-imposed national security controls qualify, while (c) says the
+researchers "have not accepted restrictions for … national security
+reasons". How the two fit is logged for legal review.

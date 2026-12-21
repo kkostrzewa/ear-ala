@@ -1,0 +1,176 @@
+# Tests: § 734.7, published
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_3
+
+> Using Test_helpers as H
+
+Each test runs the § 734.3 scope for a U.S.-origin item abroad, so the item is
+subject to the EAR unless an exclusion in § 734.3(b) applies, and asserts
+what the quoted text in `ear/part_734/s734_7.catala_en` says. The expected answers were
+worked out from the text before the tests were run.
+
+(a): unclassified "technology" made available to the public without restriction.
+
+```catala
+#[test] declaration scope PublishedByPublicDissemination:
+  s scope S734_3.ItemsSubjectToEar
+
+scope PublishedByPublicDissemination:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- published: S734_3.not_published but replace { -- made_public_without_restriction: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.published
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(a): classified information is not "published", however available.
+
+```catala
+#[test] declaration scope ClassifiedNotPublished:
+  s scope S734_3.ItemsSubjectToEar
+
+scope ClassifiedNotPublished:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- published: S734_3.not_published but replace { -- unclassified: false -- made_public_without_restriction: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.published
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(a)(5)(i): submitted to a journal's reviewers with the intention that it be published.
+
+```catala
+#[test] declaration scope SubmittedToReviewers:
+  s scope S734_3.ItemsSubjectToEar
+
+scope SubmittedToReviewers:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- published: S734_3.not_published but replace { -- submitted_to: S734_3.SubmissionRecipient.CoAuthorsEditorsOrReviewers -- submitted_for_publication: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.published
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(a)(5)(iii): sent to conference organizers without the intention that it be made public.
+
+```catala
+#[test] declaration scope SubmittedWithoutIntent:
+  s scope S734_3.ItemsSubjectToEar
+
+scope SubmittedWithoutIntent:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- published: S734_3.not_published but replace { -- submitted_to: S734_3.SubmissionRecipient.OpenConferenceOrganizers }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.published
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(b): published 5D002 software that is not publicly available object code remains subject.
+
+```catala
+#[test] declaration scope EncryptionSoftwareRemains:
+  s scope S734_3.ItemsSubjectToEar
+
+scope EncryptionSoftwareRemains:
+  definition s.item equals
+    H.foreign_item of (H.eccn of 5, T.ProductGroup.D, 2)
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- published: S734_3.not_published but replace { -- made_public_without_restriction: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.published
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(b) and the note to § 734.3(b)(2) and (b)(3): publicly available 5D002 object code whose source meets § 742.15(b) is excluded.
+
+```catala
+#[test] declaration scope EncryptionObjectCodeExcluded:
+  s scope S734_3.ItemsSubjectToEar
+
+scope EncryptionObjectCodeExcluded:
+  definition s.item equals
+    H.foreign_item of (H.eccn of 5, T.ProductGroup.D, 2)
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- published: S734_3.not_published but replace { -- made_public_without_restriction: true }
+      -- exclusions: [S734_3.Exclusion.PublicEncryptionObjectCode]
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.published
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(c): firearm production files posted online in a machine-ready format remain subject.
+
+```catala
+#[test] declaration scope FirearmFilesRemain:
+  s scope S734_3.ItemsSubjectToEar
+
+scope FirearmFilesRemain:
+  definition s.item equals
+    H.foreign_item of (H.eccn of 0, T.ProductGroup.E, 501)
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- published: S734_3.not_published but replace { -- made_public_without_restriction: true -- firearm_files_posted_online: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.published
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```

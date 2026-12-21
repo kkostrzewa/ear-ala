@@ -1,0 +1,152 @@
+# Tests: § 734.8, fundamental research
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_3
+
+> Using Test_helpers as H
+
+Each test runs the § 734.3 scope for a U.S.-origin item abroad, so the item is
+subject to the EAR unless an exclusion in § 734.3(b) applies, and asserts
+what the quoted text in `ear/part_734/s734_8.catala_en` says. The expected answers were
+worked out from the text before the tests were run.
+
+(a), (b): results of fundamental research the researchers are free to publish.
+
+```catala
+#[test] declaration scope FundamentalResearchFreeToPublish:
+  s scope S734_3.ItemsSubjectToEar
+
+scope FundamentalResearchFreeToPublish:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- fundamental_research: S734_3.no_fundamental_research but replace { -- arises_from_fundamental_research: true -- free_to_publish_apart_from_review: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.fundamental_research
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(b)(1): a review only to protect patent rights does not stop the results being intended to be published.
+
+```catala
+#[test] declaration scope PatentReviewStillIntended:
+  s scope S734_3.ItemsSubjectToEar
+
+scope PatentReviewStillIntended:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- fundamental_research: S734_3.no_fundamental_research but replace { -- arises_from_fundamental_research: true -- free_to_publish_apart_from_review: true -- prepublication_review: S734_3.PrepublicationReview.PatentRightsOnly }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.fundamental_research
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+Note 2 to (b): research released consistently with a voluntary U.S. government review.
+
+```catala
+#[test] declaration scope VoluntaryUsgReviewStillIntended:
+  s scope S734_3.ItemsSubjectToEar
+
+scope VoluntaryUsgReviewStillIntended:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- fundamental_research: S734_3.no_fundamental_research but replace { -- arises_from_fundamental_research: true -- free_to_publish_apart_from_review: true -- prepublication_review: S734_3.PrepublicationReview.VoluntaryUsgReviewComplied }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.fundamental_research
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(b): a review of another kind, still in force, means the results are not intended to be published.
+
+```catala
+#[test] declaration scope OtherReviewNotIntended:
+  s scope S734_3.ItemsSubjectToEar
+
+scope OtherReviewNotIntended:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- fundamental_research: S734_3.no_fundamental_research but replace { -- arises_from_fundamental_research: true -- free_to_publish_apart_from_review: true -- prepublication_review: S734_3.PrepublicationReview.OtherReview }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.fundamental_research
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+Note 2 to (a): results the researchers decided to keep proprietary.
+
+```catala
+#[test] declaration scope RestrictedResultsNotIntended:
+  s scope S734_3.ItemsSubjectToEar
+
+scope RestrictedResultsNotIntended:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- fundamental_research: S734_3.no_fundamental_research but replace { -- arises_from_fundamental_research: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.fundamental_research
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(a): free to publish, but not from fundamental research.
+
+```catala
+#[test] declaration scope NotFundamentalResearch:
+  s scope S734_3.ItemsSubjectToEar
+
+scope NotFundamentalResearch:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- fundamental_research: S734_3.no_fundamental_research but replace { -- free_to_publish_apart_from_review: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.fundamental_research
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```

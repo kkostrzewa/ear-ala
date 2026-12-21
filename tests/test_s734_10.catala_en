@@ -1,0 +1,313 @@
+# Tests: § 734.10, patents and standards-related activity
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_3
+
+> Using Test_helpers as H
+
+Each test runs the § 734.3 scope for a U.S.-origin item abroad, so the item is
+subject to the EAR unless an exclusion in § 734.3(b) applies, and asserts
+what the quoted text in `ear/part_734/s734_10.catala_en` says. The expected answers were
+worked out from the text before the tests were run.
+
+(a)(1): "technology" in an open patent application.
+
+```catala
+#[test] declaration scope OpenPatentApplication:
+  s scope S734_3.ItemsSubjectToEar
+
+scope OpenPatentApplication:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- patents: S734_3.no_patent but replace { -- contained_in: [S734_3.PatentDocument.PatentOrOpenApplication] }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.patent_information
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+§ 734.3(b)(3)(iv): an invention secrecy order takes (a)(1) away.
+
+```catala
+#[test] declaration scope SecrecyOrderDefeatsOpenPatent:
+  s scope S734_3.ItemsSubjectToEar
+
+scope SecrecyOrderDefeatsOpenPatent:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- patents: S734_3.no_patent but replace { -- contained_in: [S734_3.PatentDocument.PatentOrOpenApplication] -- invention_secrecy_order: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.patent_information
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(a)(2): the secrecy-order proviso is read as applying to (a)(1) only.
+
+```catala
+#[test] declaration scope ForeignOriginApplication:
+  s scope S734_3.ItemsSubjectToEar
+
+scope ForeignOriginApplication:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- patents: S734_3.no_patent but replace { -- contained_in: [S734_3.PatentDocument.ForeignOriginApplicationForExecution] -- invention_secrecy_order: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.patent_information
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(b)(1)(i), (b)(2)(i): EAR99 "technology" released for a published standard.
+
+```catala
+#[test] declaration scope StandardEar99Published:
+  s scope S734_3.ItemsSubjectToEar
+
+scope StandardEar99Published:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.standards_related_activity
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(b)(2): neither a published standard nor intent to publish one.
+
+```catala
+#[test] declaration scope StandardNoPublication:
+  s scope S734_3.ItemsSubjectToEar
+
+scope StandardNoPublication:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true  }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.standards_related_activity
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(b): an EAR99 item and a published standard, but not released for a standards-related activity.
+
+```catala
+#[test] declaration scope StandardNotReleasedForActivity:
+  s scope S734_3.ItemsSubjectToEar
+
+scope StandardNotReleasedForActivity:
+  definition s.item equals
+    H.foreign_item of T.Classification.Ear99
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.standards_related_activity
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(b)(1)(ii), (b)(2)(ii): AT-only "software", with intent to publish the standard.
+
+```catala
+#[test] declaration scope StandardAntiTerrorismOnly:
+  s scope S734_3.ItemsSubjectToEar
+
+scope StandardAntiTerrorismOnly:
+  definition s.item equals
+    H.foreign_item of (H.eccn of 4, T.ProductGroup.D, 994)
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- anti_terrorism_only: true -- intent_standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.standards_related_activity
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(b)(1)(iii): 5D002.b "software" meeting the paragraph's conditions.
+
+```catala
+#[test] declaration scope Standard5D002b:
+  s scope S734_3.ItemsSubjectToEar
+
+scope Standard5D002b:
+  definition s.item equals
+    H.foreign_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 2, [T.ParagraphStep.Letter content 2])
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- cryptographic_paragraph_conditions: true -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.standards_related_activity
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(b)(1)(iii): 5D002.a is not among the listed paragraphs.
+
+```catala
+#[test] declaration scope Standard5D002aNotListed:
+  s scope S734_3.ItemsSubjectToEar
+
+scope Standard5D002aNotListed:
+  definition s.item equals
+    H.foreign_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 2, [T.ParagraphStep.Letter content 1])
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- cryptographic_paragraph_conditions: true -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.standards_related_activity
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(b)(1)(iv): 9D515.a "software".
+
+```catala
+#[test] declaration scope Standard9D515a:
+  s scope S734_3.ItemsSubjectToEar
+
+scope Standard9D515a:
+  definition s.item equals
+    H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.D, 515, [T.ParagraphStep.Letter content 1])
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.standards_related_activity
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
+
+(b)(1)(iv): 9D515.d is excepted.
+
+```catala
+#[test] declaration scope Standard9D515dExcepted:
+  s scope S734_3.ItemsSubjectToEar
+
+scope Standard9D515dExcepted:
+  definition s.item equals
+    H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.D, 515, [T.ParagraphStep.Letter content 4])
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.standards_related_activity
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(b)(1)(iv): 9E515.a "technology" not for 9A515.a.4 (the limitation is read as applying to .a, .b and .f).
+
+```catala
+#[test] declaration scope Standard9E515aNotFor9A515a4:
+  s scope S734_3.ItemsSubjectToEar
+
+scope Standard9E515aNotFor9A515a4:
+  definition s.item equals
+    H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.E, 515, [T.ParagraphStep.Letter content 1])
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion not s.standards_related_activity
+  assertion not s.excluded
+  assertion s.subject_to_ear
+```
+
+(b)(1)(iv): 9E515.f "technology" for 9A515.a.4.
+
+```catala
+#[test] declaration scope Standard9E515fFor9A515a4:
+  s scope S734_3.ItemsSubjectToEar
+
+scope Standard9E515fFor9A515a4:
+  definition s.item equals
+    H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.E, 515, [T.ParagraphStep.Letter content 6])
+  definition s.destination equals G.Country.OtherCountry
+  definition s.transaction equals H.nothing_known
+  definition s.facts equals
+    H.foreign_made but replace {
+      -- us_origin: true
+      -- standards: S734_3.no_standards_activity but replace { -- released_for_standards_related_activity: true -- for_9a515_a_4: true -- standard_published: true }
+    }
+  definition s.de_minimis_facts equals
+    H.no_us_content
+  assertion s.standards_related_activity
+  assertion s.excluded
+  assertion not s.subject_to_ear
+```
