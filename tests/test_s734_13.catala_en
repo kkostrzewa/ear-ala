@@ -1,0 +1,480 @@
+# Tests: §§ 734.13 to 734.16, export, reexport, release, transfer (in-country)
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_13
+
+Each test runs `S734_13.ActivityDefinitions` for one event and asserts what
+the quoted text in `ear/part_734/s734_13.catala_en` to `s734_16.catala_en`
+says. Expected answers were worked out from the text and the Country Groups
+before the tests were run. Unless a test says otherwise, the item is subject
+to the EAR.
+
+## Shipments and transmissions (§§ 734.13(a)(1), (c), 734.14(a)(1), (c))
+
+A shipment from the United States to Germany through the Netherlands: an export to Germany, the final destination.
+
+```catala
+#[test] declaration scope ExportShipment:
+  r scope S734_13.ActivityDefinitions
+
+scope ExportShipment:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: [G.Country.Netherlands]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.Germany]
+  assertion not r.deemed
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_17; S734_13.ExceptionToCheck.Section734_18]
+```
+
+From the United States to China through Japan: an export to China, not Japan.
+
+```catala
+#[test] declaration scope ExportThroughTransit:
+  r scope S734_13.ActivityDefinitions
+
+scope ExportThroughTransit:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.China
+      -- transit: [G.Country.Japan]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.China]
+  assertion not r.deemed
+```
+
+An export does not require the item to be subject to the EAR (§ 734.13(a)(1)).
+
+```catala
+#[test] declaration scope ExportNotSubject:
+  r scope S734_13.ActivityDefinitions
+
+scope ExportNotSubject:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals false
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.Germany]
+  assertion not r.deemed
+```
+
+From Germany to China: a reexport to China.
+
+```catala
+#[test] declaration scope ReexportShipment:
+  r scope S734_13.ActivityDefinitions
+
+scope ReexportShipment:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.Abroad content G.Country.Germany
+      -- final_destination: S734_13.Place.Abroad content G.Country.China
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.destinations = [G.Country.China]
+  assertion not r.deemed
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_18; S734_13.ExceptionToCheck.Section734_20]
+```
+
+The same, for an item not subject to the EAR: no reexport.
+
+```catala
+#[test] declaration scope ReexportNotSubject:
+  r scope S734_13.ActivityDefinitions
+
+scope ReexportNotSubject:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.Abroad content G.Country.Germany
+      -- final_destination: S734_13.Place.Abroad content G.Country.China
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals false
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+From Germany back to Germany through France: not "to another foreign country".
+
+```catala
+#[test] declaration scope SameForeignCountry:
+  r scope S734_13.ActivityDefinitions
+
+scope SameForeignCountry:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.Abroad content G.Country.Germany
+      -- final_destination: S734_13.Place.Abroad content G.Country.Germany
+      -- transit: [G.Country.France]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+From Germany to the United States: neither an export nor a reexport.
+
+```catala
+#[test] declaration scope IntoTheUnitedStates:
+  r scope S734_13.ActivityDefinitions
+
+scope IntoTheUnitedStates:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.Abroad content G.Country.Germany
+      -- final_destination: S734_13.Place.UnitedStates
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+Within the United States: not "out of" it.
+
+```catala
+#[test] declaration scope WithinTheUnitedStates:
+  r scope S734_13.ActivityDefinitions
+
+scope WithinTheUnitedStates:
+  definition r.event equals
+    S734_13.Event.Movement content S734_13.Movement {
+      -- origin: S734_13.Place.UnitedStates
+      -- final_destination: S734_13.Place.UnitedStates
+      -- transit: []
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+## Releases (§§ 734.13(a)(2), (b), 734.14(a)(2), (b), 734.15)
+
+"Technology" released in the United States to a foreign person whose most recent country of citizenship or permanent residency is China: a deemed export to China.
+
+```catala
+#[test] declaration scope DeemedExport:
+  r scope S734_13.ActivityDefinitions
+
+scope DeemedExport:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_17; S734_13.ExceptionToCheck.Section734_18; S734_13.ExceptionToCheck.Section734_19]
+```
+
+Source code, the same way.
+
+```catala
+#[test] declaration scope DeemedExportSourceCode:
+  r scope S734_13.ActivityDefinitions
+
+scope DeemedExportSourceCode:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.SourceCode
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.India
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.India]
+  assertion r.deemed
+```
+
+Object code is excluded from (a)(2).
+
+```catala
+#[test] declaration scope ObjectCodeNotDeemedExport:
+  r scope S734_13.ActivityDefinitions
+
+scope ObjectCodeNotDeemedExport:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.ObjectCode
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+A release in the United States to a person who is not a foreign person.
+
+```catala
+#[test] declaration scope ReleaseToUsPerson:
+  r scope S734_13.ActivityDefinitions
+
+scope ReleaseToUsPerson:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: false
+      -- recipient_country: G.Country.Germany
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+"Technology" released in Germany to a foreign person whose country is India: a deemed reexport to India.
+
+```catala
+#[test] declaration scope DeemedReexport:
+  r scope S734_13.ActivityDefinitions
+
+scope DeemedReexport:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.India
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.destinations = [G.Country.India]
+  assertion r.deemed
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_18; S734_13.ExceptionToCheck.Section734_19; S734_13.ExceptionToCheck.Section734_20]
+```
+
+Released in Germany to a foreign person whose country is Germany: not "of a country other than" Germany.
+
+```catala
+#[test] declaration scope ReleaseAbroadSameCountry:
+  r scope S734_13.ActivityDefinitions
+
+scope ReleaseAbroadSameCountry:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.Germany
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+As DeemedReexport, for technology not subject to the EAR.
+
+```catala
+#[test] declaration scope DeemedReexportNotSubject:
+  r scope S734_13.ActivityDefinitions
+
+scope DeemedReexportNotSubject:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.India
+    }
+  definition r.item_subject_to_ear equals false
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+## Spacecraft (§§ 734.13(a)(3), 734.14(a)(3))
+
+A person in the United States transfers ownership of a servicing spacecraft to a person in France: an export under (a)(3)(i).
+
+```catala
+#[test] declaration scope SpacecraftLogisticsExport:
+  r scope S734_13.ActivityDefinitions
+
+scope SpacecraftLogisticsExport:
+  definition r.event equals
+    S734_13.Event.SpacecraftTransfer content S734_13.SpacecraftTransfer {
+      -- transferor: S734_13.Place.UnitedStates
+      -- logistics_assembly_or_servicing: true
+      -- recipient_countries: [G.Country.France]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.France]
+  assertion not r.deemed
+```
+
+Another spacecraft, to a person in France who is a national of China (Country Group D:5): an export under (a)(3)(ii), to China only.
+
+```catala
+#[test] declaration scope SpacecraftOtherExportD5:
+  r scope S734_13.ActivityDefinitions
+
+scope SpacecraftOtherExportD5:
+  definition r.event equals
+    S734_13.Event.SpacecraftTransfer content S734_13.SpacecraftTransfer {
+      -- transferor: S734_13.Place.UnitedStates
+      -- logistics_assembly_or_servicing: false
+      -- recipient_countries: [G.Country.France; G.Country.China]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.destinations = [G.Country.China]
+  assertion not r.deemed
+```
+
+Another spacecraft, to a person in France only: no export.
+
+```catala
+#[test] declaration scope SpacecraftOtherExportNoD5:
+  r scope S734_13.ActivityDefinitions
+
+scope SpacecraftOtherExportNoD5:
+  definition r.event equals
+    S734_13.Event.SpacecraftTransfer content S734_13.SpacecraftTransfer {
+      -- transferor: S734_13.Place.UnitedStates
+      -- logistics_assembly_or_servicing: false
+      -- recipient_countries: [G.Country.France]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+A servicing spacecraft not subject to the EAR: no export.
+
+```catala
+#[test] declaration scope SpacecraftExportNotSubject:
+  r scope S734_13.ActivityDefinitions
+
+scope SpacecraftExportNotSubject:
+  definition r.event equals
+    S734_13.Event.SpacecraftTransfer content S734_13.SpacecraftTransfer {
+      -- transferor: S734_13.Place.UnitedStates
+      -- logistics_assembly_or_servicing: true
+      -- recipient_countries: [G.Country.France]
+    }
+  definition r.item_subject_to_ear equals false
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+A person in France transfers a servicing spacecraft to a person in France who is a national of Japan: a reexport to Japan, the "other country" (README question 86).
+
+```catala
+#[test] declaration scope SpacecraftLogisticsReexport:
+  r scope S734_13.ActivityDefinitions
+
+scope SpacecraftLogisticsReexport:
+  definition r.event equals
+    S734_13.Event.SpacecraftTransfer content S734_13.SpacecraftTransfer {
+      -- transferor: S734_13.Place.Abroad content G.Country.France
+      -- logistics_assembly_or_servicing: true
+      -- recipient_countries: [G.Country.France; G.Country.Japan]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.destinations = [G.Country.Japan]
+  assertion not r.deemed
+```
+
+The same, to a person in and a national of France only: no reexport.
+
+```catala
+#[test] declaration scope SpacecraftLogisticsReexportSameCountry:
+  r scope S734_13.ActivityDefinitions
+
+scope SpacecraftLogisticsReexportSameCountry:
+  definition r.event equals
+    S734_13.Event.SpacecraftTransfer content S734_13.SpacecraftTransfer {
+      -- transferor: S734_13.Place.Abroad content G.Country.France
+      -- logistics_assembly_or_servicing: true
+      -- recipient_countries: [G.Country.France]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.destinations = []
+  assertion not r.deemed
+```
+
+A person in China transfers another spacecraft to a person in China: a reexport under (a)(3)(ii), which names no "other" country.
+
+```catala
+#[test] declaration scope SpacecraftOtherReexportD5:
+  r scope S734_13.ActivityDefinitions
+
+scope SpacecraftOtherReexportD5:
+  definition r.event equals
+    S734_13.Event.SpacecraftTransfer content S734_13.SpacecraftTransfer {
+      -- transferor: S734_13.Place.Abroad content G.Country.China
+      -- logistics_assembly_or_servicing: false
+      -- recipient_countries: [G.Country.China]
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.destinations = [G.Country.China]
+  assertion not r.deemed
+```
+
+## Transfer (in-country) (§ 734.16)
+
+A change of end user in Germany.
+
+```catala
+#[test] declaration scope TransferInCountry:
+  r scope S734_13.ActivityDefinitions
+
+scope TransferInCountry:
+  definition r.event equals
+    S734_13.Event.EndUseOrUserChange content G.Country.Germany
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.TransferInCountry
+  assertion r.destinations = [G.Country.Germany]
+  assertion not r.deemed
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_18]
+```
+
+§ 734.16 does not say "subject to the EAR".
+
+```catala
+#[test] declaration scope TransferInCountryNotSubject:
+  r scope S734_13.ActivityDefinitions
+
+scope TransferInCountryNotSubject:
+  definition r.event equals
+    S734_13.Event.EndUseOrUserChange content G.Country.Germany
+  definition r.item_subject_to_ear equals false
+  assertion r.activity = S734_13.Activity.TransferInCountry
+  assertion r.destinations = [G.Country.Germany]
+  assertion not r.deemed
+```

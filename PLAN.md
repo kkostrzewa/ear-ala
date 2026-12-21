@@ -190,6 +190,21 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    from fundamental research, free to publish, the kind of prepublication
    review, released for a standards-related activity) stay inputs.
    README questions 74 to 79.
+   **Done (issue #18): §§ 734.13 to 734.16**, in
+   `ear/part_734/s734_13.catala_en` (module `S734_13`; §§ 734.14 to 734.16
+   in `s734_14.catala_en` to `s734_16.catala_en`, included). Decided with
+   the user on 2026-12-21: `ActivityDefinitions` computes the activity
+   (export, reexport, transfer (in-country) or none), whether it is deemed,
+   and the destinations, from structured facts about one event (a movement,
+   a release, a spacecraft transfer, a change of end use or end user). It is
+   **not connected** to `S736_2.GeneralProhibitions`, which keeps `activity`
+   and `destination` as inputs; connecting them is a later change, and
+   `S734_13` has its own `Activity` type so that `S736_2` can depend on it
+   then. Whether an act is a release, whether the recipient is a foreign
+   person and their most recent country, and the spacecraft's kind are
+   inputs. The exceptions of §§ 734.17 to 734.20 are returned as pointers
+   (`exceptions_to_check`) until issues #106 and #107 model them.
+   README questions 85 to 87.
 10. **Done: §§ 738.3, 738.4 and the Commerce Country Chart.** The chart is
    generated (`tools/gen_country_chart.py`), and the `Country` enumeration
    now has one constructor per chart row, generated with the Country Groups

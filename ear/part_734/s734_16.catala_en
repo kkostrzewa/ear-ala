@@ -1,0 +1,24 @@
+# § 734.16 Transfer (in-country)
+
+Source: eCFR, 15 CFR 734.16, as of 2026-12-15. See `VERSION.md`.
+
+Included in `s734_13.catala_en`, whose module holds the code for §§ 734.13
+to 734.16.
+
+#### § 734.16
+
+Except as set forth in § 734.18(a)(3), a Transfer (in-country) is a change in end use or end user of an item within the same foreign country. Transfer (in-country) is synonymous with In-country transfer.
+
+A change in end use or end user in a foreign country (the event
+`EndUseOrUserChange`) is a transfer (in-country), in that country. Whether
+there was such a change is the user's judgment. § 734.18 is returned in
+`exceptions_to_check` (only its (a)(3) applies here). Unlike the
+definitions of reexport, this one does not say "subject to the EAR", so
+`item_subject_to_ear` is not consulted.
+
+```catala
+scope ActivityDefinitions:
+  rule transfer_in_country under condition
+    event with pattern Event.EndUseOrUserChange
+  consequence fulfilled
+```
