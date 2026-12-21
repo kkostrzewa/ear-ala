@@ -8,12 +8,12 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-21):** seven of the eleven Foreign-Direct Product (FDP)
+**Status (2026-12-21):** eight of the eleven Foreign-Direct Product (FDP)
 rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
-the 9x515 rule; (d), the "600 series" rule; (h), the advanced computing rule;
-(i), the "supercomputer" rule; (j), the Iran rule; and (k), the Semiconductor
-Manufacturing Equipment (SME) rule. 125 tests pass. Paragraphs (a), (e), (f)
-and (g) are not modelled yet.
+the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
+rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
+Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
+148 tests pass. Paragraphs (a), (e) and (g) are not modelled yet.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -30,11 +30,13 @@ ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top le
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
 ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
 ear/part_734/s734_9_d.catala_en     § 734.9(d), included by s734_9.catala_en
+ear/part_734/s734_9_f.catala_en     § 734.9(f), included by s734_9.catala_en
 ear/part_734/s734_9_h.catala_en     § 734.9(h), included by s734_9.catala_en
 ear/part_734/s734_9_i.catala_en     § 734.9(i), included by s734_9.catala_en
 ear/part_734/s734_9_j.catala_en     § 734.9(j), included by s734_9.catala_en
 ear/part_734/s734_9_k.catala_en     § 734.9(k), included by s734_9.catala_en
 ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups D, E
+                                    (plus Crimea, which is in no group)
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
@@ -61,7 +63,7 @@ python3 tools/sync_check.py check --online
 ## What the model does and does not decide
 
 It answers one question: given facts about a foreign-produced item, do
-§ 734.9(b), (c), (d), (h), (i), (j) or (k) make it subject to the EAR, and under which rule? It
+§ 734.9(b), (c), (d), (f), (h), (i), (j) or (k) make it subject to the EAR, and under which rule? It
 stops there. Whether a license is needed is a later step (see `PLAN.md`).
 
 These facts are **inputs**. The model does not decide them, and the answer is
@@ -80,17 +82,20 @@ only as good as they are:
 | Whether the item is an integrated circuit, "computer", "electronic assembly" or "component" | (h) | a judgment under the § 772.1 definitions |
 | For each commodity the item contains: the technology behind the plant outside the United States that made it | (k) | a judgment about lineage |
 | The destination | (b), (c), (d) | these rules test the destination itself, with no "knowledge" standard |
-| The destinations there is "knowledge" of | (h), (j), (k) | "knowledge" (§ 772.1) is a judgment |
+| The destinations there is "knowledge" of | (f), (h), (j), (k) | "knowledge" (§ 772.1) is a judgment |
 | Knowledge of incorporation into a non-EAR99 "part", "component", "computer" or "equipment" | (h) | as above |
 | For "technology": known headquarters of its developer and the developer's ultimate parent, and whether it is for mask or wafer/die "production" | (h) | as above |
 | Where a "supercomputer" the item is known to be for, or for whose parts it is known to be used, is located or destined | (i) | "supercomputer" (§ 772.1) and the end use are judgments |
-| Whether the item is identified in supplement no. 7 to part 746 | (j) | a lookup by tariff code, not modelled |
+| Whether the item is identified in supplement no. 6 or no. 7 to part 746 | (f) (both), (j) (no. 7) | a lookup by tariff code, not modelled |
 | Where a Category 3–9 or supplement no. 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is located or destined | (j) | "knowledge" |
 | The countries whose government is known to be a party to the transaction | (j) | "knowledge" |
+| Where a CCL or supplement no. 6 or 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is produced or destined | (f) | "knowledge" |
 | Headquarters countries of every party to the transaction, and of their ultimate parents | (h) | a fact about the parties; Note 6 sets no knowledge standard |
 
 The Country Groups (Supp. 1 to Part 740) are not inputs. They are generated
-from the pinned eCFR text.
+from the pinned eCFR text. The generator also adds, in no group, destinations
+that a modelled rule names but the tables do not: so far only the temporarily
+occupied Crimea region of Ukraine, for (f).
 
 ## Questions for legal review
 
@@ -167,6 +172,31 @@ concerns.
     plant". Read as the same.
 21. "Any ECCN in Categories 3 through 9" includes product groups D and E, so
     foreign-produced "software" and "technology" can be caught items.
+
+§ 734.9(f), Russia/Belarus/Crimea rule
+22. (f)(1)(ii)(A) says "U.S.-origin" but drops "subject to the EAR", which
+    (f)(1)(i)(A) has. Encoded literally, as in the plant prongs of (c), (d)
+    and (i): U.S.-origin technology that is not subject to the EAR (e.g.
+    published) still counts for a plant, but not for prong (i).
+23. "Specified in any ECCN on the CCL" is read as "not EAR99". EAR99 items are
+    caught only if identified in supplement no. 6 or 7 to part 746 (user
+    inputs; the supplements are not modelled). Foreign-produced "software" and
+    "technology" can be caught items.
+24. Unlike (j), the input technology or software may be in any Category,
+    Category 0 included (e.g. 0E606 or 0E521).
+25. The temporarily occupied Crimea region of Ukraine is in no Country Group,
+    so the generator adds it to the `Country` enumeration by hand-kept list.
+    The rest of Ukraine does not count. Whether a known destination of
+    "Ukraine" without more is enough is left to the user's knowledge input.
+26. The incorporation limb of (f)(2) says the "part", "component" or
+    "equipment" is "produced in or destined to" the named places, where
+    (j)(2)(ii) says "located in or destined to". So a part merely located in
+    Russia (produced elsewhere, not destined there) does not count under
+    (f). Encoded literally. The text also has a typo: `or” development”`.
+27. (f) has no end-user test. The military end-user rule for Russia and
+    Belarus is (g), not modelled yet; an item can meet both. Exclusions
+    (e.g. for food and medicine) and license exceptions are in § 746.8, which
+    the model does not reach.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

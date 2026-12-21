@@ -29,6 +29,7 @@ declaration part_from_us_9e515_technology content T.ForeignProducedItem
     -- for_items: []
     -- kind: T.ItemKind.OtherKind
     -- in_supp7_part746: false
+    -- in_supp6_part746: false
   }
 
 ```

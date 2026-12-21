@@ -1,0 +1,159 @@
+## § 734.9(f) Russia/Belarus/Temporarily occupied Crimea region of Ukraine FDP rule
+
+#### § 734.9(f)
+
+(f) Russia/Belarus/Temporarily occupied Crimea region of Ukraine FDP rule. A foreign-produced item is subject to the EAR if it meets both the product scope in paragraph (f)(1) of this section and the destination scope in paragraph (f)(2) of this section. See § 746.8 of the EAR for license requirements, license review policy, and license exceptions applicable to foreign-produced items that are subject to the EAR pursuant to this paragraph (f).
+
+(f) has one second test, the destination scope in (f)(2). It has no end-user
+test; the Russia/Belarus military end-user rule is (g), and an item can meet
+both. The exclusions and license exceptions are in § 746.8, which this model
+does not reach yet.
+
+```catala-metadata
+declaration scope RuleRussiaBelarusCrimea:
+  input item content T.ForeignProducedItem
+  input transaction content Transaction
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output destination_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleRussiaBelarusCrimea:
+  rule applies under condition product_scope_met and destination_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(f)(1)
+
+(1) Product scope of Russia/Belarus/Temporarily occupied Crimea region of Ukraine FDP rule. The product scope applies if a foreign-produced item meets the conditions of either paragraph (f)(1)(i) or (ii) of this section.
+
+```catala
+scope RuleRussiaBelarusCrimea:
+  definition product_scope.item equals item
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(f)(1)(i)
+
+(i) “Direct product” of “technology” or “software.” A foreign-produced item meets the product scope of this paragraph (f)(1)(i) if the foreign-produced item meets both of the following conditions:
+
+#### § 734.9(f)(1)(i)(A)
+
+(A) The foreign-produced item is the “direct product” of U.S.-origin “technology” or “software” subject to the EAR that is specified in any ECCN in product groups D or E of the CCL; and
+
+"Any ECCN in product groups D or E", in any Category: unlike (j), there is no
+limit to Categories 3 through 9. Like (j)(1)(i)(A), it requires both U.S.
+origin and "subject to the EAR".
+
+```catala-metadata
+declaration in_product_group_d_or_e content boolean
+  depends on t content T.TechnologyOrSoftware
+  equals T.is_technology of t or T.is_software of t
+```
+
+```catala
+scope RuleRussiaBelarusCrimea:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.us_origin and t.subject_to_ear and in_product_group_d_or_e of t
+```
+
+#### § 734.9(f)(1)(i)(B)
+
+(B) The foreign-produced item is specified in any ECCN on the CCL or in supplement no. 6 or 7 to part 746 of the EAR; or
+
+"Specified in any ECCN on the CCL" excludes only EAR99. Supplements no. 6
+and 7 to part 746 list items by Harmonized Tariff Schedule code, and can
+include EAR99 items; whether the item is identified in either is user-supplied
+(`in_supp6_part746`, `in_supp7_part746`). "Software" and "technology" are on
+the CCL too, so they can be the foreign-produced item.
+
+```catala-metadata
+declaration on_ccl content boolean
+  depends on c content T.Classification
+  equals c with pattern T.Classification.Ccl
+
+declaration rbc_item_qualifies content boolean
+  depends on i content T.ForeignProducedItem
+  equals on_ccl of i.classification or i.in_supp6_part746 or i.in_supp7_part746
+```
+
+```catala
+scope RuleRussiaBelarusCrimea:
+  definition product_scope.item_qualifies_for_direct_product equals
+    rbc_item_qualifies of item
+```
+
+#### § 734.9(f)(1)(ii)
+
+(ii) Product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced item meets the product scope of this paragraph (f)(1)(ii) if it meets both of the following conditions:
+
+#### § 734.9(f)(1)(ii)(A)
+
+(A) A foreign-produced item meets the product scope of this paragraph if the foreign-produced item is produced by any complete plant or 'major component' of a plant that is located outside the United States, when the complete plant or 'major component' of a plant, whether made in the United States or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in any ECCN in product groups D or E of the CCL; and
+
+Unlike (f)(1)(i)(A), this prong says "U.S.-origin" but not "subject to the
+EAR". Encoded literally, as in the plant prongs of (c), (d) and (i): only U.S.
+origin is tested. The plant "located outside the United States" is implied for
+a foreign-produced item. The paragraph also restates its own lead-in ("A
+foreign-produced item meets the product scope of this paragraph if"), which
+changes nothing.
+
+```catala
+scope RuleRussiaBelarusCrimea:
+  definition product_scope.plant_input_qualifies of t equals
+    t.us_origin and in_product_group_d_or_e of t
+```
+
+#### § 734.9(f)(1)(ii)(B)
+
+(B) The foreign-produced item is specified in any ECCN on the CCL or in supplement no. 6 or 7 to part 746 of the EAR.
+
+```catala
+scope RuleRussiaBelarusCrimea:
+  definition product_scope.item_qualifies_for_plant equals
+    rbc_item_qualifies of item
+```
+
+#### § 734.9(f)(2)
+
+(2) Destination scope of the Russia/Belarus/Temporarily occupied Crimea region of Ukraine FDP rule. A foreign-produced item meets the destination scope of this paragraph (f)(2) if there is “knowledge” that the foreign-produced item is destined to Russia, Belarus, or the temporarily occupied Crimea region of Ukraine or will be incorporated into or used in the “production” or” development” of any “part,” “component,” or “equipment” specified in any ECCN on the CCL or in supplement no. 6 or 7 to part 746 of the EAR and produced in or destined to Russia, Belarus, or the temporarily occupied Crimea region of Ukraine.
+
+The temporarily occupied Crimea region of Ukraine is not in Supp. 1 to Part
+740. The Country Group generator adds it to the `Country` enumeration as
+`CrimeaRegionOfUkraine`, in no group. The rest of Ukraine is `OtherCountry`
+and does not count.
+
+The text has two limbs. The first tests the destinations known
+(`destinations_known`). The second asks where a "part", "component" or
+"equipment" that the item is known to be incorporated into, or used to
+"produce" or "develop", is produced or destined to, counting only one
+specified in an ECCN on the CCL or in supplement no. 6 or 7 to part 746. The
+user supplies those countries (`known_ccl_or_supp6_7_incorporation_locations`,
+see `Transaction`). (f) says "produced in or destined to", where (j)(2)(ii)
+says "located in or destined to"; the lists are kept apart for that reason and
+because they count different items. The quote's `or” development”` is a typo
+for `or “development”`.
+
+```catala-metadata
+declaration russia_belarus_or_crimea content boolean
+  depends on c content G.Country
+  equals
+    c = G.Country.Russia or c = G.Country.Belarus or
+    c = G.Country.CrimeaRegionOfUkraine
+```
+
+```catala
+scope RuleRussiaBelarusCrimea:
+  rule destination_scope_met under condition
+    exists c among transaction.destinations_known
+      such that russia_belarus_or_crimea of c
+  consequence fulfilled
+
+  rule destination_scope_met under condition
+    exists c among transaction.known_ccl_or_supp6_7_incorporation_locations
+      such that russia_belarus_or_crimea of c
+  consequence fulfilled
+```

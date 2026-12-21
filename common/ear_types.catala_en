@@ -158,7 +158,11 @@ integrated circuit is also a "component"; choose the most specific kind.
 
 `in_supp7_part746` says whether the item is identified in supplement no. 7 to
 part 746 (items listed by Harmonized Tariff Schedule code). That supplement
-is not modelled. § 734.9(j) uses it.
+is not modelled. § 734.9(f) and (j) use it.
+
+`in_supp6_part746` says the same for supplement no. 6 to part 746, also
+listed by Harmonized Tariff Schedule code and not modelled. § 734.9(f) uses
+it.
 
 ```catala-metadata
 declaration enumeration ItemKind:
@@ -180,4 +184,5 @@ declaration structure ForeignProducedItem:
   data for_items content list of Classification
   data kind content ItemKind
   data in_supp7_part746 content boolean
+  data in_supp6_part746 content boolean
 ```

@@ -60,6 +60,8 @@ declaration enumeration Country:
   -- Vietnam  # Vietnam
   -- Yemen  # Yemen
   -- Zimbabwe  # Zimbabwe
+  ## Not in Supp. 1 to Part 740; named by a provision. In no group.
+  -- CrimeaRegionOfUkraine  # Temporarily occupied Crimea region of Ukraine (§ 734.9(f))
   -- OtherCountry
 
 declaration enumeration CountryGroup:

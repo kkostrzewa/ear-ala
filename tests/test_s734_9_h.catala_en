@@ -30,6 +30,7 @@ declaration ic_from_3e001_technology content T.ForeignProducedItem
     -- for_items: []
     -- kind: T.ItemKind.IntegratedCircuit
     -- in_supp7_part746: false
+    -- in_supp6_part746: false
   }
 
 ## Known to be headed to China, and a party is headquartered in China.

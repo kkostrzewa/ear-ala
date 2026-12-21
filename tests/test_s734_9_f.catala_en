@@ -1,0 +1,442 @@
+# Tests: § 734.9(f), the Russia/Belarus/Crimea FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_f.catala_en` before the tests were run. They are not
+taken from BIS guidance.
+
+## Building blocks
+
+```catala
+## A 5A991 router, the direct product of U.S.-origin 5E991 technology.
+declaration router_from_5e991_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: H.eccn of 5, T.ProductGroup.A, 991
+    -- located_outside_us: true
+    -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    -- produced_by_plant_from: []
+    -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
+    -- for_items: []
+    -- kind: T.ItemKind.OtherKind
+    -- in_supp7_part746: false
+    -- in_supp6_part746: false
+  }
+
+## The same router, made by a plant built with the same technology.
+declaration router_from_plant content T.ForeignProducedItem
+  equals router_from_5e991_technology but replace {
+    -- direct_product_of: []
+    -- produced_by_plant_from: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+  }
+
+## U.S.-origin 5E991 technology that is not subject to the EAR.
+declaration us_origin_not_subject content T.TechnologyOrSoftware
+  equals (H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991))
+    but replace { -- subject_to_ear: false }
+
+## An EAR99 item, otherwise the router above.
+declaration ear99_item content T.ForeignProducedItem
+  equals router_from_5e991_technology but replace {
+    -- classification: T.Classification.Ear99
+  }
+```
+
+## Prong (i): direct product of technology or software
+
+The router, known to be headed to Russia.
+
+```catala
+#[test] declaration scope F_DirectProductToRussia:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_DirectProductToRussia:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+The router, known to be headed to Belarus.
+
+```catala
+#[test] declaration scope F_DirectProductToBelarus:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_DirectProductToBelarus:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Belarus
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Belarus
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+The router, known to be headed to the temporarily occupied Crimea region of Ukraine.
+
+```catala
+#[test] declaration scope F_DirectProductToCrimea:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_DirectProductToCrimea:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.CrimeaRegionOfUkraine
+  definition fdp.transaction equals
+    H.known_destination of G.Country.CrimeaRegionOfUkraine
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+The rest of Ukraine is not named.
+
+```catala
+#[test] declaration scope F_RestOfUkraine:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_RestOfUkraine:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.OtherCountry
+  definition fdp.transaction equals
+    H.known_destination of G.Country.OtherCountry
+  assertion not fdp.subject_to_ear
+```
+
+(f)(2) is a "knowledge" test: the destination field alone, with nothing known, does not meet it.
+
+```catala
+#[test] declaration scope F_DestinationWithoutKnowledge:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_DestinationWithoutKnowledge:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.nothing_known
+  assertion not fdp.subject_to_ear
+```
+
+Technology in Category 1 counts: (f) has no Category limit, unlike (j).
+
+```catala
+#[test] declaration scope F_Category1Technology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_Category1Technology:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 1, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+"Software" (5D991) counts.
+
+```catala
+#[test] declaration scope F_Software:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_Software:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.D, 991)]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+A U.S.-origin input classified in product group A is not "technology" or "software" in group D or E.
+
+```catala
+#[test] declaration scope F_ProductGroupAInput:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_ProductGroupAInput:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.A, 991)]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion not fdp.subject_to_ear
+```
+
+An EAR99 input does not count.
+
+```catala
+#[test] declaration scope F_Ear99Input:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_Ear99Input:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.us_origin of T.Classification.Ear99]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion not fdp.subject_to_ear
+```
+
+Foreign-origin technology does not count.
+
+```catala
+#[test] declaration scope F_ForeignOriginTechnology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_ForeignOriginTechnology:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [H.foreign_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion not fdp.subject_to_ear
+```
+
+Prong (i) requires the technology to be "subject to the EAR" as well as U.S.-origin.
+
+```catala
+#[test] declaration scope F_DirectProductNotSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_DirectProductNotSubjectToEar:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- direct_product_of: [us_origin_not_subject]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion not fdp.subject_to_ear
+```
+
+## The item test
+
+An EAR99 item in neither supplement is not caught.
+
+```catala
+#[test] declaration scope F_Ear99Item:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_Ear99Item:
+  definition fdp.item equals
+    ear99_item
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion not fdp.subject_to_ear
+```
+
+An EAR99 item identified in supplement no. 6 to part 746 is caught.
+
+```catala
+#[test] declaration scope F_Ear99InSupp6:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_Ear99InSupp6:
+  definition fdp.item equals
+    ear99_item but replace { -- in_supp6_part746: true }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+An EAR99 item identified in supplement no. 7 to part 746 is caught.
+
+```catala
+#[test] declaration scope F_Ear99InSupp7:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_Ear99InSupp7:
+  definition fdp.item equals
+    ear99_item but replace { -- in_supp7_part746: true }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+Foreign-produced "software" (5D991) is itself an item on the CCL.
+
+```catala
+#[test] declaration scope F_SoftwareItem:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_SoftwareItem:
+  definition fdp.item equals
+    router_from_5e991_technology but replace {
+      -- classification: H.eccn of 5, T.ProductGroup.D, 991
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+## Prong (ii): product of a plant
+
+The router, made by a plant built with U.S.-origin 5E991 technology, known to be headed to Russia.
+
+```catala
+#[test] declaration scope F_PlantToRussia:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_PlantToRussia:
+  definition fdp.item equals
+    router_from_plant
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+Prong (ii) says "U.S.-origin" but not "subject to the EAR", so technology that is not subject to the EAR still counts. Encoded literally.
+
+```catala
+#[test] declaration scope F_PlantNotSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_PlantNotSubjectToEar:
+  definition fdp.item equals
+    router_from_plant but replace {
+      -- produced_by_plant_from: [us_origin_not_subject]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+An EAR99 item from the plant, in neither supplement, is not caught.
+
+```catala
+#[test] declaration scope F_PlantEar99Item:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_PlantEar99Item:
+  definition fdp.item equals
+    router_from_plant but replace { -- classification: T.Classification.Ear99 }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion not fdp.subject_to_ear
+```
+
+## (f)(2): the incorporation limb
+
+Known to go into a CCL "part", "component" or "equipment" produced in Russia, though the router itself is headed elsewhere.
+
+```catala
+#[test] declaration scope F_IncorporationInRussia:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_IncorporationInRussia:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.OtherCountry
+  definition fdp.transaction equals
+    (H.known_destination of G.Country.OtherCountry) but replace {
+      -- known_ccl_or_supp6_7_incorporation_locations: [G.Country.Russia]
+    }
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+Both limbs met at once.
+
+```catala
+#[test] declaration scope F_BothLimbs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_BothLimbs:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.Belarus
+  definition fdp.transaction equals
+    (H.known_destination of G.Country.Belarus) but replace {
+      -- known_ccl_or_supp6_7_incorporation_locations: [G.Country.Belarus]
+    }
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+```
+
+The incorporation limb with a location outside Russia, Belarus and Crimea.
+
+```catala
+#[test] declaration scope F_IncorporationElsewhere:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_IncorporationElsewhere:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.OtherCountry
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_ccl_or_supp6_7_incorporation_locations: [G.Country.China]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+(j)'s Category 3–9 incorporation list is not (f)'s: a Russian location there does not meet (f)(2).
+
+```catala
+#[test] declaration scope F_IranListNotUsed:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_IranListNotUsed:
+  definition fdp.item equals
+    router_from_5e991_technology
+  definition fdp.destination equals G.Country.OtherCountry
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_cat3to9_incorporation_locations: [G.Country.Russia]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+## The introductory text
+
+An item located in the United States is not caught.
+
+```catala
+#[test] declaration scope F_LocatedInUs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope F_LocatedInUs:
+  definition fdp.item equals
+    router_from_5e991_technology but replace { -- located_outside_us: false }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.known_destination of G.Country.Russia
+  assertion not fdp.subject_to_ear
+  assertion fdp.applicable_rules = []
+```

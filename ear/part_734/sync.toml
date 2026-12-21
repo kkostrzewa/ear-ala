@@ -388,6 +388,123 @@ depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Leaves out D:2, but every D:2 country in the 2026-12-15 table is also in D:1, D:3, D:4 or D:5, so the omission has no effect today."
 guidance = []
 [[paragraph]]
+cite = "734.9(f)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:a6cded8c8e3ba925"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a6cded8c8e3ba925"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No end-user test. The Russia/Belarus military end-user rule is (g); an item can meet both. Exclusions and license exceptions are in 746.8, not modelled."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(1)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:0a374498d48b4046"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:0a374498d48b4046"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(1)(i)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:7e477ab738f71b97"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7e477ab738f71b97"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(1)(i)(A)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:cc2d2c634b6820a2"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cc2d2c634b6820a2"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Any D or E ECCN in any Category, unlike (j), which limits to Categories 3-9. Requires U.S. origin and subject to the EAR."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(1)(i)(B)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:c35ca3d9b660cb14"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c35ca3d9b660cb14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'Any ECCN on the CCL' excludes only EAR99. Supp. 6 and 7 to Part 746 are user-supplied flags (in_supp6_part746, in_supp7_part746) and can catch EAR99 items. Foreign-produced software and technology can be caught items."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(1)(ii)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:0833325425b5b943"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:0833325425b5b943"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(1)(ii)(A)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:70365cb3d29a8a73"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:70365cb3d29a8a73"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Says U.S.-origin but not 'subject to the EAR', unlike (f)(1)(i)(A). Encoded literally: only U.S. origin is tested. Also restates its own lead-in ('A foreign-produced item meets the product scope of this paragraph if'), which changes nothing."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(1)(ii)(B)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:b0867b660b589dd2"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b0867b660b589dd2"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Same item test as (f)(1)(i)(B)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(f)(2)"
+file = "s734_9_f.catala_en"
+text_hash = "sha256:558f6e1759174741"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:558f6e1759174741"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E"]
+drafting_notes = "Crimea is in no Country Group table; the generator adds CrimeaRegionOfUkraine to the Country enumeration, in no group. The rest of Ukraine is OtherCountry. Incorporation limb says 'produced in or destined to', where (j)(2)(ii) says 'located in or destined to'; kept as a separate input (known_ccl_or_supp6_7_incorporation_locations). Typo in the text: 'or” development”'."
+guidance = []
+
+[[paragraph]]
 cite = "734.9(h)"
 file = "s734_9_h.catala_en"
 text_hash = "sha256:57d069a6c1ca1f8a"

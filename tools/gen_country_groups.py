@@ -6,12 +6,23 @@ Usage: python3 tools/gen_country_groups.py source/ecfr/<date>/part740_supp1.xml 
 
 Only the Country Group D and E tables are generated for now. Country Group A
 and B are not yet needed by any implemented provision.
+
+EXTRA_DESTINATIONS lists destinations that a provision names but that are in
+no generated table, such as the temporarily occupied Crimea region of Ukraine
+(§ 734.9(f)). They are added to the Country enumeration, in no group. Add one
+only when a modelled provision names it.
 """
 import re
 import sys
 import xml.etree.ElementTree as ET
 
 OUT = "ear/part_740/supp1_740_country_groups.catala_en"
+
+# (constructor, description, provision that names it)
+EXTRA_DESTINATIONS = [
+    ("CrimeaRegionOfUkraine",
+     "Temporarily occupied Crimea region of Ukraine", "§ 734.9(f)"),
+]
 
 
 def text(e):
@@ -74,6 +85,9 @@ def main(path, date):
     w("declaration enumeration Country:")
     for name in countries:
         w(f"  -- {ident(name)}  # {name}")
+    w("  ## Not in Supp. 1 to Part 740; named by a provision. In no group.")
+    for cons, desc, cite in EXTRA_DESTINATIONS:
+        w(f"  -- {cons}  # {desc} ({cite})")
     w("  -- OtherCountry")
     w("")
     w("declaration enumeration CountryGroup:")

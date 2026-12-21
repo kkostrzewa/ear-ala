@@ -74,6 +74,7 @@ declaration nothing_known content S734_9.Transaction
     -- known_supercomputer_part_locations: []
     -- known_cat3to9_incorporation_locations: []
     -- known_government_parties: []
+    -- known_ccl_or_supp6_7_incorporation_locations: []
   }
 
 declaration known_destination content S734_9.Transaction

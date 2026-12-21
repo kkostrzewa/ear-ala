@@ -92,7 +92,11 @@ weekly in CI. That is not set up yet.
    scope. Added the known "supercomputer" locations to `Transaction`.
 7. **Done: § 734.9(j), the Iran rule.** Two alternative second tests. Added
    `in_supp7_part746` to items and two knowledge facts to `Transaction`.
-8. **§ 734.9(f).** Knowledge, destination and end-use tests.
+8. **Done: § 734.9(f), the Russia/Belarus/Crimea rule.** Added
+   `in_supp6_part746` to items and `known_ccl_or_supp6_7_incorporation_locations`
+   to `Transaction`. Crimea is in no Country Group, so the generator now adds
+   a hand-kept list of named destinations (`EXTRA_DESTINATIONS`) to the
+   `Country` enumeration, in no group; decided with the user.
 9. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
    affiliates rule (90 FR 47211) is in force: it may have been suspended.
@@ -129,6 +133,13 @@ Found while building (d), and recorded in `sync.toml`:
   by a plant built with 600-series technology is not caught by (d).
 * (d)(2) leaves out Country Group D:2, but every D:2 country in the current
   table is also in another listed group, so the omission changes nothing today.
+
+Found while building (f), and recorded in `sync.toml`:
+
+* (f)(1)(ii)(A) drops "subject to the EAR", which (f)(1)(i)(A) has, and
+  restates its own lead-in.
+* (f)(2) says "produced in or destined to", where (j)(2)(ii) says "located in
+  or destined to". Also a typo: `or” development”`.
 
 ## Catala notes (version 1.3.2)
 
