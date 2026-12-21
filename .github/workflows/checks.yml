@@ -1,5 +1,6 @@
-# Offline sync check and the checker's own tests, on every push and pull
-# request to main. Python only; Catala's `clerk test` is not run here.
+# On every push and pull request to main: the offline sync check and the
+# checker's own tests (seconds), and the Catala tests with `clerk test`
+# (about 15 minutes the first time, a few minutes once ~/.opam is cached).
 name: checks
 
 on:
@@ -20,3 +21,40 @@ jobs:
         run: python3 tools/sync_check.py check
       - name: Checker unit tests
         run: python3 -m unittest -v tools/test_sync_check.py
+
+  clerk-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OPAMYES: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      # Needed on every run, cached or not: opam itself, the system OCaml the
+      # switch is built on (ocaml-system), and what catala and clerk call.
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq opam ocaml-nox bubblewrap m4 pkg-config libgmp-dev ninja-build
+          echo "OCAML_VERSION=$(ocamlc -version)" >> "$GITHUB_ENV"
+
+      # The switch is built on the image's OCaml, so the key includes its
+      # version: a runner image with a new OCaml starts a fresh cache.
+      - name: Restore ~/.opam
+        id: opam-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.opam
+          key: opam-catala-1.3.2-${{ runner.os }}-${{ env.ImageOS }}-ocaml-${{ env.OCAML_VERSION }}-${{ hashFiles('tools/setup_catala.sh') }}
+
+      - name: Install Catala 1.3.2
+        if: steps.opam-cache.outputs.cache-hit != 'true'
+        run: |
+          tools/setup_catala.sh
+          opam clean --download-cache --logs || true   # keep the cache smaller
+
+      - name: clerk test
+        run: |
+          eval "$(opam env --switch=catala)"
+          catala --version
+          clerk test

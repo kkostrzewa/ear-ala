@@ -89,8 +89,11 @@ change in, say, a Country Group to every paragraph that uses it.
 in CI (`.github/workflows/`):
 
 * `checks.yml`, on every push and pull request to `main`: the offline check
-  and `tools/test_sync_check.py`. It does not run `clerk test`; run that
-  locally before each commit, as `CLAUDE.md` says.
+  and `tools/test_sync_check.py` in one job, and `clerk test` in another.
+  The Catala job installs Catala 1.3.2 with `tools/setup_catala.sh` (about
+  15 minutes) and caches `~/.opam`, keyed on the runner image, its OCaml
+  version and the script's hash; a cached run takes a few minutes. CI does
+  not replace running all three locally before each commit (`CLAUDE.md`).
 * `ecfr-drift.yml`, weekly (Mondays, 05:43 UTC) and by hand from the Actions
   tab (`workflow_dispatch`): `check --online`. If anything is out of sync it
   opens an issue labelled `ecfr-drift` listing each entry and its state, or

@@ -78,8 +78,8 @@ clerk test
 python3 tools/sync_check.py check --online
 ```
 
-The offline check and the checker's tests run on every push and pull request
-to `main`; the online check runs weekly and opens an `ecfr-drift` issue when
+The Catala tests, the offline check and the checker's tests run on every
+push and pull request to `main`; the online check runs weekly and opens an `ecfr-drift` issue when
 the eCFR text has moved on. See `PLAN.md`, "Sync tracking".
 
 ## What the model does and does not decide
