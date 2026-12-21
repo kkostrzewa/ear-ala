@@ -180,6 +180,16 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    pointers. `NoChartRequirement` is not "no license required". Not yet
    connected to § 734.4: that needs supplement no. 2 to part 734 (slice 13).
    `sync_check.py` now accepts table footnotes (`TFOOT` cells) as quotes.
+   **Done (issue #21): §§ 738.1 and 738.2**, in `ear/part_738/s738_2.catala_en`
+   (module `S738_2`; § 738.1 in `s738_1.catala_en`, included). Mostly
+   description of how to read the CCL, quoted with no code. `EccnStructure`
+   checks an ECCN's shape (category 0 to 9, three-digit entry number), its
+   Table 1 row, the two unilateral patterns of (d)(1)(ii) and the 0Y521
+   series; `column_reason` maps a chart column to its Reason for Control.
+   Nothing calls `EccnStructure` yet: rejecting malformed ECCN inputs in the
+   top-level scope would be a separate change. `sync_check.py` now also
+   accepts an `<EXTRACT>` block and a table body as one quote each. README
+   questions 69 and 70.
 11. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
    affiliates rule (90 FR 47211) is in force: it may have been suspended.

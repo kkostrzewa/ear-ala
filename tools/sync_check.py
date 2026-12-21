@@ -142,14 +142,31 @@ def file_hash(path):
 
 
 def paragraphs(xml_bytes):
-    """Quotable units of a snapshot: each <P>, and each table footnote.
+    """Quotable units of a snapshot: each <P>, each table footnote, each
+    <EXTRACT> block, and each table body.
 
     A table footnote is a cell of a <TFOOT>, which begins with its number in
     <sup>. The quote leaves the number out (it is in the heading), so it is
     compared with the cell's text without its <sup> markers.
+
+    An <EXTRACT> (a list set off from the text, such as the CCL categories in
+    § 738.2(a)) is one unit: the text of its lines in order. A table body is
+    one unit: the text of every cell of its body rows (not header cells, not
+    the footnotes), row by row. In the quote, each line or row may sit on a
+    line of its own; whitespace is normalized away.
     """
     root = ET.fromstring(xml_bytes)
     out = {normalize("".join(p.itertext())) for p in root.iter("P")}
+    for ex in root.iter("EXTRACT"):
+        out.add(normalize(" ".join("".join(c.itertext()) for c in ex)))
+    for table in root.iter("TABLE"):
+        bodies = list(table.iter("TBODY")) or [table]
+        cells = [" ".join("".join(td.itertext()) for td in tr.findall("TD"))
+                 for body in bodies for tr in body.iter("TR")
+                 if tr not in {r for f in table.iter("TFOOT") for r in f.iter("TR")}]
+        text = normalize(" ".join(c for c in cells if c.strip()))
+        if text:
+            out.add(text)
     for foot in root.iter("TFOOT"):
         for td in foot.iter("TD"):
             parts = [td.text or ""]

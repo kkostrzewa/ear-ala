@@ -6,6 +6,24 @@
 # footnotes; the [[generated]] entry below is checked by appendix.
 
 [[source]]
+id = "738.1"
+part = "738"
+section = "738.1"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part738.xml"
+ecfr_amended = "2020-06-29"
+ecfr_amended_cite = "not recorded yet"
+
+[[source]]
+id = "738.2"
+part = "738"
+section = "738.2"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part738.xml"
+ecfr_amended = "2024-09-06"
+ecfr_amended_cite = "not recorded yet"
+
+[[source]]
 id = "738.3"
 part = "738"
 section = "738.3"
@@ -224,3 +242,428 @@ reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = ["supp1_738_chart"]
 drafting_notes = "Whether the item is in the footnote's list is an input (listed_in_footnote_10): some entries turn on facts the classification does not carry (barrel length, what software or technology is for). The footnote names no reason for control, so it is applied whatever the item's columns. Legal review question 45."
 guidance = []
+
+[[paragraph]]
+cite = "738.1(a)(1)"
+source = "738.1"
+file = "s738_1.catala_en"
+text_hash = "sha256:d4e4fb68b2ccd4fc"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d4e4fb68b2ccd4fc"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Not coded. The CCL is not modelled; the ECCN is an input. Exclusive control by another agency is the § 734.3(b)(1) input."
+guidance = []
+
+[[paragraph]]
+cite = "738.1(a)(2)"
+source = "738.1"
+file = "s738_1.catala_en"
+text_hash = "sha256:ca7a6f7fd458803e"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ca7a6f7fd458803e"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Describes where the CCL and the General Technology and Software Notes are. Neither supplement is modelled."
+guidance = []
+
+[[paragraph]]
+cite = "738.1(a)(3)"
+source = "738.1"
+file = "s738_1.catala_en"
+text_hash = "sha256:1540d003f355bdec"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:1540d003f355bdec"
+code_hash = "sha256:49ae76a35e4a6881"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "0Y521 series = category 0, entry 521, any product group (is_0y521_series). S740_2 has its own copy (is_0y521) for § 740.2(a)(14)."
+guidance = []
+
+[[paragraph]]
+cite = "738.1(b)"
+source = "738.1"
+file = "s738_1.catala_en"
+text_hash = "sha256:c60f4dd55b078aec"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c60f4dd55b078aec"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Describes the Country Chart; §§ 738.3, 738.4 and the chart are in s738_4.catala_en and the generated chart module."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(a)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:db9ce6f4c6db1c1b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:db9ce6f4c6db1c1b"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["738.2(a) Categories"]
+drafting_notes = "Introduces the list; coded under the list."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(a) Categories"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:9abdaa659ccd7478"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9abdaa659ccd7478"
+code_hash = "sha256:935b56a1c69ff539"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s738_2.catala_en"]
+drafting_notes = "Quoted as one unit (the EXTRACT). A category is one digit, 0 to 9 (valid_category)."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(b)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:8aaf4bbfa4e53d48"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:8aaf4bbfa4e53d48"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["738.2(b) Groups"]
+drafting_notes = "Introduces the list."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(b) Groups"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:48cbab46005167ff"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:48cbab46005167ff"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "The groups are the enumeration T.ProductGroup in common/ear_types.catala_en. No code here."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(c)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:458562b9ddc5e984"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:458562b9ddc5e984"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Order of review (supplement no. 4 to part 774) is part of classification, an input."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(1)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:47f0e077f012cb52"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:47f0e077f012cb52"
+code_hash = "sha256:ffbc1dbf7005e88e"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["738.2(d)(1) Table 1", "code:s738_2.catala_en"]
+drafting_notes = "Entry number valid if at most three digits (valid_entry_number). The text says the second and third digits identify the type of controls; Table 1 gives ranges of the last 3 digits. README question 69."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(1) Table 1"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:36bf44b5be8642ee"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:36bf44b5be8642ee"
+code_hash = "sha256:0a79099a99e89601"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s738_2.catala_en"]
+drafting_notes = "Quoted as one unit (the table body). Ranges of the entry number. No row for 400-499 or 700-899 (NoRow). Not used to infer Reasons for Control. README question 69."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(1)(i)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:08f4e4915fb89dc8"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:08f4e4915fb89dc8"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "How numbers are assigned; not a test."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(1)(ii)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:769c4bf679e7724d"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:769c4bf679e7724d"
+code_hash = "sha256:37b0e851965e57c9"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s738_2.catala_en"]
+drafting_notes = "Only the two stated patterns: 990-999 (unilateral) and 290-299 (unilateral nuclear). 'For example': no other pattern inferred. README question 70."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(1)(iii)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:4f8c083da0e577fb"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4f8c083da0e577fb"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Sequential numbering; not a test."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(1)(iv)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:726427c083722bb4"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:726427c083722bb4"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'Generally track' the WAML; not a rule. 600 series is S772_1.is_600_series."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:46bd2e1a49b942f7"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:46bd2e1a49b942f7"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Reading an ECCN is part of classification, an input."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(i)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:c66f0be7aa897298"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c66f0be7aa897298"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Reading the heading is part of classification, an input."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(ii)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:af4e38c1a8a8a55c"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:af4e38c1a8a8a55c"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["738.2(d)(2)(ii)(A) Reasons for Control", "738.2(d)(2)(ii)(B)"]
+drafting_notes = "Introduces (A) and (B)."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(ii)(A)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:e2a42a310984ef3d"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e2a42a310984ef3d"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["738.2(d)(2)(ii)(A) Reasons for Control"]
+drafting_notes = "Which reasons apply to an item is read from its ECCN, an input."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(ii)(A) Reasons for Control"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:72a849ffae894a99"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:72a849ffae894a99"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["code:s738_2.catala_en"]
+drafting_notes = "Quoted as one unit (the EXTRACT). The enumeration ReasonForControl, in the file's unquoted code."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(ii)(B)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:070ea5ad8fddedb1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:070ea5ad8fddedb1"
+code_hash = "sha256:562a20034d7ed33a"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = ["738.2(d)(2)(ii)(A) Reasons for Control", "code:s738_2.catala_en"]
+drafting_notes = "column_reason: a column identifier names its reason. The chart has columns for 8 of the 14 reasons (none for CW, EI, SS, UN, SI, SL)."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(iii)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:5bc27f2bce425b5d"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5bc27f2bce425b5d"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "ECCN-driven License Exception eligibility not modelled; § 740.2 is in s740_2.catala_en."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(iv)(A)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:2125eb037b642492"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2125eb037b642492"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Part of the ECCN, read by the user."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(iv)(B)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:e86ad38c42e58534"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e86ad38c42e58534"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Part of the ECCN, read by the user."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(iv)(C)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:e64bd2a28a1a45c8"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e64bd2a28a1a45c8"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Classification guidance; classification is an input."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(iv)(C)(1)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:e0f22aa819a80b07"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e0f22aa819a80b07"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Classification guidance."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(iv)(C)(2)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:0452c7160feba7ac"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:0452c7160feba7ac"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Classification guidance."
+guidance = []
+
+[[paragraph]]
+cite = "738.2(d)(2)(iv)(C)(3)"
+source = "738.2"
+file = "s738_2.catala_en"
+text_hash = "sha256:26cbe53bd5ddfabb"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:26cbe53bd5ddfabb"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Classification guidance."
+guidance = []
+
+[[code]]
+file = "s738_2.catala_en"
+code_hash = "sha256:1755e9807bc8bd56"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."

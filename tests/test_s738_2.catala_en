@@ -1,0 +1,263 @@
+# Tests: §§ 738.1 and 738.2, the structure of an ECCN
+
+> Using Ear_types as T
+
+> Using Supp1_738_country_chart as C
+
+> Using S738_2
+
+Each test runs `S738_2.EccnStructure` on one ECCN and asserts what the quoted
+text in `ear/part_738/s738_2.catala_en` says. Expected answers were worked out
+from Table 1 and § 738.2(d)(1)(ii) before the tests were run.
+
+```catala-metadata
+declaration eccn content T.Eccn
+  depends on cat content integer, grp content T.ProductGroup, num content integer
+  equals T.Eccn {
+    -- category: cat
+    -- product_group: grp
+    -- entry_number: num
+    -- paragraph: []
+  }
+```
+
+3A001: Table 1's first example ECCN, 000-099.
+
+```catala
+#[test] declaration scope Eccn3A001:
+  s scope S738_2.EccnStructure
+
+scope Eccn3A001:
+  definition s.eccn equals eccn of 3, T.ProductGroup.A, 1
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.NationalSecurity
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+7A101: 100-199.
+
+```catala
+#[test] declaration scope Eccn7A101:
+  s scope S738_2.EccnStructure
+
+scope Eccn7A101:
+  definition s.eccn equals eccn of 7, T.ProductGroup.A, 101
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.MissileTechnology
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+2A290: 200-299, and (d)(1)(ii)'s example of a unilateral nuclear entry ("2" then "9").
+
+```catala
+#[test] declaration scope Eccn2A290:
+  s scope S738_2.EccnStructure
+
+scope Eccn2A290:
+  definition s.eccn equals eccn of 2, T.ProductGroup.A, 290
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.NuclearNonproliferation
+  assertion not s.unilateral
+  assertion s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+1C350: 300-399.
+
+```catala
+#[test] declaration scope Eccn1C350:
+  s scope S738_2.EccnStructure
+
+scope Eccn1C350:
+  definition s.eccn equals eccn of 1, T.ProductGroup.C, 350
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.ChemicalAndBiological
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+0A501: 500-599.
+
+```catala
+#[test] declaration scope Eccn0A501:
+  s scope S738_2.EccnStructure
+
+scope Eccn0A501:
+  definition s.eccn equals eccn of 0, T.ProductGroup.A, 501
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.FirearmsSpacecraft
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+9A610: 600-699.
+
+```catala
+#[test] declaration scope Eccn9A610:
+  s scope S738_2.EccnStructure
+
+scope Eccn9A610:
+  definition s.eccn equals eccn of 9, T.ProductGroup.A, 610
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.MunitionsList
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+0A919: 900-979.
+
+```catala
+#[test] declaration scope Eccn0A919:
+  s scope S738_2.EccnStructure
+
+scope Eccn0A919:
+  definition s.eccn equals eccn of 0, T.ProductGroup.A, 919
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.PlurilateralNsRs
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+3A981: 980-989.
+
+```catala
+#[test] declaration scope Eccn3A981:
+  s scope S738_2.EccnStructure
+
+scope Eccn3A981:
+  definition s.eccn equals eccn of 3, T.ProductGroup.A, 981
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.CrimeControlShortSupply
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+2B991: 990-999, and (d)(1)(ii)'s example of a unilateral entry ("99").
+
+```catala
+#[test] declaration scope Eccn2B991:
+  s scope S738_2.EccnStructure
+
+scope Eccn2B991:
+  definition s.eccn equals eccn of 2, T.ProductGroup.B, 991
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.AntiTerrorismRsUn
+  assertion s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+4A400: Table 1 has no row for 400-499.
+
+```catala
+#[test] declaration scope Eccn4A400:
+  s scope S738_2.EccnStructure
+
+scope Eccn4A400:
+  definition s.eccn equals eccn of 4, T.ProductGroup.A, 400
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.NoRow
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+8A700: Table 1 has no row for 700-899.
+
+```catala
+#[test] declaration scope Eccn8A700:
+  s scope S738_2.EccnStructure
+
+scope Eccn8A700:
+  definition s.eccn equals eccn of 8, T.ProductGroup.A, 700
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.NoRow
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+0E521: in the 0Y521 series of § 738.1(a)(3).
+
+```catala
+#[test] declaration scope Eccn0E521:
+  s scope S738_2.EccnStructure
+
+scope Eccn0E521:
+  definition s.eccn equals eccn of 0, T.ProductGroup.E, 521
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.FirearmsSpacecraft
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion s.zero_y_521
+```
+
+1A521: entry 521 outside category 0 is not the 0Y521 series.
+
+```catala
+#[test] declaration scope Eccn1A521:
+  s scope S738_2.EccnStructure
+
+scope Eccn1A521:
+  definition s.eccn equals eccn of 1, T.ProductGroup.A, 521
+  assertion s.valid
+  assertion s.table_1_row = S738_2.Table1Row.FirearmsSpacecraft
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+Category 10 is not one of the ten categories of (a).
+
+```catala
+#[test] declaration scope Category10:
+  s scope S738_2.EccnStructure
+
+scope Category10:
+  definition s.eccn equals eccn of 10, T.ProductGroup.A, 1
+  assertion not s.valid
+  assertion s.table_1_row = S738_2.Table1Row.NationalSecurity
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+An entry number of four digits is not an ECCN under (d)(1).
+
+```catala
+#[test] declaration scope Entry1000:
+  s scope S738_2.EccnStructure
+
+scope Entry1000:
+  definition s.eccn equals eccn of 3, T.ProductGroup.A, 1000
+  assertion not s.valid
+  assertion s.table_1_row = S738_2.Table1Row.NoRow
+  assertion not s.unilateral
+  assertion not s.unilateral_nuclear
+  assertion not s.zero_y_521
+```
+
+§ 738.2(d)(2)(ii)(B): a column identifier names its Reason for Control.
+
+```catala
+#[test] declaration scope ColumnReasons:
+  output cb2 content S738_2.ReasonForControl
+
+scope ColumnReasons:
+  definition cb2 equals S738_2.column_reason of C.Column.CB2
+  assertion cb2 = S738_2.ReasonForControl.CB
+  assertion S738_2.column_reason of C.Column.NS2 = S738_2.ReasonForControl.NS
+  assertion S738_2.column_reason of C.Column.MT1 = S738_2.ReasonForControl.MT
+  assertion S738_2.column_reason of C.Column.FC1 = S738_2.ReasonForControl.FC
+  assertion S738_2.column_reason of C.Column.CC3 = S738_2.ReasonForControl.CC
+  assertion S738_2.column_reason of C.Column.AT2 = S738_2.ReasonForControl.AT
+```
