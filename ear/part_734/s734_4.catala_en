@@ -1,0 +1,811 @@
+# § 734.4 De minimis U.S. content
+
+> Module S734_4
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S772_1
+
+> Using List_en
+
+Source: eCFR, 15 CFR 734.4, as of 2026-12-15. See `VERSION.md`.
+
+§ 734.3(a)(3) makes a foreign-made item that contains controlled U.S.-origin
+content subject to the EAR in two cases: in any quantity, where § 734.4(a)
+sets no de minimis level, and otherwise when the content exceeds the de
+minimis levels of § 734.4(c) or (d). This module answers both questions for
+§ 734.3. It does not decide that the item contains such content: that is
+§ 734.3(a)(3), which uses `content_counts` below.
+
+The model computes the share of U.S.-origin content from the values the user
+enters. Which content is "controlled", what each piece is worth, and the total
+value of the foreign-made item are inputs. Supplement no. 2 to part 734 says
+how to work them out, and it is not modelled.
+
+## The facts de minimis needs
+
+### Commodity, software or technology
+
+§ 734.3(a)(3) and § 734.4(c) and (d) pair a kind of foreign-made item with a
+kind of U.S.-origin content: commodities with commodities (and bundled
+software), software with software, technology with technology. The kind is an
+input, because an EAR99 item has no product group to read it from.
+
+```catala-metadata
+declaration enumeration Form:
+  -- Commodity
+  -- Software
+  -- Technology
+```
+
+### U.S.-origin content
+
+Each piece of U.S.-origin content in the foreign-made item is described by:
+
+* `classification`, `form` and `value` (its value, worked out under
+  supplement no. 2 to part 734);
+* `controlled`: whether it is "controlled" U.S.-origin content. Supplement
+  no. 2 to part 734 decides this by asking whether the content would need a
+  license to the item's destination, which turns on the Commerce Country
+  Chart. That is not modelled, so it is an input;
+* `at_only`: for software, whether its ECCN's only reason for control is
+  anti-terrorism (AT). Stands in for a Commerce Control List lookup. Used by
+  the notes to (c)(1) and (d)(1);
+* `integrated_circuit` and `memory_circuit`: whether a commodity is an
+  integrated circuit, and whether it is a memory circuit. Used by (a)(1),
+  (a)(8) and (a)(9);
+* `encryption_authorization`: for Category 5, Part 2 content, the basis on
+  which it may be counted under (b)(1). Whether an item was authorized for
+  License Exception ENC, and how, is a fact about its history.
+
+For a foreign-made commodity, list software only if it is reexported together
+with the commodity (incorporated or "bundled"). U.S.-origin software sent
+separately is not content of the item (note (1) to (c)(1)).
+
+```catala-metadata
+declaration enumeration EncryptionAuthorization:
+  -- NoEncryptionAuthorization
+  -- PubliclyAvailableSourceCode    # (b)(1)(i)
+  -- EncAfterClassificationB3       # (b)(1)(ii), § 740.17(b)(3)
+  -- EncAfterClassificationB2       # (b)(1)(iii), § 740.17(b)(2)
+  -- EncB1                          # (b)(1)(iv), § 740.17(b)(1)
+
+declaration structure UsOriginContent:
+  data classification content T.Classification
+  data form content Form
+  data value content money
+  data controlled content boolean
+  data at_only content boolean
+  data integrated_circuit content boolean
+  data memory_circuit content boolean
+  data encryption_authorization content EncryptionAuthorization
+```
+
+### The foreign-made item and its transaction
+
+The item's own classification and kind come from `T.ForeignProducedItem`, as
+for § 734.9. These facts are added for de minimis. Each is a judgment or a
+lookup the model does not make:
+
+* `form`, `total_value` and `us_content`, as above;
+* `app_exceeds_4a003b`, `app_exceeds_4a994b` and
+  `destination_computer_tier3`, for computers under (a)(1);
+* `for_advanced_node_ic_production` and `first_exporting_country_controls_it`,
+  for (a)(3);
+* `military_commodity`, for (a)(5) ("military commodity" is defined in
+  § 772.1);
+* `excluded_by_742_4a4_or_742_6a6`, for (a)(8);
+* `to_footnote5_entity` and `known_advanced_node_logic_or_dram_production`,
+  for (a)(9);
+* `one_time_report_filed`, for technology under (c)(3) and (d)(3).
+
+```catala-metadata
+declaration structure DeMinimisFacts:
+  data form content Form
+  data total_value content money
+  data us_content content list of UsOriginContent
+  data app_exceeds_4a003b content boolean
+  data app_exceeds_4a994b content boolean
+  data destination_computer_tier3 content boolean
+  data for_advanced_node_ic_production content boolean
+  data first_exporting_country_controls_it content boolean
+  data military_commodity content boolean
+  data excluded_by_742_4a4_or_742_6a6 content boolean
+  data to_footnote5_entity content boolean
+  data known_advanced_node_logic_or_dram_production content boolean
+  data one_time_report_filed content boolean
+```
+
+## Which content counts
+
+§ 734.3(a)(3) names four pairs: commodities that incorporate controlled
+U.S.-origin commodities, commodities "bundled" with controlled U.S.-origin
+software, software commingled with controlled U.S.-origin software, and
+technology commingled with controlled U.S.-origin technology. § 734.4(c)(1)
+to (3) and (d)(1) to (3) use the same pairs. Content of another kind (for
+example U.S.-origin technology behind a foreign commodity) is not de minimis
+content; § 734.9 deals with that.
+
+```catala-metadata
+declaration content_counts content boolean
+  depends on item_form content Form, c content UsOriginContent
+  equals
+    c.controlled and
+    (match item_form with pattern
+     -- Commodity:
+          (c.form with pattern Commodity) or (c.form with pattern Software)
+     -- Software: c.form with pattern Software
+     -- Technology: c.form with pattern Technology)
+
+## An ECCN paragraph, for writing lists.
+declaration eccn_at content T.Eccn
+  depends on cat content integer, grp content T.ProductGroup,
+    num content integer, para content list of T.ParagraphStep
+  equals T.Eccn {
+    -- category: cat
+    -- product_group: grp
+    -- entry_number: num
+    -- paragraph: para
+  }
+
+## A U.S.-origin commodity that is an integrated circuit specified under
+## Category 3, 4 or 5 of the CCL, as (a)(8) and (a)(9) both say.
+declaration is_us_ic_cat_3_4_5 content boolean
+  depends on c content UsOriginContent
+  equals
+    (c.form with pattern Commodity) and c.integrated_circuit and
+    (c.classification with pattern T.Classification.Ccl content e and
+      (e.category >= 3 and e.category <= 5))
+
+## Macau or a destination in Country Group D:5, as (a)(8) and (a)(9) both say.
+declaration macau_or_d5 content boolean
+  depends on c content G.Country
+  equals c = G.Country.Macau or G.in_d5 of c
+```
+
+```catala-metadata
+declaration enumeration NoDeMinimisLevel:
+  -- HighPerformanceComputer     # (a)(1)
+  -- EncryptionTechnology        # (a)(2)
+  -- AdvancedNodeEquipment       # (a)(3)
+  -- Technology9E003             # (a)(4)
+  -- MilitaryCommodity0A919      # (a)(5)
+  -- NineX515Or600SeriesAtoX     # (a)(6)(i)
+  -- NineX515Or600SeriesY        # (a)(6)(ii)
+  -- SmeWithUsIntegratedCircuit  # (a)(8)
+  -- Footnote5WithUsIntegratedCircuit  # (a)(9)
+  -- Category5Part2              # (b)
+
+declaration scope DeMinimis:
+  input item content T.ForeignProducedItem
+  input destination content G.Country
+  input facts content DeMinimisFacts
+  internal content_in_scope content list of UsOriginContent
+  output a1_high_performance_computer condition
+  output a2_encryption_technology condition
+  output a3_advanced_node_equipment condition
+  output a4_technology_9e003 condition
+  output a5_military_commodity_0a919 condition
+  output a6_i_9x515_or_600_series_a_to_x condition
+  output a6_ii_9x515_or_600_series_y condition
+  output a8_sme_with_us_ic condition
+  output a9_footnote5_with_us_ic condition
+  output b_category5_part2_requirements_unmet condition
+  output no_level_reasons content list of NoDeMinimisLevel
+  output no_de_minimis_level condition
+  output counted_content_value content money
+  output us_content_share content decimal
+  output ten_percent_rule_available condition
+  output ten_percent_rule condition
+  output twenty_five_percent_rule_available condition
+  output twenty_five_percent_rule condition
+  output excluded condition
+  output bundled_software_needs_own_assessment condition
+```
+
+```catala
+scope DeMinimis:
+  definition content_in_scope equals
+    list of c among facts.us_content such that content_counts of facts.form, c
+
+  definition no_level_reasons equals
+    (if a1_high_performance_computer then [HighPerformanceComputer] else []) ++
+    (if a2_encryption_technology then [EncryptionTechnology] else []) ++
+    (if a3_advanced_node_equipment then [AdvancedNodeEquipment] else []) ++
+    (if a4_technology_9e003 then [Technology9E003] else []) ++
+    (if a5_military_commodity_0a919 then [MilitaryCommodity0A919] else []) ++
+    (if a6_i_9x515_or_600_series_a_to_x then [NineX515Or600SeriesAtoX] else []) ++
+    (if a6_ii_9x515_or_600_series_y then [NineX515Or600SeriesY] else []) ++
+    (if a8_sme_with_us_ic then [SmeWithUsIntegratedCircuit] else []) ++
+    (if a9_footnote5_with_us_ic then [Footnote5WithUsIntegratedCircuit] else []) ++
+    (if b_category5_part2_requirements_unmet then [Category5Part2] else [])
+
+  rule no_de_minimis_level under condition number of no_level_reasons > 0
+  consequence fulfilled
+
+  rule excluded under condition ten_percent_rule or twenty_five_percent_rule
+  consequence fulfilled
+```
+
+## § 734.4(a) Items for which there is no de minimis level
+
+#### § 734.4(a)(1)
+
+(a) Items for which there is no de minimis level. (1) There is no de minimis level for the export from a foreign country of a foreign-made computer with an Adjusted Peak Performance (APP) exceeding that listed in ECCN 4A003.b and containing U.S.-origin controlled semiconductors (other than memory circuits) classified under ECCN 3A001 to Computer Tier 3 destinations; or exceeding an APP listed in ECCN 4A994.b and containing U.S.-origin controlled semiconductors (other than memory circuits) classified under ECCN 3A001 or high speed interconnect devices (ECCN 4A994.j) to Cuba, Iran, and North Korea.
+
+The paragraph also carries the heading of (a). Two limbs, both for a
+foreign-made "computer" (`kind` = `Computer`):
+
+1. performance above ECCN 4A003.b, containing U.S.-origin controlled
+   semiconductors classified under 3A001 that are not memory circuits, to a
+   Computer Tier 3 destination;
+2. performance above ECCN 4A994.b, containing such semiconductors or
+   U.S.-origin high speed interconnect devices (4A994.j), to Cuba, Iran or
+   North Korea.
+
+Whether the Adjusted Peak Performance exceeds the level in an ECCN is a
+technical judgment, and "Computer Tier 3" is not defined in the modelled text
+(it was a list in § 740.7), so all three are inputs. "Other than memory
+circuits" is read as qualifying only the semiconductors, not the interconnect
+devices.
+
+```catala-metadata
+declaration is_3a001_non_memory content boolean
+  depends on c content UsOriginContent
+  equals
+    (c.form with pattern Commodity) and not c.memory_circuit and
+    T.matches of c.classification, (T.entry of 3, T.ProductGroup.A, 1)
+
+declaration is_4a994_j content boolean
+  depends on c content UsOriginContent
+  equals
+    (c.form with pattern Commodity) and
+    T.matches of c.classification,
+      (eccn_at of 4, T.ProductGroup.A, 994, [T.ParagraphStep.Letter content 10])
+```
+
+```catala
+scope DeMinimis:
+  rule a1_high_performance_computer under condition
+    (item.kind with pattern T.ItemKind.Computer) and
+    ((facts.app_exceeds_4a003b and facts.destination_computer_tier3 and
+      (exists c among content_in_scope such that is_3a001_non_memory of c))
+     or
+     (facts.app_exceeds_4a994b and
+      (destination = G.Country.Cuba or destination = G.Country.Iran or
+       destination = G.Country.NorthKorea) and
+      (exists c among content_in_scope such that
+         is_3a001_non_memory of c or is_4a994_j of c)))
+  consequence fulfilled
+```
+
+#### § 734.4(a)(2)
+
+(2) Foreign produced encryption technology that incorporates U.S. origin encryption technology controlled by ECCN 5E002 is subject to the EAR regardless of the amount of U.S. origin content.
+
+```catala
+scope DeMinimis:
+  rule a2_encryption_technology under condition
+    (facts.form with pattern Technology) and
+    (exists c among content_in_scope such that
+       T.matches of c.classification, (T.entry of 5, T.ProductGroup.E, 2))
+  consequence fulfilled
+```
+
+#### § 734.4(a)(3)
+
+(3) There is no de minimis level for equipment meeting the parameters in ECCN 3B993.f.1 of the Commerce Control List in supplement no. 1 to part 774 of the EAR, when the equipment is destined for use in the “development” or “production” of “advanced-node integrated circuits” and the “advanced-node integrated circuits” meet the parameter specified in paragraph (1) of that definition in § 772.1 of the EAR, unless the country from which the foreign-made item was first exported 1 has this commodity specified on an export control list.
+
+The "1" after "first exported" is the eCFR's footnote marker; the footnote
+is quoted next. Whether the equipment is destined for that use, and whether
+the first exporting country lists the commodity, are inputs. The paragraph
+sets no test on U.S. content of its own; it is reached only through
+§ 734.3(a)(3), which requires controlled U.S.-origin content.
+
+```catala
+scope DeMinimis:
+  rule a3_advanced_node_equipment under condition
+    T.matches of item.classification,
+      (eccn_at of 3, T.ProductGroup.B, 993,
+         [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]) and
+    facts.for_advanced_node_ic_production and
+    not facts.first_exporting_country_controls_it
+  consequence fulfilled
+```
+
+#### § 734.4(a)(3) footnote 1
+
+1 The Government of Japan added ArF-wet lithography equipment and other advanced semiconductor manufacturing equipment to its control list for all regions on July 23, 2023. The Government of the Kingdom of the Netherlands added this equipment to its control list for all regions on September 9, 2024.
+
+Information for the input `first_exporting_country_controls_it`. The model
+does not encode it: the lists of Japan and the Netherlands can change without
+an amendment to the EAR.
+
+#### § 734.4(a)(4)
+
+(4) There is no de minimis level for U.S.-origin technology controlled by ECCN 9E003.a.1 through a.6, a.8, .h, .i, and .l, when redrawn, used, consulted, or otherwise commingled abroad.
+
+"9E003.a.1 through a.6, a.8, .h, .i, and .l" is read as 9E003.a.1 to a.6,
+9E003.a.8, 9E003.h, 9E003.i and 9E003.l. The foreign-made item is the
+technology the U.S.-origin technology was redrawn, used, consulted or
+commingled into.
+
+```catala-metadata
+declaration technology_9e003_list content list of T.Eccn
+  equals
+    [ eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 2];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 3];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 5];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 6];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 8];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 8];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 9];
+      eccn_at of 9, T.ProductGroup.E, 3, [T.ParagraphStep.Letter content 12] ]
+```
+
+```catala
+scope DeMinimis:
+  rule a4_technology_9e003 under condition
+    (facts.form with pattern Technology) and
+    (exists c among content_in_scope such that
+       T.matches_any of c.classification, technology_9e003_list)
+  consequence fulfilled
+```
+
+#### § 734.4(a)(5)
+
+(5) There is no de minimis level for foreign-made “military commodities” incorporating one or more of the commodities described in ECCN 0A919.a.1 when destined for a country listed in Country Group D:5 of supplement no. 1 to part 740 of the EAR.
+
+```catala
+scope DeMinimis:
+  rule a5_military_commodity_0a919 under condition
+    facts.military_commodity and
+    (facts.form with pattern Commodity) and
+    (exists c among content_in_scope such that
+       (c.form with pattern Commodity) and
+       T.matches of c.classification,
+         (eccn_at of 0, T.ProductGroup.A, 919,
+            [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1])) and
+    G.in_d5 of destination
+  consequence fulfilled
+```
+
+#### § 734.4(a)(6)
+
+(6) 9x515 and “600 series.”
+
+"9x515" is read as any entry 9A515 to 9E515, as in § 734.9(c); "600 series"
+is the § 772.1 definition. Paragraphs .a to .x and .y are read from the first
+step of the content's ECCN paragraph, so content classified only to the
+entry (e.g. "9A515" with no paragraph) is caught by neither (i) nor (ii):
+classify it to the paragraph.
+
+```catala-metadata
+declaration is_9x515_or_600_series content boolean
+  depends on c content T.Classification
+  equals
+    S772_1.is_600_series of c or
+    (c with pattern T.Classification.Ccl content e and
+      (e.category = 9 and e.entry_number = 515))
+
+## The content's paragraph starts with a letter from lo to hi (a = 1).
+declaration in_letter_paragraphs content boolean
+  depends on c content T.Classification, lo content integer, hi content integer
+  equals
+    c with pattern T.Classification.Ccl content e and
+      (exists l among List_en.sequence of lo, (hi + 1) such that
+         T.path_starts_with of e.paragraph, [T.ParagraphStep.Letter content l])
+```
+
+#### § 734.4(a)(6)(i)
+
+(i) There is no de minimis level for foreign-made items that incorporate U.S.-origin 9x515 or “600 series” items enumerated or otherwise described in paragraphs .a through .x of a 9x515 or “600 series” ECCN when destined for a country listed in Country Group D:5 of supplement no. 1 to part 740 of the EAR.
+
+```catala
+scope DeMinimis:
+  rule a6_i_9x515_or_600_series_a_to_x under condition
+    (exists c among content_in_scope such that
+       is_9x515_or_600_series of c.classification and
+       in_letter_paragraphs of c.classification, 1, 24) and
+    G.in_d5 of destination
+  consequence fulfilled
+```
+
+#### § 734.4(a)(6)(ii)
+
+(ii) There is no de minimis level for foreign-made items that incorporate U.S.-origin 9x515 or “600 series” .y items when destined for a country listed in Country Group E:1 or E:2 of supplement no. 1 to part 740 of the EAR or for Belarus, the People's Republic of China (PRC), or Russia.
+
+"The People's Republic of China (PRC)" is read as the "China" entry of the
+Country Group table, as in § 734.9(i).
+
+```catala
+scope DeMinimis:
+  rule a6_ii_9x515_or_600_series_y under condition
+    (exists c among content_in_scope such that
+       is_9x515_or_600_series of c.classification and
+       in_letter_paragraphs of c.classification, 25, 25) and
+    (G.in_e1 of destination or G.in_e2 of destination or
+     destination = G.Country.Belarus or destination = G.Country.China or
+     destination = G.Country.Russia)
+  consequence fulfilled
+```
+
+#### § 734.4(a)(7)
+
+(7) Under certain rules issued by the Office of Foreign Assets Control, certain exports from abroad by U.S.-owned or controlled entities may be prohibited notwithstanding the de minimis provisions of the EAR. In addition, the de minimis rules do not relieve U.S. persons of the obligation to refrain from supporting the proliferation of weapons of mass-destruction and missiles as provided in § 744.6 of the EAR.
+
+A reminder about other obligations. It does not change whether an item is
+subject to the EAR, so it is not encoded.
+
+#### § 734.4(a)(8)
+
+(8) There is no de minimis level related to the SME FDP rule for a commodity meeting the parameters in ECCNs 3B001.a.4, c, d, f.1, f.5, f.6, k to n, p.2, p.4, r, or 3B002.c of the Commerce Control List (CCL) in supplement no. 1 to part 774 of the EAR, when the commodity contains a U.S.-origin integrated circuit specified under Category 3, 4, or 5 of the CCL, and the commodity is destined for Macau or a destination specified in Country Group D:5, unless excluded from the national security license requirement in § 742.4(a)(4) or the regional stability license requirement in § 742.6(a)(6) of the EAR.
+
+"k to n" is written out as k, l, m and n, as in § 734.9(k). "Related to the
+SME FDP rule" is read as a label, not as a further condition that the item
+fall under § 734.9(k). Whether the item is excluded from the § 742.4(a)(4) or
+§ 742.6(a)(6) license requirement is an input.
+
+```catala-metadata
+declaration sme_list content list of T.Eccn
+  equals
+    [ eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 4];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 5];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 6];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 11];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 12];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 13];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 14];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 2];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 4];
+      eccn_at of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 18];
+      eccn_at of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 3] ]
+```
+
+```catala
+scope DeMinimis:
+  rule a8_sme_with_us_ic under condition
+    T.matches_any of item.classification, sme_list and
+    (exists c among content_in_scope such that is_us_ic_cat_3_4_5 of c) and
+    macau_or_d5 of destination and
+    not facts.excluded_by_742_4a4_or_742_6a6
+  consequence fulfilled
+```
+
+#### § 734.4(a)(9)
+
+(9) For items related to the Footnote 5 FDP rule, there is no de minimis level for an item meeting the parameters in ECCNs specified in Category 3B (except 3B001.a.4, c, d, f.1, f.5, f.6, k to n, p.2, p.4, r, or 3B002.c) of the Commerce Control List (CCL) in supplement no. 1 to part 774 of the EAR, when the commodity contains a U.S.-origin integrated circuit specified under Category 3, 4, or 5 of the CCL, and the commodity is destined for an entity with a Footnote 5 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR, or to an end-user “facility” located in Macau or a destination specified in Country Group D:5 when there is “knowledge” that the commodities will be used in the “production” of logic or DRAM “advanced-node integrated circuits.”
+
+"ECCNs specified in Category 3B" is read as any ECCN in Category 3, product
+group B, except those listed. "For items related to the Footnote 5 FDP rule"
+is read as a label, as in (a)(8). Whether the commodity is destined for an
+entity with a Footnote 5 designation, and whether there is "knowledge" of the
+use, are inputs. The end-user "facility" is taken to be at the item's
+destination.
+
+```catala
+scope DeMinimis:
+  rule a9_footnote5_with_us_ic under condition
+    (item.classification with pattern T.Classification.Ccl content e and
+      (e.category = 3 and (e.product_group with pattern T.ProductGroup.B))) and
+    not (T.matches_any of item.classification, sme_list) and
+    (exists c among content_in_scope such that is_us_ic_cat_3_4_5 of c) and
+    (facts.to_footnote5_entity or
+     (macau_or_d5 of destination and
+      facts.known_advanced_node_logic_or_dram_production))
+  consequence fulfilled
+```
+
+## § 734.4(b) Category 5, Part 2 items
+
+#### § 734.4(b)
+
+(b) Special requirements for certain Category 5, Part 2 items. Non-U.S.-made items that incorporate U.S.-origin items that are listed in this paragraph are subject to the EAR unless they meet the de minimis level and destination requirements of paragraph (c) or (d) of this section and the requirements of this paragraph.
+
+Where U.S.-origin content listed in (b)(1) does not meet one of (b)(1)(i) to
+(iv), the item cannot use the de minimis levels of (c) or (d), so it is
+subject to the EAR whatever the amount. The model reports that as a reason
+there is no de minimis level.
+
+```catala
+scope DeMinimis:
+  rule b_category5_part2_requirements_unmet under condition
+    exists c among content_in_scope such that
+      listed_in_b1 of c and not (meets_b1 of c, destination)
+  consequence fulfilled
+```
+
+#### § 734.4(b)(1)
+
+(1) The U.S.-origin commodities or software, if controlled under ECCN 5A002, ECCN 5B002, equivalent or related software therefor classified under ECCN 5D002, and “cryptanalytic items” or digital forensics items (investigative tools) classified under ECCN 5A004 or 5D002, must have been:
+
+The listed content is anything classified under 5A002, 5B002, 5D002 or
+5A004 (whole entries).
+
+```catala-metadata
+declaration listed_in_b1 content boolean
+  depends on c content UsOriginContent
+  equals
+    T.matches_any of c.classification,
+      [ T.entry of 5, T.ProductGroup.A, 2;
+        T.entry of 5, T.ProductGroup.B, 2;
+        T.entry of 5, T.ProductGroup.D, 2;
+        T.entry of 5, T.ProductGroup.A, 4 ]
+
+declaration meets_b1 content boolean
+  depends on c content UsOriginContent, destination content G.Country
+  equals
+    match c.encryption_authorization with pattern
+    -- NoEncryptionAuthorization: false
+    -- PubliclyAvailableSourceCode: is_public_source_code of c
+    -- EncAfterClassificationB3: true
+    -- EncAfterClassificationB2:
+         not (G.in_e1 of destination or G.in_e2 of destination)
+    -- EncB1: true
+```
+
+#### § 734.4(b)(1)(i)
+
+(i) Publicly available encryption source code classified under ECCN 5D002 that has met the criteria specified in § 742.15(b), see § 734.3(b)(3) of the EAR. Such source code does not have to be counted as controlled U.S.-origin content in a de minimis calculation;
+
+Such source code meets (b)(1) and is left out of the share computed below.
+
+```catala-metadata
+declaration is_public_source_code content boolean
+  depends on c content UsOriginContent
+  equals
+    (c.encryption_authorization with pattern PubliclyAvailableSourceCode) and
+    T.matches of c.classification, (T.entry of 5, T.ProductGroup.D, 2)
+```
+
+#### § 734.4(b)(1)(ii)
+
+(ii) Authorized for License Exception ENC by BIS after classification pursuant to § 740.17(b)(3) of the EAR;
+
+Encoded in `meets_b1` under (b)(1).
+
+#### § 734.4(b)(1)(iii)
+
+(iii) Authorized for License Exception ENC by BIS after classification pursuant to § 740.17(b)(2) of the EAR, and the non-U.S.-made product will not be sent to any destination in Country Groups E:1 and E:2 in Supplement No. 1 to part 740 of the EAR; or
+
+Encoded in `meets_b1` under (b)(1): content authorized this way meets (b)(1)
+only if the destination is outside Country Groups E:1 and E:2. The item's
+destination is used for "will not be sent to".
+
+#### § 734.4(b)(1)(iv)
+
+(iv) Authorized for License Exception ENC pursuant to § 740.17(b)(1) of the EAR.
+
+Encoded in `meets_b1` under (b)(1).
+
+#### § 734.4(b)(2)
+
+(2) The U.S.-origin encryption items are classified under ECCNs 5A992, 5D992, or 5E992.b.
+
+Read as listing content that has no requirement beyond the de minimis levels
+of (c) and (d). So 5A992, 5D992 and 5E992.b content is counted like any other
+controlled content, and the model needs no code for it.
+
+#### § 734.4(b) Note
+
+See Supplement No. 2 to this part for de minimis calculation procedures and reporting requirements.
+
+A pointer to supplement no. 2 to part 734, which is not modelled. The values
+and the "controlled" status of each piece of content are inputs.
+
+## § 734.4(c) The 10 % rule
+
+#### § 734.4(c)
+
+(c) 10% De Minimis Rule. Except as provided in paragraphs (a) and (b)(1)(iii) of this section and subject to the provisions of paragraphs (b)(1)(i), (b)(1)(ii) and (b)(2) of this section, the following reexports are not subject to the EAR when made to any country in the world. See supplement no. 2 of this part for guidance on calculating values.
+
+"Except as provided in paragraph (a)" is read as: (c) is not available when
+(a) sets no de minimis level for the item. "Except as provided in paragraph
+(b)(1)(iii)" is read as pointing at the destination limit in (b)(1)(iii),
+which `meets_b1` already applies. Both are part of `no_de_minimis_level`.
+
+The share is the value of the counted content (controlled, of the right
+kind, and not public source code under (b)(1)(i)) divided by the total value
+of the foreign-made item. "10% or less" is `<= 0.10`.
+
+```catala
+scope DeMinimis:
+  definition counted_content_value equals
+    sum money of
+      (map each c among
+         (list of c among content_in_scope such that not (is_public_source_code of c))
+       to c.value)
+
+  definition us_content_share equals
+    if counted_content_value = $0 then 0.0
+    else counted_content_value / facts.total_value
+
+  rule ten_percent_rule_available under condition not no_de_minimis_level
+  consequence fulfilled
+```
+
+#### § 734.4(c)(1)
+
+(1) Reexports of a foreign-made commodity incorporating controlled U.S.-origin commodities or “bundled” with U.S.-origin software valued at 10% or less of the total value of the foreign-made commodity;
+
+```catala
+scope DeMinimis:
+  rule ten_percent_rule under condition
+    ten_percent_rule_available and
+    (facts.form with pattern Commodity) and us_content_share <= 0.10
+  consequence fulfilled
+```
+
+#### § 734.4(c)(1) Note (1)
+
+(1) U.S.-origin software is not eligible for the de minimis exclusion and is subject to the EAR when exported or reexported separately from (i.e., not bundled or incorporated with) the foreign-made item.
+
+Software sent separately is not content of the foreign-made item, so it is
+not entered as `us_content`. As U.S.-origin software it is subject to the EAR
+under § 734.3(a)(2), as an item of its own.
+
+#### § 734.4(c)(1) Note (2)
+
+(2) For the purposes of this section, ‘bundled’ means software that is reexported together with the item and is configured for the item, but is not necessarily physically integrated into the item.
+
+Whether software is "bundled" is left to the user, who lists only software
+reexported together with the commodity.
+
+#### § 734.4(c)(1) Note (3)
+
+(3) The de minimis exclusion under paragraph (c)(1) only applies to software that is listed on the Commerce Control List (CCL) and has a reason for control of anti-terrorism (AT) only or software that is designated as EAR99 (subject to the EAR, but not listed on the CCL). For all other software, an independent assessment of whether the software by itself is subject to the EAR must be performed.
+
+Read as limiting what the exclusion covers, not whether the commodity is
+excluded: bundled software that is neither AT-only nor EAR99 is not covered
+and must be assessed on its own, while the commodity can still be excluded.
+Its value is still counted in the share. The model reports the need for the
+separate assessment.
+
+```catala
+scope DeMinimis:
+  rule bundled_software_needs_own_assessment under condition
+    ten_percent_rule and
+    (exists c among content_in_scope such that
+       (c.form with pattern Software) and
+       not (c.at_only or (c.classification with pattern T.Classification.Ear99)))
+  consequence fulfilled
+```
+
+#### § 734.4(c)(2)
+
+(2) Reexports of foreign-made software incorporating controlled U.S.-origin software valued at 10% or less of the total value of the foreign-made software; or
+
+```catala
+scope DeMinimis:
+  rule ten_percent_rule under condition
+    ten_percent_rule_available and
+    (facts.form with pattern Software) and us_content_share <= 0.10
+  consequence fulfilled
+```
+
+#### § 734.4(c)(3)
+
+(3) Reexports of foreign technology commingled with or drawn from controlled U.S.-origin technology valued at 10% or less of the total value of the foreign technology. Before you may rely upon the de minimis exclusion for foreign-made technology commingled with controlled U.S.-origin technology, you must file a one-time report. See supplement no. 2 to part 734 for submission requirements.
+
+Whether the one-time report has been filed is an input. Without it, the
+model does not apply the exclusion.
+
+```catala
+scope DeMinimis:
+  rule ten_percent_rule under condition
+    ten_percent_rule_available and
+    (facts.form with pattern Technology) and us_content_share <= 0.10 and
+    facts.one_time_report_filed
+  consequence fulfilled
+```
+
+## § 734.4(d) The 25 % rule
+
+#### § 734.4(d)
+
+(d) 25% De Minimis Rule. Except as provided in paragraph (a) of this section and subject to the provisions of paragraph (b) of this section, the following reexports are not subject to the EAR when made to countries other than those listed in Country Group E:1 or E:2 of supplement no. 1 to part 740 of the EAR. See supplement no. 2 to this part for guidance on calculating values.
+
+Read like (c). Unlike (c), the lead-in does not mention (b)(1)(iii), but its
+destination limit (outside E:1 and E:2) is already a condition of (d).
+
+```catala
+scope DeMinimis:
+  rule twenty_five_percent_rule_available under condition
+    not no_de_minimis_level and
+    not (G.in_e1 of destination or G.in_e2 of destination)
+  consequence fulfilled
+```
+
+#### § 734.4(d)(1)
+
+(1) Reexports of a foreign-made commodity incorporating controlled U.S.-origin commodities or “bundled” with U.S.-origin software valued at 25% or less of the total value of the foreign-made commodity;
+
+```catala
+scope DeMinimis:
+  rule twenty_five_percent_rule under condition
+    twenty_five_percent_rule_available and
+    (facts.form with pattern Commodity) and us_content_share <= 0.25
+  consequence fulfilled
+```
+
+#### § 734.4(d)(1) Note (1)
+
+(1) U.S.-origin software is not eligible for the de minimis exclusion and is subject to the EAR when exported or reexported separately from (i.e., not bundled or incorporated with) the foreign-made item.
+
+As note (1) to (c)(1).
+
+#### § 734.4(d)(1) Note (2)
+
+(2) For the purposes of this section, “bundled” means software that is reexported together with the item and is configured for the item, but is not necessarily physically integrated into the item.
+
+As note (2) to (c)(1).
+
+#### § 734.4(d)(1) Note (3)
+
+(3) The de minimis exclusion under paragraph (d)(1) only applies to software that is listed on the Commerce Control List (CCL) and has a reason for control of anti-terrorism (AT) only or software that is classified as EAR99 (subject to the EAR, but not listed on the CCL). For all other software, an independent assessment of whether the software by itself is subject to the EAR must be performed.
+
+As note (3) to (c)(1).
+
+```catala
+scope DeMinimis:
+  rule bundled_software_needs_own_assessment under condition
+    twenty_five_percent_rule and
+    (exists c among content_in_scope such that
+       (c.form with pattern Software) and
+       not (c.at_only or (c.classification with pattern T.Classification.Ear99)))
+  consequence fulfilled
+```
+
+#### § 734.4(d)(2)
+
+(2) Reexports of foreign-made software incorporating controlled U.S.-origin software valued at 25% or less of the total value of the foreign-made software; or
+
+```catala
+scope DeMinimis:
+  rule twenty_five_percent_rule under condition
+    twenty_five_percent_rule_available and
+    (facts.form with pattern Software) and us_content_share <= 0.25
+  consequence fulfilled
+```
+
+#### § 734.4(d)(3)
+
+(3) Reexports of foreign technology commingled with or drawn from controlled U.S.-origin technology valued at 25% or less of the total value of the foreign technology. Before you may rely upon the de minimis exclusion for foreign-made technology commingled with controlled U.S.-origin technology, you must file a one-time report. See supplement no. 2 to part 734 for submission requirements.
+
+```catala
+scope DeMinimis:
+  rule twenty_five_percent_rule under condition
+    twenty_five_percent_rule_available and
+    (facts.form with pattern Technology) and us_content_share <= 0.25 and
+    facts.one_time_report_filed
+  consequence fulfilled
+```
+
+## § 734.4(e) to (g)
+
+#### § 734.4(e)
+
+(e) You are responsible for making the necessary calculations to determine whether the de minimis provisions apply to your situation. See supplement no. 2 to part 734 for guidance regarding calculation of U.S. controlled content.
+
+The model does the arithmetic on the values the user enters. Working out
+those values is the user's, as this paragraph says.
+
+#### § 734.4(f)
+
+(f) See § 770.3 of the EAR for principles that apply to commingled U.S.-origin technology and software.
+
+A pointer to § 770.3, which is not modelled.
+
+#### § 734.4(g)
+
+(g) Recordkeeping requirement. The method by which you determined the percentage of U.S. content in foreign software or technology must be documented and retained in your records in accordance with the recordkeeping requirements in part 762 of the EAR. Your records should indicate whether the values you used in your calculations are actual arms-length market prices or prices derived from comparable transactions or costs of production, overhead, and profit.
+
+A recordkeeping duty. It does not change whether an item is subject to the
+EAR, so it is not encoded.

@@ -6,6 +6,8 @@ is what `tools/sync_check.py` compares the quotes against.
 
 | Provision | eCFR's latest amendment at snapshot | Federal Register |
 |---|---|---|
+| 15 CFR 734.3 | 2024-07-18 | not recorded yet |
+| 15 CFR 734.4 | 2026-12-10 | not recorded yet |
 | 15 CFR 734.9 | 2026-11-19 | 91 FR 74976 |
 | Supplement No. 1 to Part 740 | 2026-12-10 | not recorded yet |
 | 15 CFR 772.1 | 2026-12-15 | not recorded yet |

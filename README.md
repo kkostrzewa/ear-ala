@@ -8,12 +8,14 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-21):** eight of the eleven Foreign-Direct Product (FDP)
+**Status (2026-12-21):** § 734.3 (items subject to the EAR) and § 734.4 (de
+minimis U.S. content) are modelled, with § 734.9 called from § 734.3(a)(4)
+and (a)(5). Eight of the eleven Foreign-Direct Product (FDP)
 rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
 the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
 rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
 Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
-148 tests pass. Paragraphs (a), (e) and (g) are not modelled yet.
+198 tests pass. Paragraphs (a), (e) and (g) of § 734.9 are not modelled yet.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -33,6 +35,8 @@ they cannot check that the reading is right.
 
 ```
 common/ear_types.catala_en          shared types: ECCNs, items, technology
+ear/part_734/s734_3.catala_en       § 734.3: items subject to the EAR (top level)
+ear/part_734/s734_4.catala_en       § 734.4: de minimis U.S. content
 ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top level
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
 ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
@@ -69,9 +73,14 @@ python3 tools/sync_check.py check --online
 
 ## What the model does and does not decide
 
-It answers one question: given facts about a foreign-produced item, do
-§ 734.9(b), (c), (d), (f), (h), (i), (j) or (k) make it subject to the EAR, and under which rule? It
-stops there. Whether a license is needed is a later step (see `PLAN.md`).
+It answers one question: is an item "subject to the EAR" under § 734.3, and
+on which grounds? Those are: being in the United States, U.S. origin, U.S.
+content with no de minimis level or above the de minimis levels of § 734.4,
+the FDP rules of § 734.9 ((b), (c), (d), (f), (h), (i), (j) and (k)), and the
+note on items made from encryption items exported under License Exception
+ENC; less the exclusions in § 734.3(b). It stops there. Whether a license is
+needed is a later step (see `PLAN.md`). `S734_9.ForeignDirectProductRules`
+can still be called on its own for the FDP question alone.
 
 These facts are **inputs**. The model does not decide them, and the answer is
 only as good as they are:
@@ -98,6 +107,17 @@ only as good as they are:
 | The countries whose government is known to be a party to the transaction | (j) | "knowledge" |
 | Where a CCL or supplement no. 6 or 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is produced or destined | (f) | "knowledge" |
 | Headquarters countries of every party to the transaction, and of their ultimate parents | (h) | a fact about the parties; Note 6 sets no knowledge standard |
+| Whether the item is of U.S. origin | § 734.3(a)(2) | a fact |
+| Which exclusions in § 734.3(b) apply (exclusive control by another agency, printed matter, published, fundamental research, and the rest) | § 734.3(b) | each is a judgment; exclusive ITAR control is the jurisdiction question |
+| Whether the item was developed or produced from U.S. encryption items exported under License Exception ENC (§ 740.17(a)) | § 734.3, note to (a)(4) | § 740.17 is not modelled |
+| Whether the foreign-made item is a commodity, software or technology, and its total value | § 734.3(a)(3), § 734.4 | EAR99 has no product group to read it from; values follow supplement no. 2 to part 734 |
+| Each piece of U.S.-origin content: classification, kind, value, and whether it is "controlled" | § 734.3(a)(3), § 734.4 | "controlled" depends on whether it would need a license to the destination (supplement no. 2 to part 734), which needs the Commerce Country Chart |
+| For content: AT-only software, integrated circuit, memory circuit, and its License Exception ENC history | § 734.4(a)(1), (a)(8), (a)(9), (b), notes to (c)(1) and (d)(1) | CCL lookups and facts about how it was exported |
+| For computers: whether APP exceeds the level in 4A003.b or 4A994.b, and whether the destination is Computer Tier 3 | § 734.4(a)(1) | technical judgment; "Computer Tier 3" is not modelled |
+| Whether equipment is for advanced-node IC "development" or "production", and whether the first exporting country lists it | § 734.4(a)(3) | end use and a foreign control list |
+| Whether the item is a "military commodity" | § 734.4(a)(5) | a judgment under § 772.1 |
+| Exclusion from the § 742.4(a)(4) or § 742.6(a)(6) license requirement; a Footnote 5 entity; "knowledge" of advanced-node logic or DRAM production | § 734.4(a)(8), (a)(9) | licensing provisions not modelled; Entity List; "knowledge" |
+| Whether the one-time report for commingled technology was filed | § 734.4(c)(3), (d)(3) | a fact |
 
 The Country Groups (Supp. 1 to Part 740) are not inputs. They are generated
 from the pinned eCFR text. The generator also adds, in no group, destinations
@@ -204,6 +224,50 @@ concerns.
     Belarus is (g), not modelled yet; an item can meet both. Exclusions
     (e.g. for food and medicine) and license exceptions are in § 746.8, which
     the model does not reach.
+
+§ 734.3, items subject to the EAR
+28. (a)(4) and (a)(5) name the "direct product" and plant prongs of § 734.9,
+    but not its third prong (an item that "contains" a commodity made by a
+    listed plant, used by § 734.9(e)(3) and (k)). Read as: "as described in
+    § 734.9" takes in all of § 734.9.
+29. (b)(1)(v) lists PTO-regulated patent-application technology among items
+    not subject to the EAR, yet itself says such technology "is subject to the
+    EAR" and that exports not approved under PTO regulations must comply with
+    the EAR. Read as excluding only exports approved under 37 CFR part 5.
+30. The note to (b)(2) and (b)(3) says encryption source code in electronic
+    form "remains subject to the EAR (see § 734.17)", which sits uneasily with
+    the exclusion of published § 742.15(b) source code. The model does not
+    test the medium; only the third sentence (public 5D002 object code) is
+    encoded.
+31. Only "controlled" U.S.-origin content counts, and what is controlled
+    depends on the destination (supplement no. 2 to part 734). That is a user
+    input, and most de minimis outcomes turn on it.
+
+§ 734.4, de minimis U.S. content
+32. (a)(8) says "related to the SME FDP rule" and (a)(9) "for items related to
+    the Footnote 5 FDP rule". Both are read as labels, not as conditions that
+    the item fall under § 734.9(k) or (e)(3).
+33. (a)(1) refers to "Computer Tier 3 destinations", which the modelled text
+    does not define, and to APP levels in 4A003.b and 4A994.b, not checked
+    against Part 774. All are inputs.
+34. (a)(3) sets no U.S.-content test of its own. It is reached only through
+    § 734.3(a)(3), so equipment with no controlled U.S. content is not caught.
+35. (a)(4)'s list "9E003.a.1 through a.6, a.8, .h, .i, and .l" is read as
+    9E003.a.1 to a.6, a.8, h, i and l.
+36. (a)(6) is read from the content's paragraph: content classified only to
+    the entry (e.g. "9A515") is caught by neither (i) nor (ii).
+37. (b)(2) (5A992, 5D992, 5E992.b) is read as content with no requirement
+    beyond the de minimis levels.
+38. (c) says "Except as provided in paragraphs (a) and (b)(1)(iii)"; read as
+    pointing at the E:1/E:2 limit in (b)(1)(iii), which the model applies.
+    Neither (c) nor (d) is checked against whether the transaction is in fact
+    a reexport.
+39. Note (3) to (c)(1) and (d)(1) (software that is not AT-only or EAR99) is
+    read as limiting what the exclusion covers: the commodity can still be
+    excluded, the software must be assessed on its own, and its value still
+    counts. The opposite reading would make more items subject to the EAR.
+40. (c)(3) and (d)(3): the exclusion for commingled technology is applied only
+    once the one-time report has been filed.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
