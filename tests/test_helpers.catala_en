@@ -70,6 +70,8 @@ declaration nothing_known content S734_9.Transaction
     -- known_developer_headquarters: []
     -- known_for_mask_or_ic_production: false
     -- party_headquarters: []
+    -- known_supercomputer_use_locations: []
+    -- known_supercomputer_part_locations: []
   }
 
 declaration known_destination content S734_9.Transaction

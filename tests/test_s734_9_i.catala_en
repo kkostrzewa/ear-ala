@@ -1,0 +1,292 @@
+# Tests: § 734.9(i), the "supercomputer" FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_i.catala_en` before the tests were run. They are not
+taken from BIS guidance.
+
+## Building blocks
+
+```catala
+## An EAR99 circuit board, the direct product of U.S.-origin 3E001 technology.
+declaration board_from_3e001_technology content T.ForeignProducedItem
+  equals T.ForeignProducedItem {
+    -- classification: T.Classification.Ear99
+    -- located_outside_us: true
+    -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    -- produced_by_plant_from: []
+    -- ns_controlled: false
+    -- contains_produced_by_foreign_plant_from: []
+    -- for_items: []
+    -- kind: T.ItemKind.OtherKind
+  }
+
+## Known to be for use in a "supercomputer" in China.
+declaration for_china_supercomputer content S734_9.Transaction
+  equals H.nothing_known but replace {
+    -- known_supercomputer_use_locations: [G.Country.China]
+  }
+```
+
+## Prong (i): direct product of technology or software
+
+An EAR99 circuit board, the direct product of U.S.-origin 3E001 technology, known to be for a "supercomputer" in China. (i)(1) sets no test on the item, so an EAR99 item is caught.
+
+```catala
+#[test] declaration scope I_Ear99ForChinaSupercomputer:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_Ear99ForChinaSupercomputer:
+  definition fdp.item equals
+    board_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules = [S734_9.FdpRule.Supercomputer]
+```
+
+Prong (i) asks only that the technology be subject to the EAR.
+
+```catala
+#[test] declaration scope I_ForeignOriginSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_ForeignOriginSubjectToEar:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- direct_product_of: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion fdp.subject_to_ear
+```
+
+Technology not subject to the EAR does not count.
+
+```catala
+#[test] declaration scope I_TechNotSubjectToEar:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_TechNotSubjectToEar:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- direct_product_of: [H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion not fdp.subject_to_ear
+```
+
+4D090 is in the (h) list but not in this one.
+
+```catala
+#[test] declaration scope I_4D090NotListed:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_4D090NotListed:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 4, T.ProductGroup.D, 90)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion not fdp.subject_to_ear
+```
+
+4D993 "software" is in the (i)(1)(i) list.
+
+```catala
+#[test] declaration scope I_4D993DirectProduct:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_4D993DirectProduct:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 4, T.ProductGroup.D, 993)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion fdp.subject_to_ear
+```
+
+## Prong (ii): product of a plant
+
+A plant built with U.S.-origin 3E001 technology.
+
+```catala
+#[test] declaration scope I_PlantUs3E001:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_PlantUs3E001:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion fdp.subject_to_ear
+```
+
+(i)(1)(ii) omits 4D993, so a plant built with 4D993 "software" does not meet this prong.
+
+```catala
+#[test] declaration scope I_Plant4D993:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_Plant4D993:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 4, T.ProductGroup.D, 993)]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion not fdp.subject_to_ear
+```
+
+Prong (ii) requires U.S. origin.
+
+```catala
+#[test] declaration scope I_PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_PlantForeignOrigin:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- direct_product_of: []
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion not fdp.subject_to_ear
+```
+
+## Country and end-use scope
+
+A "supercomputer" in Macau.
+
+```catala
+#[test] declaration scope I_MacauSupercomputer:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_MacauSupercomputer:
+  definition fdp.item equals
+    board_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer but replace {
+      -- known_supercomputer_use_locations: [G.Country.Macau]
+    }
+  assertion fdp.subject_to_ear
+```
+
+A "supercomputer" in Russia is outside (i)(2), which names only the PRC and Macau.
+
+```catala
+#[test] declaration scope I_RussiaSupercomputer:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_RussiaSupercomputer:
+  definition fdp.item equals
+    board_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer but replace {
+      -- known_supercomputer_use_locations: [G.Country.Russia]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+(i)(2)(ii): incorporated into a "component" for a "supercomputer" in China.
+
+```catala
+#[test] declaration scope I_PartForChinaSupercomputer:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_PartForChinaSupercomputer:
+  definition fdp.item equals
+    board_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer but replace {
+      -- known_supercomputer_use_locations: []
+      -- known_supercomputer_part_locations: [G.Country.China]
+    }
+  assertion fdp.subject_to_ear
+```
+
+Known to be headed to China, but nothing known about a "supercomputer". (i)(2) is an end-use test, not a destination test.
+
+```catala
+#[test] declaration scope I_DestinationAloneNotEnough:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_DestinationAloneNotEnough:
+  definition fdp.item equals
+    board_from_3e001_technology
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer but replace {
+      -- known_supercomputer_use_locations: []
+      -- destinations_known: [G.Country.China]
+    }
+  assertion not fdp.subject_to_ear
+```
+
+The introductory text limits every rule to items located outside the United States.
+
+```catala
+#[test] declaration scope I_LocatedInUs:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_LocatedInUs:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- located_outside_us: false
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer
+  assertion not fdp.subject_to_ear
+```
+
+## Overlap with (h)
+
+A 3A090.a integrated circuit from 3E001 technology, headed to China, a party headquartered in China, for a "supercomputer" in China: (h) and (i) both apply.
+
+```catala
+#[test] declaration scope I_AlsoMeetsAdvancedComputing:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope I_AlsoMeetsAdvancedComputing:
+  definition fdp.item equals
+    board_from_3e001_technology but replace {
+      -- classification: H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+      -- kind: T.ItemKind.IntegratedCircuit
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    for_china_supercomputer but replace {
+      -- destinations_known: [G.Country.China]
+      -- party_headquarters: [G.Country.China]
+    }
+  assertion fdp.subject_to_ear
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.AdvancedComputing; S734_9.FdpRule.Supercomputer]
+```

@@ -88,13 +88,15 @@ weekly in CI. That is not set up yet.
    all of (h)(2) and Note 5 left to classification, both decided with the
    user. Added `kind` and `for_items` to items, and the (h)(2) knowledge and
    party facts to `Transaction`.
-6. **§ 734.9(f), (i), (j).** Knowledge, destination and end-use tests.
-7. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
+6. **Done: § 734.9(i), the supercomputer rule.** No item test in the product
+   scope. Added the known "supercomputer" locations to `Transaction`.
+7. **§ 734.9(f), (j).** Knowledge, destination and end-use tests.
+8. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
    aggregation as its own scope. Check first whether the September 2025
    affiliates rule (90 FR 47211) is in force: it may have been suspended.
-8. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
+9. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
-9. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
+10. **Part 732 orchestration, the Commerce Country Chart (§ 738.4), and
    license exceptions (Part 740).**
 
 ## Known issues in § 734.9 found so far
@@ -102,10 +104,14 @@ weekly in CI. That is not set up yet.
 Recorded here until their paragraphs are implemented and the notes move into
 `sync.toml`:
 
-* (i)(1)(i) lists 4D993; the parallel list in (i)(1)(ii) omits it.
 * (e)(3)(i)(A) and (e)(3)(i)(B) list different ECCNs: (B) adds 3D992 and
   3E992 and drops the "(for 3B903)" qualifier on 3D901.
 * (e)(1) omits 5D002 and 5E002; (e)(2) includes them. Probably deliberate.
+
+Found while building (i), and recorded in `sync.toml`:
+
+* (i)(1)(ii) omits 4D993, which (i)(1)(i) lists.
+* (i)(1) sets no test on the item, so EAR99 items can be caught.
 
 Found while building (b), and recorded in `sync.toml`:
 

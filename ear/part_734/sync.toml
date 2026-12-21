@@ -609,6 +609,97 @@ drafting_notes = "Placed under (h)(2)(ii) but says 'under paragraph (h)'. Read a
 guidance = []
 
 [[paragraph]]
+cite = "734.9(i)"
+file = "s734_9_i.catala_en"
+text_hash = "sha256:e56a9e67eaa34f1b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e56a9e67eaa34f1b"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(i)(1)"
+file = "s734_9_i.catala_en"
+text_hash = "sha256:1a697ee791b4f7fc"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:1a697ee791b4f7fc"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Sets no test on the item itself: any item, EAR99 included, can qualify. Unlike (b), (c), (d), (h) and (k)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(i)(1)(i)"
+file = "s734_9_i.catala_en"
+text_hash = "sha256:9af162a31a993dce"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9af162a31a993dce"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Requires only 'subject to the EAR', not U.S. origin. The (h) list without 4D090. Includes 4D993."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(i)(1)(ii)"
+file = "s734_9_i.catala_en"
+text_hash = "sha256:31664f16e938abb5"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:31664f16e938abb5"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Omits 4D993, which (i)(1)(i) includes. Encoded literally: a plant built with 4D993 software does not meet this prong. Unresolved whether deliberate. Plant location outside the United States implied for a foreign-produced item."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(i)(2)"
+file = "s734_9_i.catala_en"
+text_hash = "sha256:685aa4098ac286df"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:685aa4098ac286df"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Knowledge standard. 'Supercomputer' (772.1) and the end use are judgments; the user supplies the known supercomputer locations. 'PRC' read as China in the Country Group table, which has no separate Hong Kong entry."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(i)(2)(i)"
+file = "s734_9_i.catala_en"
+text_hash = "sha256:9f645c69eca5f721"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9f645c69eca5f721"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(i)(2)(ii)"
+file = "s734_9_i.catala_en"
+text_hash = "sha256:605684134e139fb4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:605684134e139fb4"
+reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
 cite = "734.9(k)"
 file = "s734_9_k.catala_en"
 text_hash = "sha256:04ecb9edb467aa19"
@@ -712,5 +803,5 @@ depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Knowledge standard: tested against the user-supplied destinations_known, not the destination field. Macau named separately because it is not in D:5."
 guidance = []
 
-# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e), (f), (g), (i), (j).
+# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e), (f), (g), (j).
 # They get entries here when their slice is written.

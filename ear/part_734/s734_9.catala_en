@@ -14,8 +14,8 @@ Each paragraph of the regulation is quoted under a heading that gives its
 citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
-Implemented so far: the introductory text and paragraphs (b), (c), (d), (h)
-and (k). Paragraphs (a), (e), (f), (g), (i) and (j) are not yet implemented.
+Implemented so far: the introductory text and paragraphs (b), (c), (d), (h),
+(i) and (k). Paragraphs (a), (e), (f), (g) and (j) are not yet implemented.
 
 #### § 734.9 introductory text
 
@@ -42,7 +42,7 @@ declaration enumeration FdpRule:
   -- RussiaBelarusCrimea       # (f), not yet implemented
   -- RussiaBelarusMilitary     # (g), not yet implemented
   -- AdvancedComputing         # (h)
-  -- Supercomputer             # (i), not yet implemented
+  -- Supercomputer             # (i)
   -- Iran                      # (j), not yet implemented
   -- SemiconductorManufacturingEquipment  # (k)
 ```
@@ -113,11 +113,13 @@ scope FdpProductScope:
 
 > Include: s734_9_h.catala_en
 
+> Include: s734_9_i.catala_en
+
 > Include: s734_9_k.catala_en
 
 ## What the reexporter or transferor knows
 
-Some rules, such as (h) and (k), apply only if there is "knowledge" (§ 772.1)
+Some rules, such as (h), (i) and (k), apply only if there is "knowledge" (§ 772.1)
 of a fact about the transaction. Whether there is knowledge is a judgment, so
 the user supplies the facts known. `destinations_known` lists the
 destinations the item is known to be headed to. It is separate from
@@ -135,6 +137,14 @@ any transaction involving the item (purchaser, intermediate or ultimate
 consignee, end user, and any other), the country of its headquarters and of
 its ultimate parent's headquarters.
 
+(i)(2) adds two lists of countries in which a "supercomputer" is located or
+to which it is destined: one where the item is known to be for that
+"supercomputer" itself, in any of the uses (i)(2)(i) lists (design,
+"development", "production", operation, installation, maintenance, repair,
+overhaul or refurbishing), and one where the item is known to be
+incorporated into, or used to develop or produce, a "part", "component" or
+"equipment" for it ((i)(2)(ii)).
+
 ```catala-metadata
 declaration structure Transaction:
   data destinations_known content list of G.Country
@@ -142,6 +152,8 @@ declaration structure Transaction:
   data known_developer_headquarters content list of G.Country
   data known_for_mask_or_ic_production content boolean
   data party_headquarters content list of G.Country
+  data known_supercomputer_use_locations content list of G.Country
+  data known_supercomputer_part_locations content list of G.Country
 
 ## Macau or a destination in Country Group D:5, as (h) and (k) both say.
 declaration macau_or_d5 content boolean
@@ -165,6 +177,7 @@ declaration scope ForeignDirectProductRules:
   rule_c scope Rule9x515
   rule_d scope Rule600Series
   rule_h scope RuleAdvancedComputing
+  rule_i scope RuleSupercomputer
   rule_k scope RuleSme
   output applicable_rules content list of FdpRule
   output subject_to_ear condition
@@ -180,6 +193,8 @@ scope ForeignDirectProductRules:
   definition rule_d.destination equals destination
   definition rule_h.item equals item
   definition rule_h.transaction equals transaction
+  definition rule_i.item equals item
+  definition rule_i.transaction equals transaction
   definition rule_k.item equals item
   definition rule_k.transaction equals transaction
 
@@ -190,6 +205,7 @@ scope ForeignDirectProductRules:
       (if rule_c.applies then [NineX515] else []) ++
       (if rule_d.applies then [Series600] else []) ++
       (if rule_h.applies then [AdvancedComputing] else []) ++
+      (if rule_i.applies then [Supercomputer] else []) ++
       (if rule_k.applies then [SemiconductorManufacturingEquipment] else [])
 
   rule subject_to_ear under condition number of applicable_rules > 0
