@@ -19,8 +19,15 @@ Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 **No person has reviewed the code against the regulation yet.** Every
 `reviewed_by` entry in `sync.toml` reads "Claude … Not yet reviewed by a
 person." The tests check that the code does what we read the text to say;
-they cannot check that the reading is right. This is an experiment and not
-legal advice.
+they cannot check that the reading is right.
+
+> **Disclaimer.** This project is not legal advice. It is an experimental
+> model that no lawyer has reviewed, and its answers may be wrong, incomplete
+> or out of date. Do not rely on it to decide whether an item is subject to
+> the EAR or needs a license. Check the current regulations and consult the
+> Bureau of Industry and Security or qualified export-control counsel. The
+> same disclaimer is in `NOTICE`, which redistributions must keep
+> (Apache-2.0, section 4(d)).
 
 ## Layout
 
@@ -200,3 +207,12 @@ concerns.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
+
+## License
+
+Apache License 2.0; see `LICENSE` and `NOTICE`. The quoted regulation text
+and the eCFR snapshots under `source/` are U.S. Government works in the public
+domain and are not covered by the license.
+
+`python3 tools/sync_check.py check` fails if the disclaimer sentence "This
+project is not legal advice." is missing from `README.md` or `NOTICE`.

@@ -143,7 +143,28 @@ def check(online):
         label = ", ".join(st) if st else "in_sync"
         print(f"{key:28} {label}")
         problems += bool(st)
+    problems += check_disclaimer()
     return 1 if problems else 0
+
+
+# The project must always say that it is not legal advice. Do not remove this
+# check or the sentence it looks for.
+DISCLAIMER = "This project is not legal advice."
+DISCLAIMER_FILES = ("README.md", "NOTICE")
+
+
+def check_disclaimer():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    missing = 0
+    for name in DISCLAIMER_FILES:
+        try:
+            with open(os.path.join(root, name), encoding="utf-8") as f:
+                ok = DISCLAIMER in normalize(f.read().replace(">", " "))
+        except FileNotFoundError:
+            ok = False
+        print(f"{'disclaimer ' + name:28} {'in_sync' if ok else 'missing'}")
+        missing += not ok
+    return missing
 
 
 def main():
