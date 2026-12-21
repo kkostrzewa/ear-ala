@@ -166,5 +166,7 @@ Found while building (f), and recorded in `sync.toml`:
   Parenthesise the call.
 * `List_en.sequence of a, b` excludes `b` (`sequence of 1, 2 = [1]`),
   although its doc comment gives an inclusive example.
+* `not f of x` parses as `(not f) of x`. Write `not (f of x)`.
+* `sum money of` is deprecated; use `Money.sum of`.
 * Top-level declarations in a test file are private to it; helpers shared by
   several test files live in the `Test_helpers` module.
