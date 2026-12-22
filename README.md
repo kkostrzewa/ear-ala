@@ -42,9 +42,9 @@ information and software keys) has two scopes of its own. § 734.20
 §§ 734.13 to 734.18. § 742.4(a)
 (national security license requirements) has a scope of its own, not connected
 to the top level. Supplement no. 4 to part 742 is generated, and no. 7 is
-quoted without code. § 742.6(a)(1) to (a)(5) and (a)(9) (regional stability)
+quoted without code. § 742.6(a)(1) to (a)(6) and (a)(9) (regional stability)
 have a scope of their own too, also not connected; the rest of § 742.6 is not
-modelled. 656 tests pass.
+modelled. 739 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -104,7 +104,7 @@ ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, B,
                                     table)
 ear/part_742/s742_1.catala_en       § 742.1: what Part 742 covers (pointers only)
 ear/part_742/s742_4.catala_en       § 742.4(a): national security license requirements
-ear/part_742/s742_6.catala_en       § 742.6(a)(1)-(5), (9): regional stability license requirements
+ear/part_742/s742_6.catala_en       § 742.6(a)(1)-(6), (9): regional stability license requirements
 ear/part_742/supp7_742.catala_en    Supp. 7 to Part 742, included by s742_4.catala_en (no code)
 ear/part_742/supp4_742_countries.catala_en        GENERATED Supp. 4 to Part 742 country list
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
@@ -215,11 +215,14 @@ outside it. Always read it with `hong_kong_not_determined`, which lists the
 paragraphs that would require a license if Hong Kong is to be treated as China
 (question 108). No other scope calls it yet.
 
-`S742_6.RegionalStabilityRequirement` says which of § 742.6(a)(1) to (a)(5) and
-(a)(9) require a license for regional stability reasons. An empty list means
-only that these paragraphs require none: the rest of § 742.6(a), which includes
-advanced computing and semiconductor items, .y items and Pakistan, is not
-modelled. No other scope calls it yet.
+`S742_6.RegionalStabilityRequirement` says which of § 742.6(a)(1) to (a)(6) and
+(a)(9) require a license for regional stability reasons, including those for
+advanced computing and semiconductor manufacturing items in (a)(6). An empty
+list means only that these paragraphs require none: the rest of § 742.6(a),
+which includes .y items, Pakistan and the worldwide controls of (a)(10) and
+(a)(15), is not modelled, and the CCL states some requirements that § 742.6(a)
+does not (question 126). Always read it with `hong_kong_not_determined`, as for
+§ 742.4(a) (question 118). No other scope calls it yet.
 
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such
@@ -325,6 +328,11 @@ only as good as they are:
 | For § 742.6(a): the item's Country Chart columns; for a 6A003.b.4.b camera, whether its frame rate is over 60 Hz, whether it has over 111,000 elements, whether it is to be embedded in a civil product, and whether it is fully packaged as a consumer-ready civil product | § 742.6(a)(1), (a)(2), (a)(4) | Part 774 is not modelled; facts about the item and its use |
 | Whether the export or reexport is authorized by the terms of a BIS license described in (iii) or (v) (`authorized_under_a_2_iii`, `authorized_under_a_2_v`) | § 742.6(a)(2)(iii), (v) | depends on the license, and on whether the recipient is a "civil end-user" or an "authorized company" |
 | Whether a 0A919 item is reexported as part of a military deployment, and by a unit of which government (`military_deployment`; looked up in Country Group A:1) | § 742.6(a)(3) | facts about the reexport |
+| For § 742.6(a)(6)(i)(A): the same facts about the ground of jurisdiction and the reexporting entity as for § 742.4(a)(4)(ii) | § 742.6(a)(6)(i)(A)(2) | as for § 742.4(a)(4)(ii) |
+| What "software" or "technology" is for (`for_items`) | § 742.6(a)(6)(i)(B), (ii), (iii)(A) | classification |
+| Where an export from abroad originates (`exported_from`); where the developer of the "technology" and its ultimate parent are headquartered; whether the "technology" is the direct product of "software" subject to the EAR; whether it is for the "production" of the listed commodities | § 742.6(a)(6)(ii) | facts about the transaction and the developer; "direct product" lineage |
+| Where the ultimate consignee, the end users and their ultimate parents are headquartered; whether the § 743.10 reporting requirements are followed | § 742.6(a)(6)(iii)(A)(1), Note 1 | facts about the parties; the reports are due after the transaction |
+| Whether the ultimate consignee and all end users are approved in supplement no. 8 to part 740 (`consignee_and_all_end_users_approved_in_uae`) | § 742.6(a)(6)(iii)(A)(2) | a list of entities, not modelled; some approvals expire |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
 | Whether supplement no. 5 to part 774 identifies the exception relied on for the item's 0Y521 entry (`item_specific_0y521_exception`) | § 740.2(a)(14) | Part 774 is not modelled |
@@ -934,6 +942,57 @@ concerns.
     model reads these words as describing the whole of each entry, not as a
     further condition. The CCL's own wording ("RS applies to entire entry")
     supports this, but Part 774 is not pinned here.
+118. § 742.6(a)(6) turns on Macau and Country Groups D:1, D:4 and D:5, and does
+    not name Hong Kong. The model answers as in question 108: as written, with
+    `hong_kong_not_determined` listing what would also require a license if Hong
+    Kong is to be treated as China. Decided with the maintainer.
+119. § 742.6(a)(6)(i)(A)(1) requires a license for "exports, reexports, and
+    transfers (in-country)", where § 742.4(a)(4)(i), for the same items, adds
+    "exports from abroad". Its exclusions still speak of items "exported from
+    abroad". The model enters an export from abroad as a reexport, so the
+    requirement covers it. Is the omission meant to change anything?
+120. § 742.6(a)(6) limits some ECCNs by what the "software" or "technology" is
+    for, and does not say what happens when it is for several items. The model
+    requires a license if any one of them is a listed item. Decided with the
+    maintainer.
+121. § 742.6(a)(6)(ii) excludes destinations in Country Groups A:5 and A:6.
+    Liechtenstein is in neither, but Switzerland is in A:5, and the model treats
+    Liechtenstein as Switzerland, as in questions 102 and 110. This removes a
+    license requirement. Decided with the maintainer. Against it, § 742.6(a)(14)
+    lists Liechtenstein and Switzerland separately, which suggests that the EAR
+    does not always mean one by the other; that bears on questions 102, 110 and
+    113 too.
+122. § 742.6(a)(6)(ii) is "consistent with" § 734.9(h)(1)(i)(B)(1) and (h)(2)(ii).
+    The model reads this as a pointer, so it does not also require that the
+    "technology" be for a mask or an integrated circuit wafer or die, as (h)(2)(ii)
+    does. The requirement reaches "any destination worldwide" but Country Groups
+    A:5 and A:6. The United States is in neither, so read literally an export
+    from China to the United States needs a license. The model cannot take the
+    United States as a destination and gives no answer for one.
+123. Note 1 to § 742.6(a)(6)(iii)(A)(1) lifts the requirement for "an ultimate
+    consignee or end user" headquartered in the United States or with a parent
+    there. The model reads "or" literally, so either party is enough: a shipment
+    to a U.S.-owned consignee in Malaysia for an end user headquartered in China
+    needs no license under (1). Paragraph (2) says "the ultimate consignee and
+    all end users", so the difference may be deliberate, or the note may be meant
+    to cover both parties. **This reading is permissive.** Decided with the
+    maintainer. The note also depends on reports under § 743.10 that are due
+    after the transaction; following them is an input.
+124. § 742.6(a)(6)(iii)(A)(2) excludes destinations in Country Groups A:5 or A:6
+    and then adds "or the United Arab Emirates", which is in A:5. The model reads
+    the exclusion as limiting only the Country Groups, so the United Arab
+    Emirates stays covered. The CCL's own wording supports this.
+125. The exception in § 742.6(a)(6)(iii)(A)(2) for "approved entities in the United
+    Arab Emirates" is applied only when the destination is the United Arab
+    Emirates.
+126. The CCL and § 742.6(a) disagree in places, and the model follows § 742.6(a).
+    The CCL (as of 2026-12-15, not pinned here) controls 3A069 and 3E069 for RS
+    to Macau and Country Group D:5, citing § 742.6(a)(12) and (a)(13), but (a)(12)
+    is about Pakistan and (a)(13) is reserved. It controls 3A999 for RS to Iraq,
+    but (a)(5) does not list 3A999. For these the model returns no requirement
+    although the CCL states one. For 3E001 "technology" for 3A001.z and 3A090, the
+    CCL names Country Groups D:1, D:4 and D:5 but not the United Arab Emirates or
+    the five countries of (a)(6)(iii)(A)(1), which the text does.
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs

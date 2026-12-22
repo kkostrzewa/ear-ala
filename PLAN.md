@@ -285,8 +285,19 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    get an empty answer; (2) a 6A003.b.4.b camera to India keeps the (a)(4)(i)
    requirement though (a)(4)(ii) exempts Country Group A:1; (3) a transaction
    that (a)(2), (3) or (9) describes but exempts does not fall back to (a)(1).
-   The rest of (a) is issue #31, (b) to (d) issues #32 and #33. README
-   questions 111 to 117.
+   (b) to (d) are issues #32 and #33. README questions 111 to 117.
+   **Done (issue #31): § 742.6(a)(6)**, added to `S742_6`, which now takes
+   `deemed` and returns `hong_kong_not_determined`. Decided with the user on
+   2026-12-22: (1) Hong Kong is handled as in `S742_4`; (2) under Note 1 to
+   (a)(6)(iii)(A)(1), either a U.S.-headquartered ultimate consignee or such an
+   end user is enough; (3) what "software" or "technology" is for is a list
+   (`for_items`), where one matching item is enough for a requirement and an
+   exclusion needs all to match; (4) Liechtenstein is treated as Switzerland
+   under (a)(6)(ii). README questions 118 to 126. The rest of (a), (a)(7), (8)
+   and (10) to (15), is issue #160, with these decided the same day: NATO in
+   (a)(14) is the § 772.1 listing, and (a)(10)(ii)(B)(1) is read literally for
+   4D906. After both, `S740_2`'s input `destination_in_742_6_a6_iii_a` is to be
+   computed from `S742_6`, in a change of its own.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).
