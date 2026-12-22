@@ -36,7 +36,6 @@ declaration no_facts content S740_2.RestrictionFacts
     -- infrared_or_image_intensifier_technology: false
     -- associated_3d_3e_software_or_technology: false
     -- a9_ii_other_listed_item: false
-    -- destination_in_742_6_a6_iii_a: false
     -- recipient_headquarters: []
     -- subject_to_742_11: false
     -- shipped_from: []
@@ -740,11 +739,11 @@ scope A9iiUae:
   definition r.columns equals [C.Column.NS1; C.Column.AT1]
   definition r.destination equals G.Country.UnitedArabEmirates
   definition r.activity equals S736_2.Activity.Export
-  definition r.facts equals no_facts but replace { -- destination_in_742_6_a6_iii_a: true }
+  definition r.facts equals no_facts
   assertion r.restrictions = []
 ```
 
-(a)(9)(ii): another § 742.6(a)(6)(iii)(A) destination (the user's input), here Brazil.
+(a)(9)(ii): another § 742.6(a)(6)(iii)(A) destination, here Brazil.
 
 ```catala
 #[test] declaration scope A9iiOther742_6Destination:
@@ -756,8 +755,89 @@ scope A9iiOther742_6Destination:
   definition r.columns equals [C.Column.NS1; C.Column.AT1]
   definition r.destination equals G.Country.Brazil
   definition r.activity equals S736_2.Activity.Export
-  definition r.facts equals no_facts but replace { -- destination_in_742_6_a6_iii_a: true }
+  definition r.facts equals no_facts
   assertion r.restrictions = [S740_2.Restriction.A9ii]
+```
+
+(a)(9)(ii): Vietnam, in Country Group D:1.
+
+```catala
+#[test] declaration scope A9iiVietnam:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A9iiVietnam:
+  definition r.provision equals prov of 3, []
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [letter of 1]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Vietnam
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A9ii]
+```
+
+(a)(9)(ii): Singapore, named in (1) though in Country Group A:6.
+
+```catala
+#[test] declaration scope A9iiSingapore:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A9iiSingapore:
+  definition r.provision equals prov of 3, []
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [letter of 1]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Singapore
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A9ii]
+```
+
+(a)(9)(ii): Israel, in D:4 but also in A:6: not a specified destination.
+
+```catala
+#[test] declaration scope A9iiIsrael:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A9iiIsrael:
+  definition r.provision equals prov of 3, []
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [letter of 1]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Israel
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+```
+
+(a)(9)(ii): Germany: not a specified destination.
+
+```catala
+#[test] declaration scope A9iiGermany:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A9iiGermany:
+  definition r.provision equals prov of 3, []
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [letter of 1]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = []
+```
+
+(a)(9)(ii): Hong Kong, in no Country Group in this model: not a specified destination. Only
+(a)(19), which names Hong Kong, applies.
+
+```catala
+#[test] declaration scope A9iiHongKong:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A9iiHongKong:
+  definition r.provision equals prov of 3, []
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [letter of 1]
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.HongKong
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts
+  assertion r.restrictions = [S740_2.Restriction.A19]
 ```
 
 (a)(10): a commodity subject to § 742.11, exported.

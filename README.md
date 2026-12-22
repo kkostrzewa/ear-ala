@@ -44,7 +44,7 @@ information and software keys) has two scopes of its own. § 734.20
 to the top level. Supplement no. 4 to part 742 is generated, and no. 7 is
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, also not connected; the rest of § 742.6 is not modelled.
-808 tests pass.
+813 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -234,8 +234,7 @@ exceptions. `S740_2.exception_route` says, for each general prohibition,
 whether § 740.1(a) lets a Part 740 exception overcome it (GP 1, 2, 3 and 8).
 It is not connected to `S736_2.GeneralProhibitions` yet. Facts that would
 come from Parts 742 and 746 (whether § 742.7 or § 742.11 reaches the item,
-whether Part 746 lists the exception, the § 742.6(a)(6)(iii)(A)
-destinations), from Parts 744 and 748 (the Unverified List, the parties to
+whether Part 746 lists the exception), from Parts 744 and 748 (the Unverified List, the parties to
 the transaction) and from Part 774 (supplement no. 5's item-specific
 exceptions) are inputs until those Parts are modelled.
 
@@ -320,7 +319,6 @@ only as good as they are:
 | Whether 6E001 or 6E002 "technology" is technology that (a)(7)(i) or (ii) describes (`infrared_or_image_intensifier_technology`) | § 740.2(a)(7) | a technical judgment |
 | Whether 3D or 3E software or technology is "associated" with the listed 3B items (`associated_3d_3e_software_or_technology`) | § 740.2(a)(9)(i) | a judgment |
 | Whether the item is (a)(9)(ii)(A)'s associated software and technology, or is listed in (B) (`a9_ii_other_listed_item`) | § 740.2(a)(9)(ii) | classification and "for" qualifiers |
-| Whether the destination is specified in § 742.6(a)(6)(iii)(A) (`destination_in_742_6_a6_iii_a`) | § 740.2(a)(9)(ii) | § 742.6 is not modelled |
 | Headquarters countries of the entity the item goes to and of its ultimate parent (`recipient_headquarters`) | § 740.2(a)(9)(ii) | a fact about the parties |
 | For § 742.4(a): the item's Country Chart columns; whether its NS entry references § 742.4(a)(5); whether a 6A003.b.4.b camera has 111,000 or fewer elements and a frame rate of 60 Hz or less; whether a camera goes under a § 742.6(a)(2)(iii) or (v) authorization | § 742.4(a)(1) to (a)(3), (a)(5)(i) | Part 774 and § 742.6 are not modelled |
 | Whether the item is subject to the EAR under § 734.4(a)(8) or § 734.9(k); where the reexporting entity is located (`entity_location`; looked up in supplement no. 4 to part 742); whether that country has equivalent controls; where the entity and its ultimate parent are headquartered | § 742.4(a)(4)(ii) | circular with § 734.4(a)(8); facts about the entity, and "located" is not defined; equivalence is a judgment |
@@ -1032,6 +1030,11 @@ concerns.
     question 56, so 0A502.f items need a license to Finland, Sweden, Montenegro
     and North Macedonia, which are members that the listing omits. Decided with
     the maintainer.
+135. § 740.2(a)(9)(ii) restricts License Exceptions for a destination "specified in
+    § 742.6(a)(6)(iii)(A)". The model computes this from the countries that
+    paragraph names. Hong Kong is not among them (question 60), so the restriction
+    does not apply to it by destination, and unlike § 742.6 (question 118) the
+    model does not flag this.
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs

@@ -300,8 +300,9 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    the § 772.1 listing; (4) (a)(10)(ii)(B)(1) is read literally, so 4D906 is not
    excluded; (5) `general_order_6_to_check` is returned for every deemed export
    or reexport that needs a license under (a)(10) or (a)(15). README questions
-   127 to 134. Next, `S740_2`'s input `destination_in_742_6_a6_iii_a` is to be
-   computed from `S742_6`, in a change of its own.
+   127 to 134. `S740_2` now computes the § 742.6(a)(6)(iii)(A) destinations of
+   § 740.2(a)(9)(ii) from `S742_6` (decided the same day), which replaces the
+   input `destination_in_742_6_a6_iii_a`. README question 135.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).
@@ -349,8 +350,7 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      each exception's own terms are modelled. (a)(2) is not coded
      (circular, README question 54). Not connected to
      `S736_2.GeneralProhibitions` yet. The facts that Parts 742 and 746
-     would supply (§ 742.7, § 742.11, the § 742.6(a)(6)(iii)(A)
-     destinations, the Russia/Belarus limited sanctions, Part 746's lists of
+     would supply (§ 742.7, § 742.11, the Russia/Belarus limited sanctions, Part 746's lists of
      permitted exceptions) are inputs for now; each becomes a sub-scope when
      its Part is modelled. § 772.1 "NATO" is quoted and coded literally.
      The DNR and LNR regions of Ukraine were added to `EXTRA_DESTINATIONS`.
