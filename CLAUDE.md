@@ -65,7 +65,7 @@ guesses. When in doubt, encode the text literally and record the doubt.
 eval "$(opam env --switch=catala)"   # Catala 1.3.2; install with tools/setup_catala.sh
 clerk test
 python3 tools/sync_check.py check
-python3 -m unittest tools/test_sync_check.py
+python3 -m unittest tools/test_sync_check.py tools/test_sync_status.py
 ```
 
 All three must pass. Update the test count and status in `README.md` when they

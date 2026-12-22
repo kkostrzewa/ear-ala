@@ -115,6 +115,7 @@ tools/gen_country_groups.py         regenerates the Country Group module
 tools/gen_country_chart.py          regenerates the Commerce Country Chart module
 tools/gen_supp4_742.py              regenerates the Supp. 4 to Part 742 module
 tools/sync_check.py                 checks quotes against the snapshot and eCFR
+tools/sync_status.py                writes the sync status file (see below)
 tools/setup_catala.sh               installs Catala 1.3.2
 ```
 
@@ -135,6 +136,37 @@ python3 tools/sync_check.py check --online
 The Catala tests, the offline check and the checker's tests run on every
 push and pull request to `main`; the online check runs weekly and opens an `ecfr-drift` issue when
 the eCFR text has moved on. See `PLAN.md`, "Sync tracking".
+
+## Sync status file
+
+The `sync-status` workflow publishes a JSON file that says how much of the EAR
+the model implements and whether its quotes still match the eCFR:
+
+    https://raw.githubusercontent.com/kkostrzewa/ear-ala/status/sync-status.json
+
+It lives on the `status` branch, which holds nothing else. The workflow runs
+every Monday, on each push to `main`, and by hand. ear-ala-web displays the file.
+**It covers only the text the model quotes, and says nothing about whether the
+code reads that text correctly.** This project is not legal advice.
+
+| Field | Meaning |
+|---|---|
+| `schema_version` | 1. It goes up if a field changes its meaning or is removed |
+| `state` | `in_sync`: every quote and generated table matches the eCFR. `drifted`: the text of at least one changed, or its section was removed. `unknown`: the check gave no result |
+| `implemented_percent` | words in quoted paragraphs marked `implemented`, as a share of all section text in Parts 730 to 774. Supplements are left out of both |
+| `quoted_percent` | the same for all quoted paragraphs |
+| `pinned_date` | the eCFR date the quotes were taken from |
+| `ecfr_date_checked` | the eCFR date the quotes were compared with |
+| `last_successful_check` | the day (UTC) a check last gave a result. A failed check does not change it |
+| `days_out_of_date` | for each section or supplement whose text changed, the days from its latest amendment to `ecfr_date_checked`; the largest of these. A minimum: the change may have come in an earlier amendment. `null` if unknown |
+| `changed_paragraphs`, `changed_tables` | the quoted paragraphs whose text changed or was removed; the supplements behind generated tables whose text changed |
+| `amended_without_quote_change` | sections and supplements amended since the pin with no change to our quotes. They may hold a new paragraph, so they need a look |
+| `last_successful_result` | when `state` is `unknown`: what the last successful check found, with its own `pinned_date` and `model_commit`. Otherwise `null` |
+| `model_commit`, `model_commit_date` | the ear-ala commit the file describes |
+| `scope_note` | the limits above, for display |
+
+A new section, or a change in a section the model does not quote, is not
+detected. The weekly `ecfr-drift` workflow is separate, and opens an issue.
 
 ## What the model does and does not decide
 
