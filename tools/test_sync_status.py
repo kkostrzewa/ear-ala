@@ -78,6 +78,7 @@ class StatusTest(unittest.TestCase):
               'ecfr_amended = "2025-05-05"\n')
         self.write("ear/part_734/sync.toml", m)
         # What the fake eCFR serves: identifier -> [(date, removed)], and text.
+        # The versions of one identifier are issued in the order listed.
         self.versions = {"734.1": [("2025-05-05", False)],
                          "Supplement No. 1 to Part 734": [("2025-05-05", False)],
                          "Supplement No. 2 to Part 734": [("2025-05-05", False)]}
@@ -101,8 +102,10 @@ class StatusTest(unittest.TestCase):
             return json.dumps({"titles": [{"number": 15, "up_to_date_as_of": TODAY}]})
         if "/versions/" in u.path:
             return json.dumps({"content_versions": [
-                {"identifier": i, "date": d, "removed": r}
-                for i, vs in self.versions.items() for d, r in vs
+                {"identifier": i, "date": d, "removed": r,
+                 "issue_date": f"2026-03-{n:02}"}
+                for i, vs in self.versions.items()
+                for n, (d, r) in enumerate(vs, 1)
                 if q.get("section", i) == i]})
         self.assertIn(f"/full/{TODAY}/", u.path)
         name = q.get("section") or q["appendix"]
@@ -207,6 +210,13 @@ class StatusTest(unittest.TestCase):
         self.assertEqual((rc, d["state"]), (0, "drifted"))
         self.assertEqual(d["changed_paragraphs"], ["734.1(a)", "734.1(b)"])
         self.assertEqual(d["days_out_of_date"], 30)
+
+    def test_removed_on_the_date_of_the_version_before(self):
+        self.versions["734.1"].append(("2025-05-05", True))   # as § 742.10
+        del self.text["734.1"]
+        d, rc = self.run_status()
+        self.assertEqual((rc, d["state"]), (0, "drifted"))
+        self.assertEqual(d["changed_paragraphs"], ["734.1(a)", "734.1(b)"])
 
     # ------------------------------------------------------------ unknown
 

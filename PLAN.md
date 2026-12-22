@@ -108,9 +108,8 @@ in CI (`.github/workflows/`):
 * `sync-status.yml`, weekly, on each push to `main` and by hand: writes the
   sync status file with `tools/sync_status.py` and publishes it on the
   `status` branch for ear-ala-web (issue #168; fields in `README.md`). Unlike
-  `check --online`, it compares generated tables with today's text, treats a
-  removed section as drift (for `check --online` its 404 is an API failure),
-  and does not count an amendment that leaves our quotes alone as drift.
+  `check --online`, it compares generated tables with today's text, and does
+  not count an amendment that leaves our quotes alone as drift.
 
 GitHub disables scheduled workflows in a public repository after 60 days
 without repository activity, and says so only by email. When work pauses
@@ -121,7 +120,10 @@ What `--online` covers: each `[[source]]` is looked up by `section`, or by
 are quoted, and Supplement No. 1 to Part 740). Every quote is compared with
 the text eCFR serves as of the title's `up_to_date_as_of` date, and each
 source and generated table is flagged `amended_since` if eCFR lists a later
-version than its `ecfr_amended`. Its limits:
+version than its `ecfr_amended`. eCFR keeps listing a removed section, marked
+as removed, but answers 404 for its text. Such a source, its paragraphs and a
+removed generated table are `not_in_ecfr`, not an API failure (issue #170). Its
+limits:
 
 * A generated table is not compared with today's XML, only flagged by
   amendment date. After an `amended_since`, regenerate it from new XML and

@@ -262,9 +262,12 @@ class CheckTest(unittest.TestCase):
 class FakeEcfr:
     """Stands in for sync_check._fetch_once. Answers by URL:
     titles.json, versions (latest date, or none), full text (current XML).
+    `removed` lists the dates of versions marked removed, as (date, issue
+    date). With `text` None, the full text answers 404.
     `fail` is a list of exceptions raised by the first calls, in order."""
 
-    def __init__(self, latest="2026-01-01", text=SNAPSHOT, fail=()):
+    def __init__(self, latest="2026-01-01", text=SNAPSHOT, fail=(), removed=()):
+        self.removed = removed
         self.latest, self.text, self.fail = latest, text, list(fail)
         self.urls = []
 
@@ -276,10 +279,15 @@ class FakeEcfr:
             return json.dumps({"titles": [{"number": 15, "up_to_date_as_of": "2026-12-17"}]}).encode()
         if "/versions/" in url:
             v = [] if self.latest is None else [
-                {"date": self.latest, "identifier": "Supplement No. 1 to Part 1"},
+                {"date": self.latest, "issue_date": self.latest, "removed": False,
+                 "identifier": "Supplement No. 1 to Part 1"},
+                *({"date": d, "issue_date": i, "removed": True,
+                   "identifier": "Supplement No. 1 to Part 1"} for d, i in self.removed),
                 {"date": "2030-01-01", "identifier": "1.9"}]
             return json.dumps({"content_versions": v}).encode()
         if "/full/" in url:
+            if self.text is None:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
             return self.text.encode()
         raise AssertionError(url)
 
@@ -335,6 +343,33 @@ class OnlineTest(unittest.TestCase):
         states, rc = self.run_check(FakeEcfr(latest=None))
         self.assertEqual(states["1.1"], ["not_in_ecfr"])
         self.assertEqual(rc, 1)
+
+    def assert_removed(self, states, rc):
+        for key in ("1.1", "1.1(a)", "1.1(b)", "gen"):
+            self.assertIn("not_in_ecfr", states[key], key)
+        self.assertEqual(rc, 1)
+
+    def test_removed_section_is_not_an_api_failure(self):
+        self.assert_removed(*self.run_check(
+            FakeEcfr(text=None, removed=[("2026-06-01", "2026-06-01")])))
+
+    def test_removed_on_the_date_of_the_version_before(self):
+        # As § 742.10: the same date, but a later issue.
+        self.assert_removed(*self.run_check(
+            FakeEcfr(text=None, removed=[("2026-01-01", "2026-06-01")])))
+
+    def test_removed_then_added_again(self):
+        states, rc = self.run_check(FakeEcfr(removed=[("2025-06-01", "2025-06-01")]))
+        self.assertEqual(rc, 0, states)
+
+    def test_future_removal_is_only_a_warning(self):
+        states, rc = self.run_check(FakeEcfr(removed=[("2027-01-01", "2026-12-01")]))
+        self.assertEqual(states["1.1"], ["amended_since"])
+        self.assertEqual(rc, 1)
+
+    def test_404_for_a_section_not_marked_removed_is_an_api_failure(self):
+        with self.assertRaises(sc.EcfrError):
+            self.run_check(FakeEcfr(text=None))
 
     def test_missing_ecfr_amended_is_reported(self):
         states, _ = self.run_check(FakeEcfr(), self.repo(ecfr_amended=""))

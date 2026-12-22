@@ -16,8 +16,7 @@ date and writes them next to the snapshot, so coverage needs no network.
 
 This differs from `sync_check.py check --online`, which is left as it is:
   * a section amended without changing any quote is listed, but is not drift;
-  * a generated table is compared with today's text, not only by date;
-  * a removed section is drift, not an API failure.
+  * a generated table is compared with today's text, not only by date.
 """
 import argparse
 import contextlib
@@ -108,22 +107,10 @@ def coverage(date):
 # ------------------------------------------------------------------- drift
 
 def latest_version(src, today):
-    """The latest version eCFR lists for a section or appendix up to `today`,
-    as (date, removed), or (None, True) if it lists none."""
-    q = {"part": src["part"]}
-    if src.get("section"):
-        q["section"] = src["section"]
-    ident = src.get("section") or src["appendix"]
-    url = f"{sc.ECFR}/versions/title-15.json?{urllib.parse.urlencode(q)}"
-    try:
-        vs = [v for v in sc.fetch_json(url)["content_versions"]
-              if v["identifier"] == ident and v["date"] <= today]
-        if not vs:
-            return None, True
-        last = max(v["date"] for v in vs)
-        return last, all(v.get("removed") for v in vs if v["date"] == last)
-    except (KeyError, TypeError, AttributeError) as e:
-        raise sc.EcfrError(f"unexpected answer from {url}: {e!r}") from e
+    """The version of a section or appendix in force on `today`, as
+    (date, removed), or (None, True) if eCFR lists none."""
+    return sc.in_force(
+        sc.versions(src["part"], src.get("section"), src.get("appendix")), today)
 
 
 def appendix_text(xml_bytes, appendix):
