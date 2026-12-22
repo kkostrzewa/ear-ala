@@ -1099,6 +1099,15 @@ concerns.
     Cuba and Iran, which points to GP 6 and Part 746 instead. Decided with the
     maintainer. The model treats a destination that is not on the chart (Hong
     Kong, Crimea, the DNR and LNR regions) in the same way.
+    Two points for the review, from Part 746 as of 2026-12-18, which is not pinned
+    or modelled. First, §§ 746.2(a), 746.4(a) and 746.7(a)(1)(i) themselves require
+    a license for items controlled in an NS or RS column to Cuba, North Korea and
+    Iran. So this reading probably does not change whether a license is needed, but
+    which License Exceptions could apply: § 740.1(a) offers those of Part 740 for
+    GP 1 and GP 3, while § 736.2(b)(6)(ii) allows for GP 6 only those that Part 746
+    authorizes. Second, the answer may differ by country: § 742.1(c) names only Cuba
+    and Iran, and § 746.4(a) says that "other provisions of the EAR, including parts
+    742 and 744, also apply" to North Korea.
 139. For the items that the CCL controls for RS reasons and § 742.6(a) does not
     (questions 126 and 127), GP 1 is *not modelled* instead of *does not apply*:
     3A069 and 3E069 to Macau and Country Group D:5, 3A999 to Iraq, and 9A004.y to
