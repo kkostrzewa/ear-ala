@@ -11,7 +11,7 @@
  "changed_tables": [],
  "amended_without_quote_change": [],
  "last_successful_result": null,
- "model_commit": "17608dbb9249c4bd35123949de27d9164869b1b8",
+ "model_commit": "d0e1392041a5362a3dd557dd9cb839d7fde6e3a0",
  "model_commit_date": "2026-12-22",
  "scope_note": "Covers only the text the model quotes, not the Commerce Control List (Part 774). A new section or paragraph that the model does not quote is not detected as drift. No person has reviewed the code against the regulation. This project is not legal advice."
 }
