@@ -42,9 +42,9 @@ information and software keys) has two scopes of its own. § 734.20
 §§ 734.13 to 734.18. § 742.4(a)
 (national security license requirements) has a scope of its own, not connected
 to the top level. Supplement no. 4 to part 742 is generated, and no. 7 is
-quoted without code. § 742.6(a)(1) to (a)(6) and (a)(9) (regional stability)
-have a scope of their own too, also not connected; the rest of § 742.6 is not
-modelled. 739 tests pass.
+quoted without code. § 742.6(a) (regional stability license requirements) has a
+scope of its own too, also not connected; the rest of § 742.6 is not modelled.
+808 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -104,7 +104,7 @@ ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, B,
                                     table)
 ear/part_742/s742_1.catala_en       § 742.1: what Part 742 covers (pointers only)
 ear/part_742/s742_4.catala_en       § 742.4(a): national security license requirements
-ear/part_742/s742_6.catala_en       § 742.6(a)(1)-(6), (9): regional stability license requirements
+ear/part_742/s742_6.catala_en       § 742.6(a): regional stability license requirements
 ear/part_742/supp7_742.catala_en    Supp. 7 to Part 742, included by s742_4.catala_en (no code)
 ear/part_742/supp4_742_countries.catala_en        GENERATED Supp. 4 to Part 742 country list
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
@@ -215,14 +215,14 @@ outside it. Always read it with `hong_kong_not_determined`, which lists the
 paragraphs that would require a license if Hong Kong is to be treated as China
 (question 108). No other scope calls it yet.
 
-`S742_6.RegionalStabilityRequirement` says which of § 742.6(a)(1) to (a)(6) and
-(a)(9) require a license for regional stability reasons, including those for
-advanced computing and semiconductor manufacturing items in (a)(6). An empty
-list means only that these paragraphs require none: the rest of § 742.6(a),
-which includes .y items, Pakistan and the worldwide controls of (a)(10) and
-(a)(15), is not modelled, and the CCL states some requirements that § 742.6(a)
-does not (question 126). Always read it with `hong_kong_not_determined`, as for
-§ 742.4(a) (question 118). No other scope calls it yet.
+`S742_6.RegionalStabilityRequirement` says which paragraphs of § 742.6(a)
+require a license for regional stability reasons. An empty list means only that
+§ 742.6(a) requires none: other reasons for control, Part 744 and Part 746 are
+outside it, and the CCL states some regional stability requirements that
+§ 742.6(a) does not (questions 126 and 127). Always read it with
+`hong_kong_not_determined`, as for § 742.4(a) (question 118). For a deemed
+export or reexport, `general_order_6_to_check` says when General Order No. 6,
+which is not modelled, may authorize it. No other scope calls it yet.
 
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such
@@ -329,10 +329,13 @@ only as good as they are:
 | Whether the export or reexport is authorized by the terms of a BIS license described in (iii) or (v) (`authorized_under_a_2_iii`, `authorized_under_a_2_v`) | § 742.6(a)(2)(iii), (v) | depends on the license, and on whether the recipient is a "civil end-user" or an "authorized company" |
 | Whether a 0A919 item is reexported as part of a military deployment, and by a unit of which government (`military_deployment`; looked up in Country Group A:1) | § 742.6(a)(3) | facts about the reexport |
 | For § 742.6(a)(6)(i)(A): the same facts about the ground of jurisdiction and the reexporting entity as for § 742.4(a)(4)(ii) | § 742.6(a)(6)(i)(A)(2) | as for § 742.4(a)(4)(ii) |
-| What "software" or "technology" is for (`for_items`) | § 742.6(a)(6)(i)(B), (ii), (iii)(A) | classification |
+| What "software" or "technology" is for (`for_items`) | § 742.6(a)(6)(i)(B), (ii), (iii)(A), (a)(10)(ii)(B) | classification |
 | Where an export from abroad originates (`exported_from`); where the developer of the "technology" and its ultimate parent are headquartered; whether the "technology" is the direct product of "software" subject to the EAR; whether it is for the "production" of the listed commodities | § 742.6(a)(6)(ii) | facts about the transaction and the developer; "direct product" lineage |
 | Where the ultimate consignee, the end users and their ultimate parents are headquartered; whether the § 743.10 reporting requirements are followed | § 742.6(a)(6)(iii)(A)(1), Note 1 | facts about the parties; the reports are due after the transaction |
 | Whether the ultimate consignee and all end users are approved in supplement no. 8 to part 740 (`consignee_and_all_end_users_approved_in_uae`) | § 742.6(a)(6)(iii)(A)(2) | a list of entities, not modelled; some approvals expire |
+| Whether a .y item is for use in, with, or for the International Space Station | § 742.6(a)(7) | a fact about the use |
+| Whether the ECCN's RS entry references § 742.6(a)(10) or (a)(15) for the item; for a deemed export or reexport, the facts about the person listed for § 742.4(a)(5)(ii)(A) | § 742.6(a)(10), (a)(15) | Part 774 and Part 744 are not modelled; facts about the person |
+| Whether the item goes to an entity with a Footnote 5 designation; whether the item is subject to the EAR under § 734.4(a)(9) or § 734.9(e)(3) | § 742.6(a)(11) | Entity List; § 734.9(e) is not modelled |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
 | Whether supplement no. 5 to part 774 identifies the exception relied on for the item's 0Y521 entry (`item_specific_0y521_exception`) | § 740.2(a)(14) | Part 774 is not modelled |
@@ -942,8 +945,8 @@ concerns.
     model reads these words as describing the whole of each entry, not as a
     further condition. The CCL's own wording ("RS applies to entire entry")
     supports this, but Part 774 is not pinned here.
-118. § 742.6(a)(6) turns on Macau and Country Groups D:1, D:4 and D:5, and does
-    not name Hong Kong. The model answers as in question 108: as written, with
+118. § 742.6(a)(6), (a)(10) and (a)(15) turn on Macau or Country Groups D:1, D:4
+    and D:5, (a)(7) names China, and none names Hong Kong. The model answers as in question 108: as written, with
     `hong_kong_not_determined` listing what would also require a license if Hong
     Kong is to be treated as China. Decided with the maintainer.
 119. § 742.6(a)(6)(i)(A)(1) requires a license for "exports, reexports, and
@@ -993,6 +996,42 @@ concerns.
     although the CCL states one. For 3E001 "technology" for 3A001.z and 3A090, the
     CCL names Country Groups D:1, D:4 and D:5 but not the United Arab Emirates or
     the five countries of (a)(6)(iii)(A)(1), which the text does.
+127. § 742.6(a)(7) covers .y paragraphs of "a 9x515 or '600 series' ECCN". The CCL
+    applies the same control, citing (a)(7), to 9A004.y, which is neither. The
+    model follows the text and returns no requirement for 9A004.y.
+128. § 742.6(a)(10) requires a license "to export or reexport", and (a)(15), which
+    is otherwise alike, "to export, reexport, or transfer (in-country)". The model
+    reads both literally, so (a)(10) does not cover a transfer (in-country).
+129. General Order No. 6 (Supplement No. 1 to Part 736) authorizes some deemed
+    exports and reexports that § 742.6(a)(10) and (a)(15) leave subject to a
+    license: 3E905 "technology" for certain employees, and some quantum
+    "software" and "technology". It is not modelled. The model returns the
+    requirement and `general_order_6_to_check`. Under § 742.4 the same flag is
+    returned for 3E905 only (question 106), though the order's quantum paragraph
+    refers to § 742.4(a)(5) too.
+130. § 742.6(a)(10)(ii)(B) excludes "software" and "technology" for named items and
+    does not say what happens when it is for other items as well. The model gives
+    the exclusion only if every item it is for is a named one. Under § 742.4(a)(5)
+    the same point is left to the user's input (question 107). Decided with the
+    maintainer.
+131. § 742.6(a)(10)(ii)(B)(1) ends with "'technology' for quantum items in ECCNs
+    4D906 or 4E906". 4D906 is "software". The model reads the words literally:
+    4E906 is excluded and 4D906 is not. § 742.4(a)(5)(ii)(B)(1) names 4D906
+    "software" expressly, so the same release needs a license for RS and not for
+    NS reasons. This may be a drafting slip. Decided with the maintainer.
+132. The "full exclusion" in § 742.6(a)(10)(ii)(B)(2) names 3D001, 3D002 and 3E001
+    for equipment in 3B001.c.1.a and c.1.c. The CCL applies (a)(10) to 3D992 and
+    3E992 for the same equipment. These are not named, so a deemed export of them
+    needs a license under (a)(10), although (a)(6)(iv) excludes it from (a)(6).
+133. § 742.6(a)(11) applies "when the item is not subject to the EAR pursuant to
+    § 734.4(a)(9) or § 734.9(e)(3)". The model reads an item that is subject to the
+    EAR on one of those grounds and on another as outside (a)(11) and left to
+    § 744.11, which is not modelled.
+134. § 742.6(a)(14) excepts "North Atlantic Treaty Organization (NATO) member
+    states" without pointing to § 772.1. The model uses the § 772.1 listing, as in
+    question 56, so 0A502.f items need a license to Finland, Sweden, Montenegro
+    and North Macedonia, which are members that the listing omits. Decided with
+    the maintainer.
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs

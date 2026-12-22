@@ -293,10 +293,14 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    end user is enough; (3) what "software" or "technology" is for is a list
    (`for_items`), where one matching item is enough for a requirement and an
    exclusion needs all to match; (4) Liechtenstein is treated as Switzerland
-   under (a)(6)(ii). README questions 118 to 126. The rest of (a), (a)(7), (8)
-   and (10) to (15), is issue #160, with these decided the same day: NATO in
-   (a)(14) is the § 772.1 listing, and (a)(10)(ii)(B)(1) is read literally for
-   4D906. After both, `S740_2`'s input `destination_in_742_6_a6_iii_a` is to be
+   under (a)(6)(ii). README questions 118 to 126.
+   **Done (issue #160): § 742.6(a)(7), (8) and (10) to (15)**, which completes
+   § 742.6(a). Decided with the user on 2026-12-22: (1) Hong Kong as above,
+   also where (a)(7) names China; (2) (a)(8) has no code; (3) NATO in (a)(14) is
+   the § 772.1 listing; (4) (a)(10)(ii)(B)(1) is read literally, so 4D906 is not
+   excluded; (5) `general_order_6_to_check` is returned for every deemed export
+   or reexport that needs a license under (a)(10) or (a)(15). README questions
+   127 to 134. Next, `S740_2`'s input `destination_in_742_6_a6_iii_a` is to be
    computed from `S742_6`, in a change of its own.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
