@@ -1,0 +1,436 @@
+# § 742.6(a) Regional stability (RS) license requirements
+
+> Module S742_6
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S734_13
+
+> Using S742_4
+
+Source: eCFR, 15 CFR 742.6(a), as of 2026-12-15. See `VERSION.md`.
+
+`RegionalStabilityRequirement` says which of § 742.6(a)(1) to (a)(5) and (a)(9)
+require a license for an item, an activity and a destination. **An empty list
+means only that these paragraphs require none.** The rest of § 742.6(a) is not
+modelled (issue #31): (a)(6), advanced computing and semiconductor
+manufacturing items; (a)(7), .y items; (a)(8), 0Y521 items; and (a)(10) to
+(a)(15). The item may also need a license for another reason for control, or
+under Part 744 or 746. A requirement found here stands unless a License
+Exception applies. The licensing policy in § 742.6(b) is not quoted (issues #32
+and #33).
+
+Decided with the user on 2026-12-22 (issue #30): the scope follows the text and
+not the Country Chart, and is **not connected** to
+`S736_2.GeneralProhibitions`, like `S742_4`; (a)(9) is coded here because (a)(1)
+leaves its items to it; a 6A003.b.4.b camera to India keeps the requirement of
+(a)(4)(i); and a transaction that (a)(2), (3) or (9) describes but exempts does
+not fall back to (a)(1).
+
+The inputs `activity` and `destination` are what `S734_13.ActivityDefinitions`
+computes. None of these paragraphs excludes deemed exports or reexports; for
+those the destination is the foreign person's most recent country of
+citizenship or permanent residency. The item is assumed to be subject to the
+EAR. None of these paragraphs turns on Macau or Country Group D, so Hong Kong
+raises no question here: it is a destination in no Country Group.
+
+```catala-metadata
+declaration enumeration Deployment:
+  -- NotADeployment
+  ## Reexported as part of a military deployment by a unit of the government of
+  ## this country.
+  -- DeploymentByUnitOf content S734_13.Place
+
+declaration structure RsFacts:
+  ## Facts about a camera; false for any other item.
+  data frame_rate_over_60_hz content boolean
+  data over_111000_elements content boolean
+  ## Exported or reexported to be embedded in a civil product.
+  data to_be_embedded_in_civil_product content boolean
+  ## Fully packaged, for use as a consumer-ready civil product ((a)(4)(ii)).
+  data fully_packaged_consumer_product content boolean
+  ## Authorized by the terms of a BIS license described in (a)(2)(iii).
+  data authorized_under_a_2_iii content boolean
+  ## Authorized by the terms of a BIS license described in (a)(2)(v).
+  data authorized_under_a_2_v content boolean
+  data military_deployment content Deployment
+
+declaration enumeration Requirement:
+  -- RsColumn1                # (a)(1)
+  -- RsThermalCameras         # (a)(2)
+  -- RsMilitaryCommodities    # (a)(3)
+  -- RsColumn2                # (a)(4)(i)
+  -- RsConsumerCameras        # (a)(4)(ii)
+  -- RsIraq                   # (a)(5)
+  -- RsSpacecraft             # (a)(9)
+
+declaration camera_6a003_b_4_b content T.Eccn
+  equals T.Eccn {
+    -- category: 6
+    -- product_group: T.ProductGroup.A
+    -- entry_number: 3
+    -- paragraph: [ T.ParagraphStep.Letter content 2;
+                    T.ParagraphStep.Numeral content 4;
+                    T.ParagraphStep.Letter content 2 ]
+  }
+
+declaration scope RegionalStabilityRequirement:
+  input classification content T.Classification
+  input columns content list of C.Column
+  input activity content S734_13.Activity
+  input destination content G.Country
+  input facts content RsFacts
+  internal export_or_reexport content boolean
+  internal camera content boolean
+  internal described_in_a_2_i condition
+  internal described_in_a_2_ii condition
+  internal described_in_a_2_iv condition
+  internal authorized condition
+  internal described_in_a_3 condition
+  internal exempt_deployment content boolean
+  internal described_in_a_9 condition
+  internal a_1 condition
+  internal a_2 condition
+  internal a_3 condition
+  internal a_4_i condition
+  internal a_4_ii condition
+  internal a_5 condition
+  internal a_9 condition
+  output requirements content list of Requirement
+
+scope RegionalStabilityRequirement:
+  definition export_or_reexport equals
+    activity = S734_13.Activity.Export or activity = S734_13.Activity.Reexport
+
+  definition camera equals
+    T.matches of classification, camera_6a003_b_4_b
+
+  definition requirements equals
+    (if a_1 then [RsColumn1] else []) ++
+    (if a_2 then [RsThermalCameras] else []) ++
+    (if a_3 then [RsMilitaryCommodities] else []) ++
+    (if a_4_i then [RsColumn2] else []) ++
+    (if a_4_ii then [RsConsumerCameras] else []) ++
+    (if a_5 then [RsIraq] else []) ++
+    (if a_9 then [RsSpacecraft] else [])
+```
+
+#### § 742.6(a)
+
+(a) License requirements. The following controls are maintained in support of U.S. foreign policy to maintain regional stability:
+
+No code: an introduction.
+
+#### § 742.6(a)(1)
+
+(1) RS Column 1 license requirements in general. A license is required for exports and reexports to all destinations, except Australia, Canada, or the United Kingdom, for all items in ECCNs on the CCL that include RS Column 1 in the Country Chart column of the “License Requirements” section. Transactions described in paragraph (a)(2), (3), or (9) of this section are subject to the RS Column 1 license requirements set forth in those paragraphs rather than the license requirements set forth in this paragraph (a)(1).
+
+Coded from the text, like § 742.4(a)(1). The item's columns are the input
+`columns`. "All destinations" is read literally, so Cuba, Iran and North Korea,
+which have no cells in the chart, are included (as in README question 101). A
+test checks that the text and the chart agree on every row that has cells.
+
+Transactions "described in" (a)(2), (3) or (9) are left to those paragraphs.
+That includes one which such a paragraph describes and then exempts, such as a
+military deployment under (a)(3); otherwise the exemption would do nothing
+(README question 112). An export of a 0A919 item is not described in (a)(3),
+which names only reexports, so it stays here (README question 114).
+
+```catala-metadata
+declaration rs1_destination content boolean
+  depends on c content G.Country
+  equals
+    not (c = G.Country.Australia or c = G.Country.Canada or
+         c = G.Country.UnitedKingdom)
+```
+
+```catala
+scope RegionalStabilityRequirement:
+  rule a_1 under condition
+    export_or_reexport and
+    (exists col among columns such that col = C.Column.RS1) and
+    rs1_destination of destination and
+    not (described_in_a_2_i or described_in_a_2_ii or described_in_a_2_iv or
+         described_in_a_3 or described_in_a_9)
+  consequence fulfilled
+```
+
+#### § 742.6(a)(2)(i)
+
+(2) Special RS Column 1 license requirements applicable to certain thermal imaging cameras. (i) As indicated in the CCL and in RS Column 1 of the Commerce Country Chart, cameras described in 6A003.b.4.b require a license to all destinations other than Australia, Canada, or the United Kingdom if such cameras have a frame rate greater than 60 Hz.
+
+The camera is matched from the classification; its frame rate, its number of
+elements and its use are inputs. (i), (ii) and (iv) name the same destinations,
+so they give one requirement. (i) names no activity; it is read as exports and
+reexports, which (ii) to (v) name (README question 115).
+
+```catala
+scope RegionalStabilityRequirement:
+  rule described_in_a_2_i under condition
+    camera and facts.frame_rate_over_60_hz
+  consequence fulfilled
+
+  rule a_2 under condition
+    export_or_reexport and
+    (described_in_a_2_i or described_in_a_2_ii or described_in_a_2_iv) and
+    rs1_destination of destination and
+    not authorized
+  consequence fulfilled
+```
+
+#### § 742.6(a)(2)(ii)
+
+(ii) Except as noted in paragraph (a)(2)(iii) of this section, as indicated in the CCL and in RS Column 1 of the Commerce Country Chart, cameras described in 6A003.b.4.b require a license to all destinations other than Australia, Canada, or the United Kingdom if such cameras incorporate a focal plane array with more than 111,000 elements and a frame rate of 60 Hz or less, or cameras described in 6A003.b.4.b that are being exported or reexported to be embedded in a civil product.
+
+Two groups: more than 111,000 elements with a frame rate of 60 Hz or less; and
+any 6A003.b.4.b camera to be embedded in a civil product. The second has no
+limit on elements or frame rate, so it takes in the cameras of (iv) too (README
+question 116).
+
+```catala
+scope RegionalStabilityRequirement:
+  rule described_in_a_2_ii under condition
+    camera and
+    ((facts.over_111000_elements and not facts.frame_rate_over_60_hz) or
+     facts.to_be_embedded_in_civil_product)
+  consequence fulfilled
+```
+
+#### § 742.6(a)(2)(iii)
+
+(iii) BIS may issue licenses for cameras subject to the license requirement of paragraph (a)(2)(ii) of this section that are fully-packaged for use as consumer-ready civil products that, in addition to the specific transactions authorized by such license, authorize exports and reexports of such cameras without a license to any civil end-user to whom such exports or reexport are not otherwise prohibited by U.S. law in a destination in Country Group A:1 (see supplement no. 1 to part 740 of the EAR). The license requirements of this paragraph (a)(2) shall not apply to exports or reexports so authorized. In this paragraph, the term “civil end-user” means any entity that is not a national armed service (army, navy, marine, air force, or coast guard), national guard, national police, government intelligence organization or government reconnaissance organization, or any person or entity whose actions or functions are intended to support “military end-uses” as defined in § 744.17(d) of the EAR.
+
+Whether the export or reexport is authorized by the terms of such a license,
+which includes whether the recipient is a "civil end-user", is an input. It
+counts only for a camera that (ii) describes, going to Country Group A:1.
+Liechtenstein, which is not in A:1, is not treated as Switzerland here (README
+question 113). An authorized transaction is free of all of (a)(2), as the text
+says, but § 742.4(a)(3) may still require a license for it.
+
+```catala
+scope RegionalStabilityRequirement:
+  rule authorized under condition
+    facts.authorized_under_a_2_iii and described_in_a_2_ii and
+    G.in_a1 of destination
+  consequence fulfilled
+```
+
+#### § 742.6(a)(2)(iv)
+
+(iv) Except as noted in paragraph (a)(2)(v) of this section, as indicated in the CCL and in RS Column 1 of the Commerce Country Chart, cameras described in 6A003 b.4.b require a license to all destinations other than Australia, Canada, or the United Kingdom if such cameras incorporate a focal plane array with 111,000 elements or less and a frame rate of 60 Hz or less and are being exported or reexported to be embedded in a civil product.
+
+Every camera here is also in the second group of (ii) (README question 116).
+
+```catala
+scope RegionalStabilityRequirement:
+  rule described_in_a_2_iv under condition
+    camera and
+    not facts.over_111000_elements and
+    not facts.frame_rate_over_60_hz and
+    facts.to_be_embedded_in_civil_product
+  consequence fulfilled
+```
+
+#### § 742.6(a)(2)(v)
+
+(v) BIS may also issue licenses for the cameras described in paragraph (a)(2)(iv) of this section that, in addition to the specific transactions authorized by such license, authorize exports and reexports to authorized companies described in the license for the purpose of embedding such cameras into a completed product that will be distributed only in countries in Country Group A:1 (see supplement no. 1 to part 740 of the EAR). The license requirements of this paragraph (a)(2) shall not apply to exports or reexports so authorized. In this paragraph, the term “authorized companies” means companies that have been previously licensed for export, are not the subject of relevant negative intelligence or open source information, have not been the subject of a Department of Commerce or Department of State enforcement action within the past two years, have demonstrable production capacity, and do not pose an unacceptable risk of diversion.
+
+As (iii): whether the transaction is authorized by the terms of such a license,
+which includes whether the recipient is one of the "authorized companies", is
+an input. It counts only for a camera that (iv) describes. Country Group A:1 is
+where the completed product is distributed, not the destination of the camera,
+so the destination is not checked.
+
+```catala
+scope RegionalStabilityRequirement:
+  rule authorized under condition
+    facts.authorized_under_a_2_v and described_in_a_2_iv
+  consequence fulfilled
+```
+
+#### § 742.6(a)(3)
+
+(3) Special RS Column 1 license requirement applicable to military commodities. A license is required for reexports to all destinations except Australia, Canada, or the United Kingdom for items classified under ECCN 0A919 except when such items are being reexported as part of a military deployment by a unit of the government of a country in Country Group A:1 (see supplement no. 1 to part 740 of the EAR) or the United States.
+
+Reexports only. The user says whether the item is reexported as part of a
+military deployment, and by a unit of which government; the model looks the
+country up in Country Group A:1.
+
+```catala
+scope RegionalStabilityRequirement:
+  rule described_in_a_3 under condition
+    activity = S734_13.Activity.Reexport and
+    T.matches of classification, (T.entry of 0, T.ProductGroup.A, 919)
+  consequence fulfilled
+
+  definition exempt_deployment equals
+    match facts.military_deployment with pattern
+    -- NotADeployment: false
+    -- DeploymentByUnitOf content p:
+      (match p with pattern
+       -- UnitedStates: true
+       -- Abroad content c: G.in_a1 of c)
+
+  rule a_3 under condition
+    described_in_a_3 and
+    rs1_destination of destination and
+    not exempt_deployment
+  consequence fulfilled
+```
+
+#### § 742.6(a)(4)(i)
+
+(4) RS Column 2 license requirements—(i) License requirements applicable to most RS Column 2 items. As indicated in the CCL and in RS Column 2 of the Commerce Country Chart (see supplement no. 1 to part 738 of the EAR), a license is required to any destination except those in Country Group A:1 (see supplement no. 1 to part 740 of the EAR) and India for all items in ECCNs on the CCL that include RS Column 2 in the Country Chart column of the “License Requirements” section. A license continues to be required for items controlled under ECCNs 6A003.b.4.b and 9A515.e for RS Column 2 reasons when destined to India.
+
+Coded from the text, as § 742.4(a)(2). Liechtenstein is treated as Switzerland
+(README question 113), through `S742_4.in_a1_or_liechtenstein`. India is in
+Country Group A:1 in the pinned table, so "and India" adds nothing now. The text
+names no activity; it is read as exports and reexports (README question 115).
+
+The last sentence keeps the requirement for India for 6A003.b.4.b and 9A515.e
+items, "for RS Column 2 reasons": RS Column 2 must be among the item's columns.
+Footnote 7 to the Country Chart says the same. It is applied to a camera that
+(ii) describes as well, although (ii) exempts India as a Country Group A:1
+country (decided with the user on 2026-12-22; README question 111).
+
+```catala-metadata
+declaration rs2_destination content boolean
+  depends on c content G.Country
+  equals
+    not (S742_4.in_a1_or_liechtenstein of c or c = G.Country.India)
+
+declaration rs2_items_for_india content list of T.Eccn
+  equals [
+    camera_6a003_b_4_b;
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 5 ]
+    } ]
+```
+
+```catala
+scope RegionalStabilityRequirement:
+  rule a_4_i under condition
+    export_or_reexport and
+    (exists col among columns such that col = C.Column.RS2) and
+    (rs2_destination of destination or
+     (destination = G.Country.India and
+      T.matches_any of classification, rs2_items_for_india))
+  consequence fulfilled
+```
+
+#### § 742.6(a)(4)(ii)
+
+(ii) Special RS Column 2 license requirements applicable only to certain cameras. As indicated by the CCL, and RS column 2 and footnote number 4 to the Commerce Country Chart, a license is required to any destination except a country in Country Group A:1 (see supplement no. 1 to part 740 of the EAR) for fully-packaged thermal imaging cameras for use as consumer-ready civil products controlled by 6A003.b.4.b when incorporating “focal plane arrays” that have not more than 111,000 elements and a frame rate of 60Hz or less and that are not being exported or reexported to be embedded in a civil product.
+
+The camera's ECCN also has RS Column 2, so both this requirement and that of (i)
+are normally returned. Liechtenstein is treated as Switzerland, as in (i).
+
+```catala
+scope RegionalStabilityRequirement:
+  rule a_4_ii under condition
+    export_or_reexport and
+    camera and
+    facts.fully_packaged_consumer_product and
+    not facts.over_111000_elements and
+    not facts.frame_rate_over_60_hz and
+    not facts.to_be_embedded_in_civil_product and
+    not (S742_4.in_a1_or_liechtenstein of destination)
+  consequence fulfilled
+```
+
+#### § 742.6(a)(5)
+
+(5) RS requirements that apply to Iraq. As indicated on the CCL, a license is required for the export or reexport to Iraq or transfer within Iraq of the following items controlled for RS reasons on the CCL: 0B999, 0D999, 1B999, 1C992, 1C995, 1C997, 1C999 and 6A992. The Commerce Country Chart is not designed to determine RS licensing requirements for these ECCNs.
+
+Transfers within Iraq count too. "Controlled for RS reasons on the CCL" is read
+as describing the eight entries, each as a whole (README question 117).
+
+```catala
+scope RegionalStabilityRequirement:
+  rule a_5 under condition
+    not (activity = S734_13.Activity.NoActivity) and
+    destination = G.Country.Iraq and
+    T.matches_any of classification, [
+      T.entry of 0, T.ProductGroup.B, 999;
+      T.entry of 0, T.ProductGroup.D, 999;
+      T.entry of 1, T.ProductGroup.B, 999;
+      T.entry of 1, T.ProductGroup.C, 992;
+      T.entry of 1, T.ProductGroup.C, 995;
+      T.entry of 1, T.ProductGroup.C, 997;
+      T.entry of 1, T.ProductGroup.C, 999;
+      T.entry of 6, T.ProductGroup.A, 992 ]
+  consequence fulfilled
+```
+
+#### § 742.6(a)(9)
+
+(9) Special RS Column 1 license requirement applicable to certain spacecraft and related items. A license is required for all destinations, except for Australia, Canada, and the United Kingdom, for spacecraft and related items classified under ECCN 9A515.a.1, a.2, a.3, a.4, .g, and ECCN 9E515.f.
+
+Coded here and not with (a)(6) to (a)(15), because (a)(1) leaves these items to
+it. Read from the ECCN, whatever columns the user enters. The text names no
+activity; it is read as exports and reexports (README question 115).
+
+```catala-metadata
+declaration spacecraft_items content list of T.Eccn
+  equals [
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 1;
+                      T.ParagraphStep.Numeral content 1 ]
+    };
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 1;
+                      T.ParagraphStep.Numeral content 2 ]
+    };
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 1;
+                      T.ParagraphStep.Numeral content 3 ]
+    };
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 1;
+                      T.ParagraphStep.Numeral content 4 ]
+    };
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 7 ]
+    };
+    T.Eccn {
+      -- category: 9
+      -- product_group: T.ProductGroup.E
+      -- entry_number: 515
+      -- paragraph: [ T.ParagraphStep.Letter content 6 ]
+    } ]
+```
+
+```catala
+scope RegionalStabilityRequirement:
+  rule described_in_a_9 under condition
+    export_or_reexport and
+    T.matches_any of classification, spacecraft_items
+  consequence fulfilled
+
+  rule a_9 under condition
+    described_in_a_9 and
+    rs1_destination of destination
+  consequence fulfilled
+```

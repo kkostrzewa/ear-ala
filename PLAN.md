@@ -277,6 +277,16 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    generated list; (2) no. 7 has no code, because its only use is the
    licensing policy in § 742.4(b)(7)(i) (issue #28), which is "not limited
    to" it. README questions 109 and 110.
+   **Done (issue #30): § 742.6(a)(1) to (a)(5) and (a)(9)**, in
+   `ear/part_742/s742_6.catala_en` (module `S742_6`,
+   `RegionalStabilityRequirement`), built like `S742_4` and not connected to
+   `S736_2`. Decided with the user on 2026-12-22: (1) (a)(9) is taken from
+   issue #31, because (a)(1) leaves its items to it and they would otherwise
+   get an empty answer; (2) a 6A003.b.4.b camera to India keeps the (a)(4)(i)
+   requirement though (a)(4)(ii) exempts Country Group A:1; (3) a transaction
+   that (a)(2), (3) or (9) describes but exempts does not fall back to (a)(1).
+   The rest of (a) is issue #31, (b) to (d) issues #32 and #33. README
+   questions 111 to 117.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).
