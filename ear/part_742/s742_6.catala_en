@@ -8,35 +8,54 @@
 
 > Using Supp1_738_country_chart as C
 
+> Using S734_4
+
 > Using S734_13
 
 > Using S742_4
 
 Source: eCFR, 15 CFR 742.6(a), as of 2026-12-15. See `VERSION.md`.
 
-`RegionalStabilityRequirement` says which of § 742.6(a)(1) to (a)(5) and (a)(9)
+`RegionalStabilityRequirement` says which of § 742.6(a)(1) to (a)(6) and (a)(9)
 require a license for an item, an activity and a destination. **An empty list
 means only that these paragraphs require none.** The rest of § 742.6(a) is not
-modelled (issue #31): (a)(6), advanced computing and semiconductor
-manufacturing items; (a)(7), .y items; (a)(8), 0Y521 items; and (a)(10) to
+modelled (issue #160): (a)(7), .y items; (a)(8), 0Y521 items; and (a)(10) to
 (a)(15). The item may also need a license for another reason for control, or
 under Part 744 or 746. A requirement found here stands unless a License
 Exception applies. The licensing policy in § 742.6(b) is not quoted (issues #32
 and #33).
+
+The CCL states regional stability requirements that the text of § 742.6(a) does
+not contain: 3A069 and 3E069 to Macau and Country Group D:5, and 3A999 to Iraq.
+The model follows § 742.6(a), so **it does not return them** (README question
+126).
 
 Decided with the user on 2026-12-22 (issue #30): the scope follows the text and
 not the Country Chart, and is **not connected** to
 `S736_2.GeneralProhibitions`, like `S742_4`; (a)(9) is coded here because (a)(1)
 leaves its items to it; a 6A003.b.4.b camera to India keeps the requirement of
 (a)(4)(i); and a transaction that (a)(2), (3) or (9) describes but exempts does
-not fall back to (a)(1).
+not fall back to (a)(1). Decided with the user later that day (issue #31), for
+(a)(6): Hong Kong is handled as in `S742_4`; either a U.S.-headquartered
+ultimate consignee or such an end user meets Note 1 to (a)(6)(iii)(A)(1); what
+"software" or "technology" is for is a list, and one listed item is enough for
+a requirement; and Liechtenstein is treated as Switzerland under (a)(6)(ii).
 
-The inputs `activity` and `destination` are what `S734_13.ActivityDefinitions`
-computes. None of these paragraphs excludes deemed exports or reexports; for
-those the destination is the foreign person's most recent country of
+The inputs `activity`, `deemed` and `destination` are what
+`S734_13.ActivityDefinitions` computes. An export from abroad is entered as a
+`Reexport`, as in `S736_2`. Only (a)(6) excludes deemed exports and reexports;
+for those the destination is the foreign person's most recent country of
 citizenship or permanent residency. The item is assumed to be subject to the
-EAR. None of these paragraphs turns on Macau or Country Group D, so Hong Kong
-raises no question here: it is a destination in no Country Group.
+EAR.
+
+## Hong Kong
+
+(a)(6) turns on Macau and Country Groups D:1, D:4 and D:5, and this model keeps
+Hong Kong in no Country Group (README question 60). As in `S742_4`, the
+paragraphs are evaluated twice: `requirements` is the answer with Hong Kong in
+no group, and `hong_kong_not_determined` lists the paragraphs that require a
+license only if Hong Kong is treated as China, which is in all three. It covers
+Hong Kong as a destination, an origin or a headquarters (README question 118).
 
 ```catala-metadata
 declaration enumeration Deployment:
@@ -58,6 +77,29 @@ declaration structure RsFacts:
   ## Authorized by the terms of a BIS license described in (a)(2)(v).
   data authorized_under_a_2_v content boolean
   data military_deployment content Deployment
+  ## Facts for (a)(6)(i)(A)(2)(ii) and (iii), as in S742_4.NsFacts.
+  data subject_under_734_4_a_8_or_734_9_k content boolean
+  ## Where the entity reexporting or exporting from abroad is located: not
+  ## where the item is shipped from, and not where it is headquartered.
+  data entity_location content S734_13.Place
+  data entity_in_equivalent_controls_country content boolean
+  data entity_and_parent_headquarters content list of S734_13.Place
+  ## What the "software" or "technology" is for ((a)(6)). Where it is for other
+  ## "software", list the commodities that "software" is for.
+  data for_items content list of T.Classification
+  ## Facts for (a)(6)(ii).
+  data exported_from content S734_13.Place
+  data developer_and_parent_headquarters content list of S734_13.Place
+  data direct_product_of_software_subject_to_ear content boolean
+  ## For the "production" of commodities identified in the ECCNs (ii) lists.
+  data for_production_of_listed_commodities content boolean
+  ## Facts for (a)(6)(iii)(A).
+  data ultimate_consignee_and_parent_headquarters content list of S734_13.Place
+  data end_users_and_parents_headquarters content list of S734_13.Place
+  data follows_743_10_reporting content boolean
+  ## The ultimate consignee and all end users are in supplement no. 8 to part
+  ## 740, approved to receive these items.
+  data consignee_and_all_end_users_approved_in_uae content boolean
 
 declaration enumeration Requirement:
   -- RsColumn1                # (a)(1)
@@ -66,6 +108,10 @@ declaration enumeration Requirement:
   -- RsColumn2                # (a)(4)(i)
   -- RsConsumerCameras        # (a)(4)(ii)
   -- RsIraq                   # (a)(5)
+  -- RsSemiconductorEquipment # (a)(6)(i)(A)
+  -- RsHighBandwidthMemory    # (a)(6)(i)(B)
+  -- RsExportFromMacauOrD5    # (a)(6)(ii)
+  -- RsAdvancedComputing      # (a)(6)(iii)(A)
   -- RsSpacecraft             # (a)(9)
 
 declaration camera_6a003_b_4_b content T.Eccn
@@ -78,10 +124,13 @@ declaration camera_6a003_b_4_b content T.Eccn
                     T.ParagraphStep.Letter content 2 ]
   }
 
-declaration scope RegionalStabilityRequirement:
+## The paragraphs, on one treatment of Hong Kong.
+declaration scope RsParagraphs:
+  input hong_kong_as_china content boolean
   input classification content T.Classification
   input columns content list of C.Column
   input activity content S734_13.Activity
+  input deemed content boolean
   input destination content G.Country
   input facts content RsFacts
   internal export_or_reexport content boolean
@@ -99,10 +148,20 @@ declaration scope RegionalStabilityRequirement:
   internal a_4_i condition
   internal a_4_ii condition
   internal a_5 condition
+  internal a_6_not_headquartered_there condition
+  internal a_6_i_A_scope condition
+  internal a_6_i_A_ii condition
+  internal a_6_i_A_iii condition
+  internal a_6_i_A condition
+  internal a_6_i_B condition
+  internal a_6_ii condition
+  internal a_6_iii_items content boolean
+  internal a_6_iii_note_1 condition
+  internal a_6_iii condition
   internal a_9 condition
   output requirements content list of Requirement
 
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   definition export_or_reexport equals
     activity = S734_13.Activity.Export or activity = S734_13.Activity.Reexport
 
@@ -116,7 +175,45 @@ scope RegionalStabilityRequirement:
     (if a_4_i then [RsColumn2] else []) ++
     (if a_4_ii then [RsConsumerCameras] else []) ++
     (if a_5 then [RsIraq] else []) ++
+    (if a_6_i_A then [RsSemiconductorEquipment] else []) ++
+    (if a_6_i_B then [RsHighBandwidthMemory] else []) ++
+    (if a_6_ii then [RsExportFromMacauOrD5] else []) ++
+    (if a_6_iii then [RsAdvancedComputing] else []) ++
     (if a_9 then [RsSpacecraft] else [])
+
+declaration scope RegionalStabilityRequirement:
+  input classification content T.Classification
+  input columns content list of C.Column
+  input activity content S734_13.Activity
+  input deemed content boolean
+  input destination content G.Country
+  input facts content RsFacts
+  as_written scope RsParagraphs
+  as_china scope RsParagraphs
+  output requirements content list of Requirement
+  output hong_kong_not_determined content list of Requirement
+
+scope RegionalStabilityRequirement:
+  definition as_written.hong_kong_as_china equals false
+  definition as_written.classification equals classification
+  definition as_written.columns equals columns
+  definition as_written.activity equals activity
+  definition as_written.deemed equals deemed
+  definition as_written.destination equals destination
+  definition as_written.facts equals facts
+
+  definition as_china.hong_kong_as_china equals true
+  definition as_china.classification equals classification
+  definition as_china.columns equals columns
+  definition as_china.activity equals activity
+  definition as_china.deemed equals deemed
+  definition as_china.destination equals destination
+  definition as_china.facts equals facts
+
+  definition requirements equals as_written.requirements
+  definition hong_kong_not_determined equals
+    list of q among as_china.requirements such that
+      not (exists w among as_written.requirements such that w = q)
 ```
 
 #### § 742.6(a)
@@ -149,7 +246,7 @@ declaration rs1_destination content boolean
 ```
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule a_1 under condition
     export_or_reexport and
     (exists col among columns such that col = C.Column.RS1) and
@@ -169,7 +266,7 @@ so they give one requirement. (i) names no activity; it is read as exports and
 reexports, which (ii) to (v) name (README question 115).
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule described_in_a_2_i under condition
     camera and facts.frame_rate_over_60_hz
   consequence fulfilled
@@ -192,7 +289,7 @@ limit on elements or frame rate, so it takes in the cameras of (iv) too (README
 question 116).
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule described_in_a_2_ii under condition
     camera and
     ((facts.over_111000_elements and not facts.frame_rate_over_60_hz) or
@@ -212,7 +309,7 @@ question 113). An authorized transaction is free of all of (a)(2), as the text
 says, but § 742.4(a)(3) may still require a license for it.
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule authorized under condition
     facts.authorized_under_a_2_iii and described_in_a_2_ii and
     G.in_a1 of destination
@@ -226,7 +323,7 @@ scope RegionalStabilityRequirement:
 Every camera here is also in the second group of (ii) (README question 116).
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule described_in_a_2_iv under condition
     camera and
     not facts.over_111000_elements and
@@ -246,7 +343,7 @@ where the completed product is distributed, not the destination of the camera,
 so the destination is not checked.
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule authorized under condition
     facts.authorized_under_a_2_v and described_in_a_2_iv
   consequence fulfilled
@@ -261,7 +358,7 @@ military deployment, and by a unit of which government; the model looks the
 country up in Country Group A:1.
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule described_in_a_3 under condition
     activity = S734_13.Activity.Reexport and
     T.matches of classification, (T.entry of 0, T.ProductGroup.A, 919)
@@ -315,7 +412,7 @@ declaration rs2_items_for_india content list of T.Eccn
 ```
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule a_4_i under condition
     export_or_reexport and
     (exists col among columns such that col = C.Column.RS2) and
@@ -333,7 +430,7 @@ The camera's ECCN also has RS Column 2, so both this requirement and that of (i)
 are normally returned. Liechtenstein is treated as Switzerland, as in (i).
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule a_4_ii under condition
     export_or_reexport and
     camera and
@@ -353,7 +450,7 @@ Transfers within Iraq count too. "Controlled for RS reasons on the CCL" is read
 as describing the eight entries, each as a whole (README question 117).
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule a_5 under condition
     not (activity = S734_13.Activity.NoActivity) and
     destination = G.Country.Iraq and
@@ -369,11 +466,346 @@ scope RegionalStabilityRequirement:
   consequence fulfilled
 ```
 
+#### § 742.6(a)(6)(i)(A)(1)
+
+(6) RS requirement that applies to advanced computing and semiconductor manufacturing items—(i) Exports, reexports, transfers (in-country) to or within Macau or Country Group D:5—(A) Certain semiconductor manufacturing equipment and associated software and technology—(1) Scope. A license is required for exports, reexports, and transfers (in-country) to or within either Macau or a destination specified in Country Group D:5 in supplement no. 1 to part 740 of the EAR of items specified in 3B001.a.4, c, d, f.1, f.5, f.6, k to n, p.2, p.4, r, 3B002.c, 3D992, or 3E992.
+
+The same items as § 742.4(a)(4)(i), so `S734_4.sme_list` is used, and an item
+normally needs a license under both. Unlike § 742.4(a)(4)(i), the text does not
+name "exports from abroad", though its exclusions do. The model enters one as a
+`Reexport`, so it is covered (README question 119).
+
+```catala
+scope RsParagraphs:
+  rule a_6_i_A_scope under condition
+    not (activity = S734_13.Activity.NoActivity) and
+    (T.matches_any of classification, S734_4.sme_list or
+     T.matches_any of classification, [
+       T.entry of 3, T.ProductGroup.D, 992;
+       T.entry of 3, T.ProductGroup.E, 992 ]) and
+    S742_4.macau_or_d5 of destination, hong_kong_as_china
+  consequence fulfilled
+
+  rule a_6_i_A under condition
+    a_6_i_A_scope and not deemed and not a_6_i_A_ii and not a_6_i_A_iii
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(i)(A)(2)
+
+(2) Exclusions. The license requirements in this paragraph (a)(6)(i)(A) do not apply to any of the following:
+
+Any one of (i) to (iii) is enough. Coded under (1).
+
+#### § 742.6(a)(6)(i)(A)(2)(i)
+
+(i) Deemed exports or deemed reexports.
+
+The input `deemed`. Coded under (1). (a)(6)(iv) says the same.
+
+#### § 742.6(a)(6)(i)(A)(2)(ii)
+
+(ii) An item subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k) if the item is reexported or exported from abroad by an entity located in a country specified in supplement. no. 4 to this part, and the entity is not headquartered or have an ultimate parent company headquartered in Country Group D:5 or Macau.
+
+Read as § 742.4(a)(4)(ii)(B) is (README questions 105, 109 and 110): the ground
+on which the item is subject to the EAR is an input; the entity's location is
+looked up in supplement no. 4, with Liechtenstein treated as Switzerland; and
+only reexports and exports from abroad are excluded. An empty list of
+headquarters does not qualify.
+
+```catala
+scope RsParagraphs:
+  rule a_6_not_headquartered_there under condition
+    number of facts.entity_and_parent_headquarters > 0 and
+    not (any_in_macau_or_d5 of
+           facts.entity_and_parent_headquarters, hong_kong_as_china)
+  consequence fulfilled
+
+  rule a_6_i_A_ii under condition
+    facts.subject_under_734_4_a_8_or_734_9_k and
+    activity = S734_13.Activity.Reexport and
+    S742_4.in_supplement_4_country of facts.entity_location and
+    a_6_not_headquartered_there
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(i)(A)(2)(iii)
+
+(iii) An item subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k) if the item is reexported or exported from abroad by an entity located in a country that has implemented equivalent controls for items specified in paragraph (a)(6)(i)(A)(1) of this section, and the entity is not headquartered or have an ultimate parent company headquartered in Country Group D:5 or Macau. For the purposes of this paragraph, 'equivalent' means the item is listed on the country's export control list and the country applies the same license review policy. To receive assistance in determining countries with equivalent controls, you may submit an advisory opinion request in accordance with § 748.3(c) of the EAR.
+
+As (ii), but whether the entity's country has implemented equivalent controls
+is an input, a judgment, as for § 742.4(a)(4)(ii)(C).
+
+```catala
+scope RsParagraphs:
+  rule a_6_i_A_iii under condition
+    facts.subject_under_734_4_a_8_or_734_9_k and
+    activity = S734_13.Activity.Reexport and
+    facts.entity_in_equivalent_controls_country and
+    a_6_not_headquartered_there
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(i)(B)
+
+(B) High Bandwidth Memory (HBM). A license is required for items specified in ECCNs 3A090.c, 3D001 (for 3A090.c), and 3E001 (for 3A090.c) when exported, reexported, or transferred (in-country) to or within Macau or a destination specified in Country Group D:5 in supplement no. 1 to part 740 of the EAR. The license requirements in this paragraph (a)(6)(i)(B) do not apply to deemed exports or deemed reexports.
+
+"For 3A090.c" is tested against `facts.for_items`. One listed item is enough
+(README question 120). None of the exclusions in (A)(2) but the first applies
+here.
+
+```catala-metadata
+declaration paragraph content T.Eccn
+  depends on cat content integer, grp content T.ProductGroup,
+    num content integer, letter content integer
+  equals T.Eccn {
+    -- category: cat
+    -- product_group: grp
+    -- entry_number: num
+    -- paragraph: [ T.ParagraphStep.Letter content letter ]
+  }
+
+declaration eccn_3a090_c content T.Eccn
+  equals paragraph of 3, T.ProductGroup.A, 90, 3
+
+declaration for_any_of content boolean
+  depends on for_items content list of T.Classification,
+    specs content list of T.Eccn
+  equals exists f among for_items such that T.matches_any of f, specs
+```
+
+```catala
+scope RsParagraphs:
+  rule a_6_i_B under condition
+    not (activity = S734_13.Activity.NoActivity) and
+    not deemed and
+    (T.matches of classification, eccn_3a090_c or
+     (T.matches_any of classification, [
+        T.entry of 3, T.ProductGroup.D, 1;
+        T.entry of 3, T.ProductGroup.E, 1 ] and
+      for_any_of of facts.for_items, [eccn_3a090_c])) and
+    S742_4.macau_or_d5 of destination, hong_kong_as_china
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(ii)
+
+(ii) Exports from abroad originating in either Macau or a destination specified in Country Group D:5. A license is also required for the export from abroad originating in either Macau or a destination specified in Country Group D:5 to any destination worldwide excluding any destination also specified in Country Groups A:5 or A:6, of 3E001 (for 3A090) technology developed by an entity headquartered in, or whose ultimate parent company is headquartered in, either Macau or a destination specified in Country Group D:5 that is the direct product of software subject to the EAR and is for the “production” of commodities identified in ECCNs 3A090, 4A090, 3A001.z, 4A003.z, 4A004.z, 4A005.z, 5A002.z, 5A004.z, or 5A992.z, consistent with § 734.9(h)(1)(i)(B)(1) and (h)(2)(ii) of the EAR.
+
+An export from abroad is entered as a `Reexport`, and the place it originates in
+is the input `exported_from`. Every destination counts but those in Country
+Groups A:5 and A:6. Liechtenstein, which is in neither, is treated as
+Switzerland, which is in A:5 (decided with the user on 2026-12-22; README
+question 121).
+
+"3E001 (for 3A090) technology" takes in 3A090.c. That the "technology" is the
+direct product of "software" subject to the EAR, and is for the "production" of
+the listed commodities, are inputs. "Consistent with § 734.9(h)(1)(i)(B)(1) and
+(h)(2)(ii)" is read as a pointer and not as a further condition (README question
+122).
+
+An export from Macau or Country Group D:5 to the United States falls within "any
+destination worldwide", but the United States is not a destination this model
+can take, so no answer is given for one (README question 122).
+
+```catala-metadata
+declaration place_in_macau_or_d5 content boolean
+  depends on p content S734_13.Place, hong_kong_as_china content boolean
+  equals
+    match p with pattern
+    -- UnitedStates: false
+    -- Abroad content c: S742_4.macau_or_d5 of c, hong_kong_as_china
+
+declaration any_in_macau_or_d5 content boolean
+  depends on places content list of S734_13.Place,
+    hong_kong_as_china content boolean
+  equals
+    exists p among places such that
+      place_in_macau_or_d5 of p, hong_kong_as_china
+```
+
+```catala
+scope RsParagraphs:
+  rule a_6_ii under condition
+    activity = S734_13.Activity.Reexport and
+    not deemed and
+    place_in_macau_or_d5 of facts.exported_from, hong_kong_as_china and
+    not (G.in_a5 of destination or G.in_a6 of destination or
+         destination = G.Country.Liechtenstein) and
+    T.matches of classification, (T.entry of 3, T.ProductGroup.E, 1) and
+    for_any_of of facts.for_items, [T.entry of 3, T.ProductGroup.A, 90] and
+    any_in_macau_or_d5 of
+      facts.developer_and_parent_headquarters, hong_kong_as_china and
+    facts.direct_product_of_software_subject_to_ear and
+    facts.for_production_of_listed_commodities
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(iii)(A)
+
+(iii)(A) A license is required for items specified in ECCNs 3A001.z; 3A090 (except for 3A090.c); 3D001 (for “software” for commodities controlled by 3A001.z, 3A090 (except for 3A090.c)); 3E001 (for “technology” for commodities controlled by 3A001.z, 3A090 (except for 3A090.c)); 4A003.z; 4A004.z; 4A005.z; 4A090; 4D001 (for “software” for commodities controlled by 4A003.z, 4A004.z, and 4A005.z); 4D090 (for “software” for commodities controlled by 4A090); 4E001 (for “technology” for commodities controlled by 4A003.z, 4A004.z, 4A005.z, 4A090 or “software” specified by 4D001 (for 4A003.z, 4A004.z, and 4A005.z), 4D090 (for “software” for commodities controlled by 4A090)); 5A002.z; 5A004.z; 5A992.z; 5D002.z; 5D992.z; 5E002 (for “technology” for commodities controlled by 5A002.z or 5A004.z or “software” specified by 5D002 (for 5A002.z or 5A004.z commodities)); or 5E992 (for “technology” for commodities controlled by 5A992.z or “software” controlled by 5D992.z) for exports, reexports, and transfers (in-country) to or within the destinations specified under paragraphs (a)(6)(iii)(A)(1)-(2).
+
+What the "software" or "technology" is for is tested against `facts.for_items`,
+and one listed item is enough (README question 120). Where the text goes through
+other "software", as in "4E001 (for ... 'software' specified by 4D001 (for
+4A003.z ...))", the user lists the commodities that "software" is for. 4D090 is
+taken as a whole entry, because its CCL heading covers only "software" for 4A090
+commodities; it also counts when listed as what 4E001 "technology" is for.
+
+An item classified only as 3A090, with no paragraph, is treated as not 3A090.c.
+
+The CCL's row for 3E001 names Country Groups D:1, D:4 and D:5 but neither the
+United Arab Emirates nor the five countries of (1). The model follows the text
+here (README question 126).
+
+```catala-metadata
+declaration computers_z content list of T.Eccn
+  equals [
+    paragraph of 4, T.ProductGroup.A, 3, 26;
+    paragraph of 4, T.ProductGroup.A, 4, 26;
+    paragraph of 4, T.ProductGroup.A, 5, 26 ]
+
+declaration eccn_3a001_z_or_3a090_but_c content boolean
+  depends on c content T.Classification
+  equals
+    T.matches of c, (paragraph of 3, T.ProductGroup.A, 1, 26) or
+    (T.matches of c, (T.entry of 3, T.ProductGroup.A, 90) and
+     not (T.matches of c, eccn_3a090_c))
+```
+
+```catala
+scope RsParagraphs:
+  definition a_6_iii_items equals
+    eccn_3a001_z_or_3a090_but_c of classification or
+    (T.matches_any of classification, [
+       T.entry of 3, T.ProductGroup.D, 1;
+       T.entry of 3, T.ProductGroup.E, 1 ] and
+     (exists f among facts.for_items such that
+        eccn_3a001_z_or_3a090_but_c of f)) or
+    T.matches_any of classification, computers_z or
+    T.matches_any of classification, [
+      T.entry of 4, T.ProductGroup.A, 90;
+      T.entry of 4, T.ProductGroup.D, 90;
+      paragraph of 5, T.ProductGroup.A, 2, 26;
+      paragraph of 5, T.ProductGroup.A, 4, 26;
+      paragraph of 5, T.ProductGroup.A, 992, 26;
+      paragraph of 5, T.ProductGroup.D, 2, 26;
+      paragraph of 5, T.ProductGroup.D, 992, 26 ] or
+    (T.matches of classification, (T.entry of 4, T.ProductGroup.D, 1) and
+     for_any_of of facts.for_items, computers_z) or
+    (T.matches of classification, (T.entry of 4, T.ProductGroup.E, 1) and
+     for_any_of of facts.for_items, (computers_z ++ [
+       T.entry of 4, T.ProductGroup.A, 90;
+       T.entry of 4, T.ProductGroup.D, 90 ])) or
+    (T.matches of classification, (T.entry of 5, T.ProductGroup.E, 2) and
+     for_any_of of facts.for_items, [
+       paragraph of 5, T.ProductGroup.A, 2, 26;
+       paragraph of 5, T.ProductGroup.A, 4, 26 ]) or
+    (T.matches of classification, (T.entry of 5, T.ProductGroup.E, 992) and
+     for_any_of of facts.for_items, [
+       paragraph of 5, T.ProductGroup.A, 992, 26;
+       paragraph of 5, T.ProductGroup.D, 992, 26 ])
+```
+
+#### § 742.6(a)(6)(iii)(A)(1)
+
+(1) Indonesia, Malaysia, Singapore, Brazil, and Thailand.
+
+Singapore is in Country Group A:6, but the exclusion of A:5 and A:6 is in (2)
+only, so it counts.
+
+```catala-metadata
+declaration a_6_iii_A_1_destination content boolean
+  depends on c content G.Country
+  equals
+    c = G.Country.Indonesia or c = G.Country.Malaysia or
+    c = G.Country.Singapore or c = G.Country.Brazil or
+    c = G.Country.Thailand
+```
+
+```catala
+scope RsParagraphs:
+  rule a_6_iii under condition
+    not (activity = S734_13.Activity.NoActivity) and
+    not deemed and
+    a_6_iii_items and
+    a_6_iii_A_1_destination of destination and
+    not a_6_iii_note_1
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(iii)(A)(1) Note 1
+
+The license requirements in this paragraph (a)(6)(iii)(A)(1) do not apply to exports, reexports, and transfers (in-country) to an ultimate consignee or end user headquartered in, or whose ultimate parent company is headquartered in, the United States, provided the exporter, reexporter, or transferor follows the reporting requirements in § 743.10 Reporting Requirements to Qualify for Exclusion from Certain Regional Stability License Requirements.
+
+"An ultimate consignee **or** end user" is read literally: either one is enough,
+so a U.S.-owned consignee lifts the requirement even if the end user is
+headquartered in Country Group D:5 (decided with the user on 2026-12-22; README
+question 123). "Headquartered in, or whose ultimate parent company is
+headquartered in" is also read as alternatives. The note lifts the requirement
+of (1) only.
+
+Following the reporting requirements is an input. The reports are due after the
+transaction (§ 743.10(d), not quoted), so the user states an intention.
+
+```catala
+scope RsParagraphs:
+  rule a_6_iii_note_1 under condition
+    facts.follows_743_10_reporting and
+    (exists p among (facts.ultimate_consignee_and_parent_headquarters ++
+                     facts.end_users_and_parents_headquarters) such that
+       p = S734_13.Place.UnitedStates)
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(iii)(A)(2)
+
+(2) A destination in Country Groups D:1, D:4, or D:5 (excluding destinations also specified in Country Groups A:5 or A:6) or the United Arab Emirates, except that a license is not required when the ultimate consignee and all end users are approved entities in the United Arab Emirates listed in supplement no. 8 to part 740 and specified as approved to receive the items covered by this paragraph.
+
+The parenthesis is read as limiting the Country Groups and not the United Arab
+Emirates, which is in A:5 in the pinned table and would otherwise be named for
+nothing (README question 124). In the pinned tables it takes out only Israel.
+
+Whether the ultimate consignee and all end users are approved is an input:
+supplement no. 8 to part 740 is not modelled, and some of its approvals expire.
+It counts only when the destination is the United Arab Emirates (README question
+125).
+
+(B) is "[Reserved]" and not quoted.
+
+```catala-metadata
+declaration a_6_iii_A_2_destination content boolean
+  depends on c content G.Country, hong_kong_as_china content boolean
+  equals
+    c = G.Country.UnitedArabEmirates or
+    ((G.in_d1 of c or G.in_d4 of c or G.in_d5 of c or
+      (hong_kong_as_china and c = G.Country.HongKong)) and
+     not (G.in_a5 of c or G.in_a6 of c))
+```
+
+```catala
+scope RsParagraphs:
+  rule a_6_iii under condition
+    not (activity = S734_13.Activity.NoActivity) and
+    not deemed and
+    a_6_iii_items and
+    a_6_iii_A_2_destination of destination, hong_kong_as_china and
+    not (destination = G.Country.UnitedArabEmirates and
+         facts.consignee_and_all_end_users_approved_in_uae)
+  consequence fulfilled
+```
+
+#### § 742.6(a)(6)(iv)
+
+(iv) Deemed exports and reexports. The license requirements in paragraphs (a)(6)(i) through (iii) of this section do not apply to deemed exports or deemed reexports.
+
+The input `deemed`. Coded under each requirement of (i) to (iii).
+
 #### § 742.6(a)(9)
 
 (9) Special RS Column 1 license requirement applicable to certain spacecraft and related items. A license is required for all destinations, except for Australia, Canada, and the United Kingdom, for spacecraft and related items classified under ECCN 9A515.a.1, a.2, a.3, a.4, .g, and ECCN 9E515.f.
 
-Coded here and not with (a)(6) to (a)(15), because (a)(1) leaves these items to
+Coded ahead of (a)(7) to (a)(15), because (a)(1) leaves these items to
 it. Read from the ECCN, whatever columns the user enters. The text names no
 activity; it is read as exports and reexports (README question 115).
 
@@ -423,7 +855,7 @@ declaration spacecraft_items content list of T.Eccn
 ```
 
 ```catala
-scope RegionalStabilityRequirement:
+scope RsParagraphs:
   rule described_in_a_9 under condition
     export_or_reexport and
     T.matches_any of classification, spacecraft_items

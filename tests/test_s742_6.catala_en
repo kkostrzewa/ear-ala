@@ -1,4 +1,4 @@
-# Tests: § 742.6(a)(1) to (5) and (9), regional stability (RS) license requirements
+# Tests: § 742.6(a)(1) to (6) and (9), regional stability (RS) license requirements
 
 > Using Ear_types as T
 
@@ -17,6 +17,33 @@
 Expected answers were worked out from the text quoted in
 `ear/part_742/s742_6.catala_en`, the Country Groups and the Country Chart before
 the tests were run.
+
+```catala
+## No fact holds. Each test changes only what it needs.
+declaration no_facts content S742_6.RsFacts
+  equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_location: S734_13.Place.UnitedStates
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- for_items: []
+    -- exported_from: S734_13.Place.UnitedStates
+    -- developer_and_parent_headquarters: []
+    -- direct_product_of_software_subject_to_ear: false
+    -- for_production_of_listed_commodities: false
+    -- ultimate_consignee_and_parent_headquarters: []
+    -- end_users_and_parents_headquarters: []
+    -- follows_743_10_reporting: false
+    -- consignee_and_all_end_users_approved_in_uae: false
+  }
+```
 
 ## The text against the Country Chart
 
@@ -247,16 +274,9 @@ scope RsColumn1Germany:
   definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Germany
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
 ```
 
@@ -270,16 +290,9 @@ scope RsColumn1Uk:
   definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.UnitedKingdom
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -293,16 +306,9 @@ scope RsColumn1Cuba:
   definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Cuba
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
 ```
 
@@ -316,16 +322,9 @@ scope RsColumn1Transfer:
   definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
   definition r.destination equals G.Country.Germany
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -339,16 +338,9 @@ scope RsNoColumn:
   definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.NS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.China
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -364,15 +356,10 @@ scope CameraFast:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Germany
-  definition r.facts equals S742_6.RsFacts {
+  definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
 ```
@@ -387,15 +374,10 @@ scope CameraFastCanada:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Canada
-  definition r.facts equals S742_6.RsFacts {
+  definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = []
 ```
@@ -410,15 +392,10 @@ scope CameraManyElements:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Japan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
+  definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
 ```
@@ -433,15 +410,10 @@ scope CameraEmbedded:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Japan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
+  definition r.facts equals no_facts but replace {
     -- to_be_embedded_in_civil_product: true
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
 ```
@@ -456,15 +428,11 @@ scope CameraAuthorizedIii:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Japan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
+  definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
     -- authorized_under_a_2_iii: true
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = []
 ```
@@ -479,15 +447,11 @@ scope CameraAuthorizedIiiNotA1:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Singapore
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
+  definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
     -- authorized_under_a_2_iii: true
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
 ```
@@ -502,15 +466,11 @@ scope CameraAuthorizedIiiLiechtenstein:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Liechtenstein
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
+  definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
     -- authorized_under_a_2_iii: true
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
 ```
@@ -525,15 +485,11 @@ scope CameraAuthorizedIiiFast:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Japan
-  definition r.facts equals S742_6.RsFacts {
+  definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
     -- authorized_under_a_2_iii: true
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
 ```
@@ -548,15 +504,11 @@ scope CameraAuthorizedV:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Singapore
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
+  definition r.facts equals no_facts but replace {
     -- to_be_embedded_in_civil_product: true
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
     -- authorized_under_a_2_v: true
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = []
 ```
@@ -571,15 +523,12 @@ scope CameraAuthorizedVManyElements:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Singapore
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
+  definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
     -- to_be_embedded_in_civil_product: true
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
     -- authorized_under_a_2_v: true
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
 ```
@@ -594,15 +543,10 @@ scope CameraOtherParagraph:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Germany
-  definition r.facts equals S742_6.RsFacts {
+  definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
 ```
@@ -619,16 +563,9 @@ scope MilitaryReexport:
   definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Jordan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsMilitaryCommodities]
 ```
 
@@ -642,16 +579,9 @@ scope MilitaryReexportAustralia:
   definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Australia
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -665,14 +595,9 @@ scope MilitaryGermanDeployment:
   definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Jordan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
+  definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content (S734_13.Place.Abroad content G.Country.Germany)
   }
   assertion r.requirements = []
@@ -688,14 +613,9 @@ scope MilitaryUsDeployment:
   definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Jordan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
+  definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content S734_13.Place.UnitedStates
   }
   assertion r.requirements = []
@@ -711,14 +631,9 @@ scope MilitaryOtherDeployment:
   definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.Jordan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
+  definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content (S734_13.Place.Abroad content G.Country.Brazil)
   }
   assertion r.requirements = [S742_6.Requirement.RsMilitaryCommodities]
@@ -734,14 +649,9 @@ scope MilitaryExport:
   definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Jordan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
+  definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content S734_13.Place.UnitedStates
   }
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
@@ -759,16 +669,9 @@ scope RsColumn2Brazil:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Brazil
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn2]
 ```
 
@@ -782,16 +685,9 @@ scope RsColumn2Germany:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Germany
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -805,16 +701,9 @@ scope RsColumn2Liechtenstein:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Liechtenstein
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -828,16 +717,9 @@ scope RsColumn2India:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.India
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -851,16 +733,9 @@ scope RsColumn2IndiaSpacecraft:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 5]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.India
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn2]
 ```
 
@@ -874,16 +749,9 @@ scope RsColumn2IndiaNoColumn:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 5]
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.India
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -897,15 +765,10 @@ scope ConsumerCameraBrazil:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Brazil
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
+  definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsColumn2; S742_6.Requirement.RsConsumerCameras]
 ```
@@ -920,15 +783,10 @@ scope ConsumerCameraGermany:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Germany
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
+  definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = []
 ```
@@ -943,15 +801,10 @@ scope ConsumerCameraLiechtenstein:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Liechtenstein
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
+  definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = []
 ```
@@ -966,15 +819,10 @@ scope ConsumerCameraIndia:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.India
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
+  definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
   }
   assertion r.requirements = [S742_6.Requirement.RsColumn2]
 ```
@@ -989,16 +837,9 @@ scope OtherCameraBrazil:
   definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS2]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Brazil
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn2]
 ```
 
@@ -1014,16 +855,9 @@ scope IraqExport:
   definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 997, []
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Iraq
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsIraq]
 ```
 
@@ -1037,16 +871,9 @@ scope IraqTransfer:
   definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 992, [T.ParagraphStep.Letter content 1]
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
   definition r.destination equals G.Country.Iraq
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsIraq]
 ```
 
@@ -1060,16 +887,9 @@ scope IraqOtherDestination:
   definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 997, []
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Jordan
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -1083,16 +903,9 @@ scope IraqOtherEccn:
   definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.B, 999, []
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Iraq
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -1106,16 +919,9 @@ scope IraqNoActivity:
   definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 997, []
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.NoActivity
+  definition r.deemed equals false
   definition r.destination equals G.Country.Iraq
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -1131,16 +937,9 @@ scope SpacecraftChina:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.China
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
 ```
 
@@ -1154,16 +953,9 @@ scope SpacecraftChinaColumn:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.China
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
 ```
 
@@ -1177,16 +969,9 @@ scope SpacecraftCanada:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 7]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.Canada
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = []
 ```
 
@@ -1200,16 +985,9 @@ scope SpacecraftTechnology:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.E, 515, [T.ParagraphStep.Letter content 6]
   definition r.columns equals []
   definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
   definition r.destination equals G.Country.India
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
 ```
 
@@ -1223,15 +1001,1600 @@ scope SpacecraftOther:
   definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 2]
   definition r.columns equals [C.Column.RS1]
   definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
   definition r.destination equals G.Country.China
-  definition r.facts equals S742_6.RsFacts {
-    -- frame_rate_over_60_hz: false
-    -- over_111000_elements: false
-    -- to_be_embedded_in_civil_product: false
-    -- fully_packaged_consumer_product: false
-    -- authorized_under_a_2_iii: false
-    -- authorized_under_a_2_v: false
-    -- military_deployment: S742_6.Deployment.NotADeployment
-  }
+  definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
+```
+
+## Semiconductor manufacturing equipment ((a)(6)(i)(A))
+
+3B001.a.4 to China (D:5).
+
+```catala
+#[test] declaration scope SmeChina:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeChina:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+3B001.c.1.a is below 3B001.c.
+
+```catala
+#[test] declaration scope SmeBelowParagraph:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeBelowParagraph:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3; T.ParagraphStep.Numeral content 1; T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+A transfer within Macau.
+
+```catala
+#[test] declaration scope SmeMacauTransfer:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeMacauTransfer:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 992, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Macau
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+No activity.
+
+```catala
+#[test] declaration scope SmeNoActivity:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeNoActivity:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.NoActivity
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Vietnam is in D:1 but not D:5.
+
+```catala
+#[test] declaration scope SmeVietnam:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeVietnam:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+3B001.b is not listed.
+
+```catala
+#[test] declaration scope SmeOtherParagraph:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeOtherParagraph:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 2]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Hong Kong: not determined.
+
+```catala
+#[test] declaration scope SmeHongKong:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeHongKong:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 3]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.HongKong
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_6.Requirement.RsSemiconductorEquipment]
+```
+
+A deemed export is excluded ((A)(2)(i)).
+
+```catala
+#[test] declaration scope SmeDeemed:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeDeemed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.D, 992, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Reexported by a Dutch entity ((A)(2)(ii)); the Netherlands is in supplement no. 4.
+
+```catala
+#[test] declaration scope SmeSupplement4:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeSupplement4:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+The same, with a parent headquartered in China.
+
+```catala
+#[test] declaration scope SmeSupplement4ChineseParent:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeSupplement4ChineseParent:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.China]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+The same, with a parent headquartered in Hong Kong: not determined.
+
+```catala
+#[test] declaration scope SmeSupplement4HongKongParent:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeSupplement4HongKongParent:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.HongKong]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_6.Requirement.RsSemiconductorEquipment]
+```
+
+No headquarters given does not qualify.
+
+```catala
+#[test] declaration scope SmeSupplement4NoHeadquarters:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeSupplement4NoHeadquarters:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+Subject to the EAR on another ground.
+
+```catala
+#[test] declaration scope SmeSupplement4OtherGround:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeSupplement4OtherGround:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+A transfer (in-country) is not excluded by (A)(2)(ii).
+
+```catala
+#[test] declaration scope SmeSupplement4Transfer:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeSupplement4Transfer:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+An entity located in Liechtenstein is treated as in Switzerland, which is in supplement no. 4.
+
+```catala
+#[test] declaration scope SmeLiechtensteinEntity:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeLiechtensteinEntity:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Liechtenstein
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Liechtenstein]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Vietnam is not in supplement no. 4; the user says it has equivalent controls ((A)(2)(iii)).
+
+```catala
+#[test] declaration scope SmeEquivalentControls:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeEquivalentControls:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Vietnam
+    -- entity_in_equivalent_controls_country: true
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Vietnam]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+The same without equivalent controls.
+
+```catala
+#[test] declaration scope SmeNotListedCountry:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SmeNotListedCountry:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Vietnam
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Vietnam]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+```
+
+## High bandwidth memory ((a)(6)(i)(B))
+
+3A090.c to China: (i)(B) and not (iii).
+
+```catala
+#[test] declaration scope HbmChina:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope HbmChina:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsHighBandwidthMemory]
+  assertion r.hong_kong_not_determined = []
+```
+
+Not to Vietnam (D:1 only).
+
+```catala
+#[test] declaration scope HbmVietnam:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope HbmVietnam:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+3E001 for 3A090.c.
+
+```catala
+#[test] declaration scope HbmTechnology:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope HbmTechnology:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Macau
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsHighBandwidthMemory]
+  assertion r.hong_kong_not_determined = []
+```
+
+3D001 for 3B001.a.1: neither (i)(B) nor (iii).
+
+```catala
+#[test] declaration scope HbmSoftwareOtherItem:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope HbmSoftwareOtherItem:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.D, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]) ]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Deemed.
+
+```catala
+#[test] declaration scope HbmDeemed:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope HbmDeemed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) ]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Hong Kong: not determined.
+
+```catala
+#[test] declaration scope HbmHongKong:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope HbmHongKong:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.HongKong
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_6.Requirement.RsHighBandwidthMemory]
+```
+
+3E001 for both 3A090.c and 3A090.a: one listed item is enough for each.
+
+```catala
+#[test] declaration scope MixedUseTechnology:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope MixedUseTechnology:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]);
+                    (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsHighBandwidthMemory; S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+## Exports from abroad originating in Macau or D:5 ((a)(6)(ii))
+
+3E001 for 3A090 from China to Kenya, which is in no group (iii) names.
+
+```catala
+#[test] declaration scope FromChinaToKenya:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaToKenya:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = [S742_6.Requirement.RsExportFromMacauOrD5]
+  assertion r.hong_kong_not_determined = []
+```
+
+To Vietnam (D:1), (iii) applies too.
+
+```catala
+#[test] declaration scope FromChinaToVietnam:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaToVietnam:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = [S742_6.Requirement.RsExportFromMacauOrD5; S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+Germany is in A:5.
+
+```catala
+#[test] declaration scope FromChinaToGermany:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaToGermany:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Taiwan is in A:6.
+
+```catala
+#[test] declaration scope FromChinaToTaiwan:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaToTaiwan:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Taiwan
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Liechtenstein is treated as Switzerland, in A:5.
+
+```catala
+#[test] declaration scope FromChinaToLiechtenstein:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaToLiechtenstein:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Liechtenstein
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+From Vietnam, which is not in D:5.
+
+```catala
+#[test] declaration scope FromVietnamToKenya:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromVietnamToKenya:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.Vietnam
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+From Hong Kong: not determined.
+
+```catala
+#[test] declaration scope FromHongKongToKenya:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromHongKongToKenya:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.HongKong
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_6.Requirement.RsExportFromMacauOrD5]
+```
+
+Developed by an entity headquartered in Germany.
+
+```catala
+#[test] declaration scope FromChinaGermanDeveloper:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaGermanDeveloper:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Germany]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+The developer's parent is headquartered in Macau.
+
+```catala
+#[test] declaration scope FromChinaParentInMacau:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaParentInMacau:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Germany; S734_13.Place.Abroad content G.Country.Macau]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = [S742_6.Requirement.RsExportFromMacauOrD5]
+  assertion r.hong_kong_not_determined = []
+```
+
+Not the direct product of "software" subject to the EAR.
+
+```catala
+#[test] declaration scope FromChinaOtherSoftware:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaOtherSoftware:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: false
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Not for "production".
+
+```catala
+#[test] declaration scope FromChinaNotProduction:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaNotProduction:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+3E001 for another commodity.
+
+```catala
+#[test] declaration scope FromChinaOtherTechnology:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaOtherTechnology:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+"For 3A090" includes 3A090.c.
+
+```catala
+#[test] declaration scope FromChinaHbm:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaHbm:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = [S742_6.Requirement.RsExportFromMacauOrD5]
+  assertion r.hong_kong_not_determined = []
+```
+
+Deemed ((iv)).
+
+```catala
+#[test] declaration scope FromChinaDeemed:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope FromChinaDeemed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals true
+  definition r.destination equals G.Country.Kenya
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+    -- exported_from: S734_13.Place.Abroad content G.Country.China
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    -- direct_product_of_software_subject_to_ear: true
+    -- for_production_of_listed_commodities: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+## Advanced computing items ((a)(6)(iii))
+
+3A090.a to Malaysia, listed in (1).
+
+```catala
+#[test] declaration scope AcMalaysia:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcMalaysia:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Malaysia
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a: Singapore is in A:6, but (1) has no exclusion.
+
+```catala
+#[test] declaration scope AcSingapore:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcSingapore:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Singapore
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a to Vietnam (D:1).
+
+```catala
+#[test] declaration scope AcVietnam:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcVietnam:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a to Pakistan (D:4).
+
+```catala
+#[test] declaration scope AcPakistan:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcPakistan:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Pakistan
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a to Zimbabwe (D:5).
+
+```catala
+#[test] declaration scope AcZimbabwe:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcZimbabwe:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Zimbabwe
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a: Israel is in D:4 and in A:6.
+
+```catala
+#[test] declaration scope AcIsrael:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcIsrael:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Israel
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a: The United Arab Emirates, though it is in A:5.
+
+```catala
+#[test] declaration scope AcUnitedArabEmirates:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcUnitedArabEmirates:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a: India is in no listed group.
+
+```catala
+#[test] declaration scope AcIndia:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcIndia:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.India
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090.a to Germany.
+
+```catala
+#[test] declaration scope AcGermany:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcGermany:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Hong Kong: not determined.
+
+```catala
+#[test] declaration scope AcHongKong:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcHongKong:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.HongKong
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_6.Requirement.RsAdvancedComputing]
+```
+
+A transfer within Brazil.
+
+```catala
+#[test] declaration scope AcTransferBrazil:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcTransferBrazil:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.A, 90, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Brazil
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+Deemed ((iv)).
+
+```catala
+#[test] declaration scope AcDeemed:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcDeemed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+No activity.
+
+```catala
+#[test] declaration scope AcNoActivity:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcNoActivity:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.NoActivity
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+3A090 with no paragraph is treated as not 3A090.c.
+
+```catala
+#[test] declaration scope AcWholeEntry:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope AcWholeEntry:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Thailand
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A001.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item3A001Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item3A001Z:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3A001.b is not listed. To Vietnam.
+
+```catala
+#[test] declaration scope Item3A001B:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item3A001B:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+4A003.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item4A003Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4A003Z:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+4A003.b is not listed. To Vietnam.
+
+```catala
+#[test] declaration scope Item4A003B:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4A003B:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+4A004.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item4A004Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4A004Z:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+4A005.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item4A005Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4A005Z:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.A, 5, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5A002.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item5A002Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5A002Z:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 2, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5A004.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item5A004Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5A004Z:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5A992.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item5A992Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5A992Z:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5D002.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item5D002Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5D002Z:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.D, 2, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5D992.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item5D992Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5D992Z:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.D, 992, [T.ParagraphStep.Letter content 26]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5D002.c is not listed. To Vietnam.
+
+```catala
+#[test] declaration scope Item5D002C:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5D002C:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.D, 2, [T.ParagraphStep.Letter content 3]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+3D001 for 3A001.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item3D001For3A001Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item3D001For3A001Z:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.D, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 26]) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+3D001, with nothing said of what it is for. To Vietnam.
+
+```catala
+#[test] declaration scope Item3D001:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item3D001:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.D, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+4D001 for 4A004.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item4D001For4A004Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4D001For4A004Z:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.D, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 26]) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+4D001 for 4A090: the text lists only 4A003.z, 4A004.z and 4A005.z for it. To Vietnam.
+
+```catala
+#[test] declaration scope Item4D001For4A090:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4D001For4A090:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.D, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 90, []) ]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+4D090, a whole entry. To Vietnam.
+
+```catala
+#[test] declaration scope Item4D090:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4D090:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.D, 90, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+4E001 for 4A090. To Vietnam.
+
+```catala
+#[test] declaration scope Item4E001For4A090:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4E001For4A090:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 90, []) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+4E001 for 4D090 "software". To Vietnam.
+
+```catala
+#[test] declaration scope Item4E001For4D090:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4E001For4D090:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.D, 90, []) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+4E001 for 4A003.b. To Vietnam.
+
+```catala
+#[test] declaration scope Item4E001For4A003B:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item4E001For4A003B:
+  definition r.classification equals H.eccn_paragraph of 4, T.ProductGroup.E, 1, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2]) ]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+5E002 for 5A004.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item5E002For5A004Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5E002For5A004Z:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.E, 2, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 26]) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5E002 for 5A002.a. To Vietnam.
+
+```catala
+#[test] declaration scope Item5E002For5A002A:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5E002For5A002A:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.E, 2, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.A, 2, [T.ParagraphStep.Letter content 1]) ]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+5E992 for 5D992.z. To Vietnam.
+
+```catala
+#[test] declaration scope Item5E992For5D992Z:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5E992For5D992Z:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.E, 992, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.D, 992, [T.ParagraphStep.Letter content 26]) ]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+5E992 for 5A992.c. To Vietnam.
+
+```catala
+#[test] declaration scope Item5E992For5A992C:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope Item5E992For5A992C:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.E, 992, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 3]) ]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Note 1: the ultimate consignee's parent is headquartered in the United States; either party is enough.
+
+```catala
+#[test] declaration scope NoteConsignee:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope NoteConsignee:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Malaysia
+  definition r.facts equals no_facts but replace {
+    -- follows_743_10_reporting: true
+    -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Malaysia; S734_13.Place.UnitedStates]
+    -- end_users_and_parents_headquarters: [S734_13.Place.Abroad content G.Country.China]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Note 1: the end user is.
+
+```catala
+#[test] declaration scope NoteEndUser:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope NoteEndUser:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Malaysia
+  definition r.facts equals no_facts but replace {
+    -- follows_743_10_reporting: true
+    -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Malaysia]
+    -- end_users_and_parents_headquarters: [S734_13.Place.UnitedStates]
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+Note 1: neither is.
+
+```catala
+#[test] declaration scope NoteNeither:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope NoteNeither:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Malaysia
+  definition r.facts equals no_facts but replace {
+    -- follows_743_10_reporting: true
+    -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Malaysia]
+    -- end_users_and_parents_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+Note 1: the reporting requirements are not followed.
+
+```catala
+#[test] declaration scope NoteNoReporting:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope NoteNoReporting:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Malaysia
+  definition r.facts equals no_facts but replace {
+    -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.UnitedStates]
+    -- end_users_and_parents_headquarters: [S734_13.Place.UnitedStates]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+Note 1 does not lift (2).
+
+```catala
+#[test] declaration scope NoteOnlyForOne:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope NoteOnlyForOne:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- follows_743_10_reporting: true
+    -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.UnitedStates]
+    -- end_users_and_parents_headquarters: [S734_13.Place.UnitedStates]
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
+```
+
+Approved entities in the United Arab Emirates.
+
+```catala
+#[test] declaration scope UaeApproved:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope UaeApproved:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.facts equals no_facts but replace {
+    -- consignee_and_all_end_users_approved_in_uae: true
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+```
+
+The approval counts only for the United Arab Emirates.
+
+```catala
+#[test] declaration scope UaeApprovedElsewhere:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope UaeApprovedElsewhere:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Vietnam
+  definition r.facts equals no_facts but replace {
+    -- consignee_and_all_end_users_approved_in_uae: true
+  }
+  assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion r.hong_kong_not_determined = []
 ```
