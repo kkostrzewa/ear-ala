@@ -64,12 +64,13 @@ guesses. When in doubt, encode the text literally and record the doubt.
 ```bash
 eval "$(opam env --switch=catala)"   # Catala 1.3.2; install with tools/setup_catala.sh
 clerk test
+tools/test_facts_that_matter.sh   # seconds; see S736_2.FactsThatMatter
 python3 tools/sync_check.py check
 python3 -m unittest tools/test_sync_check.py tools/test_sync_status.py
 ```
 
-All three must pass. Update the test count and status in `README.md` when they
-change. CI (`.github/workflows/checks.yml`) runs the same three on every push
+All four must pass. Update the test count and status in `README.md` when they
+change. CI (`.github/workflows/checks.yml`) runs the same four on every push
 and pull request to `main`, but does not replace running them before you
 commit.
 

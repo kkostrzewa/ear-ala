@@ -262,6 +262,127 @@ scope GeneralProhibitions:
   definition gp10 equals Outcome.NotModelled
 ```
 
+## Which facts can matter
+
+`FactsThatMatter` lists the members of `ns_facts` and `rs_facts` that can change
+a result of `GeneralProhibitions` for a classification, a destination and an
+activity: a fact is listed if it can matter for **some** answers to the others
+(`S742_4.facts_that_matter`, `S742_6.facts_that_matter`), with Hong Kong as
+written or as China. It exists so that a user can be told which blank answers
+could matter. Decided with the user on 2026-12-22 (issue #176):
+
+* The list does not depend on any answer, and the scope takes none.
+* Where it is not known whether the export or reexport is a deemed one
+  (`Deemed.NotKnown`), the facts of both cases are listed.
+* `authorized_under_a_2_iii` and `authorized_under_a_2_v` are listed for every
+  item that § 742.4(a)(3) can reach, camera or not (README question 104).
+
+`rs_facts.for_items` is not covered: it is never listed, and leaving it out
+says nothing about it. Nor are the other inputs of `GeneralProhibitions`.
+**A fact that is not listed changes nothing in this model. That does not mean
+that no license is required.** An item may turn out not to be subject to the
+EAR; then no fact matters, whatever the list says.
+
+```catala-metadata
+declaration enumeration Deemed:
+  -- Yes
+  -- No
+  -- NotKnown
+
+## The members of NsOnlyFacts, by name.
+declaration enumeration NsOnlyFact:
+  -- NsEntryReferencesA5
+  -- ForItemsNamedInA5IiB
+
+## ns_facts_of, by name: the user's facts from which a fact of § 742.4(a) comes.
+declaration ns_only_facts_behind content list of NsOnlyFact
+  depends on f content S742_4.Fact
+  equals
+    match f with pattern
+    -- S742_4.Fact.NsEntryReferencesA5: [NsOnlyFact.NsEntryReferencesA5]
+    -- S742_4.Fact.ForItemsNamedInA5IiB: [NsOnlyFact.ForItemsNamedInA5IiB]
+    -- S742_4.Fact.Camera111000Elements60HzOrLess: []
+    -- S742_4.Fact.CameraUnder7426A2Authorization: []
+    -- S742_4.Fact.SubjectUnder7344A8Or7349K: []
+    -- S742_4.Fact.EntityLocation: []
+    -- S742_4.Fact.EntityInEquivalentControlsCountry: []
+    -- S742_4.Fact.EntityAndParentHeadquarters: []
+    -- S742_4.Fact.EmployedAsOf20240906: []
+    -- S742_4.Fact.ProhibitedPersonUnderPart744: []
+
+declaration rs_facts_behind content list of S742_6.Fact
+  depends on f content S742_4.Fact
+  equals
+    match f with pattern
+    -- S742_4.Fact.Camera111000Elements60HzOrLess:
+         [S742_6.Fact.Over111000Elements; S742_6.Fact.FrameRateOver60Hz]
+    -- S742_4.Fact.CameraUnder7426A2Authorization:
+         [S742_6.Fact.AuthorizedUnderA2Iii; S742_6.Fact.AuthorizedUnderA2V]
+    -- S742_4.Fact.SubjectUnder7344A8Or7349K: [S742_6.Fact.SubjectUnder7344A8Or7349K]
+    -- S742_4.Fact.EntityLocation: [S742_6.Fact.EntityLocation]
+    -- S742_4.Fact.EntityInEquivalentControlsCountry:
+         [S742_6.Fact.EntityInEquivalentControlsCountry]
+    -- S742_4.Fact.EntityAndParentHeadquarters: [S742_6.Fact.EntityAndParentHeadquarters]
+    -- S742_4.Fact.NsEntryReferencesA5: []
+    -- S742_4.Fact.ForItemsNamedInA5IiB: []
+    -- S742_4.Fact.EmployedAsOf20240906: [S742_6.Fact.EmployedAsOf20240906]
+    -- S742_4.Fact.ProhibitedPersonUnderPart744: [S742_6.Fact.ProhibitedPersonUnderPart744]
+
+declaration scope FactsThatMatter:
+  input classification content T.Classification
+  input destination content G.Country
+  input activity content Activity
+  input deemed content Deemed
+  internal cases content list of S742_4.Circumstances
+  internal ns_listed content list of S742_4.Fact
+  internal rs_listed content list of S742_6.Fact
+  ## Each fact once.
+  output ns_facts content list of NsOnlyFact
+  output rs_facts content list of S742_6.Fact
+```
+
+```catala
+scope FactsThatMatter:
+  definition cases equals
+    let deemed_cases equals
+      match deemed with pattern
+      -- Yes: [true]
+      -- No: [false]
+      -- NotKnown: [true; false] in
+    let case_of equals
+      S742_4.Circumstances {
+        -- classification: classification
+        -- activity: activity_734_13 of activity
+        -- deemed: false
+        -- destination: destination
+        -- hong_kong_as_china: false
+      } in
+    (map each d among deemed_cases to
+       case_of but replace { -- deemed: d }) ++
+    (map each d among deemed_cases to
+       case_of but replace { -- deemed: d -- hong_kong_as_china: true })
+
+  definition ns_listed equals
+    combine all k among cases in acc initially []
+    with acc ++ S742_4.facts_that_matter of k
+
+  definition rs_listed equals
+    (combine all k among cases in acc initially []
+     with acc ++ S742_6.facts_that_matter of k) ++
+    (combine all f among ns_listed in acc initially []
+     with acc ++ rs_facts_behind of f)
+
+  definition ns_facts equals
+    combine all f among ns_listed in acc initially []
+    with acc ++
+      (list of g among ns_only_facts_behind of f such that
+         not (exists a among acc such that a = g))
+
+  definition rs_facts equals
+    combine all f among rs_listed in acc initially []
+    with if exists a among acc such that a = f then acc else acc ++ [f]
+```
+
 ## § 736.2(a) The facts that decide which prohibitions apply
 
 #### § 736.2(a)

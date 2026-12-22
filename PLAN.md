@@ -91,11 +91,12 @@ change in, say, a Country Group to every paragraph that uses it.
 in CI (`.github/workflows/`):
 
 * `checks.yml`, on every push and pull request to `main`: the offline check
-  and `tools/test_sync_check.py` in one job, and `clerk test` in another.
+  and `tools/test_sync_check.py` in one job, and `clerk test` and
+  `tools/test_facts_that_matter.sh` in another.
   The Catala job installs Catala 1.3.2 with `tools/setup_catala.sh` (about
   3 minutes on GitHub's network) and caches `~/.opam`, keyed on the runner
   image, its OCaml version and the script's hash. CI does not replace
-  running all three locally before each commit (`CLAUDE.md`).
+  running all of them locally before each commit (`CLAUDE.md`).
 * `ecfr-drift.yml`, weekly (Mondays, 05:43 UTC) and by hand from the Actions
   tab (`workflow_dispatch`): `check --online`. If anything is out of sync it
   opens an issue labelled `ecfr-drift` listing each entry and its state, or
@@ -364,6 +365,15 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      are modelled. An "X" on the chart, § 738.3(a)(1) and a requirement that
      depends on Hong Kong being treated as China are not enough. README questions
      142 and 143; GP 2 is unchanged.
+   * **Done (issue #176): which facts can matter.** `S736_2.FactsThatMatter`
+     lists the members of `ns_facts` and `rs_facts` that can change an answer.
+     Each paragraph of §§ 742.4(a) and 742.6(a) that uses a fact has a
+     `facts_a_...` under it, with the paragraph's own item and destination tests.
+     Decided with the user on 2026-12-22: (1) the list does not depend on the
+     answers; (2) the authorization of § 742.6(a)(2)(iii) or (v) is listed for
+     every item § 742.4(a)(3) can reach (README question 104); (3) if it is not
+     known whether the export is deemed, the facts of both cases are listed.
+     `tools/test_facts_that_matter.sh` checks it in CI. No reading changed.
    * **Done (issue #166): § 738.3(a) and (a)(1).** GP 1 applies to the ECCNs that
      (a)(1) lists, to every destination. Other ECCNs that state a requirement in
      full are not modelled. README question 141.

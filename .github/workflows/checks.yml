@@ -59,3 +59,8 @@ jobs:
           eval "$(opam env --switch=catala)"
           catala --version
           clerk test
+
+      - name: Facts that matter, on random answers
+        run: |
+          eval "$(opam env --switch=catala)"
+          tools/test_facts_that_matter.sh

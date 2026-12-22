@@ -1,0 +1,1223 @@
+# Tests: which facts can matter (§§ 742.4(a) and 742.6(a))
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_13
+
+> Using S736_2
+
+> Using S742_4
+
+> Using S742_6
+
+> Using Test_helpers as H
+
+`S736_2.FactsThatMatter` against the text (issue #176). For each fact, one case
+worked out by hand from the text of the paragraph named, in which the fact alone
+changes the answer: it must be listed there. Then whole lists for a few
+transactions. `tools/test_facts_that_matter.sh` does the same with many random
+answers, and also checks that a fact that is not listed changes nothing.
+
+```catala
+## No fact holds. Each test changes only what it needs.
+declaration no_facts content S742_6.RsFacts
+  equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_location: S734_13.Place.UnitedStates
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- for_items: []
+    -- exported_from: S734_13.Place.UnitedStates
+    -- developer_and_parent_headquarters: []
+    -- direct_product_of_software_subject_to_ear: false
+    -- for_production_of_listed_commodities: false
+    -- ultimate_consignee_and_parent_headquarters: []
+    -- end_users_and_parents_headquarters: []
+    -- follows_743_10_reporting: false
+    -- consignee_and_all_end_users_approved_in_uae: false
+    -- for_international_space_station: false
+    -- rs_entry_references_a_10: false
+    -- rs_entry_references_a_15: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+    -- to_footnote_5_entity: false
+    -- subject_under_734_4_a_9_or_734_9_e_3: false
+  }
+
+declaration structure Case:
+  data item content T.Classification
+  data destination content G.Country
+  data activity content S736_2.Activity
+  data deemed content boolean
+
+## What §§ 742.4(a) and 742.6(a) require before and after a change of the facts,
+## with no Country Chart column: only the paragraphs that need none. And which
+## facts are listed.
+declaration scope Change:
+  input c content Case
+  input ns_before content S736_2.NsOnlyFacts
+  input ns_after content S736_2.NsOnlyFacts
+  input rs_before content S742_6.RsFacts
+  input rs_after content S742_6.RsFacts
+  output rs_required_before content list of S742_6.Requirement
+  output rs_required_after content list of S742_6.Requirement
+  output ns_required_before content list of S742_4.Requirement
+  output ns_required_after content list of S742_4.Requirement
+  output listed content S736_2.FactsThatMatter
+
+scope Change:
+  definition rs_required_before equals
+    (output of S742_6.RegionalStabilityRequirement with {
+      -- classification: c.item
+      -- columns: []
+      -- activity: S736_2.activity_734_13 of c.activity
+      -- deemed: c.deemed
+      -- destination: c.destination
+      -- facts: rs_before
+    }).requirements
+  definition rs_required_after equals
+    (output of S742_6.RegionalStabilityRequirement with {
+      -- classification: c.item
+      -- columns: []
+      -- activity: S736_2.activity_734_13 of c.activity
+      -- deemed: c.deemed
+      -- destination: c.destination
+      -- facts: rs_after
+    }).requirements
+  definition ns_required_before equals
+    (output of S742_4.NationalSecurityRequirement with {
+      -- classification: c.item
+      -- columns: []
+      -- activity: S736_2.activity_734_13 of c.activity
+      -- deemed: c.deemed
+      -- destination: c.destination
+      -- facts: S736_2.ns_facts_of of ns_before, rs_before
+    }).requirements
+  definition ns_required_after equals
+    (output of S742_4.NationalSecurityRequirement with {
+      -- classification: c.item
+      -- columns: []
+      -- activity: S736_2.activity_734_13 of c.activity
+      -- deemed: c.deemed
+      -- destination: c.destination
+      -- facts: S736_2.ns_facts_of of ns_after, rs_after
+    }).requirements
+  definition listed equals output of S736_2.FactsThatMatter with {
+    -- classification: c.item
+    -- destination: c.destination
+    -- activity: c.activity
+    -- deemed: if c.deemed then S736_2.Deemed.Yes else S736_2.Deemed.No
+  }
+
+declaration no_ns_facts content S736_2.NsOnlyFacts
+  equals S736_2.NsOnlyFacts {
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+  }
+```
+
+## Each fact of § 742.6(a)
+
+§ 742.6(a)(2)(i):
+
+```catala
+#[test] declaration scope MattersFrameRateOver60Hz:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersFrameRateOver60Hz:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [ T.ParagraphStep.Letter content 2;
+        T.ParagraphStep.Numeral content 4;
+        T.ParagraphStep.Letter content 2 ]
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- frame_rate_over_60_hz: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsThermalCameras]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.FrameRateOver60Hz
+```
+
+§ 742.6(a)(2)(ii):
+
+```catala
+#[test] declaration scope MattersOver111000Elements:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersOver111000Elements:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [ T.ParagraphStep.Letter content 2;
+        T.ParagraphStep.Numeral content 4;
+        T.ParagraphStep.Letter content 2 ]
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- over_111000_elements: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsThermalCameras]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.Over111000Elements
+```
+
+§ 742.6(a)(2)(iv):
+
+```catala
+#[test] declaration scope MattersToBeEmbeddedInCivilProduct:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersToBeEmbeddedInCivilProduct:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [ T.ParagraphStep.Letter content 2;
+        T.ParagraphStep.Numeral content 4;
+        T.ParagraphStep.Letter content 2 ]
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- to_be_embedded_in_civil_product: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsThermalCameras]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.ToBeEmbeddedInCivilProduct
+```
+
+§ 742.6(a)(4)(ii):
+
+```catala
+#[test] declaration scope MattersFullyPackagedConsumerProduct:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersFullyPackagedConsumerProduct:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [ T.ParagraphStep.Letter content 2;
+        T.ParagraphStep.Numeral content 4;
+        T.ParagraphStep.Letter content 2 ]
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- fully_packaged_consumer_product: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsConsumerCameras]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.FullyPackagedConsumerProduct
+```
+
+§ 742.6(a)(2)(iii):
+
+```catala
+#[test] declaration scope MattersAuthorizedUnderA2Iii:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersAuthorizedUnderA2Iii:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [ T.ParagraphStep.Letter content 2;
+        T.ParagraphStep.Numeral content 4;
+        T.ParagraphStep.Letter content 2 ]
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- over_111000_elements: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- authorized_under_a_2_iii: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsThermalCameras]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.AuthorizedUnderA2Iii
+```
+
+§ 742.6(a)(2)(v):
+
+```catala
+#[test] declaration scope MattersAuthorizedUnderA2V:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersAuthorizedUnderA2V:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [ T.ParagraphStep.Letter content 2;
+        T.ParagraphStep.Numeral content 4;
+        T.ParagraphStep.Letter content 2 ]
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- to_be_embedded_in_civil_product: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- authorized_under_a_2_v: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsThermalCameras]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.AuthorizedUnderA2V
+```
+
+§ 742.6(a)(3):
+
+```catala
+#[test] declaration scope MattersMilitaryDeployment:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersMilitaryDeployment:
+  definition change.c equals Case {
+    -- item: H.eccn of 0, T.ProductGroup.A, 919
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content (S734_13.Place.Abroad content G.Country.France)
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsMilitaryCommodities]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.MilitaryDeployment
+```
+
+§ 742.6(a)(6)(i)(A)(2)(ii):
+
+```catala
+#[test] declaration scope MattersSubjectUnder7344A8Or7349K:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersSubjectUnder7344A8Or7349K:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+      [ T.ParagraphStep.Letter content 1;
+        T.ParagraphStep.Numeral content 4 ]
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- entity_location: S734_13.Place.Abroad content G.Country.Japan
+      -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- subject_under_734_4_a_8_or_734_9_k: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.SubjectUnder7344A8Or7349K
+```
+
+§ 742.6(a)(6)(i)(A)(2)(ii); Japan is in supplement no. 4 to part 742, South Korea is not:
+
+```catala
+#[test] declaration scope MattersEntityLocation:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersEntityLocation:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+      [ T.ParagraphStep.Letter content 1;
+        T.ParagraphStep.Numeral content 4 ]
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- subject_under_734_4_a_8_or_734_9_k: true
+      -- entity_location: S734_13.Place.Abroad content G.Country.SouthKorea
+      -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- entity_location: S734_13.Place.Abroad content G.Country.Japan
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.EntityLocation
+```
+
+§ 742.6(a)(6)(i)(A)(2)(iii):
+
+```catala
+#[test] declaration scope MattersEntityInEquivalentControlsCountry:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersEntityInEquivalentControlsCountry:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+      [ T.ParagraphStep.Letter content 1;
+        T.ParagraphStep.Numeral content 4 ]
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- subject_under_734_4_a_8_or_734_9_k: true
+      -- entity_location: S734_13.Place.Abroad content G.Country.SouthKorea
+      -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- entity_in_equivalent_controls_country: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.EntityInEquivalentControlsCountry
+```
+
+§ 742.6(a)(6)(i)(A)(2)(ii):
+
+```catala
+#[test] declaration scope MattersEntityAndParentHeadquarters:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersEntityAndParentHeadquarters:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+      [ T.ParagraphStep.Letter content 1;
+        T.ParagraphStep.Numeral content 4 ]
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- subject_under_734_4_a_8_or_734_9_k: true
+      -- entity_location: S734_13.Place.Abroad content G.Country.Japan
+      -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.EntityAndParentHeadquarters
+```
+
+§ 742.6(a)(6)(ii):
+
+```catala
+#[test] declaration scope MattersExportedFrom:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersExportedFrom:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 1
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- for_items: [H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]]
+      -- exported_from: S734_13.Place.Abroad content G.Country.China
+      -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+      -- direct_product_of_software_subject_to_ear: true
+      -- for_production_of_listed_commodities: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- exported_from: S734_13.Place.Abroad content G.Country.Germany
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsExportFromMacauOrD5]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.ExportedFrom
+```
+
+§ 742.6(a)(6)(ii):
+
+```catala
+#[test] declaration scope MattersDeveloperAndParentHeadquarters:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersDeveloperAndParentHeadquarters:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 1
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- for_items: [H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]]
+      -- exported_from: S734_13.Place.Abroad content G.Country.China
+      -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+      -- direct_product_of_software_subject_to_ear: true
+      -- for_production_of_listed_commodities: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Germany]
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsExportFromMacauOrD5]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.DeveloperAndParentHeadquarters
+```
+
+§ 742.6(a)(6)(ii):
+
+```catala
+#[test] declaration scope MattersDirectProductOfSoftwareSubjectToEar:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersDirectProductOfSoftwareSubjectToEar:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 1
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- for_items: [H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]]
+      -- exported_from: S734_13.Place.Abroad content G.Country.China
+      -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+      -- direct_product_of_software_subject_to_ear: true
+      -- for_production_of_listed_commodities: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- direct_product_of_software_subject_to_ear: false
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsExportFromMacauOrD5]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.DirectProductOfSoftwareSubjectToEar
+```
+
+§ 742.6(a)(6)(ii):
+
+```catala
+#[test] declaration scope MattersForProductionOfListedCommodities:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersForProductionOfListedCommodities:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 1
+    -- destination: G.Country.Chad
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- for_items: [H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]]
+      -- exported_from: S734_13.Place.Abroad content G.Country.China
+      -- developer_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+      -- direct_product_of_software_subject_to_ear: true
+      -- for_production_of_listed_commodities: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- for_production_of_listed_commodities: false
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsExportFromMacauOrD5]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.ForProductionOfListedCommodities
+```
+
+§ 742.6(a), Note 1 to (a)(6)(iii)(A)(1):
+
+```catala
+#[test] declaration scope MattersUltimateConsigneeAndParentHeadquarters:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersUltimateConsigneeAndParentHeadquarters:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]
+    -- destination: G.Country.Singapore
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- follows_743_10_reporting: true
+      -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+      -- end_users_and_parents_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.UnitedStates]
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsAdvancedComputing]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.UltimateConsigneeAndParentHeadquarters
+```
+
+§ 742.6(a), Note 1 to (a)(6)(iii)(A)(1):
+
+```catala
+#[test] declaration scope MattersEndUsersAndParentsHeadquarters:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersEndUsersAndParentsHeadquarters:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]
+    -- destination: G.Country.Singapore
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- follows_743_10_reporting: true
+      -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.China]
+      -- end_users_and_parents_headquarters: [S734_13.Place.Abroad content G.Country.China]
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- end_users_and_parents_headquarters: [S734_13.Place.UnitedStates]
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsAdvancedComputing]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.EndUsersAndParentsHeadquarters
+```
+
+§ 742.6(a), Note 1 to (a)(6)(iii)(A)(1):
+
+```catala
+#[test] declaration scope MattersFollows74310Reporting:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersFollows74310Reporting:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]
+    -- destination: G.Country.Singapore
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- end_users_and_parents_headquarters: [S734_13.Place.UnitedStates]
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- follows_743_10_reporting: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsAdvancedComputing]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.Follows74310Reporting
+```
+
+§ 742.6(a)(6)(iii)(A)(2):
+
+```catala
+#[test] declaration scope MattersConsigneeAndAllEndUsersApprovedInUae:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersConsigneeAndAllEndUsersApprovedInUae:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]
+    -- destination: G.Country.UnitedArabEmirates
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- consignee_and_all_end_users_approved_in_uae: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsAdvancedComputing]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.ConsigneeAndAllEndUsersApprovedInUae
+```
+
+§ 742.6(a)(7):
+
+```catala
+#[test] declaration scope MattersForInternationalSpaceStation:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersForInternationalSpaceStation:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 9, T.ProductGroup.A, 515,
+      [ T.ParagraphStep.Letter content 25 ]
+    -- destination: G.Country.Russia
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- for_international_space_station: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsDotYItems]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.ForInternationalSpaceStation
+```
+
+§ 742.6(a)(10)(i):
+
+```catala
+#[test] declaration scope MattersRsEntryReferencesA10:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersRsEntryReferencesA10:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 2
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- rs_entry_references_a_10: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsWorldwide]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.RsEntryReferencesA10
+```
+
+§ 742.6(a)(15):
+
+```catala
+#[test] declaration scope MattersRsEntryReferencesA15:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersRsEntryReferencesA15:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 2
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.TransferInCountry
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- rs_entry_references_a_15: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsWorldwideWithTransfers]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.RsEntryReferencesA15
+```
+
+§ 742.6(a)(10)(ii)(A):
+
+```catala
+#[test] declaration scope MattersEmployedAsOf20240906:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersEmployedAsOf20240906:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 2
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+    -- deemed: true
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- rs_entry_references_a_10: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- employed_as_of_2024_09_06: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsWorldwide]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.EmployedAsOf20240906
+```
+
+§ 742.6(a)(10)(ii)(A):
+
+```catala
+#[test] declaration scope MattersProhibitedPersonUnderPart744:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersProhibitedPersonUnderPart744:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 2
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+    -- deemed: true
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- rs_entry_references_a_10: true
+      -- employed_as_of_2024_09_06: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- prohibited_person_under_part_744: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsWorldwide]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.ProhibitedPersonUnderPart744
+```
+
+§ 742.6(a)(11):
+
+```catala
+#[test] declaration scope MattersToFootnote5Entity:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersToFootnote5Entity:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.B, 993
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- to_footnote_5_entity: true
+  }
+  assertion change.rs_required_before = []
+  assertion change.rs_required_after = [S742_6.Requirement.RsFootnote5Entity]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.ToFootnote5Entity
+```
+
+§ 742.6(a)(11):
+
+```catala
+#[test] declaration scope MattersSubjectUnder7344A9Or7349E3:
+  internal facts content S742_6.RsFacts
+  change scope Change
+
+scope MattersSubjectUnder7344A9Or7349E3:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.B, 993
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Reexport
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition facts equals no_facts but replace {
+      -- to_footnote_5_entity: true
+    }
+  definition change.rs_before equals facts
+  definition change.rs_after equals facts but replace {
+    -- subject_under_734_4_a_9_or_734_9_e_3: true
+  }
+  assertion change.rs_required_before = [S742_6.Requirement.RsFootnote5Entity]
+  assertion change.rs_required_after = []
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.SubjectUnder7344A9Or7349E3
+```
+
+## The facts of § 742.4(a)
+
+§ 742.4(a)(5)(i):
+
+```catala
+#[test] declaration scope MattersNsEntryReferencesA5:
+  change scope Change
+
+scope MattersNsEntryReferencesA5:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 2
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals (no_ns_facts but replace { -- ns_entry_references_a_5: true })
+  definition change.rs_before equals no_facts
+  definition change.rs_after equals no_facts
+  assertion change.ns_required_before = []
+  assertion change.ns_required_after = [S742_4.Requirement.NsWorldwide]
+  assertion exists f among change.listed.ns_facts such that
+    f = S736_2.NsOnlyFact.NsEntryReferencesA5
+```
+
+§ 742.4(a)(5)(ii)(B)(1), a deemed export:
+
+```catala
+#[test] declaration scope MattersForItemsNamedInA5IiB:
+  change scope Change
+
+scope MattersForItemsNamedInA5IiB:
+  definition change.c equals Case {
+    -- item: H.eccn of 3, T.ProductGroup.E, 1
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+    -- deemed: true
+  }
+  definition change.ns_before equals (no_ns_facts but replace { -- ns_entry_references_a_5: true })
+  definition change.ns_after equals (no_ns_facts but replace {
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: true
+  })
+  definition change.rs_before equals no_facts
+  definition change.rs_after equals no_facts
+  assertion change.ns_required_before = [S742_4.Requirement.NsWorldwide]
+  assertion change.ns_required_after = []
+  assertion exists f among change.listed.ns_facts such that
+    f = S736_2.NsOnlyFact.ForItemsNamedInA5IiB
+```
+
+§ 742.4(a)(3) as this model reads it (README question 104): the authorization is
+not limited to cameras, so it is listed for a 3A090.a item too.
+
+```catala
+#[test] declaration scope MattersCameraAuthorizationForAnyItem:
+  change scope Change
+
+scope MattersCameraAuthorizationForAnyItem:
+  definition change.c equals Case {
+    -- item: H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+    -- deemed: false
+  }
+  definition change.ns_before equals no_ns_facts
+  definition change.ns_after equals no_ns_facts
+  definition change.rs_before equals no_facts
+  definition change.rs_after equals (no_facts but replace {
+    -- authorized_under_a_2_v: true
+  })
+  assertion change.ns_required_before = []
+  assertion change.ns_required_after = [S742_4.Requirement.NsCameras]
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.AuthorizedUnderA2Iii
+  assertion exists f among change.listed.rs_facts such that
+    f = S742_6.Fact.AuthorizedUnderA2V
+```
+
+## Whole lists
+
+A 2A000.a item to Germany: only what the ECCN refers to.
+
+```catala
+#[test] declaration scope ListedGear:
+  l scope S736_2.FactsThatMatter
+
+scope ListedGear:
+  definition l.classification equals H.eccn_paragraph of 2, T.ProductGroup.A, 0,
+      [ T.ParagraphStep.Letter content 1 ]
+  definition l.destination equals G.Country.Germany
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.No
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15 ]
+```
+
+A 3A090.a item to China. The headquarters do not matter: Note 1 is for the
+destinations of (a)(6)(iii)(A)(1) only.
+
+```catala
+#[test] declaration scope ListedChip:
+  l scope S736_2.FactsThatMatter
+
+scope ListedChip:
+  definition l.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 90,
+      [ T.ParagraphStep.Letter content 1 ]
+  definition l.destination equals G.Country.China
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.No
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15;
+    S742_6.Fact.AuthorizedUnderA2Iii;
+    S742_6.Fact.AuthorizedUnderA2V ]
+```
+
+A 6A003.b.4.b camera to Germany, in A:1: not (a)(4)(ii), nor § 742.4(a)(3).
+
+```catala
+#[test] declaration scope ListedCamera:
+  l scope S736_2.FactsThatMatter
+
+scope ListedCamera:
+  definition l.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3,
+      [ T.ParagraphStep.Letter content 2;
+        T.ParagraphStep.Numeral content 4;
+        T.ParagraphStep.Letter content 2 ]
+  definition l.destination equals G.Country.Germany
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.No
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.FrameRateOver60Hz;
+    S742_6.Fact.Over111000Elements;
+    S742_6.Fact.ToBeEmbeddedInCivilProduct;
+    S742_6.Fact.AuthorizedUnderA2Iii;
+    S742_6.Fact.AuthorizedUnderA2V;
+    S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15 ]
+```
+
+3B001.c equipment reexported to China: the exclusions of (a)(6)(i)(A)(2).
+
+```catala
+#[test] declaration scope ListedEtcher:
+  l scope S736_2.FactsThatMatter
+
+scope ListedEtcher:
+  definition l.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+      [ T.ParagraphStep.Letter content 3 ]
+  definition l.destination equals G.Country.China
+  definition l.activity equals S736_2.Activity.Reexport
+  definition l.deemed equals S736_2.Deemed.No
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.SubjectUnder7344A8Or7349K;
+    S742_6.Fact.EntityLocation;
+    S742_6.Fact.EntityInEquivalentControlsCountry;
+    S742_6.Fact.EntityAndParentHeadquarters;
+    S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15;
+    S742_6.Fact.AuthorizedUnderA2Iii;
+    S742_6.Fact.AuthorizedUnderA2V ]
+```
+
+The same to Hong Kong, because it may have to be treated as China. The order of
+a list has no meaning.
+
+```catala
+#[test] declaration scope ListedEtcherHongKong:
+  l scope S736_2.FactsThatMatter
+
+scope ListedEtcherHongKong:
+  definition l.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+      [ T.ParagraphStep.Letter content 3 ]
+  definition l.destination equals G.Country.HongKong
+  definition l.activity equals S736_2.Activity.Reexport
+  definition l.deemed equals S736_2.Deemed.No
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15;
+    S742_6.Fact.SubjectUnder7344A8Or7349K;
+    S742_6.Fact.EntityLocation;
+    S742_6.Fact.EntityInEquivalentControlsCountry;
+    S742_6.Fact.EntityAndParentHeadquarters;
+    S742_6.Fact.AuthorizedUnderA2Iii;
+    S742_6.Fact.AuthorizedUnderA2V ]
+```
+
+The same equipment exported from the United States: no exclusion.
+
+```catala
+#[test] declaration scope ListedEtcherExport:
+  l scope S736_2.FactsThatMatter
+
+scope ListedEtcherExport:
+  definition l.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1,
+      [ T.ParagraphStep.Letter content 3 ]
+  definition l.destination equals G.Country.China
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.No
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15;
+    S742_6.Fact.AuthorizedUnderA2Iii;
+    S742_6.Fact.AuthorizedUnderA2V ]
+```
+
+A transfer (in-country) of a 3B993 item: only (a)(11) and (a)(15) name it.
+
+```catala
+#[test] declaration scope ListedTransfer:
+  l scope S736_2.FactsThatMatter
+
+scope ListedTransfer:
+  definition l.classification equals H.eccn of 3, T.ProductGroup.B, 993
+  definition l.destination equals G.Country.Chad
+  definition l.activity equals S736_2.Activity.TransferInCountry
+  definition l.deemed equals S736_2.Deemed.No
+  assertion l.ns_facts = []
+  assertion l.rs_facts = [ S742_6.Fact.ToFootnote5Entity;
+    S742_6.Fact.SubjectUnder7344A9Or7349E3;
+    S742_6.Fact.RsEntryReferencesA15 ]
+```
+
+2E910 "technology" released to a German national: (a)(5)(ii)(B)(1) and
+(a)(10)(ii)(B)(1) exclude it whatever the answers are, and (a)(15) is for D:1 and
+D:5. No fact matters. That does not mean that no license is required.
+
+```catala
+#[test] declaration scope ListedDeemedExcluded:
+  l scope S736_2.FactsThatMatter
+
+scope ListedDeemedExcluded:
+  definition l.classification equals H.eccn of 2, T.ProductGroup.E, 910
+  definition l.destination equals G.Country.Germany
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.Yes
+  assertion l.ns_facts = []
+  assertion l.rs_facts = []
+```
+
+The same, not known whether deemed: the facts for an export that is not.
+
+```catala
+#[test] declaration scope ListedDeemedNotKnown:
+  l scope S736_2.FactsThatMatter
+
+scope ListedDeemedNotKnown:
+  definition l.classification equals H.eccn of 2, T.ProductGroup.E, 910
+  definition l.destination equals G.Country.Germany
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.NotKnown
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15 ]
+```
+
+3E905 "technology" released to a Chinese national: the employment does not
+matter, as (a)(10)(ii)(A) leaves this case out.
+
+```catala
+#[test] declaration scope ListedGaafet:
+  l scope S736_2.FactsThatMatter
+
+scope ListedGaafet:
+  definition l.classification equals H.eccn of 3, T.ProductGroup.E, 905
+  definition l.destination equals G.Country.China
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.Yes
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.RsEntryReferencesA15;
+    S742_6.Fact.AuthorizedUnderA2Iii;
+    S742_6.Fact.AuthorizedUnderA2V ]
+```
+
+Other "technology" to a Chinese national: it does.
+
+```catala
+#[test] declaration scope ListedDeemedChina:
+  l scope S736_2.FactsThatMatter
+
+scope ListedDeemedChina:
+  definition l.classification equals H.eccn of 3, T.ProductGroup.E, 2
+  definition l.destination equals G.Country.China
+  definition l.activity equals S736_2.Activity.Export
+  definition l.deemed equals S736_2.Deemed.Yes
+  assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
+  assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
+    S742_6.Fact.EmployedAsOf20240906;
+    S742_6.Fact.ProhibitedPersonUnderPart744;
+    S742_6.Fact.RsEntryReferencesA15;
+    S742_6.Fact.AuthorizedUnderA2Iii;
+    S742_6.Fact.AuthorizedUnderA2V ]
+```

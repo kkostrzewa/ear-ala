@@ -44,7 +44,9 @@ information and software keys) has two scopes of its own. § 734.20
 Prohibitions One and Three. Supplement no. 4 to part 742 is generated, and no. 7 is
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
-873 tests pass.
+`S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
+can change an answer for an item, a destination and an activity.
+913 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -130,10 +132,15 @@ clerk test
 ```
 
 ```bash
+tools/test_facts_that_matter.sh
+```
+
+```bash
 python3 tools/sync_check.py check --online
 ```
 
-The Catala tests, the offline check and the checker's tests run on every
+The Catala tests, the check of `S736_2.FactsThatMatter` on random answers, the
+offline check and the checker's tests run on every
 push and pull request to `main`; the online check runs weekly and opens an `ecfr-drift` issue when
 the eCFR text has moved on. See `PLAN.md`, "Sync tracking".
 
@@ -251,7 +258,7 @@ require a license for national security reasons. An empty list means only that
 § 742.4(a) requires none: other reasons for control, Part 744 and Part 746 are
 outside it. Always read it with `hong_kong_not_determined`, which lists the
 paragraphs that would require a license if Hong Kong is to be treated as China
-(question 108). No other scope calls it yet.
+(question 108). `S736_2.GeneralProhibitions` calls it.
 
 `S742_6.RegionalStabilityRequirement` says which paragraphs of § 742.6(a)
 require a license for regional stability reasons. An empty list means only that
@@ -260,7 +267,18 @@ outside it, and the CCL states some regional stability requirements that
 § 742.6(a) does not (questions 126 and 127). Always read it with
 `hong_kong_not_determined`, as for § 742.4(a) (question 118). For a deemed
 export or reexport, `general_order_6_to_check` says when General Order No. 6,
-which is not modelled, may authorize it. No other scope calls it yet.
+which is not modelled, may authorize it. `S736_2.GeneralProhibitions` calls it.
+
+`S736_2.FactsThatMatter` lists the facts in `ns_facts` and `rs_facts` that can
+change a result of `S736_2.GeneralProhibitions` for an item's classification, a
+destination, an activity and whether it is a deemed export or reexport (yes, no
+or not known). A fact is listed if it can matter for some answers to the others,
+so the list does not depend on any answer. It is meant for telling a user which
+blank answers could matter. A fact that is not listed changes nothing **in this
+model**, and an empty list does not mean that no license is required. It says
+nothing about the other inputs, among them what "software" or "technology" is for
+(`rs_facts.for_items`). `tools/test_facts_that_matter.sh` compares the lists with
+the results on random answers; that is evidence, not proof.
 
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such

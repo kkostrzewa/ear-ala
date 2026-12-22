@@ -122,6 +122,35 @@ declaration structure RsFacts:
   data to_footnote_5_entity content boolean
   data subject_under_734_4_a_9_or_734_9_e_3 content boolean
 
+## The facts above, except for_items, by name: see "Which facts can matter".
+declaration enumeration Fact:
+  -- FrameRateOver60Hz
+  -- Over111000Elements
+  -- ToBeEmbeddedInCivilProduct
+  -- FullyPackagedConsumerProduct
+  -- AuthorizedUnderA2Iii
+  -- AuthorizedUnderA2V
+  -- MilitaryDeployment
+  -- SubjectUnder7344A8Or7349K
+  -- EntityLocation
+  -- EntityInEquivalentControlsCountry
+  -- EntityAndParentHeadquarters
+  -- ExportedFrom
+  -- DeveloperAndParentHeadquarters
+  -- DirectProductOfSoftwareSubjectToEar
+  -- ForProductionOfListedCommodities
+  -- UltimateConsigneeAndParentHeadquarters
+  -- EndUsersAndParentsHeadquarters
+  -- Follows74310Reporting
+  -- ConsigneeAndAllEndUsersApprovedInUae
+  -- ForInternationalSpaceStation
+  -- RsEntryReferencesA10
+  -- RsEntryReferencesA15
+  -- EmployedAsOf20240906
+  -- ProhibitedPersonUnderPart744
+  -- ToFootnote5Entity
+  -- SubjectUnder7344A9Or7349E3
+
 declaration enumeration Requirement:
   -- RsColumn1                # (a)(1)
   -- RsThermalCameras         # (a)(2)
@@ -199,8 +228,7 @@ declaration scope RsParagraphs:
   output requirements content list of Requirement
 
 scope RsParagraphs:
-  definition export_or_reexport equals
-    activity = S734_13.Activity.Export or activity = S734_13.Activity.Reexport
+  definition export_or_reexport equals S742_4.is_export_or_reexport of activity
 
   definition camera equals
     T.matches of classification, camera_6a003_b_4_b
@@ -262,6 +290,28 @@ scope RegionalStabilityRequirement:
       not (exists w among as_written.requirements such that w = q)
   definition general_order_6_to_check equals
     deemed and (as_china.a_10 or as_china.a_15)
+```
+
+## Which facts can matter
+
+`facts_that_matter` lists the facts that can matter for a transaction, as in
+`S742_4`: for some answers to the others, the fact changes a result of
+`RsParagraphs`. Neither the facts nor the user's columns are among the
+`Circumstances`, so no answer can shorten the list. What the "software" or
+"technology" is for (`for_items`) can always matter and is not in the list; a
+fact that matters only for some `for_items` is listed. **If a paragraph's code
+comes to use another fact, its `facts_a_...` must name it.** A fact that is not
+listed changes nothing in § 742.6(a); that says nothing about whether a license
+is required.
+
+```catala-metadata
+declaration facts_that_matter content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    facts_a_2 of k ++ facts_a_2_iii of k ++ facts_a_2_v of k ++
+    facts_a_3 of k ++ facts_a_4_ii of k ++ facts_a_6_i_A of k ++
+    facts_a_6_ii of k ++ facts_a_6_iii_note_1 of k ++ facts_a_6_iii_A_2 of k ++
+    facts_a_7 of k ++ facts_a_10 of k ++ facts_a_11 of k ++ facts_a_15 of k
 ```
 
 #### § 742.6(a)
@@ -327,6 +377,23 @@ scope RsParagraphs:
   consequence fulfilled
 ```
 
+The facts that can matter in (i), (ii) and (iv), and through them in (a)(1):
+
+```catala-metadata
+declaration camera_exported_or_reexported content boolean
+  depends on k content S742_4.Circumstances
+  equals
+    S742_4.is_export_or_reexport of k.activity and
+    T.matches of k.classification, camera_6a003_b_4_b
+
+declaration facts_a_2 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if camera_exported_or_reexported of k and rs1_destination of k.destination
+    then [FrameRateOver60Hz; Over111000Elements; ToBeEmbeddedInCivilProduct]
+    else []
+```
+
 #### § 742.6(a)(2)(ii)
 
 (ii) Except as noted in paragraph (a)(2)(iii) of this section, as indicated in the CCL and in RS Column 1 of the Commerce Country Chart, cameras described in 6A003.b.4.b require a license to all destinations other than Australia, Canada, or the United Kingdom if such cameras incorporate a focal plane array with more than 111,000 elements and a frame rate of 60 Hz or less, or cameras described in 6A003.b.4.b that are being exported or reexported to be embedded in a civil product.
@@ -364,6 +431,17 @@ scope RsParagraphs:
   consequence fulfilled
 ```
 
+The fact that can matter here:
+
+```catala-metadata
+declaration facts_a_2_iii content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if camera_exported_or_reexported of k and
+       rs1_destination of k.destination and G.in_a1 of k.destination
+    then [AuthorizedUnderA2Iii] else []
+```
+
 #### § 742.6(a)(2)(iv)
 
 (iv) Except as noted in paragraph (a)(2)(v) of this section, as indicated in the CCL and in RS Column 1 of the Commerce Country Chart, cameras described in 6A003 b.4.b require a license to all destinations other than Australia, Canada, or the United Kingdom if such cameras incorporate a focal plane array with 111,000 elements or less and a frame rate of 60 Hz or less and are being exported or reexported to be embedded in a civil product.
@@ -397,6 +475,16 @@ scope RsParagraphs:
   consequence fulfilled
 ```
 
+The fact that can matter here:
+
+```catala-metadata
+declaration facts_a_2_v content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if camera_exported_or_reexported of k and rs1_destination of k.destination
+    then [AuthorizedUnderA2V] else []
+```
+
 #### § 742.6(a)(3)
 
 (3) Special RS Column 1 license requirement applicable to military commodities. A license is required for reexports to all destinations except Australia, Canada, or the United Kingdom for items classified under ECCN 0A919 except when such items are being reexported as part of a military deployment by a unit of the government of a country in Country Group A:1 (see supplement no. 1 to part 740 of the EAR) or the United States.
@@ -408,8 +496,7 @@ country up in Country Group A:1.
 ```catala
 scope RsParagraphs:
   rule described_in_a_3 under condition
-    activity = S734_13.Activity.Reexport and
-    T.matches of classification, (T.entry of 0, T.ProductGroup.A, 919)
+    reexport_of_0a919 of classification, activity
   consequence fulfilled
 
   definition exempt_deployment equals
@@ -425,6 +512,23 @@ scope RsParagraphs:
     rs1_destination of destination and
     not exempt_deployment
   consequence fulfilled
+```
+
+What this paragraph describes, and the fact that can matter here:
+
+```catala-metadata
+declaration reexport_of_0a919 content boolean
+  depends on c content T.Classification, activity content S734_13.Activity
+  equals
+    activity = S734_13.Activity.Reexport and
+    T.matches of c, (T.entry of 0, T.ProductGroup.A, 919)
+
+declaration facts_a_3 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if reexport_of_0a919 of k.classification, k.activity and
+       rs1_destination of k.destination
+    then [MilitaryDeployment] else []
 ```
 
 #### § 742.6(a)(4)(i)
@@ -490,6 +594,19 @@ scope RsParagraphs:
   consequence fulfilled
 ```
 
+The facts that can matter here:
+
+```catala-metadata
+declaration facts_a_4_ii content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if camera_exported_or_reexported of k and
+       not (S742_4.in_a1_or_liechtenstein of k.destination)
+    then [ FullyPackagedConsumerProduct; Over111000Elements; FrameRateOver60Hz;
+           ToBeEmbeddedInCivilProduct ]
+    else []
+```
+
 #### § 742.6(a)(5)
 
 (5) RS requirements that apply to Iraq. As indicated on the CCL, a license is required for the export or reexport to Iraq or transfer within Iraq of the following items controlled for RS reasons on the CCL: 0B999, 0D999, 1B999, 1C992, 1C995, 1C997, 1C999 and 6A992. The Commerce Country Chart is not designed to determine RS licensing requirements for these ECCNs.
@@ -527,16 +644,26 @@ name "exports from abroad", though its exclusions do. The model enters one as a
 scope RsParagraphs:
   rule a_6_i_A_scope under condition
     not (activity = S734_13.Activity.NoActivity) and
-    (T.matches_any of classification, S734_4.sme_list or
-     T.matches_any of classification, [
-       T.entry of 3, T.ProductGroup.D, 992;
-       T.entry of 3, T.ProductGroup.E, 992 ]) and
-    S742_4.macau_or_d5 of destination, hong_kong_as_china
+    a_6_i_A_item_and_place of classification, destination, hong_kong_as_china
   consequence fulfilled
 
   rule a_6_i_A under condition
     a_6_i_A_scope and not deemed and not a_6_i_A_ii and not a_6_i_A_iii
   consequence fulfilled
+```
+
+The items and places of the scope:
+
+```catala-metadata
+declaration a_6_i_A_item_and_place content boolean
+  depends on c content T.Classification, destination content G.Country,
+    hong_kong_as_china content boolean
+  equals
+    (T.matches_any of c, S734_4.sme_list or
+     T.matches_any of c, [
+       T.entry of 3, T.ProductGroup.D, 992;
+       T.entry of 3, T.ProductGroup.E, 992 ]) and
+    S742_4.macau_or_d5 of destination, hong_kong_as_china
 ```
 
 #### § 742.6(a)(6)(i)(A)(2)
@@ -592,6 +719,20 @@ scope RsParagraphs:
     facts.entity_in_equivalent_controls_country and
     a_6_not_headquartered_there
   consequence fulfilled
+```
+
+The facts that can matter in (ii) and here:
+
+```catala-metadata
+declaration facts_a_6_i_A content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if k.activity = S734_13.Activity.Reexport and not k.deemed and
+       a_6_i_A_item_and_place of
+         k.classification, k.destination, k.hong_kong_as_china
+    then [ SubjectUnder7344A8Or7349K; EntityLocation;
+           EntityInEquivalentControlsCountry; EntityAndParentHeadquarters ]
+    else []
 ```
 
 #### § 742.6(a)(6)(i)(B)
@@ -678,15 +819,34 @@ scope RsParagraphs:
     activity = S734_13.Activity.Reexport and
     not deemed and
     place_in_macau_or_d5 of facts.exported_from, hong_kong_as_china and
-    not (G.in_a5 of destination or G.in_a6 of destination or
-         destination = G.Country.Liechtenstein) and
-    T.matches of classification, (T.entry of 3, T.ProductGroup.E, 1) and
+    a_6_ii_item_and_destination of classification, destination and
     for_any_of of facts.for_items, [T.entry of 3, T.ProductGroup.A, 90] and
     any_in_macau_or_d5 of
       facts.developer_and_parent_headquarters, hong_kong_as_china and
     facts.direct_product_of_software_subject_to_ear and
     facts.for_production_of_listed_commodities
   consequence fulfilled
+```
+
+The item and the destinations, and the facts that can matter here:
+
+```catala-metadata
+declaration a_6_ii_item_and_destination content boolean
+  depends on c content T.Classification, destination content G.Country
+  equals
+    not (G.in_a5 of destination or G.in_a6 of destination or
+         destination = G.Country.Liechtenstein) and
+    T.matches of c, (T.entry of 3, T.ProductGroup.E, 1)
+
+declaration facts_a_6_ii content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if k.activity = S734_13.Activity.Reexport and not k.deemed and
+       a_6_ii_item_and_destination of k.classification, k.destination
+    then [ ExportedFrom; DeveloperAndParentHeadquarters;
+           DirectProductOfSoftwareSubjectToEar;
+           ForProductionOfListedCommodities ]
+    else []
 ```
 
 #### § 742.6(a)(6)(iii)(A)
@@ -724,35 +884,67 @@ declaration eccn_3a001_z_or_3a090_but_c content boolean
 ```catala
 scope RsParagraphs:
   definition a_6_iii_items equals
-    eccn_3a001_z_or_3a090_but_c of classification or
-    (T.matches_any of classification, [
-       T.entry of 3, T.ProductGroup.D, 1;
-       T.entry of 3, T.ProductGroup.E, 1 ] and
+    a_6_iii_item_named of classification or
+    (T.matches_any of classification, a_6_iii_entries_for_items and
      (exists f among facts.for_items such that
-        eccn_3a001_z_or_3a090_but_c of f)) or
-    T.matches_any of classification, computers_z or
-    T.matches_any of classification, [
+        a_6_iii_item_for of classification, f))
+```
+
+The items, those that count whatever they are for first:
+
+```catala-metadata
+declaration a_6_iii_item_named content boolean
+  depends on c content T.Classification
+  equals
+    eccn_3a001_z_or_3a090_but_c of c or
+    T.matches_any of c, computers_z or
+    T.matches_any of c, [
       T.entry of 4, T.ProductGroup.A, 90;
       T.entry of 4, T.ProductGroup.D, 90;
       paragraph of 5, T.ProductGroup.A, 2, 26;
       paragraph of 5, T.ProductGroup.A, 4, 26;
       paragraph of 5, T.ProductGroup.A, 992, 26;
       paragraph of 5, T.ProductGroup.D, 2, 26;
-      paragraph of 5, T.ProductGroup.D, 992, 26 ] or
-    (T.matches of classification, (T.entry of 4, T.ProductGroup.D, 1) and
-     for_any_of of facts.for_items, computers_z) or
-    (T.matches of classification, (T.entry of 4, T.ProductGroup.E, 1) and
-     for_any_of of facts.for_items, (computers_z ++ [
+      paragraph of 5, T.ProductGroup.D, 992, 26 ]
+
+## The "software" and "technology" that count only for some items.
+declaration a_6_iii_entries_for_items content list of T.Eccn
+  equals [
+    T.entry of 3, T.ProductGroup.D, 1;
+    T.entry of 3, T.ProductGroup.E, 1;
+    T.entry of 4, T.ProductGroup.D, 1;
+    T.entry of 4, T.ProductGroup.E, 1;
+    T.entry of 5, T.ProductGroup.E, 2;
+    T.entry of 5, T.ProductGroup.E, 992 ]
+
+## Whether c, "for" the item f, is one of them.
+declaration a_6_iii_item_for content boolean
+  depends on c content T.Classification, f content T.Classification
+  equals
+    (T.matches_any of c, [
+       T.entry of 3, T.ProductGroup.D, 1;
+       T.entry of 3, T.ProductGroup.E, 1 ] and
+     eccn_3a001_z_or_3a090_but_c of f) or
+    (T.matches of c, (T.entry of 4, T.ProductGroup.D, 1) and
+     T.matches_any of f, computers_z) or
+    (T.matches of c, (T.entry of 4, T.ProductGroup.E, 1) and
+     T.matches_any of f, (computers_z ++ [
        T.entry of 4, T.ProductGroup.A, 90;
        T.entry of 4, T.ProductGroup.D, 90 ])) or
-    (T.matches of classification, (T.entry of 5, T.ProductGroup.E, 2) and
-     for_any_of of facts.for_items, [
+    (T.matches of c, (T.entry of 5, T.ProductGroup.E, 2) and
+     T.matches_any of f, [
        paragraph of 5, T.ProductGroup.A, 2, 26;
        paragraph of 5, T.ProductGroup.A, 4, 26 ]) or
-    (T.matches of classification, (T.entry of 5, T.ProductGroup.E, 992) and
-     for_any_of of facts.for_items, [
+    (T.matches of c, (T.entry of 5, T.ProductGroup.E, 992) and
+     T.matches_any of f, [
        paragraph of 5, T.ProductGroup.A, 992, 26;
        paragraph of 5, T.ProductGroup.D, 992, 26 ])
+
+## Whether c is one of the items, or could be, depending on what it is for.
+declaration could_be_a_6_iii_item content boolean
+  depends on c content T.Classification
+  equals
+    a_6_iii_item_named of c or T.matches_any of c, a_6_iii_entries_for_items
 ```
 
 #### § 742.6(a)(6)(iii)(A)(1)
@@ -806,6 +998,20 @@ scope RsParagraphs:
   consequence fulfilled
 ```
 
+The facts that can matter here:
+
+```catala-metadata
+declaration facts_a_6_iii_note_1 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if not (k.activity = S734_13.Activity.NoActivity) and not k.deemed and
+       could_be_a_6_iii_item of k.classification and
+       a_6_iii_A_1_destination of k.destination
+    then [ UltimateConsigneeAndParentHeadquarters;
+           EndUsersAndParentsHeadquarters; Follows74310Reporting ]
+    else []
+```
+
 #### § 742.6(a)(6)(iii)(A)(2)
 
 (2) A destination in Country Groups D:1, D:4, or D:5 (excluding destinations also specified in Country Groups A:5 or A:6) or the United Arab Emirates, except that a license is not required when the ultimate consignee and all end users are approved entities in the United Arab Emirates listed in supplement no. 8 to part 740 and specified as approved to receive the items covered by this paragraph.
@@ -843,6 +1049,18 @@ scope RsParagraphs:
   consequence fulfilled
 ```
 
+The fact that can matter here:
+
+```catala-metadata
+declaration facts_a_6_iii_A_2 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if not (k.activity = S734_13.Activity.NoActivity) and not k.deemed and
+       could_be_a_6_iii_item of k.classification and
+       k.destination = G.Country.UnitedArabEmirates
+    then [ConsigneeAndAllEndUsersApprovedInUae] else []
+```
+
 #### § 742.6(a)(6)(iv)
 
 (iv) Deemed exports and reexports. The license requirements in paragraphs (a)(6)(i) through (iii) of this section do not apply to deemed exports or deemed reexports.
@@ -866,14 +1084,31 @@ and reexports only. Deemed exports and reexports are not excluded.
 scope RsParagraphs:
   rule a_7 under condition
     export_or_reexport and
-    S734_4.is_9x515_or_600_series of classification and
-    S734_4.in_letter_paragraphs of classification, 25, 25 and
+    dot_y_item of classification and
     (destination = G.Country.China or
      (destination = G.Country.HongKong and hong_kong_as_china) or
      destination = G.Country.Venezuela or
      (destination = G.Country.Russia and
       not facts.for_international_space_station))
   consequence fulfilled
+```
+
+The items, and the fact that can matter here:
+
+```catala-metadata
+declaration dot_y_item content boolean
+  depends on c content T.Classification
+  equals
+    S734_4.is_9x515_or_600_series of c and
+    S734_4.in_letter_paragraphs of c, 25, 25
+
+declaration facts_a_7 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if S742_4.is_export_or_reexport of k.activity and
+       dot_y_item of k.classification and
+       k.destination = G.Country.Russia
+    then [ForInternationalSpaceStation] else []
 ```
 
 #### § 742.6(a)(8)(i)
@@ -998,8 +1233,7 @@ modelled. It authorizes deemed exports and reexports of more than 3E905, so
 scope RsParagraphs:
   rule gaafet_to_d1_or_d5_national under condition
     deemed and
-    T.matches of classification, (T.entry of 3, T.ProductGroup.E, 905) and
-    S742_4.d1_or_d5 of destination, hong_kong_as_china
+    gaafet_and_d1_or_d5 of classification, destination, hong_kong_as_china
   consequence fulfilled
 
   rule a_10_ii_A under condition
@@ -1008,6 +1242,17 @@ scope RsParagraphs:
     facts.employed_as_of_2024_09_06 and
     not facts.prohibited_person_under_part_744
   consequence fulfilled
+```
+
+The "technology" and persons that the exclusion leaves out:
+
+```catala-metadata
+declaration gaafet_and_d1_or_d5 content boolean
+  depends on c content T.Classification, destination content G.Country,
+    hong_kong_as_china content boolean
+  equals
+    T.matches of c, (T.entry of 3, T.ProductGroup.E, 905) and
+    S742_4.d1_or_d5 of destination, hong_kong_as_china
 ```
 
 #### § 742.6(a)(10)(ii)(B)(1)
@@ -1043,12 +1288,7 @@ scope RsParagraphs:
   rule a_10_ii_B_1 under condition
     deemed and
     not (S742_4.d1_or_d5 of destination, hong_kong_as_china) and
-    (T.matches_any of classification, [
-       T.entry of 2, T.ProductGroup.D, 910;
-       T.entry of 2, T.ProductGroup.E, 910;
-       T.entry of 3, T.ProductGroup.D, 907;
-       T.entry of 3, T.ProductGroup.E, 905;
-       T.entry of 4, T.ProductGroup.E, 906 ] or
+    (T.matches_any of classification, a_10_ii_B_1_entries or
      (T.matches_any of classification, [
         T.entry of 3, T.ProductGroup.D, 1;
         T.entry of 3, T.ProductGroup.E, 1 ] and
@@ -1068,6 +1308,34 @@ scope RsParagraphs:
         T.entry of 3, T.ProductGroup.C, 909;
         T.entry of 3, T.ProductGroup.B, 903 ]))
   consequence fulfilled
+```
+
+The entries that are excluded whatever they are for, and the facts that can
+matter in (a)(10). For those entries none does.
+
+```catala-metadata
+declaration a_10_ii_B_1_entries content list of T.Eccn
+  equals [
+    T.entry of 2, T.ProductGroup.D, 910;
+    T.entry of 2, T.ProductGroup.E, 910;
+    T.entry of 3, T.ProductGroup.D, 907;
+    T.entry of 3, T.ProductGroup.E, 905;
+    T.entry of 4, T.ProductGroup.E, 906 ]
+
+declaration facts_a_10 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if not (S742_4.is_export_or_reexport of k.activity) or
+       (k.deemed and
+        not (S742_4.d1_or_d5 of k.destination, k.hong_kong_as_china) and
+        T.matches_any of k.classification, a_10_ii_B_1_entries)
+    then []
+    else
+      [RsEntryReferencesA10] ++
+      (if k.deemed and
+          not (gaafet_and_d1_or_d5 of
+                 k.classification, k.destination, k.hong_kong_as_china)
+       then [EmployedAsOf20240906; ProhibitedPersonUnderPart744] else [])
 ```
 
 #### § 742.6(a)(10)(ii)(B)(2)
@@ -1125,16 +1393,30 @@ subject to the EAR on one of those grounds and on another is read as left to
 scope RsParagraphs:
   rule a_11 under condition
     not (activity = S734_13.Activity.NoActivity) and
-    T.matches_any of classification, [
-      T.entry of 3, T.ProductGroup.B, 993;
-      T.entry of 3, T.ProductGroup.B, 994;
-      T.entry of 3, T.ProductGroup.D, 993;
-      T.entry of 3, T.ProductGroup.D, 994;
-      T.entry of 3, T.ProductGroup.E, 993;
-      T.entry of 3, T.ProductGroup.E, 994 ] and
+    T.matches_any of classification, a_11_entries and
     facts.to_footnote_5_entity and
     not facts.subject_under_734_4_a_9_or_734_9_e_3
   consequence fulfilled
+```
+
+The entries, and the facts that can matter here:
+
+```catala-metadata
+declaration a_11_entries content list of T.Eccn
+  equals [
+    T.entry of 3, T.ProductGroup.B, 993;
+    T.entry of 3, T.ProductGroup.B, 994;
+    T.entry of 3, T.ProductGroup.D, 993;
+    T.entry of 3, T.ProductGroup.D, 994;
+    T.entry of 3, T.ProductGroup.E, 993;
+    T.entry of 3, T.ProductGroup.E, 994 ]
+
+declaration facts_a_11 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if not (k.activity = S734_13.Activity.NoActivity) and
+       T.matches_any of k.classification, a_11_entries
+    then [ToFootnote5Entity; SubjectUnder7344A9Or7349E3] else []
 ```
 
 #### § 742.6(a)(12)
@@ -1208,4 +1490,16 @@ scope RsParagraphs:
     facts.rs_entry_references_a_15 and
     (not deemed or S742_4.d1_or_d5 of destination, hong_kong_as_china)
   consequence fulfilled
+```
+
+The fact that can matter here:
+
+```catala-metadata
+declaration facts_a_15 content list of Fact
+  depends on k content S742_4.Circumstances
+  equals
+    if not (k.activity = S734_13.Activity.NoActivity) and
+       (not k.deemed or
+        S742_4.d1_or_d5 of k.destination, k.hong_kong_as_china)
+    then [RsEntryReferencesA15] else []
 ```

@@ -78,6 +78,31 @@ declaration enumeration Requirement:
   -- NsSemiconductorEquipment     # (a)(4)
   -- NsWorldwide                  # (a)(5)
 
+## The facts above, by name: see "Which facts can matter".
+declaration enumeration Fact:
+  -- Camera111000Elements60HzOrLess
+  -- CameraUnder7426A2Authorization
+  -- SubjectUnder7344A8Or7349K
+  -- EntityLocation
+  -- EntityInEquivalentControlsCountry
+  -- EntityAndParentHeadquarters
+  -- NsEntryReferencesA5
+  -- ForItemsNamedInA5IiB
+  -- EmployedAsOf20240906
+  -- ProhibitedPersonUnderPart744
+
+## What is known about a transaction without any of those facts.
+declaration structure Circumstances:
+  data classification content T.Classification
+  data activity content S734_13.Activity
+  data deemed content boolean
+  data destination content G.Country
+  data hong_kong_as_china content boolean
+
+declaration is_export_or_reexport content boolean
+  depends on a content S734_13.Activity
+  equals a = S734_13.Activity.Export or a = S734_13.Activity.Reexport
+
 declaration macau_or_d5 content boolean
   depends on c content G.Country, hong_kong_as_china content boolean
   equals
@@ -116,8 +141,7 @@ declaration scope NsParagraphs:
   output requirements content list of Requirement
 
 scope NsParagraphs:
-  definition export_or_reexport equals
-    activity = S734_13.Activity.Export or activity = S734_13.Activity.Reexport
+  definition export_or_reexport equals is_export_or_reexport of activity
 
   definition requirements equals
     (if a_1 then [NsColumn1] else []) ++
@@ -163,6 +187,28 @@ scope NationalSecurityRequirement:
   definition general_order_6_to_check equals
     as_china.gaafet_to_d1_or_d5_national and
     exists q among as_china.requirements such that q = NsWorldwide
+```
+
+## Which facts can matter
+
+`facts_that_matter` lists the facts that can matter for a transaction. A fact
+can matter if, for some answers to the others, it changes a result of
+`NsParagraphs`. The list is worked out from `Circumstances`, which holds none of
+the facts, so an answer cannot shorten it. The user's columns are not in it
+either: the list is the same whatever columns are entered. It rests on the
+classification exactly as entered: 6A003.b.4 is not 6A003.b.4.b.
+
+Each `facts_a_...` below belongs to the paragraph it stands under and uses that
+paragraph's own tests of the item and the destination. **If a paragraph's code
+comes to use another fact, its `facts_a_...` must name it.**
+`tools/test_facts_that_matter.sh` checks the lists against the results on random
+answers (issue #176). A fact that is not listed changes nothing in § 742.4(a);
+that says nothing about whether a license is required.
+
+```catala-metadata
+declaration facts_that_matter content list of Fact
+  depends on k content Circumstances
+  equals facts_a_3 of k ++ facts_a_4 of k ++ facts_a_5 of k
 ```
 
 #### § 742.4(a)
@@ -249,14 +295,7 @@ purpose, not a condition.
 scope NsParagraphs:
   rule lower_specification_camera under condition
     facts.camera_111000_elements_60_hz_or_less and
-    T.matches of classification, (T.Eccn {
-      -- category: 6
-      -- product_group: T.ProductGroup.A
-      -- entry_number: 3
-      -- paragraph: [ T.ParagraphStep.Letter content 2;
-                      T.ParagraphStep.Numeral content 4;
-                      T.ParagraphStep.Letter content 2 ]
-    })
+    T.matches of classification, camera_6a003_b_4_b
   consequence fulfilled
 
   rule a_3 under condition
@@ -265,6 +304,31 @@ scope NsParagraphs:
      facts.camera_under_742_6_a_2_authorization) and
     ns2_destination of destination
   consequence fulfilled
+```
+
+The facts that can matter here, and in (2), which leaves these cameras to this
+paragraph. The authorization can matter for any item, as above.
+
+```catala-metadata
+declaration camera_6a003_b_4_b content T.Eccn
+  equals T.Eccn {
+    -- category: 6
+    -- product_group: T.ProductGroup.A
+    -- entry_number: 3
+    -- paragraph: [ T.ParagraphStep.Letter content 2;
+                    T.ParagraphStep.Numeral content 4;
+                    T.ParagraphStep.Letter content 2 ]
+  }
+
+declaration facts_a_3 content list of Fact
+  depends on k content Circumstances
+  equals
+    if is_export_or_reexport of k.activity and ns2_destination of k.destination
+    then
+      (if T.matches of k.classification, camera_6a003_b_4_b
+       then [Camera111000Elements60HzOrLess] else []) ++
+      [CameraUnder7426A2Authorization]
+    else []
 ```
 
 #### § 742.4(a)(4)(i)
@@ -283,16 +347,26 @@ question 60). See `hong_kong_not_determined`, above.
 scope NsParagraphs:
   rule a_4_scope under condition
     not (activity = S734_13.Activity.NoActivity) and
-    (T.matches_any of classification, S734_4.sme_list or
-     T.matches_any of classification, [
-       T.entry of 3, T.ProductGroup.D, 992;
-       T.entry of 3, T.ProductGroup.E, 992 ]) and
-    macau_or_d5 of destination, hong_kong_as_china
+    a_4_item_and_place of classification, destination, hong_kong_as_china
   consequence fulfilled
 
   rule a_4 under condition
     a_4_scope and not deemed and not a_4_ii_B and not a_4_ii_C
   consequence fulfilled
+```
+
+The items and places of the scope:
+
+```catala-metadata
+declaration a_4_item_and_place content boolean
+  depends on c content T.Classification, destination content G.Country,
+    hong_kong_as_china content boolean
+  equals
+    (T.matches_any of c, S734_4.sme_list or
+     T.matches_any of c, [
+       T.entry of 3, T.ProductGroup.D, 992;
+       T.entry of 3, T.ProductGroup.E, 992 ]) and
+    macau_or_d5 of destination, hong_kong_as_china
 ```
 
 #### § 742.4(a)(4)(ii)
@@ -377,6 +451,19 @@ scope NsParagraphs:
   consequence fulfilled
 ```
 
+The facts that can matter in (B) and here:
+
+```catala-metadata
+declaration facts_a_4 content list of Fact
+  depends on k content Circumstances
+  equals
+    if k.activity = S734_13.Activity.Reexport and not k.deemed and
+       a_4_item_and_place of k.classification, k.destination, k.hong_kong_as_china
+    then [ SubjectUnder7344A8Or7349K; EntityLocation;
+           EntityInEquivalentControlsCountry; EntityAndParentHeadquarters ]
+    else []
+```
+
 #### § 742.4(a)(5)(i)
 
 (5)(i) Scope. A license is required for national security reasons to export or reexport any item subject to the EAR and specified on the Commerce Control List (supplement no. 1 to part 774) to any destination worldwide when the ECCN includes an NS license requirement that references this paragraph (a)(5) in the license requirement table of the ECCN.
@@ -417,8 +504,7 @@ question 106).
 scope NsParagraphs:
   rule gaafet_to_d1_or_d5_national under condition
     deemed and
-    T.matches of classification, (T.entry of 3, T.ProductGroup.E, 905) and
-    d1_or_d5 of destination, hong_kong_as_china
+    gaafet_and_d1_or_d5 of classification, destination, hong_kong_as_china
   consequence fulfilled
 
   rule a_5_ii_A under condition
@@ -427,6 +513,17 @@ scope NsParagraphs:
     facts.employed_as_of_2024_09_06 and
     not facts.prohibited_person_under_part_744
   consequence fulfilled
+```
+
+The "technology" and persons that the exclusion leaves out:
+
+```catala-metadata
+declaration gaafet_and_d1_or_d5 content boolean
+  depends on c content T.Classification, destination content G.Country,
+    hong_kong_as_china content boolean
+  equals
+    T.matches of c, (T.entry of 3, T.ProductGroup.E, 905) and
+    d1_or_d5 of destination, hong_kong_as_china
 ```
 
 #### § 742.4(a)(5)(ii)(B)(1)
@@ -445,18 +542,49 @@ scope NsParagraphs:
   rule a_5_ii_B under condition
     deemed and
     not (d1_or_d5 of destination, hong_kong_as_china) and
-    (T.matches_any of classification, [
-       T.entry of 2, T.ProductGroup.D, 910;
-       T.entry of 2, T.ProductGroup.E, 910;
-       T.entry of 3, T.ProductGroup.D, 907;
-       T.entry of 3, T.ProductGroup.E, 905 ] or
+    (T.matches_any of classification, a_5_ii_B_entries or
      (facts.for_items_named_in_a_5_ii_B and
-      T.matches_any of classification, [
-        T.entry of 3, T.ProductGroup.D, 1;
-        T.entry of 3, T.ProductGroup.D, 901;
-        T.entry of 3, T.ProductGroup.E, 1;
-        T.entry of 3, T.ProductGroup.E, 901;
-        T.entry of 4, T.ProductGroup.D, 906;
-        T.entry of 4, T.ProductGroup.E, 906 ]))
+      T.matches_any of classification, a_5_ii_B_entries_for_named_items))
   consequence fulfilled
+```
+
+The entries, those without a "for ..." first, and the facts that can matter in
+(5). An entry without one is excluded whatever the answers are, so no fact
+matters for it.
+
+```catala-metadata
+declaration a_5_ii_B_entries content list of T.Eccn
+  equals [
+    T.entry of 2, T.ProductGroup.D, 910;
+    T.entry of 2, T.ProductGroup.E, 910;
+    T.entry of 3, T.ProductGroup.D, 907;
+    T.entry of 3, T.ProductGroup.E, 905 ]
+
+declaration a_5_ii_B_entries_for_named_items content list of T.Eccn
+  equals [
+    T.entry of 3, T.ProductGroup.D, 1;
+    T.entry of 3, T.ProductGroup.D, 901;
+    T.entry of 3, T.ProductGroup.E, 1;
+    T.entry of 3, T.ProductGroup.E, 901;
+    T.entry of 4, T.ProductGroup.D, 906;
+    T.entry of 4, T.ProductGroup.E, 906 ]
+
+declaration facts_a_5 content list of Fact
+  depends on k content Circumstances
+  equals
+    let outside_d1_d5 equals
+      not (d1_or_d5 of k.destination, k.hong_kong_as_china) in
+    if not (is_export_or_reexport of k.activity) or
+       (k.deemed and outside_d1_d5 and
+        T.matches_any of k.classification, a_5_ii_B_entries)
+    then []
+    else
+      [NsEntryReferencesA5] ++
+      (if k.deemed and outside_d1_d5 and
+          T.matches_any of k.classification, a_5_ii_B_entries_for_named_items
+       then [ForItemsNamedInA5IiB] else []) ++
+      (if k.deemed and
+          not (gaafet_and_d1_or_d5 of
+                 k.classification, k.destination, k.hong_kong_as_china)
+       then [EmployedAsOf20240906; ProhibitedPersonUnderPart744] else [])
 ```
