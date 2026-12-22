@@ -1,0 +1,360 @@
+# § 734.20 Activities that are not deemed reexports
+
+Source: eCFR, 15 CFR 734.20, as of 2026-12-15. See `VERSION.md`.
+
+Included in `s734_13.catala_en`, whose module holds the types and the code
+that combines §§ 734.13 to 734.18 and 734.20.
+
+#### § 734.20 introductory text
+
+The following activities are not deemed reexports (see “deemed reexport” definition in § 734.14(b)):
+
+Applied only to an event that meets § 734.14(a)(2), a deemed reexport
+(`reexport_a2`). A paragraph that holds makes the event `NoActivity` (decided
+with the user on 2026-12-21).
+
+A release in the United States is a deemed export (§ 734.13(a)(2)), not a
+deemed reexport, so nothing here changes it, although (b)(4) and (c)(3) say
+"or within the United States" (README question 96).
+
+`release_facts` holds the facts, if the user gave them and the event is a
+deemed reexport; `release_location` the country of the release.
+
+```catala
+scope ActivityDefinitions:
+  definition release_facts equals
+    match event with pattern
+    -- Release content r:
+         (match r.deemed_reexport_facts with pattern
+          -- NotGiven: []
+          -- Given content f: if reexport_a2 then [f] else [])
+    -- anything: []
+
+  definition release_location equals
+    match event with pattern
+    -- Release content r:
+         (match r.location with pattern
+          -- UnitedStates: []
+          -- Abroad content l: [l])
+    -- anything: []
+```
+
+#### § 734.20(a)
+
+(a) Authorized Release of “technology” or source code. Release of “technology” or source code by an entity outside the United States to a foreign person of a country other than the foreign country where the release takes place if:
+
+Both (1) and (2), and the releasing entity is outside the United States (an
+input). That the person is a foreign person of another country than the one of
+the release is § 734.14(a)(2).
+
+```catala
+scope ActivityDefinitions:
+  rule authorized_release under condition
+    exists f among release_facts such that
+      (f.entity_outside_us and
+       f.entity_authorized_to_receive and
+       f.knows_export_to_recipient_country_authorized)
+  consequence fulfilled
+```
+
+#### § 734.20(a)(1)
+
+(1) The entity is authorized to receive the “technology” or source code at issue, whether by a license, license exception, or situation where no license is required under the EAR for such “technology” or source code; and
+
+An input (`entity_authorized_to_receive`): whether a license, a license
+exception or no license requirement covers the entity is not computed. Coded
+under (a).
+
+#### § 734.20(a)(2)
+
+(2) The entity has “knowledge” that the foreign national's most recent country of citizenship or permanent residency is that of a country to which export from the United States of the “technology” or source code at issue would be authorized by the EAR either under a license exception or in situations where no license under the EAR would be required.
+
+One input (`knows_export_to_recipient_country_authorized`), a judgment: it
+joins the entity's "knowledge" with whether an export to that country would
+need a license, which the model cannot decide. Coded under (a).
+
+#### § 734.20(b)
+
+(b) Release to Country Group A:5 nationals. Without limiting the scope of paragraph (a), release of “technology” or source code by an entity outside the United States to a foreign person of a country other than the foreign country where the release takes place if:
+
+All of (1) to (4).
+
+```catala
+scope ActivityDefinitions:
+  rule release_to_a5_national under condition
+    bona_fide_permanent_not_proscribed and
+    exists f among release_facts such that
+      (f.entity_outside_us and
+       f.entity_authorized_to_receive and
+       f.entirely_within_location and
+       number of f.nationalities > 0 and
+       (for all n among f.nationalities we have G.in_a5 of n) and
+       (exists l among release_location such that G.in_a5 of l))
+  consequence fulfilled
+```
+
+#### § 734.20(b)(1)
+
+(1) The entity is authorized to receive the “technology” or source code at issue, whether by a license, license exception, or through situations where no license is required under the EAR;
+
+The same input as (a)(1). Coded under (b).
+
+#### § 734.20(b)(2)
+
+(2) The foreign person is a bona fide 'permanent and regular employee' of the entity and is not a proscribed person (see § 772.1 for definition of proscribed person);
+
+Whether the employment is *bona fide* and whether the person is a proscribed
+person (§ 772.1) are inputs; 'permanent and regular employee' is computed under
+(d)(2). Also used for (c)(2).
+
+```catala
+scope ActivityDefinitions:
+  rule bona_fide_permanent_not_proscribed under condition
+    permanent_and_regular_employee and
+    exists f among release_facts such that
+      (f.bona_fide_employee and not f.proscribed_person)
+  consequence fulfilled
+```
+
+#### § 734.20(b)(3)
+
+(3) Such employee is a national exclusively of a country in Country Group A:5; and
+
+The user lists every country the person is a national of; each must be in
+Country Group A:5. "Exclusively of a country" is read as having no nationality
+outside A:5, so a national of two A:5 countries qualifies (decided with the
+user on 2026-12-21; README question 97). An empty list does not. Coded under
+(b).
+
+#### § 734.20(b)(4)
+
+(4) The release of “technology” or source code takes place entirely within the physical territory of any such country, or within the United States.
+
+The place of release is in an A:5 country, not necessarily the person's own:
+"any such country" is read as any country in A:5 (README question 100). That
+the release is "entirely" there is an input. For "within the United States",
+see the introductory text. Coded under (b).
+
+#### § 734.20(c)
+
+(c) Release to other than Country Group A:5 nationals. Without limiting the scope of paragraph (a), release of “technology” or source code by an entity outside the United States to a foreign person of a country other than the foreign country where the release takes place if:
+
+All of (1) to (5). The heading says "other than Country Group A:5 nationals",
+but the text does not exclude them, and neither does the model (README question
+99).
+
+```catala
+scope ActivityDefinitions:
+  rule release_to_other_national under condition
+    bona_fide_permanent_not_proscribed and
+    exists f among release_facts such that
+      (f.entity_outside_us and
+       f.entity_authorized_to_receive and
+       f.entirely_within_location and
+       (exists l among release_location such that
+         exists c among f.entity_countries such that c = l) and
+       f.effective_diversion_procedures and
+       (f.host_government_security_clearance or
+        situation_c5_ii or
+        f.uk_itar_126_18 or
+        f.canada_itar_126_18 or
+        f.australia_itar_3_7b or
+        f.netherlands_itar_3_7c))
+  consequence fulfilled
+```
+
+#### § 734.20(c)(1)
+
+(1) The entity is authorized to receive the “technology” or source code at issue, whether by a license, license exception, or situations where no license is required under the EAR;
+
+The same input as (a)(1). Coded under (c).
+
+#### § 734.20(c)(2)
+
+(2) The foreign person is a bona fide 'permanent and regular employee' of the entity and is not a proscribed person (see § 772.1 for definition of proscribed person);
+
+As (b)(2), where it is coded.
+
+#### § 734.20(c)(3)
+
+(3) The release takes place entirely within the physical territory of the country where the entity is located, conducts official business, or operates, or within the United States;
+
+The user lists the countries where the entity is located, conducts official
+business, or operates (`entity_countries`); the country of release must be one
+of them. That the release is "entirely" there is an input. For "within the
+United States", see the introductory text. Coded under (c).
+
+#### § 734.20(c)(4)
+
+(4) The entity has effective procedures to prevent diversion to destinations, entities, end users, and end uses contrary to the EAR; and
+
+An input, a judgment. Coded under (c).
+
+#### § 734.20(c)(5)
+
+(5) Any one of the following six (i.e., paragraphs (c)(5)(i), (ii), (iii), (iv), (v), or (vi) of this section) situations is applicable:
+
+Any one of (i) to (vi) is enough. Coded under (c).
+
+#### § 734.20(c)(5)(i)
+
+(i) The foreign person has a security clearance approved by the host nation government of the entity outside the United States;
+
+An input. Coded under (c).
+
+#### § 734.20(c)(5)(ii)
+
+(ii) The entity outside the United States:
+
+All of (A) to (E).
+
+```catala
+scope ActivityDefinitions:
+  rule situation_c5_ii under condition
+    exists f among release_facts such that
+      (f.screening.screening_process_and_nda and
+       f.screening.screens_for_substantive_contacts and
+       (not f.screening.has_substantive_contacts or
+        f.screening.bis_determined_otherwise) and
+       f.screening.security_plan_with_screening_procedures and
+       f.screening.keeps_records and
+       f.screening.makes_plans_and_records_available)
+  consequence fulfilled
+```
+
+#### § 734.20(c)(5)(ii)(A)
+
+(A) Has in place a process to screen the foreign person employee and to have the employee execute a non-disclosure agreement that provides assurances that the employee will not disclose, transfer, or reexport controlled “technology” contrary to the EAR;
+
+An input. Coded under (c)(5)(ii).
+
+#### § 734.20(c)(5)(ii)(B)
+
+(B) Screens the employee for substantive contacts with countries listed in Country Group D:5 (see supplement no. 1 to part 740 of the EAR). Although nationality does not, in and of itself, prohibit access to “technology” or source code subject to the EAR, an employee who has substantive contacts with foreign persons from countries listed in Country Group D:5 shall be presumed to raise a risk of diversion, unless BIS determines otherwise;
+
+Whether the entity screens for such contacts, whether the employee has them
+((d)(1)), and whether BIS has determined otherwise are inputs. Read literally,
+(B) requires only the screening. The model gives effect to the presumption: an
+employee with substantive contacts does not meet (ii) unless BIS determines
+otherwise (decided with the user on 2026-12-21; README question 98). The other
+situations of (5) are unaffected. Coded under (c)(5)(ii).
+
+#### § 734.20(c)(5)(ii)(C)
+
+(C) Maintains a technology security or clearance plan that includes procedures for screening employees for such substantive contacts;
+
+An input. Coded under (c)(5)(ii).
+
+#### § 734.20(c)(5)(ii)(D)
+
+(D) Maintains records of such screenings for the longer of five years or the duration of the individual's employment with the entity; and
+
+An input. Coded under (c)(5)(ii).
+
+#### § 734.20(c)(5)(ii)(E)
+
+(E) Will make such plans and records available to BIS or its agents for civil and criminal law enforcement purposes upon request;
+
+An input. Coded under (c)(5)(ii).
+
+#### § 734.20(c)(5)(iii)
+
+(iii) The entity is a U.K. entity implementing § 126.18 of the ITAR (22 CFR 126.18) pursuant to the U.S.-U.K. Exchange of Notes regarding § 126.18 of the ITAR for which the U.K. has provided appropriate implementation guidance;
+
+An input; the ITAR is not modelled. Coded under (c).
+
+#### § 734.20(c)(5)(iv)
+
+(iv) The entity is a Canadian entity implementing § 126.18 of the ITAR pursuant to the U.S.-Canadian Exchange of Letters regarding § 126.18 of the ITAR for which Canada has provided appropriate implementation guidance;
+
+An input; the ITAR is not modelled. Coded under (c).
+
+#### § 734.20(c)(5)(v)
+
+(v) The entity is an Australian entity implementing the exemption at paragraph 3.7b of the ITAR Agreements Guidelines; or
+
+An input; the ITAR is not modelled. Coded under (c).
+
+#### § 734.20(c)(5)(vi)
+
+(vi) The entity is a Dutch entity implementing the exemption at paragraph 3.7c of the ITAR Agreements Guidelines.
+
+An input; the ITAR is not modelled. Coded under (c).
+
+#### § 734.20(d)(1)
+
+(d) Definitions. (1) Substantive contacts include regular travel to countries in Country Group D:5; recent or continuing contact with agents, brokers, and nationals of such countries; continued demonstrated allegiance to such countries; maintenance of business relationships with persons from such countries; maintenance of a residence in such countries; receiving salary or other continuing monetary compensation from such countries; or acts otherwise indicating a risk of diversion.
+
+The user applies this definition in answering `has_substantive_contacts`. No
+code.
+
+#### § 734.20(d)(2)
+
+(2) Permanent and regular employee is an individual who:
+
+Either (i) or (ii).
+
+```catala
+scope ActivityDefinitions:
+  rule permanent_and_regular_employee under condition
+    exists f among release_facts such that
+      (match f.employment with pattern
+       -- NotEmployed: false
+       -- EmployedForAtLeastAYear: true
+       -- ContractEmployee content c:
+            c.long_term_at_entity_locations and
+            c.under_entity_direction_and_control and
+            c.full_time_and_exclusive and
+            c.nondisclosure_certification and
+            (match c.secondment with pattern
+             -- NotSeconded: true
+             -- SecondedByAgency content a:
+                  a.no_role_other_than_providing_individual and
+                  a.no_access_to_controlled_technology))
+  consequence fulfilled
+```
+
+#### § 734.20(d)(2)(i)
+
+(i) Is permanently (i.e., for not less than a year) employed by an entity, or
+
+The input `EmployedForAtLeastAYear`. Coded under (d)(2).
+
+#### § 734.20(d)(2)(ii)
+
+(ii) Is a contract employee who:
+
+The input `ContractEmployee`; all of (A) to (D) are required. Coded under
+(d)(2).
+
+#### § 734.20(d)(2)(ii)(A)
+
+(A) Is in a long-term contractual relationship with the company where the individual works at the entity's facilities or at locations assigned by the entity (such as a remote site or on travel);
+
+An input. Coded under (d)(2).
+
+#### § 734.20(d)(2)(ii)(B)
+
+(B) Works under the entity's direction and control such that the company must determine the individual's work schedule and duties;
+
+An input. Coded under (d)(2).
+
+#### § 734.20(d)(2)(ii)(C)
+
+(C) Works full time and exclusively for the entity; and
+
+An input. Coded under (d)(2).
+
+#### § 734.20(d)(2)(ii)(D)
+
+(D) Executes a nondisclosure certification for the company that he or she will not disclose confidential information received as part of his or her work for the entity.
+
+An input. Coded under (d)(2).
+
+#### § 734.20(d)(2) Note
+
+If the contract employee has been seconded to the entity by a staffing agency, then the staffing agency must not have any role in the work the individual performs other than to provide the individual for that work. The staffing agency also must not have access to any controlled “technology” or source code other than that authorized by the applicable regulations or a license.
+
+Two inputs, asked only of a contract employee seconded by a staffing agency:
+that the agency has no other role, and no access beyond what is authorized.
+Coded under (d)(2).

@@ -218,7 +218,17 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    there is an export; (4) an embassy or affiliate transfer goes to its
    country, and making software available has no stated destination
    (`destination_not_stated`). `Movement` and `EndUseOrUserChange` carry new
-   facts. § 734.20 is left (issue #107). README questions 88 to 95.
+   facts. README questions 88 to 95.
+   **Done (issue #107): § 734.20**, in `s734_20.catala_en`, included in
+   `S734_13`. Decided with the user on 2026-12-21: (1) a deemed reexport that
+   (a), (b) or (c) describes is `NoActivity`; when the user has not given the
+   facts (`NotGiven`) it stays a `Reexport` with `Section734_20` in
+   `exceptions_to_check`, which ordinary shipments and spacecraft transfers no
+   longer return; (2) a release in the United States stays a deemed export;
+   (3) "a national exclusively of a country in Country Group A:5" is read as
+   having no nationality outside A:5; (4) substantive contacts with D:5
+   countries defeat (c)(5)(ii) unless BIS determines otherwise. README
+   questions 96 to 100.
 10. **Done: §§ 738.3, 738.4 and the Commerce Country Chart.** The chart is
    generated (`tools/gen_country_chart.py`), and the `Country` enumeration
    now has one constructor per chart row, generated with the Country Groups

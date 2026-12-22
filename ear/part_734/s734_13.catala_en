@@ -14,14 +14,17 @@
 
 > Include: s734_18.catala_en
 
-Source: eCFR, 15 CFR 734.13 to 734.18, as of 2026-12-15. See `VERSION.md`.
+> Include: s734_20.catala_en
+
+Source: eCFR, 15 CFR 734.13 to 734.18 and 734.20, as of 2026-12-15. See `VERSION.md`.
 
 This module models the definitions of the activities the EAR controls:
 export (§ 734.13, this file), reexport (§ 734.14), release (§ 734.15) and
 transfer (in-country) (§ 734.16), with the special definition of export for
-encryption software (§ 734.17) and the activities that are none of these
-(§ 734.18), each in its own file, included here. § 734.19 (access information
-and software keys) is a module of its own, `S734_19`.
+encryption software (§ 734.17), the activities that are none of these
+(§ 734.18) and those that are not deemed reexports (§ 734.20), each in its
+own file, included here. § 734.19 (access information and software keys) is a
+module of its own, `S734_19`.
 
 Decided with the user on 2026-12-21 (issue #18): `ActivityDefinitions`
 computes the activity, and the destination it counts as going to, from
@@ -33,6 +36,12 @@ Decided with the user on 2026-12-21 (issue #106): an activity that § 734.18
 describes is `NoActivity`, and `not_an_activity_under` names the paragraph;
 a release of encryption source code in the United States stays an `Export`,
 with § 734.17 left in `exceptions_to_check` (README question 88).
+
+Decided with the user on 2026-12-21 (issue #107): a deemed reexport that
+§ 734.20 describes is `NoActivity`, with its paragraph in
+`not_an_activity_under`. If the user does not give the facts § 734.20 asks
+about (`NotGiven`), the release stays a `Reexport` and § 734.20 is returned in
+`exceptions_to_check`.
 
 ## The event
 
@@ -46,7 +55,8 @@ The user describes one event:
   to a person. Whether an act is a release (§ 734.15(a)) is the user's
   judgment, made in choosing this event. So is whether the recipient is a
   "foreign person" (§ 772.1), and their most recent country of citizenship or
-  permanent residency.
+  permanent residency. For a release abroad, the user can also give the
+  facts § 734.20 asks about (`DeemedReexportFacts`).
 * `SpacecraftTransfer`: a transfer of registration, control or ownership of
   a spacecraft subject to the EAR. Whether it is a spacecraft that provides
   "space-based logistics, assembly or servicing of any spacecraft" (and so is
@@ -112,12 +122,77 @@ declaration enumeration ReleasedContent:
   -- EncryptionSourceCode
   -- ObjectCode
 
+## The staffing agency of a contract employee (§ 734.20(d)(2), note).
+declaration structure AgencyFacts:
+  data no_role_other_than_providing_individual content boolean
+  data no_access_to_controlled_technology content boolean
+
+declaration enumeration Secondment:
+  -- NotSeconded
+  -- SecondedByAgency content AgencyFacts
+
+## The conditions of § 734.20(d)(2)(ii)(A) to (D).
+declaration structure ContractFacts:
+  data long_term_at_entity_locations content boolean
+  data under_entity_direction_and_control content boolean
+  data full_time_and_exclusive content boolean
+  data nondisclosure_certification content boolean
+  data secondment content Secondment
+
+declaration enumeration Employment:
+  -- NotEmployed
+  ## Employed by the entity permanently, for not less than a year.
+  -- EmployedForAtLeastAYear
+  -- ContractEmployee content ContractFacts
+
+## The conditions of § 734.20(c)(5)(ii)(A) to (E).
+declaration structure EmployeeScreening:
+  data screening_process_and_nda content boolean
+  data screens_for_substantive_contacts content boolean
+  ## The employee has "substantive contacts" ((d)(1)) with D:5 countries.
+  data has_substantive_contacts content boolean
+  ## BIS has determined that the contacts raise no risk of diversion.
+  data bis_determined_otherwise content boolean
+  data security_plan_with_screening_procedures content boolean
+  data keeps_records content boolean
+  data makes_plans_and_records_available content boolean
+
+declaration structure ReleasingEntityAndRecipient:
+  data entity_outside_us content boolean
+  ## By a license, a license exception, or because none is required.
+  data entity_authorized_to_receive content boolean
+  ## (a)(2): "knowledge" that the person's most recent country is one to which
+  ## export from the United States would be authorized without a license.
+  data knows_export_to_recipient_country_authorized content boolean
+  data bona_fide_employee content boolean
+  data employment content Employment
+  data proscribed_person content boolean
+  ## Every country the person is a national of.
+  data nationalities content list of G.Country
+  ## The release takes place entirely within the country in `location`.
+  data entirely_within_location content boolean
+  ## Where the entity is located, conducts official business, or operates.
+  data entity_countries content list of G.Country
+  data effective_diversion_procedures content boolean
+  data host_government_security_clearance content boolean
+  data screening content EmployeeScreening
+  data uk_itar_126_18 content boolean
+  data canada_itar_126_18 content boolean
+  data australia_itar_3_7b content boolean
+  data netherlands_itar_3_7c content boolean
+
+declaration enumeration DeemedReexportFacts:
+  -- NotGiven
+  -- Given content ReleasingEntityAndRecipient
+
 declaration structure Release:
   data released content ReleasedContent
   data location content Place
   data recipient_foreign_person content boolean
   ## Most recent country of citizenship or permanent residency.
   data recipient_country content G.Country
+  ## The facts § 734.20 asks about.
+  data deemed_reexport_facts content DeemedReexportFacts
 
 declaration structure SpacecraftTransfer:
   data transferor content Place
@@ -175,17 +250,21 @@ declaration enumeration Activity:
   -- NoActivity
 
 ## Sections that may still change the answer. § 734.17: only for a release of
-## encryption source code (README question 88). § 734.20 is not modelled yet
-## (issue #107).
+## encryption source code (README question 88). § 734.20: only for a deemed
+## reexport whose § 734.20 facts are not given.
 declaration enumeration ExceptionToCheck:
   -- Section734_17
   -- Section734_20
 
-## The paragraphs of § 734.18 that need facts of their own.
+## The paragraphs that make an event no activity: those of § 734.18 that need
+## facts of their own, and those of § 734.20.
 declaration enumeration NonActivity:
   -- Section734_18_a_1
   -- Section734_18_a_3
   -- Section734_18_a_5
+  -- Section734_20_a
+  -- Section734_20_b
+  -- Section734_20_c
 
 declaration unprotected content Protection
   equals Protection {
@@ -227,6 +306,14 @@ declaration scope ActivityDefinitions:
   output launch_into_space condition
   output transfer_among_non_foreign_persons condition
   output protected_sending_or_storage condition
+  internal release_facts content list of ReleasingEntityAndRecipient
+  internal release_location content list of G.Country
+  internal permanent_and_regular_employee condition
+  internal bona_fide_permanent_not_proscribed condition
+  internal situation_c5_ii condition
+  output authorized_release condition
+  output release_to_a5_national condition
+  output release_to_other_national condition
   output not_an_activity_under content list of NonActivity
   output activity content Activity
   output deemed condition
@@ -238,9 +325,10 @@ declaration scope ActivityDefinitions:
 The activity is the first that applies: export, then reexport, then transfer
 (in-country). One event can be only one of them, because an export starts in
 the United States and a reexport or transfer (in-country) abroad. An event
-that § 734.18 describes is none of them, whichever definition it would
-otherwise meet: `export_a1` and the other outputs named after a definition say
-only that the definition's own words are met, before § 734.18 is applied.
+that § 734.18 or § 734.20 describes is none of them, whichever definition it
+would otherwise meet: `export_a1` and the other outputs named after a definition say
+only that the definition's own words are met, before those sections are
+applied.
 
 ```catala
 scope ActivityDefinitions:
@@ -254,7 +342,8 @@ scope ActivityDefinitions:
     else if transfer_in_country then Activity.TransferInCountry
     else Activity.NoActivity
 
-  rule deemed under condition export_a2 or reexport_a2
+  rule deemed under condition
+    (export_a2 or reexport_a2) and not (activity = Activity.NoActivity)
   consequence fulfilled
 
   definition destinations equals
@@ -283,7 +372,10 @@ scope ActivityDefinitions:
            r.released = ReleasedContent.EncryptionSourceCode
          then [Section734_17]
          else []
-    -- Reexport: [Section734_20]
+    -- Reexport:
+         if reexport_a2 and number of release_facts = 0
+         then [Section734_20]
+         else []
     -- TransferInCountry: []
     -- NoActivity: []
 ```

@@ -88,6 +88,7 @@ scope PasswordToForeignPerson:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.India
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   definition r.knowledge_of_unauthorized_release equals true
@@ -112,6 +113,7 @@ scope PasswordToNonForeignPerson:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: false
       -- recipient_country: G.Country.India
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   definition r.knowledge_of_unauthorized_release equals true
@@ -136,6 +138,7 @@ scope PasswordObjectCode:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.India
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   definition r.knowledge_of_unauthorized_release equals true
@@ -175,7 +178,7 @@ scope KeyAbroad:
   assertion r.comparable_destinations = [G.Country.Japan]
   assertion not r.comparable_deemed
   assertion not r.comparable_destination_not_stated
-  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_20]
+  assertion r.exceptions_to_check = []
 ```
 
 The same for technology not subject to the EAR: not a reexport.
