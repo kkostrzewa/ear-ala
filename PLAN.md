@@ -349,6 +349,9 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      in outputs of their own. New inputs `deemed`, `ns_facts` and `rs_facts`.
      README questions 136 to 141. GP 3, which names Part 742, is not connected
      yet and needs its own proposal.
+   * **Done (issue #166): § 738.3(a) and (a)(1).** GP 1 applies to the ECCNs that
+     (a)(1) lists, to every destination. Other ECCNs that state a requirement in
+     full are not modelled. README question 141.
    * **Done (issue #22): §§ 740.1 and 740.2(a)(1) to (a)(11)** in
      `ear/part_740/s740_2.catala_en` (§ 740.1 in `s740_1.catala_en`,
      included). `exception_route` gives, from § 740.1(a), the Part each

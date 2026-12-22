@@ -44,7 +44,7 @@ information and software keys) has two scopes of its own. § 734.20
 Prohibition One. Supplement no. 4 to part 742 is generated, and no. 7 is
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
-843 tests pass.
+862 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -146,7 +146,7 @@ license is needed unless a License Exception or other authorization overcomes
 it; whether a License Exception is available is not modelled yet (see
 `S740_2` below). *Not modelled* is never "no
 license required". GP 1 is read through the Commerce Country Chart and the
-license requirements of §§ 742.4(a) and 742.6(a), GP 2
+license requirements of §§ 738.3(a)(1), 742.4(a) and 742.6(a), GP 2
 through de minimis, and GP 3 through the FDP rules, as described below. GP 3
 is *not modelled* whenever § 734.9 catches the item, because the license
 requirements it points to (Parts 742, 744, 746) are not modelled, or, for
@@ -333,7 +333,7 @@ only as good as they are:
 | Whether the export or reexport is authorized by the terms of a BIS license described in (iii) or (v) (`authorized_under_a_2_iii`, `authorized_under_a_2_v`) | § 742.6(a)(2)(iii), (v) | depends on the license, and on whether the recipient is a "civil end-user" or an "authorized company" |
 | Whether a 0A919 item is reexported as part of a military deployment, and by a unit of which government (`military_deployment`; looked up in Country Group A:1) | § 742.6(a)(3) | facts about the reexport |
 | For § 742.6(a)(6)(i)(A): the same facts about the ground of jurisdiction and the reexporting entity as for § 742.4(a)(4)(ii) | § 742.6(a)(6)(i)(A)(2) | as for § 742.4(a)(4)(ii) |
-| What "software" or "technology" is for (`for_items`) | § 742.6(a)(6)(i)(B), (ii), (iii)(A), (a)(10)(ii)(B) | classification |
+| What "software" or "technology" is for (`for_items`) | §§ 738.3(a)(1), 742.6(a)(6)(i)(B), (ii), (iii)(A), (a)(10)(ii)(B) | classification |
 | Where an export from abroad originates (`exported_from`); where the developer of the "technology" and its ultimate parent are headquartered; whether the "technology" is the direct product of "software" subject to the EAR; whether it is for the "production" of the listed commodities | § 742.6(a)(6)(ii) | facts about the transaction and the developer; "direct product" lineage |
 | Where the ultimate consignee, the end users and their ultimate parents are headquartered; whether the § 743.10 reporting requirements are followed | § 742.6(a)(6)(iii)(A)(1), Note 1 | facts about the parties; the reports are due after the transaction |
 | Whether the ultimate consignee and all end users are approved in supplement no. 8 to part 740 (`consignee_and_all_end_users_approved_in_uae`) | § 742.6(a)(6)(iii)(A)(2) | a list of entities, not modelled; some approvals expire |
@@ -1080,13 +1080,13 @@ concerns.
     it meant to fall under another prohibition, or does § 742.6 apply of its own
     force?
 141. § 738.3(a) says that some ECCNs "state their license requirements in full"
-    instead of through the chart or another provision; § 738.3(a)(1) lists several
-    (such as 5A980) that need a license to all destinations. The model does not
-    code § 738.3(a) and has no input for this, so **GP 1 can wrongly be *does not
-    apply* for such an item** unless the user also enters that the ECCN refers to
-    another provision. This gap is older than the connection to §§ 742.4(a) and
-    742.6(a), but it now reaches more destinations, because footnotes 2, 3 and 4
-    no longer hold GP 1 back. Not decided.
+    instead of through the chart or another provision. § 738.3(a)(1) lists some that
+    need a license to all destinations (such as 5A980), and GP 1 *applies* to those
+    everywhere, though they are not on the chart (as in question 136). For 5D001 and
+    5E001.a, one 5A001.f.1 item in `for_items` is enough (as in question 120). Other
+    ECCNs that state a requirement in full are not modelled, so **GP 1 can wrongly
+    be *does not apply* for them** unless the user also enters that the ECCN refers
+    to another provision.
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
