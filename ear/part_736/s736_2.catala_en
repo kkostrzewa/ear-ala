@@ -128,6 +128,8 @@ declaration scope GeneralProhibitions:
   output ns_hong_kong_not_determined content list of S742_4.Requirement
   output rs_hong_kong_not_determined content list of S742_6.Requirement
   output general_order_6_to_check content boolean
+  ## § 738.3(a)(1). False for an item not subject to the EAR.
+  output license_to_all_destinations content boolean
   output ccl_requirement_not_in_742_6 content boolean
   internal chart_grounds_outside_ns_rs content list of S738_4.Ground
   output gp1_in_scope condition
@@ -246,6 +248,10 @@ scope GeneralProhibitions:
   definition general_order_6_to_check equals
     subject_to_ear and
     (ns.general_order_6_to_check or rs.general_order_6_to_check)
+
+  definition license_to_all_destinations equals
+    subject_to_ear and
+    S738_4.license_to_all_destinations of item.classification, rs_facts.for_items
 
   definition gp4 equals Outcome.NotModelled
   definition gp5 equals Outcome.NotModelled
@@ -383,8 +389,14 @@ Decided with the user on 2026-12-22 (issue #164):
   § 742.4(a) or § 742.6(a) requires a license, and is otherwise not modelled
   (README question 138). A destination not on the chart is handled the same way.
 
-So GP 1 applies when either section requires a license, or the chart marks one
-in another column or by footnote 7 or 10. Otherwise it is not modelled if:
+§ 738.3(a)(1) lists ECCNs that need a license "for all destinations" without the
+chart. They count under GP 1 too, for every destination (issue #166): footnote 1
+points to "part 738 of the EAR" for such controls. What "software" or
+"technology" is for is `rs_facts.for_items`, shared with § 742.6(a) (README
+question 141).
+
+So GP 1 applies when either section requires a license, § 738.3(a)(1) does, or
+the chart marks one in another column or by footnote 7 or 10. Otherwise it is not modelled if:
 
 * a requirement depends on whether Hong Kong is treated as China;
 * the CCL states a requirement that § 742.6(a) does not (below);
@@ -445,6 +457,7 @@ scope GeneralProhibitions:
     if not gp1_in_scope or not controlled_for_a_reason
     then Outcome.DoesNotApply
     else if number of ns_requirements > 0 or number of rs_requirements > 0 or
+            license_to_all_destinations or
             number of chart_grounds_outside_ns_rs > 0
     then Outcome.Applies
     else if number of ns_hong_kong_not_determined > 0 or
@@ -467,8 +480,8 @@ column, for a transaction that §§ 742.4(a) and 742.6(a) exempt.
 
 1 See part 738 of the EAR for selected controls that are not specified on the Country Chart.
 
-Read with § 738.4(a)(1): the controls of §§ 742.4(a) and 742.6(a) count under
-(ii), on the chart or not. Where the answer turns on another provision, GP 1 is
+Read with § 738.4(a)(1): the controls of §§ 738.3(a)(1), 742.4(a) and 742.6(a)
+count under (ii), on the chart or not. Where the answer turns on another provision, GP 1 is
 `NotModelled` (see (ii) above).
 
 ### General Prohibition Two

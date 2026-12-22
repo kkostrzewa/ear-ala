@@ -1155,6 +1155,394 @@ scope Gp1GeneralOrder6NotDeemed:
   assertion gp.gp1 = S736_2.Outcome.Applies
 ```
 
+## § 738.3(a)(1): a license to all destinations
+
+No chart column is entered, so only § 738.3(a)(1) can make GP 1 apply. 5A980 to
+Canada, to Cuba (no cells) and to Crimea (not on the chart); then each other entry
+to Canada.
+
+```catala
+#[test] declaration scope All5A980Canada:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A980Canada:
+  definition gp.item equals us_item of (H.eccn of 5, T.ProductGroup.A, 980)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5A980Cuba:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A980Cuba:
+  definition gp.item equals us_item of (H.eccn of 5, T.ProductGroup.A, 980)
+  definition gp.destination equals G.Country.Cuba
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5A980Crimea:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A980Crimea:
+  definition gp.item equals us_item of (H.eccn of 5, T.ProductGroup.A, 980)
+  definition gp.destination equals G.Country.CrimeaRegionOfUkraine
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All0A983:
+  gp scope S736_2.GeneralProhibitions
+
+scope All0A983:
+  definition gp.item equals us_item of (H.eccn of 0, T.ProductGroup.A, 983)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5A001f1:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A001f1:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5D980:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5D980:
+  definition gp.item equals us_item of (H.eccn of 5, T.ProductGroup.D, 980)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5E980:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5E980:
+  definition gp.item equals us_item of (H.eccn of 5, T.ProductGroup.E, 980)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+Other 5A001 paragraphs are not listed: .f.2 and .b.
+
+```catala
+#[test] declaration scope All5A001f2:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A001f2:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 2])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+```catala
+#[test] declaration scope All5A001b:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A001b:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+5D001 "software" and 5E001.a "technology" count only if they are for 5A001.f.1; one
+such item in the list is enough. 5E001.b is not listed.
+
+```catala
+#[test] declaration scope All5D001ForF1:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5D001ForF1:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 1, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
+  }
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5D001ForBoth:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5D001ForBoth:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 1, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2]; H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
+  }
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5D001ForOther:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5D001ForOther:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 1, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2]]
+  }
+  assertion not gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+```catala
+#[test] declaration scope All5D001ForNothing:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5D001ForNothing:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 1, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+```catala
+#[test] declaration scope All5E001aForF1:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5E001aForF1:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.E, 1, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
+  }
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5E001aForOther:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5E001aForOther:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.E, 1, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2]]
+  }
+  assertion not gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+```catala
+#[test] declaration scope All5E001bForF1:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5E001bForF1:
+  definition gp.item equals us_item of (H.eccn_paragraph of 5, T.ProductGroup.E, 1, [T.ParagraphStep.Letter content 2])
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
+  }
+  assertion not gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+GP 1's own scope still holds. A reexport of a U.S.-origin 5A980 item is reached; a
+transfer (in-country) is not, though the output shows the entry is listed; and a
+foreign-made item that is not subject to the EAR is outside altogether.
+
+```catala
+#[test] declaration scope All5A980Reexport:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A980Reexport:
+  definition gp.item equals us_item_abroad of (H.eccn of 5, T.ProductGroup.A, 980)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope All5A980Transfer:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A980Transfer:
+  definition gp.item equals us_item_abroad of (H.eccn of 5, T.ProductGroup.A, 980)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+```catala
+#[test] declaration scope All5A980NotSubject:
+  gp scope S736_2.GeneralProhibitions
+
+scope All5A980NotSubject:
+  definition gp.item equals H.foreign_item of (H.eccn of 5, T.ProductGroup.A, 980)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.license_to_all_destinations
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
 ## General Prohibition Two
 
 A foreign-made 2A000.a commodity worth $1,000, with $500 of controlled

@@ -64,6 +64,36 @@ in_force = "yes"
 drafting_notes = "Footnote 8 (attached to Pakistan) has the same text as footnote 9 (attached to Ukraine): both are about the Crimea, DNR and LNR regions of Ukraine, which have nothing to do with Pakistan. Probably a drafting error. Footnotes are returned to the user, not encoded, except 7 and 10. Legal review question 43."
 
 [[paragraph]]
+cite = "738.3(a)"
+source = "738.3"
+file = "s738_4.catala_en"
+text_hash = "sha256:6896069540f8deaa"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6896069540f8deaa"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Whether the ECCN refers to another provision is an input. ECCNs that state their requirements in full are not modelled, except those in (a)(1). README question 141."
+guidance = []
+
+[[paragraph]]
+cite = "738.3(a)(1)"
+source = "738.3"
+file = "s738_4.catala_en"
+text_hash = "sha256:2fa917c554f52f3f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2fa917c554f52f3f"
+code_hash = "sha256:c2053dd546b76cd1"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A function outside CountryChart, used for GP 1 in § 736.2(b)(1)(ii). The nested 'for' words all end at 5A001.f.1: one such item in for_items is enough for 5D001 and 5E001.a. License Exception sentences are not coded here (§ 740.2(a)(3) is, in S740_2); license application pointers are not coded. README questions 120 and 141."
+guidance = []
+
+[[paragraph]]
 cite = "738.3(b)"
 source = "738.3"
 file = "s738_4.catala_en"
