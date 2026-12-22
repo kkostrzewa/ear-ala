@@ -43,9 +43,10 @@ States reported per paragraph:
   law_changed        (--online) the quote is no longer in the current eCFR text
   amended_since      (--online) eCFR records an amendment after ecfr_amended;
                      the quote may still match, but the section needs a look
-  not_in_ecfr        (--online) eCFR lists no version of the section or
-                     appendix: it was removed or renumbered, or the manifest
-                     names it wrongly
+  not_in_ecfr        (--online) eCFR marks the section or appendix as removed,
+                     or lists no version of it: it was removed or renumbered,
+                     or the manifest names it wrongly. Also reported for each
+                     paragraph quoted from it
   ecfr_amended_missing  (--online) a [[source]] has no ecfr_amended to
                      compare with
   no_online_check    (--online) a [[source]] names neither a section nor an
@@ -226,17 +227,31 @@ def fetch_json(url):
         raise EcfrError(f"unreadable JSON from {url}: {e}") from e
 
 
-def latest_version(part, section=None, appendix=None):
-    """Date of the latest version eCFR lists, or None if it lists none."""
+def versions(part, section=None, appendix=None):
+    """The versions eCFR lists for one section or appendix."""
     q = {"part": part, **({"section": section} if section else {})}
     url = f"{ECFR}/versions/title-15.json?{urllib.parse.urlencode(q)}"
     try:
-        d = fetch_json(url)["content_versions"]
-        if appendix:
-            d = [v for v in d if v.get("identifier") == appendix]
-        return max(v["date"] for v in d) if d else None
-    except (KeyError, TypeError) as e:
+        return [{"date": v["date"], "issue_date": v.get("issue_date") or "",
+                 "removed": bool(v.get("removed"))}
+                for v in fetch_json(url)["content_versions"]
+                if v["identifier"] == (section or appendix)]
+    except (KeyError, TypeError, AttributeError) as e:
         raise EcfrError(f"unexpected answer from {url}: {e!r}") from e
+
+
+def in_force(vs, today):
+    """The version in force on `today`, as (date, removed), or (None, True) if
+    there is none. eCFR keeps listing a removed section, with a last version
+    marked removed, but answers 404 for its text. That version can have the
+    same date as the one before it (§ 742.10), so the later issue decides. If
+    that is a tie too, the section counts as not removed, and asking for its
+    text settles it."""
+    past = [v for v in vs if v["date"] <= today]
+    if not past:
+        return None, True
+    last = max(past, key=lambda v: (v["date"], v["issue_date"], not v["removed"]))
+    return last["date"], last["removed"]
 
 
 def current_date():
@@ -269,10 +284,12 @@ def online_source(src, today, states):
     if not section and not appendix:
         st.append("no_online_check")
         return None
-    latest = latest_version(src["part"], section, appendix)
-    if latest is None:
+    vs = versions(src["part"], section, appendix)
+    if in_force(vs, today)[1]:
         st.append("not_in_ecfr")
         return None
+    # Counts a version dated after `today` too: an early warning.
+    latest = max(v["date"] for v in vs)
     if "ecfr_amended" not in src:
         st.append("ecfr_amended_missing")
     elif latest > src["ecfr_amended"]:
@@ -320,6 +337,8 @@ def check(online):
                     st.append("not_in_snapshot")
                 if sid in current_paras and normalize(q) not in current_paras[sid]:
                     st.append("law_changed")
+            if "not_in_ecfr" in states.get(sid, []):
+                st.append("not_in_ecfr")
             if p.get("code_reviewed_against") != p["text_hash"] and p.get("status") == "implemented":
                 st.append("code_unreviewed")
             if q is not None and digest(fc.get(p["cite"], "")) != p.get("code_hash"):
@@ -351,10 +370,10 @@ def check(online):
             if file_hash(os.path.join(base, g["file"])) != g.get("output_hash"):
                 st.append("output_changed")
             if online:
-                latest = latest_version(g["part"], appendix=g["appendix"])
-                if latest is None:
+                vs = versions(g["part"], appendix=g["appendix"])
+                if in_force(vs, today)[1]:
                     st.append("not_in_ecfr")
-                elif latest > g["ecfr_amended"]:
+                elif max(v["date"] for v in vs) > g["ecfr_amended"]:
                     st.append("amended_since")
             states[g["id"]] = st
             entries.append(g)
