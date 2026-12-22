@@ -41,10 +41,10 @@ information and software keys) has two scopes of its own. § 734.20
 (activities that are not deemed reexports) is coded in the same scope as
 §§ 734.13 to 734.18. § 742.4(a)
 (national security license requirements) has a scope of its own, used by General
-Prohibition One. Supplement no. 4 to part 742 is generated, and no. 7 is
+Prohibitions One and Three. Supplement no. 4 to part 742 is generated, and no. 7 is
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
-862 tests pass.
+873 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -180,9 +180,10 @@ it; whether a License Exception is available is not modelled yet (see
 license required". GP 1 is read through the Commerce Country Chart and the
 license requirements of §§ 738.3(a)(1), 742.4(a) and 742.6(a), GP 2
 through de minimis, and GP 3 through the FDP rules, as described below. GP 3
-is *not modelled* whenever § 734.9 catches the item, because the license
-requirements it points to (Parts 742, 744, 746) are not modelled, or, for
-§§ 742.4(a) and 742.6(a), not connected to it yet. GP 4 to 10
+*applies* when § 734.9 catches the item and § 742.4(a) or § 742.6(a) requires a
+license. Otherwise it is *not modelled* for such an item, because the other
+license requirements it points to (the rest of Part 742, Parts 744, 746 and 764)
+are not modelled. GP 4 to 10
 are always *not modelled*. `ns_requirements` and `rs_requirements` list what
 §§ 742.4(a) and 742.6(a) require even when no general prohibition modelled here
 names the transaction, such as a transfer (in-country) of a U.S.-origin item:
@@ -610,8 +611,8 @@ concerns.
 51. GP 3 (b)(3)(i) requires that the item be "subject to a license
     requirement in part 736, 742, 744, 746, or 764". The list names Part 736
     itself, and does not name Part 738, the Country Chart. The model does not
-    treat an "X" on the chart as a Part 742 requirement: GP 3 is *not
-    modelled* whenever § 734.9 catches the item.
+    treat an "X" on the chart by itself as a Part 742 requirement. For the NS
+    and RS columns it reads §§ 742.4(a) and 742.6(a) instead (question 142).
 52. An item that is subject to the EAR only under the note to § 734.3(a)(4)
     (foreign items made from U.S. encryption items exported under License
     Exception ENC, § 740.17(a)) is reached by none of GP 1 to 3 as written:
@@ -717,7 +718,8 @@ concerns.
     (k) reach it, for items located outside the United States. So GP 3 is
     *not modelled* for such an item, and § 734.3(a)(4)/(a)(5) treat it as
     caught by § 734.9. The license requirements a notice may state are not
-    modelled.
+    modelled. (GP 3 now *applies* to such an item if § 742.4(a) or § 742.6(a)
+    requires a license; see question 142.)
 
 § 742.1, what Part 742 covers
 72. § 742.1(b)(1) lists the ECCNs with Short Supply controls ("These ECCNs
@@ -1119,6 +1121,25 @@ concerns.
     ECCNs that state a requirement in full are not modelled, so **GP 1 can wrongly
     be *does not apply* for them** unless the user also enters that the ECCN refers
     to another provision.
+
+§§ 742.4(a) and 742.6(a) under General Prohibitions Two and Three
+
+142. GP 3 asks whether the item is "subject to a license requirement in part 736,
+    742, 744, 746, or 764". The model returns *applies* when § 742.4(a) or
+    § 742.6(a) requires a license, whichever paragraph of § 734.9 caught the item,
+    and for Cuba, Iran and North Korea too (as in question 138; § 742.1(c) points
+    to Part 746 for Cuba and Iran, which GP 3 also names). Otherwise it returns
+    *not modelled*, never *does not apply*, for an item § 734.9 catches. Because the
+    list does not name Part 738, the ECCNs of § 738.3(a)(1), such as 5A980, are
+    *not modelled* under GP 3, though GP 1 *applies* to them (question 141).
+    Decided with the maintainer.
+143. GP 2 (C) asks for a license requirement "as indicated on the Country Chart",
+    and the model reads the chart alone there, for the NS and RS columns too. So GP 2
+    *applies* to a foreign-made 0A919 item above de minimis that is reexported to
+    Chad in a military deployment, though § 742.6(a)(3) exempts it, while GP 1
+    follows the text of § 742.6(a) in such cases (question 137). And where
+    § 742.4(a) or § 742.6(a) requires a license that the chart does not show, GP 2
+    is *not modelled* (question 50). Should GP 2 read the two sections as GP 1 does?
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs

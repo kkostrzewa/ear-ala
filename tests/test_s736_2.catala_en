@@ -1644,12 +1644,44 @@ scope Gp2TransferNotNamed:
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
 ```
 
+GP 2 reads the chart alone. A foreign-made 0A919 item above de minimis,
+reexported to Chad in a deployment by a French unit: § 742.6(a)(3) exempts it,
+but the chart marks RS 1, so GP 2 applies (README question 143).
+
+```catala
+#[test] declaration scope Gp2TextExemptsChartX:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp2TextExemptsChartX:
+  definition gp.item equals H.foreign_item of (H.eccn of 0, T.ProductGroup.A, 919)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals 
+    H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1; C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
+         (S734_13.Place.Abroad content G.Country.France)
+  }
+  assertion gp.gp2_a_above_de_minimis
+  assertion gp.rs_requirements = []
+  assertion gp.gp2 = S736_2.Outcome.Applies
+```
+
 ## General Prohibition Three
 
 A foreign-made 9A515 part, a "direct product" of U.S.-origin 9E515
-"technology", reexported to China: § 734.9(c) catches it. Whether it is
-"subject to a license requirement in part 736, 742, 744, 746, or 764" is not
-modelled, so GP 3 is not modelled, and `fdp_rules` names the rule.
+"technology", reexported to China: § 734.9(c) catches it, and `fdp_rules` names
+the rule. No column is entered, so §§ 742.4(a) and 742.6(a) require nothing, and
+the other Parts GP 3 names are not modelled. GP 3 is not modelled.
 
 ```catala
 #[test] declaration scope Gp3ForeignDirectProduct:
@@ -1676,7 +1708,8 @@ scope Gp3ForeignDirectProduct:
 
 A foreign-made 3A001 item that no rule of § 734.9(b) to (k) reaches, which
 BIS has informed the reexporter is subject to the EAR under § 734.9
-(§ 734.9(a)(3)): GP 3 is not modelled, as for any item § 734.9 catches.
+(§ 734.9(a)(3)), with no requirement in § 742.4(a) or § 742.6(a): GP 3 is not
+modelled.
 
 ```catala
 #[test] declaration scope Gp3IsInformed:
@@ -1741,4 +1774,302 @@ scope Gp3NotCaught:
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.subject_to_ear
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+### §§ 742.4(a) and 742.6(a) under General Prohibition Three
+
+The same 9A515 part, now with the NS Column 1 and RS Column 1 of its ECCN, to
+China: §§ 742.4(a)(1) and 742.6(a)(1) require a license, so GP 3 applies.
+
+```catala
+#[test] declaration scope Gp3Applies:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3Applies:
+  definition gp.item equals fdp_item
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS1; C.Column.RS1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.fdp_rules = [S734_9.FdpRule.NineX515]
+  assertion gp.ns_requirements = [S742_4.Requirement.NsColumn1]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsColumn1]
+  assertion gp.gp3 = S736_2.Outcome.Applies
+```
+
+The same, but an export from the United States, which GP 3 does not name. The
+item is entered as located abroad, so that § 734.9 still catches it.
+
+```catala
+#[test] declaration scope Gp3ExportNotNamed:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3ExportNotNamed:
+  definition gp.item equals fdp_item
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS1; C.Column.RS1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.gp3_in_scope
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+A foreign-made 3B001.d item, the direct product of U.S.-origin 3E992
+"technology", transferred within China: § 734.9(k) catches it, and
+§§ 742.4(a)(4) and 742.6(a)(6)(i)(A) name transfers. Neither requirement is on
+the Country Chart. GP 3 applies.
+
+```catala
+#[test] declaration scope Gp3TransferOffChart:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3TransferOffChart:
+  definition gp.item equals (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 4])) but replace {
+    -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+  }
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
+  definition gp.transaction equals H.known_destination of G.Country.China
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.fdp_rules = [S734_9.FdpRule.SemiconductorManufacturingEquipment]
+  assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
+  assertion gp.ns_requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion gp.gp3 = S736_2.Outcome.Applies
+```
+
+A transfer of the 9A515 part within China: §§ 742.4(a)(1) and 742.6(a)(1) are
+read as exports and reexports, so neither requires a license. Not modelled.
+
+```catala
+#[test] declaration scope Gp3TransferNs1:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3TransferNs1:
+  definition gp.item equals fdp_item
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS1; C.Column.RS1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+A 3B001.d item to Hong Kong that BIS has informed the reexporter is subject to
+the EAR: a license is required only if Hong Kong is treated as China. Not
+modelled.
+
+```catala
+#[test] declaration scope Gp3HongKong:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3HongKong:
+  definition gp.item equals H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 4])
+  definition gp.destination equals G.Country.HongKong
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.ns_hong_kong_not_determined = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion gp.rs_hong_kong_not_determined = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+A 9A515 part to Cuba, whose chart row has no cells: "all destinations" includes
+it, as in GP 1.
+
+```catala
+#[test] declaration scope Gp3Cuba:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3Cuba:
+  definition gp.item equals fdp_item
+  definition gp.destination equals G.Country.Cuba
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS1; C.Column.RS1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = [S742_4.Requirement.NsColumn1]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsColumn1]
+  assertion gp.gp3 = S736_2.Outcome.Applies
+```
+
+An item with NP Column 1 only, to China: the chart marks an "X", but GP 3 does
+not name Part 738, and § 742.3 is not modelled. Not modelled.
+
+```catala
+#[test] declaration scope Gp3OtherColumnOnly:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3OtherColumnOnly:
+  definition gp.item equals H.foreign_item of item_2a000a
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NP1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.NP1]
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+5A980 needs a license to all destinations under § 738.3(a)(1), but Part 738 is
+not named. Not modelled.
+
+```catala
+#[test] declaration scope Gp3AllDestinations:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3AllDestinations:
+  definition gp.item equals H.foreign_item of (H.eccn of 5, T.ProductGroup.A, 980)
+  definition gp.destination equals G.Country.Canada
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: []
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.license_to_all_destinations
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+A foreign-made 0A919 item reexported to Chad in a deployment by a French unit:
+the chart marks RS 1, § 742.6(a)(3) exempts it. Not modelled, not "does not
+apply": Parts 744 and 746 could still require a license.
+
+```catala
+#[test] declaration scope Gp3TextExemptsChartX:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3TextExemptsChartX:
+  definition gp.item equals H.foreign_item of (H.eccn of 0, T.ProductGroup.A, 919)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1; C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
+         (S734_13.Place.Abroad content G.Country.France)
+  }
+  assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.RS1]
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+Without the deployment, § 742.6(a)(3) requires a license and GP 3 applies.
+
+```catala
+#[test] declaration scope Gp3NoDeployment:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3NoDeployment:
+  definition gp.item equals H.foreign_item of (H.eccn of 0, T.ProductGroup.A, 919)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1; C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.rs_requirements = [S742_6.Requirement.RsMilitaryCommodities]
+  assertion gp.gp3 = S736_2.Outcome.Applies
 ```

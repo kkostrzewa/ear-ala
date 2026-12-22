@@ -45,7 +45,7 @@ points to: GP 1 through the Commerce Country Chart (§ 738.4) and the national
 security and regional stability requirements of §§ 742.4(a) and 742.6(a)
 (decided in issue #164), GP 2 through
 de minimis (§ 734.4, via § 734.3), GP 3 through the Foreign-Direct Product
-rules (§ 734.9, via § 734.3). General Prohibitions Four to Ten are
+rules (§ 734.9, via § 734.3) and §§ 742.4(a) and 742.6(a) (issue #171). General Prohibitions Four to Ten are
 `NotModelled` until Parts 744 and 746 and the denial orders are (issues #108
 and #109). Their paragraphs are not quoted yet.
 
@@ -566,16 +566,22 @@ GP 3 reaches an export from abroad (entered as `Reexport`), a reexport or a
 transfer (in-country) of an item subject to the EAR under § 734.9
 (§ 734.3(a)(4) and (a)(5)). An export from the United States is not named.
 
-The second condition, "subject to a license requirement in part 736, 742,
-744, 746, or 764", is not modelled: each FDP rule has its own license
-requirement (for example § 744.11 or § 746.8, slice 12), and most of those
-Parts are not modelled. §§ 742.4(a) and 742.6(a) are, but they are not connected
-to GP 3 yet. So GP 3 is `NotModelled` whenever the item is a foreign "direct
-product" caught by § 734.9, and `DoesNotApply` otherwise. `fdp_rules` lists
-the FDP rules that caught it, so the user can follow each rule's pointer.
+The second condition is "subject to a license requirement in part 736, 742,
+744, 746, or 764". Of those Parts, only §§ 742.4(a) and 742.6(a) are read here.
+Decided with the user on 2026-12-22 (issue #171):
 
-The list names Part 736 itself, and does not name Part 738 (see the README
-questions).
+* GP 3 applies when either section requires a license, whichever FDP rule
+  caught the item, on the Country Chart or not. For Cuba, Iran and North Korea
+  too, as in GP 1 (README question 138).
+* Otherwise GP 3 is `NotModelled` for an item in scope, never `DoesNotApply`:
+  each FDP rule points to a license requirement of its own (for example § 744.11
+  or § 746.8), and the rest of those Parts is not modelled.
+* The list does not name Part 738. So an "X" on the chart and the ECCNs of
+  § 738.3(a)(1) are not enough by themselves (README questions 51 and 142). Nor
+  is a requirement that depends on whether Hong Kong is treated as China.
+
+GP 3 is `DoesNotApply` only when it is out of scope. `fdp_rules` lists the FDP
+rules that caught the item, so the user can follow each rule's pointer.
 
 ```catala
 scope GeneralProhibitions:
@@ -585,7 +591,10 @@ scope GeneralProhibitions:
   consequence fulfilled
 
   definition gp3 equals
-    if gp3_in_scope then Outcome.NotModelled else Outcome.DoesNotApply
+    if not gp3_in_scope then Outcome.DoesNotApply
+    else if number of ns_requirements > 0 or number of rs_requirements > 0
+    then Outcome.Applies
+    else Outcome.NotModelled
 ```
 
 #### § 736.2(b)(3)(ii)

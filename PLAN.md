@@ -356,8 +356,14 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      the CCL controls for RS reasons (3A069, 3E069, 3A999, 9A004.y); (5) GP 1
      stays literal on transfers (in-country), and the requirements are returned
      in outputs of their own. New inputs `deemed`, `ns_facts` and `rs_facts`.
-     README questions 136 to 141. GP 3, which names Part 742, is not connected
-     yet and needs its own proposal.
+     README questions 136 to 141.
+   * **Done (issue #171): §§ 742.4(a) and 742.6(a) under GP 3.** Decided with the
+     user on 2026-12-22: GP 3 applies when § 734.9 catches the item and either
+     section requires a license, and is otherwise not modelled for such an item,
+     never "does not apply", until Parts 744, 746 and 764 and the rest of Part 742
+     are modelled. An "X" on the chart, § 738.3(a)(1) and a requirement that
+     depends on Hong Kong being treated as China are not enough. README questions
+     142 and 143; GP 2 is unchanged.
    * **Done (issue #166): § 738.3(a) and (a)(1).** GP 1 applies to the ECCNs that
      (a)(1) lists, to every destination. Other ECCNs that state a requirement in
      full are not modelled. README question 141.
