@@ -1,0 +1,4 @@
+(executable
+ (name check)
+ (link_flags (-linkall))
+ (libraries ear libcatala zarith))
