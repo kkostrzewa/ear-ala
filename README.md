@@ -42,7 +42,9 @@ information and software keys) has two scopes of its own. § 734.20
 §§ 734.13 to 734.18. § 742.4(a)
 (national security license requirements) has a scope of its own, not connected
 to the top level. Supplement no. 4 to part 742 is generated, and no. 7 is
-quoted without code. 612 tests pass.
+quoted without code. § 742.6(a)(1) to (a)(5) and (a)(9) (regional stability)
+have a scope of their own too, also not connected; the rest of § 742.6 is not
+modelled. 656 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -102,6 +104,7 @@ ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, B,
                                     table)
 ear/part_742/s742_1.catala_en       § 742.1: what Part 742 covers (pointers only)
 ear/part_742/s742_4.catala_en       § 742.4(a): national security license requirements
+ear/part_742/s742_6.catala_en       § 742.6(a)(1)-(5), (9): regional stability license requirements
 ear/part_742/supp7_742.catala_en    Supp. 7 to Part 742, included by s742_4.catala_en (no code)
 ear/part_742/supp4_742_countries.catala_en        GENERATED Supp. 4 to Part 742 country list
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
@@ -212,6 +215,12 @@ outside it. Always read it with `hong_kong_not_determined`, which lists the
 paragraphs that would require a license if Hong Kong is to be treated as China
 (question 108). No other scope calls it yet.
 
+`S742_6.RegionalStabilityRequirement` says which of § 742.6(a)(1) to (a)(5) and
+(a)(9) require a license for regional stability reasons. An empty list means
+only that these paragraphs require none: the rest of § 742.6(a), which includes
+advanced computing and semiconductor items, .y items and Pakistan, is not
+modelled. No other scope calls it yet.
+
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such
 as § 740.9(a)(4)) and checks it against the restrictions of § 740.2. It
@@ -313,6 +322,9 @@ only as good as they are:
 | For § 742.4(a): the item's Country Chart columns; whether its NS entry references § 742.4(a)(5); whether a 6A003.b.4.b camera has 111,000 or fewer elements and a frame rate of 60 Hz or less; whether a camera goes under a § 742.6(a)(2)(iii) or (v) authorization | § 742.4(a)(1) to (a)(3), (a)(5)(i) | Part 774 and § 742.6 are not modelled |
 | Whether the item is subject to the EAR under § 734.4(a)(8) or § 734.9(k); where the reexporting entity is located (`entity_location`; looked up in supplement no. 4 to part 742); whether that country has equivalent controls; where the entity and its ultimate parent are headquartered | § 742.4(a)(4)(ii) | circular with § 734.4(a)(8); facts about the entity, and "located" is not defined; equivalence is a judgment |
 | For a deemed export or reexport: whether the person was already employed as of September 6, 2024; whether they are a prohibited person under Part 744; whether the "software" or "technology" is for the items (B)(1) names | § 742.4(a)(5)(ii) | facts about the person; Part 744 is not modelled; classification |
+| For § 742.6(a): the item's Country Chart columns; for a 6A003.b.4.b camera, whether its frame rate is over 60 Hz, whether it has over 111,000 elements, whether it is to be embedded in a civil product, and whether it is fully packaged as a consumer-ready civil product | § 742.6(a)(1), (a)(2), (a)(4) | Part 774 is not modelled; facts about the item and its use |
+| Whether the export or reexport is authorized by the terms of a BIS license described in (iii) or (v) (`authorized_under_a_2_iii`, `authorized_under_a_2_v`) | § 742.6(a)(2)(iii), (v) | depends on the license, and on whether the recipient is a "civil end-user" or an "authorized company" |
+| Whether a 0A919 item is reexported as part of a military deployment, and by a unit of which government (`military_deployment`; looked up in Country Group A:1) | § 742.6(a)(3) | facts about the reexport |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
 | Whether supplement no. 5 to part 774 identifies the exception relied on for the item's 0Y521 entry (`item_specific_0y521_exception`) | § 740.2(a)(14) | Part 774 is not modelled |
@@ -886,6 +898,42 @@ concerns.
     this is about an entity's location and not a destination on the Country
     Chart, which is what § 738.3(b) is about. The reading removes a license
     requirement.
+
+§ 742.6(a), regional stability (RS) license requirements
+
+111. For a fully packaged consumer camera in 6A003.b.4.b with 111,000 or fewer
+    elements and 60 Hz or less, § 742.6(a)(4)(ii) exempts Country Group A:1,
+    which includes India. But (a)(4)(i) says a license "continues to be
+    required" for 6A003.b.4.b items to India for RS Column 2 reasons, as does
+    footnote 7 to the Country Chart. The model requires a license under (i).
+    The other reading is that (ii), the special rule, displaces (i), which is
+    headed "most RS Column 2 items"; but (ii) does not say so, while (a)(1)
+    does say "rather than" where a special rule displaces it. Decided with the
+    maintainer.
+112. § 742.6(a)(1) leaves "transactions described in" (a)(2), (3) or (9) to those
+    paragraphs. The model reads this as covering a transaction that such a
+    paragraph describes and then exempts (an authorized camera, a military
+    deployment), so it needs no license under (a)(1) either. Decided with the
+    maintainer.
+113. The model treats Liechtenstein as Switzerland under § 742.6(a)(4), as in
+    question 102. It does not do so for the Country Group A:1 destinations of a
+    license under (a)(2)(iii), where the reading would extend an authorization,
+    nor for the governments in (a)(3).
+114. § 742.6(a)(3) names only reexports of 0A919 items. The model reads an
+    export of one as not "described in" (a)(3), so (a)(1) applies to it if RS
+    Column 1 is among its columns, with no exemption for a deployment.
+115. § 742.6(a)(2)(i), (a)(4) and (a)(9) name no activity. The model reads them
+    as covering exports and reexports but not transfers (in-country), which
+    only (a)(5) names, as in question 103.
+116. The second group in § 742.6(a)(2)(ii), cameras "to be embedded in a civil
+    product", has no limit on elements or frame rate, so it takes in every
+    camera of (iv). The model reads both literally. Either authorization, (iii)
+    for a camera under (ii) or (v) for one under (iv), then lifts all of (a)(2),
+    even for an embedded camera over 60 Hz that (i) also describes.
+117. § 742.6(a)(5) lists eight ECCNs "controlled for RS reasons on the CCL". The
+    model reads these words as describing the whole of each entry, not as a
+    further condition. The CCL's own wording ("RS applies to entire entry")
+    supports this, but Part 774 is not pinned here.
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs

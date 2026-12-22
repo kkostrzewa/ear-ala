@@ -1,0 +1,1237 @@
+# Tests: § 742.6(a)(1) to (5) and (9), regional stability (RS) license requirements
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S734_13
+
+> Using S738_4
+
+> Using S742_6
+
+> Using Test_helpers as H
+
+Expected answers were worked out from the text quoted in
+`ear/part_742/s742_6.catala_en`, the Country Groups and the Country Chart before
+the tests were run.
+
+## The text against the Country Chart
+
+For each row of the chart that has cells, (a)(1) and (a)(4)(i) say the same as
+the "X" in RS Columns 1 and 2. If a new snapshot adds a row, add it here.
+
+```catala
+#[test] declaration scope RsTextAgreesWithChart:
+  internal rows content list of G.Country
+  output checked content integer
+
+scope RsTextAgreesWithChart:
+  definition rows equals [
+    G.Country.Afghanistan;
+    G.Country.Albania;
+    G.Country.Algeria;
+    G.Country.Andorra;
+    G.Country.Angola;
+    G.Country.AntiguaAndBarbuda;
+    G.Country.Argentina;
+    G.Country.Armenia;
+    G.Country.Aruba;
+    G.Country.Australia;
+    G.Country.Austria;
+    G.Country.Azerbaijan;
+    G.Country.BahamasThe;
+    G.Country.Bahrain;
+    G.Country.Bangladesh;
+    G.Country.Barbados;
+    G.Country.Belarus;
+    G.Country.Belgium;
+    G.Country.Belize;
+    G.Country.Benin;
+    G.Country.Bhutan;
+    G.Country.Bolivia;
+    G.Country.BosniaAndHerzegovina;
+    G.Country.Botswana;
+    G.Country.Brazil;
+    G.Country.Brunei;
+    G.Country.Bulgaria;
+    G.Country.BurkinaFaso;
+    G.Country.Burma;
+    G.Country.Burundi;
+    G.Country.Cambodia;
+    G.Country.Cameroon;
+    G.Country.Canada;
+    G.Country.CapeVerde;
+    G.Country.CentralAfricanRepublic;
+    G.Country.Chad;
+    G.Country.Chile;
+    G.Country.China;
+    G.Country.Colombia;
+    G.Country.Comoros;
+    G.Country.CongoDemocraticRepublic;
+    G.Country.CongoRepublic;
+    G.Country.CostaRica;
+    G.Country.CoteDIvoire;
+    G.Country.Croatia;
+    G.Country.Curacao;
+    G.Country.Cyprus;
+    G.Country.CzechRepublic;
+    G.Country.Denmark;
+    G.Country.Djibouti;
+    G.Country.Dominica;
+    G.Country.DominicanRepublic;
+    G.Country.Ecuador;
+    G.Country.Egypt;
+    G.Country.ElSalvador;
+    G.Country.EquatorialGuinea;
+    G.Country.Eritrea;
+    G.Country.Estonia;
+    G.Country.Eswatini;
+    G.Country.Ethiopia;
+    G.Country.Fiji;
+    G.Country.Finland;
+    G.Country.France;
+    G.Country.Gabon;
+    G.Country.GambiaThe;
+    G.Country.Georgia;
+    G.Country.Germany;
+    G.Country.Ghana;
+    G.Country.Greece;
+    G.Country.Grenada;
+    G.Country.Guatemala;
+    G.Country.Guinea;
+    G.Country.GuineaBissau;
+    G.Country.Guyana;
+    G.Country.Haiti;
+    G.Country.Honduras;
+    G.Country.Hungary;
+    G.Country.Iceland;
+    G.Country.India;
+    G.Country.Indonesia;
+    G.Country.Iraq;
+    G.Country.Ireland;
+    G.Country.Israel;
+    G.Country.Italy;
+    G.Country.Jamaica;
+    G.Country.Japan;
+    G.Country.Jordan;
+    G.Country.Kazakhstan;
+    G.Country.Kenya;
+    G.Country.Kiribati;
+    G.Country.SouthKorea;
+    G.Country.Kosovo;
+    G.Country.Kuwait;
+    G.Country.Kyrgyzstan;
+    G.Country.Laos;
+    G.Country.Latvia;
+    G.Country.Lebanon;
+    G.Country.Lesotho;
+    G.Country.Liberia;
+    G.Country.Libya;
+    G.Country.Liechtenstein;
+    G.Country.Lithuania;
+    G.Country.Luxembourg;
+    G.Country.Macau;
+    G.Country.Madagascar;
+    G.Country.Malawi;
+    G.Country.Malaysia;
+    G.Country.Maldives;
+    G.Country.Mali;
+    G.Country.Malta;
+    G.Country.MarshallIslands;
+    G.Country.Mauritania;
+    G.Country.Mauritius;
+    G.Country.Mexico;
+    G.Country.MicronesiaFederatedStateOf;
+    G.Country.Moldova;
+    G.Country.Monaco;
+    G.Country.Mongolia;
+    G.Country.Montenegro;
+    G.Country.Morocco;
+    G.Country.Mozambique;
+    G.Country.Namibia;
+    G.Country.Nauru;
+    G.Country.Nepal;
+    G.Country.Netherlands;
+    G.Country.NewZealand;
+    G.Country.Nicaragua;
+    G.Country.Niger;
+    G.Country.Nigeria;
+    G.Country.NorthMacedonia;
+    G.Country.Norway;
+    G.Country.Oman;
+    G.Country.Pakistan;
+    G.Country.Palau;
+    G.Country.Panama;
+    G.Country.PapuaNewGuinea;
+    G.Country.Paraguay;
+    G.Country.Peru;
+    G.Country.Philippines;
+    G.Country.Poland;
+    G.Country.Portugal;
+    G.Country.Qatar;
+    G.Country.Romania;
+    G.Country.Russia;
+    G.Country.Rwanda;
+    G.Country.StKittsAndNevis;
+    G.Country.StLucia;
+    G.Country.StVincentAndTheGrenadines;
+    G.Country.Samoa;
+    G.Country.SanMarino;
+    G.Country.SaoTomeAndPrincipe;
+    G.Country.SaudiArabia;
+    G.Country.Senegal;
+    G.Country.Serbia;
+    G.Country.Seycheles;
+    G.Country.SierraLeone;
+    G.Country.Singapore;
+    G.Country.SintMaartenTheDutchTwoFifthsOfTheIslandOfSaintMartin;
+    G.Country.Slovakia;
+    G.Country.Slovenia;
+    G.Country.SolomonIslands;
+    G.Country.Somalia;
+    G.Country.SouthAfrica;
+    G.Country.SouthSudan;
+    G.Country.Spain;
+    G.Country.SriLanka;
+    G.Country.Sudan;
+    G.Country.Suriname;
+    G.Country.Sweden;
+    G.Country.Switzerland;
+    G.Country.Syria;
+    G.Country.Taiwan;
+    G.Country.Tajikistan;
+    G.Country.Tanzania;
+    G.Country.Thailand;
+    G.Country.TimorLeste;
+    G.Country.Togo;
+    G.Country.Tonga;
+    G.Country.TrinidadAndTobago;
+    G.Country.Tunisia;
+    G.Country.Turkiye;
+    G.Country.Turkmenistan;
+    G.Country.Tuvalu;
+    G.Country.Uganda;
+    G.Country.Ukraine;
+    G.Country.UnitedArabEmirates;
+    G.Country.UnitedKingdom;
+    G.Country.Uruguay;
+    G.Country.Uzbekistan;
+    G.Country.Vanuatu;
+    G.Country.VaticanCity;
+    G.Country.Venezuela;
+    G.Country.Vietnam;
+    G.Country.WesternSahara;
+    G.Country.Yemen;
+    G.Country.Zambia;
+    G.Country.Zimbabwe ]
+  definition checked equals number of rows
+  assertion checked = 197
+  assertion for all c among rows we have
+    (S742_6.rs1_destination of c) = (S738_4.x_marked of c, C.Column.RS1)
+  assertion for all c among rows we have
+    (S742_6.rs2_destination of c) = (S738_4.x_marked of c, C.Column.RS2)
+```
+
+## RS Column 1 ((a)(1))
+
+An RS Column 1 item to Germany.
+
+```catala
+#[test] declaration scope RsColumn1Germany:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn1Germany:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn1]
+```
+
+To the United Kingdom: excepted.
+
+```catala
+#[test] declaration scope RsColumn1Uk:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn1Uk:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.UnitedKingdom
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+To Cuba, which has no cells in the chart: "all destinations".
+
+```catala
+#[test] declaration scope RsColumn1Cuba:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn1Cuba:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Cuba
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn1]
+```
+
+A transfer (in-country) is not named.
+
+```catala
+#[test] declaration scope RsColumn1Transfer:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn1Transfer:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+No RS column.
+
+```catala
+#[test] declaration scope RsNoColumn:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsNoColumn:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 611, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.NS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+## Thermal imaging cameras ((a)(2))
+
+(i): more than 60 Hz. (a)(1) leaves it to (a)(2).
+
+```catala
+#[test] declaration scope CameraFast:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraFast:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: true
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
+```
+
+(i): to Canada, excepted.
+
+```catala
+#[test] declaration scope CameraFastCanada:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraFastCanada:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Canada
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: true
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+(ii): more than 111,000 elements, 60 Hz or less.
+
+```catala
+#[test] declaration scope CameraManyElements:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraManyElements:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Japan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: true
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
+```
+
+(ii) and (iv): a small camera to be embedded in a civil product.
+
+```catala
+#[test] declaration scope CameraEmbedded:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraEmbedded:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Japan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: true
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
+```
+
+(iii): authorized, to a Country Group A:1 destination. No fallback to (a)(1) (README question 112).
+
+```catala
+#[test] declaration scope CameraAuthorizedIii:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraAuthorizedIii:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Japan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: true
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: true
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+(iii): outside Country Group A:1, the authorization does not count.
+
+```catala
+#[test] declaration scope CameraAuthorizedIiiNotA1:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraAuthorizedIiiNotA1:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Singapore
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: true
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: true
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
+```
+
+(iii): Liechtenstein is not treated as Switzerland (README question 113).
+
+```catala
+#[test] declaration scope CameraAuthorizedIiiLiechtenstein:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraAuthorizedIiiLiechtenstein:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Liechtenstein
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: true
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: true
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
+```
+
+(iii) is for cameras under (ii), not one that only (i) describes.
+
+```catala
+#[test] declaration scope CameraAuthorizedIiiFast:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraAuthorizedIiiFast:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Japan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: true
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: true
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
+```
+
+(v): authorized, for a small camera to be embedded; the destination need not be in A:1.
+
+```catala
+#[test] declaration scope CameraAuthorizedV:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraAuthorizedV:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Singapore
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: true
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: true
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+(v) is for cameras under (iv), not one with more than 111,000 elements.
+
+```catala
+#[test] declaration scope CameraAuthorizedVManyElements:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraAuthorizedVManyElements:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Singapore
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: true
+    -- to_be_embedded_in_civil_product: true
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: true
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsThermalCameras]
+```
+
+Another 6A003 camera with the same facts stays under (a)(1).
+
+```catala
+#[test] declaration scope CameraOtherParagraph:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope CameraOtherParagraph:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: true
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn1]
+```
+
+## Military commodities ((a)(3))
+
+A reexport of a 0A919 item.
+
+```catala
+#[test] declaration scope MilitaryReexport:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope MilitaryReexport:
+  definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Jordan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsMilitaryCommodities]
+```
+
+To Australia: excepted.
+
+```catala
+#[test] declaration scope MilitaryReexportAustralia:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope MilitaryReexportAustralia:
+  definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Australia
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+Deployed by a unit of the German government (A:1): exempt, with no fallback to (a)(1) (README question 112).
+
+```catala
+#[test] declaration scope MilitaryGermanDeployment:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope MilitaryGermanDeployment:
+  definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Jordan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content (S734_13.Place.Abroad content G.Country.Germany)
+  }
+  assertion r.requirements = []
+```
+
+Deployed by a unit of the United States government: exempt.
+
+```catala
+#[test] declaration scope MilitaryUsDeployment:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope MilitaryUsDeployment:
+  definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Jordan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content S734_13.Place.UnitedStates
+  }
+  assertion r.requirements = []
+```
+
+Deployed by a unit of a government outside A:1: not exempt.
+
+```catala
+#[test] declaration scope MilitaryOtherDeployment:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope MilitaryOtherDeployment:
+  definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.Jordan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content (S734_13.Place.Abroad content G.Country.Brazil)
+  }
+  assertion r.requirements = [S742_6.Requirement.RsMilitaryCommodities]
+```
+
+An export is not described in (a)(3), so (a)(1) applies (README question 114), even for a deployment.
+
+```catala
+#[test] declaration scope MilitaryExport:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope MilitaryExport:
+  definition r.classification equals H.eccn_paragraph of 0, T.ProductGroup.A, 919, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Jordan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content S734_13.Place.UnitedStates
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn1]
+```
+
+## RS Column 2 ((a)(4))
+
+An RS Column 2 item to Brazil, which is not in A:1.
+
+```catala
+#[test] declaration scope RsColumn2Brazil:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn2Brazil:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Brazil
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn2]
+```
+
+To Germany (A:1).
+
+```catala
+#[test] declaration scope RsColumn2Germany:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn2Germany:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+To Liechtenstein: treated as Switzerland (README question 113).
+
+```catala
+#[test] declaration scope RsColumn2Liechtenstein:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn2Liechtenstein:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Liechtenstein
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+To India: excepted.
+
+```catala
+#[test] declaration scope RsColumn2India:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn2India:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 24]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+9A515.e to India: still required.
+
+```catala
+#[test] declaration scope RsColumn2IndiaSpacecraft:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn2IndiaSpacecraft:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 5]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn2]
+```
+
+9A515.e to India without RS Column 2: not "for RS Column 2 reasons".
+
+```catala
+#[test] declaration scope RsColumn2IndiaNoColumn:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope RsColumn2IndiaNoColumn:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 5]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+A fully packaged consumer camera to Brazil: both (i) and (ii).
+
+```catala
+#[test] declaration scope ConsumerCameraBrazil:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope ConsumerCameraBrazil:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Brazil
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: true
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn2; S742_6.Requirement.RsConsumerCameras]
+```
+
+To Germany (A:1): neither.
+
+```catala
+#[test] declaration scope ConsumerCameraGermany:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope ConsumerCameraGermany:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: true
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+To Liechtenstein: neither (README question 113).
+
+```catala
+#[test] declaration scope ConsumerCameraLiechtenstein:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope ConsumerCameraLiechtenstein:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Liechtenstein
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: true
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+To India: (ii) exempts it, but (i) still requires a license (README question 111).
+
+```catala
+#[test] declaration scope ConsumerCameraIndia:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope ConsumerCameraIndia:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: true
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn2]
+```
+
+Not fully packaged for consumers: only (i).
+
+```catala
+#[test] declaration scope OtherCameraBrazil:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope OtherCameraBrazil:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Brazil
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn2]
+```
+
+## Iraq ((a)(5))
+
+A 1C997 item to Iraq.
+
+```catala
+#[test] declaration scope IraqExport:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope IraqExport:
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 997, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Iraq
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsIraq]
+```
+
+A transfer within Iraq, of an item in a subparagraph.
+
+```catala
+#[test] declaration scope IraqTransfer:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope IraqTransfer:
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 992, [T.ParagraphStep.Letter content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.destination equals G.Country.Iraq
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsIraq]
+```
+
+To Jordan: not Iraq.
+
+```catala
+#[test] declaration scope IraqOtherDestination:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope IraqOtherDestination:
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 997, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Jordan
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+An ECCN that is not listed.
+
+```catala
+#[test] declaration scope IraqOtherEccn:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope IraqOtherEccn:
+  definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.B, 999, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Iraq
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+No activity.
+
+```catala
+#[test] declaration scope IraqNoActivity:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope IraqNoActivity:
+  definition r.classification equals H.eccn_paragraph of 1, T.ProductGroup.C, 997, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.NoActivity
+  definition r.destination equals G.Country.Iraq
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+## Spacecraft ((a)(9))
+
+A 9A515.a.1 spacecraft to China, with no column entered. (a)(1) leaves it to (a)(9).
+
+```catala
+#[test] declaration scope SpacecraftChina:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SpacecraftChina:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
+```
+
+The same with RS Column 1 entered: still only (a)(9).
+
+```catala
+#[test] declaration scope SpacecraftChinaColumn:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SpacecraftChinaColumn:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
+```
+
+9A515.g to Canada: excepted.
+
+```catala
+#[test] declaration scope SpacecraftCanada:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SpacecraftCanada:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 7]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.Canada
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = []
+```
+
+9E515.f "technology" to India.
+
+```catala
+#[test] declaration scope SpacecraftTechnology:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SpacecraftTechnology:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.E, 515, [T.ParagraphStep.Letter content 6]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
+```
+
+9A515.b is not listed in (a)(9): (a)(1).
+
+```catala
+#[test] declaration scope SpacecraftOther:
+  r scope S742_6.RegionalStabilityRequirement
+
+scope SpacecraftOther:
+  definition r.classification equals H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.RS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+  }
+  assertion r.requirements = [S742_6.Requirement.RsColumn1]
+```

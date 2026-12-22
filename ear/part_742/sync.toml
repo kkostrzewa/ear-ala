@@ -28,6 +28,15 @@ snapshot_file = "source/ecfr/2026-12-15/part742_supp7.xml"
 ecfr_amended = "2017-01-03"
 ecfr_amended_cite = "73 FR 58037"
 
+[[source]]
+id = "742.6"
+part = "742"
+section = "742.6"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part742_s742.6.xml"
+ecfr_amended = "2026-12-15"
+ecfr_amended_cite = "not recorded yet"
+
 [[generated]]
 id = "supp4_742"
 file = "supp4_742_countries.catala_en"
@@ -581,6 +590,186 @@ depends_on = []
 drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
 guidance = []
 
+[[paragraph]]
+cite = "742.6(a)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:d8810575c9977f8e"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d8810575c9977f8e"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Introduction; no test."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(1)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:ce8b9d4d1d9ced6b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ce8b9d4d1d9ced6b"
+code_hash = "sha256:5d9728bacb99032d"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(2)(i)", "742.6(a)(2)(ii)", "742.6(a)(2)(iv)", "742.6(a)(3)", "742.6(a)(9)"]
+drafting_notes = "A test compares it with RS Column 1 of the chart. Cuba, Iran and North Korea are included, as in README question 101. A transaction that (a)(2), (3) or (9) describes and exempts does not fall back here (decided with the maintainer on 2026-12-22; README question 112). An export of a 0A919 item stays here (README question 114)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(2)(i)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:23ea6577c5a55e47"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:23ea6577c5a55e47"
+code_hash = "sha256:4c84b61e097c869b"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(1)", "742.6(a)(2)(ii)", "742.6(a)(2)(iii)", "742.6(a)(2)(iv)", "742.6(a)(2)(v)"]
+drafting_notes = "Names no activity; read as exports and reexports (README question 115). Holds the requirement for all of (a)(2)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(2)(ii)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:7f91c4448c50e2d7"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7f91c4448c50e2d7"
+code_hash = "sha256:dc1e98affdf9f115"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(2)(i)"]
+drafting_notes = "The second group has no limit on elements or frame rate, so it includes the cameras of (iv) (README question 116)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(2)(iii)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:f8276d2326ccb0fc"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f8276d2326ccb0fc"
+code_hash = "sha256:e251393f40503270"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "supp1_740_groups_D_E", "742.6(a)(2)(i)", "742.6(a)(2)(ii)"]
+drafting_notes = "Whether the license authorizes the transaction, civil end-user status included, is an input. Liechtenstein is not treated as Switzerland here (README question 113)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(2)(iv)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:62844f3964ff7469"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:62844f3964ff7469"
+code_hash = "sha256:dd071d271d0e2b9e"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(2)(i)"]
+drafting_notes = "Overlaps (ii) (README question 116). Apparent typo in the text: \"6A003 b.4.b\"."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(2)(v)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:4e30414a6a0620c5"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4e30414a6a0620c5"
+code_hash = "sha256:d24242f709522c2b"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(2)(i)", "742.6(a)(2)(iv)"]
+drafting_notes = "Whether the license authorizes the transaction, \"authorized companies\" included, is an input. A:1 is where the completed product is distributed, so the destination is not checked."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(3)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:f378acbea4e8de3a"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f378acbea4e8de3a"
+code_hash = "sha256:7d8fa04888f02491"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "supp1_740_groups_D_E", "742.6(a)(1)"]
+drafting_notes = "Reexports only (README question 114). An exempt deployment does not fall back to (a)(1) (README question 112)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(4)(i)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:2763fba4407004a4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2763fba4407004a4"
+code_hash = "sha256:da9616d62cbb31be"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "supp1_740_groups_D_E", "742.4(a)(2)"]
+drafting_notes = "A test compares it with RS Column 2 of the chart. Liechtenstein is treated as Switzerland (README question 113). India is in A:1 in the pinned table, so \"and India\" adds nothing. The India sentence also covers a camera that (ii) exempts (decided with the maintainer on 2026-12-22; README question 111). Names no activity (README question 115)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(4)(ii)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:24542e53e835e5c3"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:24542e53e835e5c3"
+code_hash = "sha256:1cac3219c0e55386"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "supp1_740_groups_D_E", "742.4(a)(2)"]
+drafting_notes = "Does not displace (i) (README question 111). Names no activity (README question 115)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(5)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:ab6d558188cdf9c9"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ab6d558188cdf9c9"
+code_hash = "sha256:9b2774c78097c66e"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en"]
+drafting_notes = "\"Controlled for RS reasons on the CCL\" read as describing each whole entry (README question 117)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(9)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:fa6ea8d7d930fd60"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:fa6ea8d7d930fd60"
+code_hash = "sha256:7543636e183ec689"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(1)"]
+drafting_notes = "Coded with (a)(1) to (5) because (a)(1) leaves its items to it (decided with the maintainer on 2026-12-22). Names no activity (README question 115)."
+guidance = []
+
 [[code]]
 file = "s742_1.catala_en"
 code_hash = "sha256:7fea56c921f89898"
@@ -589,4 +778,9 @@ reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 [[code]]
 file = "s742_4.catala_en"
 code_hash = "sha256:5c5f91f9bbd37ea0"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+
+[[code]]
+file = "s742_6.catala_en"
+code_hash = "sha256:cdc5ada0bbc5d2c7"
 reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
