@@ -16,6 +16,8 @@
 
 > Using S736_2
 
+> Using S742_6
+
 > Include: s740_1.catala_en
 
 Source: eCFR, 15 CFR 740.2, as of 2026-12-15. See `VERSION.md`.
@@ -132,9 +134,8 @@ transfer (in-country), as in `S736_2`), these facts are inputs:
 * (a)(9)(i): whether 3D or 3E software or technology is "associated" with the
   listed 3B items.
 * (a)(9)(ii): whether the item is (A)'s "associated software and technology"
-  or is listed in (B); whether the destination is specified in
-  § 742.6(a)(6)(iii)(A) (not modelled); and the headquarters countries of the
-  entity the item goes to and of its ultimate parent.
+  or is listed in (B); and the headquarters countries of the entity the item
+  goes to and of its ultimate parent.
 * (a)(10): whether the commodity is subject to the license requirements of
   § 742.11 (not modelled).
 * (a)(12) and (a)(20): the countries the item is shipped from (none for an
@@ -182,7 +183,6 @@ declaration structure RestrictionFacts:
   data infrared_or_image_intensifier_technology content boolean
   data associated_3d_3e_software_or_technology content boolean
   data a9_ii_other_listed_item content boolean
-  data destination_in_742_6_a6_iii_a content boolean
   data recipient_headquarters content list of G.Country
   data subject_to_742_11 content boolean
   data shipped_from content list of G.Country
@@ -808,16 +808,21 @@ declaration a9_i_software_technology_entries content list of T.Eccn
 (ii) The item is identified in paragraph (a)(9)(ii)(A) or (B) of this section, is being exported, reexported, or transferred (in-country) to or within a destination specified in § 742.6(a)(6)(iii)(A), excluding the United Arab Emirates, or to an entity headquartered in or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5, wherever located, and the license exception is other than: TMP, restricted to eligibility under the provisions of § 740.9(a)(6); NAC/ACA, under the provisions of § 740.8; RPL, under the provisions of § 740.10; GOV, restricted to eligibility under the provisions of § 740.11(b); TSU under the provisions of § 740.13(a) and (c); HBM under the provisions of § 740.25; or ACM under the provisions of § 740.28. Items restricted to eligibility only for the foregoing license exceptions are:
 
 Two places count: a destination specified in § 742.6(a)(6)(iii)(A) other than
-the United Arab Emirates (the input `destination_in_742_6_a6_iii_a`, since
-§ 742.6 is not modelled), or an entity headquartered in Macau or Country
+the United Arab Emirates (from `S742_6`; the exceptions there, for U.S.-owned
+parties and approved entities, do not change which destinations are specified),
+or an entity headquartered in Macau or Country
 Group D:5, or whose ultimate parent is (from `recipient_headquarters`, the
 headquarters countries of the entity the item goes to and of its ultimate
 parent). The permitted provisions are the seven listed.
 
+Hong Kong is in no Country Group in this model (README question 60), so it is
+not a specified destination here (README question 135).
+
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a9_ii_place under condition
-    (facts.destination_in_742_6_a6_iii_a and
+    ((S742_6.a_6_iii_A_1_destination of destination or
+      S742_6.a_6_iii_A_2_destination of destination, false) and
      destination != G.Country.UnitedArabEmirates) or
     (exists hq among facts.recipient_headquarters such that
        S734_9.macau_or_d5 of hq)

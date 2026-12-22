@@ -610,10 +610,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:15d620d2cc492c7c"
-code_hash = "sha256:a89fecc5d7ea7859"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
-depends_on = ["740.2(a)(9)(ii)(A)", "code:s734_9.catala_en", "supp1_740_groups_D_E", "code:s740_2.catala_en"]
-drafting_notes = "Destination in § 742.6(a)(6)(iii)(A) is an input (§ 742.6 not modelled), UAE excluded. 'An entity headquartered in, or whose ultimate parent company is headquartered in' read from recipient_headquarters (the recipient and its ultimate parent)."
+code_hash = "sha256:40c5def3fb2d66d3"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["740.2(a)(9)(ii)(A)", "code:s734_9.catala_en", "supp1_740_groups_D_E", "code:s740_2.catala_en", "742.6(a)(6)(iii)(A)(1)", "742.6(a)(6)(iii)(A)(2)"]
+drafting_notes = "Destinations in § 742.6(a)(6)(iii)(A) computed from S742_6 (decided with the maintainer on 2026-12-22), UAE excluded. Hong Kong is not among them (README question 135). 'An entity headquartered in, or whose ultimate parent company is headquartered in' read from recipient_headquarters (the recipient and its ultimate parent)."
 guidance = []
 
 [[paragraph]]
@@ -1188,8 +1188,8 @@ guidance = []
 
 [[code]]
 file = "s740_2.catala_en"
-code_hash = "sha256:52d1aff9ae88dd83"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+code_hash = "sha256:4d043d08d334b019"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
 
 [[paragraph]]
 cite = "740.3(a)"
