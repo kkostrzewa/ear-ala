@@ -6,6 +6,8 @@
 
 > Using Supp1_738_country_chart as C
 
+> Using Supp4_742_countries as Supp4
+
 > Using S734_13
 
 > Using S738_4
@@ -253,7 +255,7 @@ scope Ns1Germany:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -282,7 +284,7 @@ scope Ns1Canada:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -311,7 +313,7 @@ scope Ns1Reexport:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -340,7 +342,7 @@ scope Ns1Transfer:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -369,7 +371,7 @@ scope Ns1NoActivity:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -398,7 +400,7 @@ scope Ns1Cuba:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -427,7 +429,7 @@ scope Ns2China:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -456,7 +458,7 @@ scope Ns2Germany:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -485,7 +487,7 @@ scope Ns2Liechtenstein:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -514,7 +516,7 @@ scope NoNsColumn:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -543,7 +545,7 @@ scope CameraLowerSpecification:
     -- camera_111000_elements_60_hz_or_less: true
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -572,7 +574,7 @@ scope CameraLowerSpecificationA1:
     -- camera_111000_elements_60_hz_or_less: true
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -601,7 +603,7 @@ scope CameraHigherSpecification:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -630,7 +632,7 @@ scope CameraUnderSection742Authorization:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: true
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -659,7 +661,7 @@ scope OtherItemLowerSpecification:
     -- camera_111000_elements_60_hz_or_less: true
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -690,7 +692,7 @@ scope SmeChina:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -719,7 +721,7 @@ scope SmeMacau:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -748,7 +750,7 @@ scope SmeGermany:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -777,7 +779,7 @@ scope SmeTransfer:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -806,7 +808,7 @@ scope Sme3B001B:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -835,7 +837,7 @@ scope Sme3B002C:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -864,7 +866,7 @@ scope Sme3D992:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -893,7 +895,7 @@ scope Sme3E992Deemed:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -922,7 +924,7 @@ scope SmeAndWorldwide:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -951,7 +953,7 @@ scope SmeSupplement4:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
     -- ns_entry_references_a_5: false
@@ -962,6 +964,155 @@ scope SmeSupplement4:
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
   assertion not r.general_order_6_to_check
+```
+
+By an entity in Liechtenstein: treated as Switzerland, so excluded (README
+question 110).
+
+```catala
+#[test] declaration scope SmeLiechtensteinEntity:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeLiechtensteinEntity:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Liechtenstein
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+In South Korea, which is in Country Group A:5 but not on the list: not excluded.
+
+```catala
+#[test] declaration scope SmeSouthKoreaEntity:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSouthKoreaEntity:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.SouthKorea
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+In the United States, which is not on the list: not excluded. The headquarters
+do not count as the entity's location.
+
+```catala
+#[test] declaration scope SmeUnitedStatesEntity:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeUnitedStatesEntity:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_location: S734_13.Place.UnitedStates
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+Supplement no. 4 itself: the 33 countries listed are in it. Others are not,
+Liechtenstein included: treating it as Switzerland is a rule of
+`in_supplement_4_country`, not of the list.
+
+```catala
+#[test] declaration scope Supplement4List:
+  internal listed content list of G.Country
+  internal not_listed content list of G.Country
+  output checked content integer
+
+scope Supplement4List:
+  definition listed equals [
+    G.Country.Australia;
+    G.Country.Austria;
+    G.Country.Belgium;
+    G.Country.Bulgaria;
+    G.Country.Canada;
+    G.Country.Croatia;
+    G.Country.CzechRepublic;
+    G.Country.Denmark;
+    G.Country.Estonia;
+    G.Country.Finland;
+    G.Country.France;
+    G.Country.Germany;
+    G.Country.Greece;
+    G.Country.Hungary;
+    G.Country.Iceland;
+    G.Country.Ireland;
+    G.Country.Italy;
+    G.Country.Japan;
+    G.Country.Latvia;
+    G.Country.Lithuania;
+    G.Country.Luxembourg;
+    G.Country.Netherlands;
+    G.Country.NewZealand;
+    G.Country.Norway;
+    G.Country.Poland;
+    G.Country.Portugal;
+    G.Country.Romania;
+    G.Country.Slovakia;
+    G.Country.Slovenia;
+    G.Country.Spain;
+    G.Country.Sweden;
+    G.Country.Switzerland;
+    G.Country.UnitedKingdom ]
+  definition not_listed equals [
+    G.Country.Liechtenstein; G.Country.Argentina; G.Country.India;
+    G.Country.Mexico; G.Country.SouthKorea; G.Country.Turkiye;
+    G.Country.UnitedArabEmirates; G.Country.Cyprus; G.Country.Malta;
+    G.Country.Israel; G.Country.Singapore; G.Country.Taiwan;
+    G.Country.China; G.Country.Macau; G.Country.HongKong ]
+  definition checked equals number of listed
+  assertion checked = 33
+  assertion for all c among listed we have Supp4.in_supplement_4 of c
+  assertion for all c among not_listed we have
+    not (Supp4.in_supplement_4 of c)
+  assertion S742_4.in_supplement_4_country of
+    (S734_13.Place.Abroad content G.Country.Liechtenstein)
 ```
 
 From a country with equivalent controls: excluded by (ii)(C).
@@ -980,7 +1131,7 @@ scope SmeEquivalentControls:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.Abroad content G.Country.Singapore
     -- entity_in_equivalent_controls_country: true
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
     -- ns_entry_references_a_5: false
@@ -1009,7 +1160,7 @@ scope SmeNeitherCountry:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.Abroad content G.Country.Singapore
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
     -- ns_entry_references_a_5: false
@@ -1038,7 +1189,7 @@ scope SmeSupplement4UsParent:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.UnitedStates]
     -- ns_entry_references_a_5: false
@@ -1067,7 +1218,7 @@ scope SmeSupplement4ChineseParent:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.China]
     -- ns_entry_references_a_5: false
@@ -1096,7 +1247,7 @@ scope SmeSupplement4NoHeadquarters:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -1125,7 +1276,7 @@ scope SmeSupplement4OtherJurisdiction:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
     -- ns_entry_references_a_5: false
@@ -1154,7 +1305,7 @@ scope SmeSupplement4Transfer:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
     -- ns_entry_references_a_5: false
@@ -1183,7 +1334,7 @@ scope SmeSupplement4Export:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
     -- ns_entry_references_a_5: false
@@ -1212,7 +1363,7 @@ scope SmeHongKong:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: false
@@ -1241,7 +1392,7 @@ scope SmeHongKongParent:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: true
-    -- entity_in_supplement_4_country: true
+    -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.HongKong]
     -- ns_entry_references_a_5: false
@@ -1272,7 +1423,7 @@ scope WorldwideCanada:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1301,7 +1452,7 @@ scope WorldwideTransfer:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1330,7 +1481,7 @@ scope WorldwideDeemed:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1359,7 +1510,7 @@ scope GrandfatherIndia:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1388,7 +1539,7 @@ scope GrandfatherChina:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1417,7 +1568,7 @@ scope GrandfatherProhibited:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1446,7 +1597,7 @@ scope GrandfatherNotDeemed:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1475,7 +1626,7 @@ scope GaafetChina:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1504,7 +1655,7 @@ scope GaafetIndia:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1533,7 +1684,7 @@ scope LimitedExclusion2D910:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1562,7 +1713,7 @@ scope LimitedExclusionD1:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1591,7 +1742,7 @@ scope LimitedExclusionNotDeemed:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1620,7 +1771,7 @@ scope LimitedExclusionNamed:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1649,7 +1800,7 @@ scope LimitedExclusionNotNamed:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1678,7 +1829,7 @@ scope LimitedExclusionHongKong:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true
@@ -1707,7 +1858,7 @@ scope GaafetHongKong:
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
     -- subject_under_734_4_a_8_or_734_9_k: false
-    -- entity_in_supplement_4_country: false
+    -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
     -- ns_entry_references_a_5: true

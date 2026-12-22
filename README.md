@@ -41,7 +41,8 @@ information and software keys) has two scopes of its own. § 734.20
 (activities that are not deemed reexports) is coded in the same scope as
 §§ 734.13 to 734.18. § 742.4(a)
 (national security license requirements) has a scope of its own, not connected
-to the top level. 608 tests pass.
+to the top level. Supplement no. 4 to part 742 is generated, and no. 7 is
+quoted without code. 612 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -101,12 +102,15 @@ ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, B,
                                     table)
 ear/part_742/s742_1.catala_en       § 742.1: what Part 742 covers (pointers only)
 ear/part_742/s742_4.catala_en       § 742.4(a): national security license requirements
+ear/part_742/supp7_742.catala_en    Supp. 7 to Part 742, included by s742_4.catala_en (no code)
+ear/part_742/supp4_742_countries.catala_en        GENERATED Supp. 4 to Part 742 country list
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
 tests/                              Catala test scopes (assertions) and shared helpers
 tools/gen_country_groups.py         regenerates the Country Group module
 tools/gen_country_chart.py          regenerates the Commerce Country Chart module
+tools/gen_supp4_742.py              regenerates the Supp. 4 to Part 742 module
 tools/sync_check.py                 checks quotes against the snapshot and eCFR
 tools/setup_catala.sh               installs Catala 1.3.2
 ```
@@ -307,7 +311,7 @@ only as good as they are:
 | Whether the destination is specified in § 742.6(a)(6)(iii)(A) (`destination_in_742_6_a6_iii_a`) | § 740.2(a)(9)(ii) | § 742.6 is not modelled |
 | Headquarters countries of the entity the item goes to and of its ultimate parent (`recipient_headquarters`) | § 740.2(a)(9)(ii) | a fact about the parties |
 | For § 742.4(a): the item's Country Chart columns; whether its NS entry references § 742.4(a)(5); whether a 6A003.b.4.b camera has 111,000 or fewer elements and a frame rate of 60 Hz or less; whether a camera goes under a § 742.6(a)(2)(iii) or (v) authorization | § 742.4(a)(1) to (a)(3), (a)(5)(i) | Part 774 and § 742.6 are not modelled |
-| Whether the item is subject to the EAR under § 734.4(a)(8) or § 734.9(k); whether the reexporting entity is in a supplement no. 4 country or one with equivalent controls; where it and its ultimate parent are headquartered | § 742.4(a)(4)(ii) | circular with § 734.4(a)(8); the supplement is not modelled; equivalence is a judgment |
+| Whether the item is subject to the EAR under § 734.4(a)(8) or § 734.9(k); where the reexporting entity is located (`entity_location`; looked up in supplement no. 4 to part 742); whether that country has equivalent controls; where the entity and its ultimate parent are headquartered | § 742.4(a)(4)(ii) | circular with § 734.4(a)(8); facts about the entity, and "located" is not defined; equivalence is a judgment |
 | For a deemed export or reexport: whether the person was already employed as of September 6, 2024; whether they are a prohibited person under Part 744; whether the "software" or "technology" is for the items (B)(1) names | § 742.4(a)(5)(ii) | facts about the person; Part 744 is not modelled; classification |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
@@ -330,9 +334,9 @@ only as good as they are:
 | Whether a 5A002 item is a component or spare part controlled for "EI" reasons (`ei_component_or_spare_part`), and whether it is destined to support a commodity previously authorized (`supports_previously_authorized_commodity`) | § 740.3(d)(5) | a CCL lookup and a fact |
 | Whether the ECCN entry is identified by "GBS-Yes" on the CCL (`gbs_yes`) | § 740.4 | a CCL lookup; Part 774 is not modelled |
 
-The Country Groups (Supp. 1 to Part 740) and the Commerce Country Chart
-(Supp. 1 to Part 738) are not inputs. They are generated
-from the pinned eCFR text. The generator also adds destinations that a
+The Country Groups (Supp. 1 to Part 740), the Commerce Country Chart
+(Supp. 1 to Part 738) and the list in Supp. 4 to Part 742 are not inputs. They are generated
+from the pinned eCFR text. The Country Group generator also adds destinations that a
 modelled rule names but the tables do not: the temporarily occupied Crimea
 region of Ukraine, for § 734.9(f); the so-called Donetsk People's Republic
 (DNR) and Luhansk People's Republic (LNR) regions of Ukraine, for
@@ -871,6 +875,17 @@ concerns.
     Hong Kong to be treated as China here? The model does not decide: it
     answers as written and lists in `hong_kong_not_determined` what would also
     require a license if so.
+109. § 742.4(a)(4)(ii)(B) turns on where the reexporting entity is "located",
+    which is not defined. For a branch in one country of a company in another,
+    is it the branch's country or the company's? The model does not decide: the
+    user enters the location. It is a separate input from the headquarters.
+110. Liechtenstein is not in supplement no. 4 to part 742, but Switzerland is,
+    and § 738.3(b) says Liechtenstein "serves as one territory with Switzerland
+    for purposes of the EAR". The model treats an entity located in
+    Liechtenstein as located in Switzerland, as in question 102. Unlike there,
+    this is about an entity's location and not a destination on the Country
+    Chart, which is what § 738.3(b) is about. The reading removes a license
+    requirement.
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
