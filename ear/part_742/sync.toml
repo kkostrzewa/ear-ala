@@ -936,6 +936,66 @@ drafting_notes = "The input deemed. Coded under each requirement."
 guidance = []
 
 [[paragraph]]
+cite = "742.6(a)(7)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:7cb90f0b03feae39"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7cb90f0b03feae39"
+code_hash = "sha256:84de6a2571d59db1"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "734.4(a)(6)", "772.1 600 series"]
+drafting_notes = "9x515, 600 series and .y read as in § 734.4(a)(6). Hong Kong is returned in hong_kong_not_determined (README question 118). The CCL applies this control to 9A004.y, which the text does not reach (README question 127)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(8)(i)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:e93c6d23043f39b9"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:e93c6d23043f39b9"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Description; no code (decided with the maintainer on 2026-12-22). 0Y521 items have RS Column 1 in the CCL, so (a)(1) applies."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(8)(ii)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:d50d4b27372017e4"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d50d4b27372017e4"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Description; no code."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(8)(iii)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:532303bf0f2cd9e9"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:532303bf0f2cd9e9"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Not computed: enter an item whose 0Y521 classification has expired under its new classification, or as EAR99."
+guidance = []
+
+[[paragraph]]
 cite = "742.6(a)(9)"
 source = "742.6"
 file = "s742_6.catala_en"
@@ -950,6 +1010,141 @@ depends_on = ["code:s742_6.catala_en", "742.6(a)(1)"]
 drafting_notes = "Coded with (a)(1) to (5) because (a)(1) leaves its items to it (decided with the maintainer on 2026-12-22). Names no activity (README question 115)."
 guidance = []
 
+[[paragraph]]
+cite = "742.6(a)(10)(i)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:96ef9255e7ae43e1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:96ef9255e7ae43e1"
+code_hash = "sha256:d6856d568dfa45d0"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(10)(ii)(A)", "742.6(a)(10)(ii)(B)(1)", "742.6(a)(10)(ii)(B)(2)"]
+drafting_notes = "Whether the ECCN references (a)(10) is an input. Transfers (in-country) are not named (README question 128)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(10)(ii)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:179284074c24a9e4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:179284074c24a9e4"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["742.6(a)(10)(i)", "742.6(a)(10)(ii)(A)", "742.6(a)(10)(ii)(B)(1)", "742.6(a)(10)(ii)(B)(2)"]
+drafting_notes = "Coded under (A) and (B)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(10)(ii)(A)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:5fb9a5922f091bae"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5fb9a5922f091bae"
+code_hash = "sha256:00fd8f35f47c851a"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "code:s742_4.catala_en", "supp1_740_groups_D_E"]
+drafting_notes = "As § 742.4(a)(5)(ii)(A). General Order No. 6 is not modelled; general_order_6_to_check is returned (README question 129)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(10)(ii)(B)(1)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:f37d0e8983622951"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f37d0e8983622951"
+code_hash = "sha256:aa5e5311890c1cf6"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "code:s742_4.catala_en", "supp1_740_groups_D_E", "742.6(a)(6)(i)(B)"]
+drafting_notes = "Every item in for_items must be one named (decided with the maintainer on 2026-12-22; README question 130). \"Technology\" for quantum items in 4D906 or 4E906 read literally: 4D906 software is not excluded (decided the same day; README question 131). Apparent typos: \"3B001. q\", an unclosed quotation mark before technology for 3E901."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(10)(ii)(B)(2)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:fbcaa32c2bcb4e70"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:fbcaa32c2bcb4e70"
+code_hash = "sha256:c2cc9eb1b67f385c"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(10)(ii)(B)(1)"]
+drafting_notes = "Covers every nationality. 3D992 and 3E992 are not named (README question 132)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(11)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:4be37f4d59632d8b"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4be37f4d59632d8b"
+code_hash = "sha256:f3416be176c1603d"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en"]
+drafting_notes = "Footnote 5 status and the ground of jurisdiction are inputs (README question 133). Apparent typo: \"§ 744.11(a)(2)(v)(a)\"."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(12)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:2ba39080fb467631"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2ba39080fb467631"
+code_hash = "sha256:2864ca9a160fd3c5"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en"]
+drafting_notes = "(a)(13) is [Reserved] and not quoted. The CCL cites (a)(12) and (a)(13) for 3A069 and 3E069 (README question 126)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(14)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:5d06904af38d8504"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5d06904af38d8504"
+code_hash = "sha256:d143fe06bdec0d18"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "742.6(a)(6)(i)(B)", "772.1 NATO"]
+drafting_notes = "NATO member states read as the § 772.1 listing, which omits four members (decided with the maintainer on 2026-12-22; README question 134)."
+guidance = []
+
+[[paragraph]]
+cite = "742.6(a)(15)"
+source = "742.6"
+file = "s742_6.catala_en"
+text_hash = "sha256:fcc32aabe1aa22d4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:fcc32aabe1aa22d4"
+code_hash = "sha256:38a167fea87c77ed"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["code:s742_6.catala_en", "code:s742_4.catala_en", "supp1_740_groups_D_E"]
+drafting_notes = "Whether the ECCN references (a)(15) is an input. Names transfers (in-country), unlike (a)(10) (README question 128)."
+guidance = []
+
 [[code]]
 file = "s742_1.catala_en"
 code_hash = "sha256:7fea56c921f89898"
@@ -962,5 +1157,5 @@ reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
 
 [[code]]
 file = "s742_6.catala_en"
-code_hash = "sha256:22876d24cbad82db"
+code_hash = "sha256:a2e89bf0c982eb4d"
 reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
