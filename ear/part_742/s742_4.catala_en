@@ -8,9 +8,13 @@
 
 > Using Supp1_738_country_chart as C
 
+> Using Supp4_742_countries as Supp4
+
 > Using S734_4
 
 > Using S734_13
+
+> Include: supp7_742.catala_en
 
 Source: eCFR, 15 CFR 742.4(a), as of 2026-12-15. See `VERSION.md`.
 
@@ -24,8 +28,9 @@ quoted (issue #28).
 Decided with the user on 2026-12-22 (issue #27): the scope follows the text and
 not the Country Chart; it is **not connected** to `S736_2.GeneralProhibitions`,
 because an item may also fall under § 742.6, so an empty list here cannot clear
-General Prohibition One; and supplement no. 4 to part 742 is an input until it
-is modelled (issue #41).
+General Prohibition One. Decided with the user later that day (issue #41): the
+country of the entity in (a)(4)(ii)(B) is looked up in supplement no. 4 to part
+742 (generated), with Liechtenstein treated as Switzerland.
 
 The inputs `activity`, `deemed` and `destination` are what
 `S734_13.ActivityDefinitions` computes. For a deemed export or reexport the
@@ -52,7 +57,9 @@ declaration structure NsFacts:
   data camera_under_742_6_a_2_authorization content boolean
   data subject_under_734_4_a_8_or_734_9_k content boolean
   ## The entity reexporting or exporting from abroad ((a)(4)(ii)(B), (C)).
-  data entity_in_supplement_4_country content boolean
+  ## Where that entity is located: not where the item is shipped from, and not
+  ## where the entity is headquartered ((a)(4)(ii)(B)).
+  data entity_location content S734_13.Place
   data entity_in_equivalent_controls_country content boolean
   data entity_and_parent_headquarters content list of S734_13.Place
   ## The ECCN has an NS license requirement that references § 742.4(a)(5) for
@@ -309,13 +316,31 @@ The input `deemed`, which `S734_13.ActivityDefinitions` computes. Coded under
 Whether the item is subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k)
 is an input. Computing it would be circular: § 734.4(a)(8) itself asks whether
 the item is excluded from the requirement in this paragraph (README question
-105). Supplement no. 4 is not modelled yet (issue #41), so whether the entity
-is located in a listed country is an input (decided with the user on
-2026-12-22). Only reexports and exports from abroad are named, so a transfer
+105). Only reexports and exports from abroad are named, so a transfer
 (in-country) is not excluded.
 
 The user lists where the entity and its ultimate parent are headquartered;
 none may be Macau or in Country Group D:5. An empty list does not qualify.
+
+The user also enters where the entity is located, and the model looks that
+country up in supplement no. 4. "Located" is not defined: for a branch, whether
+that is the branch's country or the company's is the user's call (README
+question 109). The United States is not on the list.
+
+Liechtenstein is not on the list either, but Switzerland is, and § 738.3(b)
+says that Liechtenstein "serves as one territory with Switzerland for purposes
+of the EAR". The model treats it as Switzerland, which removes a license
+requirement (decided with the user on 2026-12-22; README question 110).
+
+```catala-metadata
+declaration in_supplement_4_country content boolean
+  depends on p content S734_13.Place
+  equals
+    match p with pattern
+    -- UnitedStates: false
+    -- Abroad content c:
+      Supp4.in_supplement_4 of c or c = G.Country.Liechtenstein
+```
 
 ```catala
 scope NsParagraphs:
@@ -330,7 +355,7 @@ scope NsParagraphs:
   rule a_4_ii_B under condition
     facts.subject_under_734_4_a_8_or_734_9_k and
     activity = S734_13.Activity.Reexport and
-    facts.entity_in_supplement_4_country and
+    in_supplement_4_country of facts.entity_location and
     a_4_ii_not_headquartered_there
   consequence fulfilled
 ```

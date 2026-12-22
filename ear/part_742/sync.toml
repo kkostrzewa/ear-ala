@@ -19,6 +19,28 @@ snapshot_file = "source/ecfr/2026-12-15/part742_s742.4.xml"
 ecfr_amended = "2025-01-16"
 ecfr_amended_cite = "not recorded yet"
 
+[[source]]
+id = "supp7_742"
+part = "742"
+appendix = "Supplement No. 7 to Part 742"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part742_supp7.xml"
+ecfr_amended = "2017-01-03"
+ecfr_amended_cite = "73 FR 58037"
+
+[[generated]]
+id = "supp4_742"
+file = "supp4_742_countries.catala_en"
+generator = "tools/gen_supp4_742.py"
+part = "742"
+appendix = "Supplement No. 4 to Part 742"
+source_file = "source/ecfr/2026-12-15/part742_supp4.xml"
+source_hash = "sha256:c8d573f10b0b0567"
+output_hash = "sha256:3524b5724d06c427"
+ecfr_amended = "2024-12-05"
+in_force = "yes"
+drafting_notes = "The list as published. Liechtenstein is not on it; § 742.4(a)(4)(ii)(B) treats it as Switzerland (README question 110)."
+
 [[paragraph]]
 cite = "742.1 introductory text"
 source = "742.1"
@@ -268,10 +290,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:d076f88083aa679e"
-code_hash = "sha256:f281284688b13069"
+code_hash = "sha256:215fc15df176bb0c"
 reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
-depends_on = ["code:s742_4.catala_en", "supp1_740_groups_D_E"]
-drafting_notes = "Jurisdiction under § 734.4(a)(8)/§ 734.9(k) is an input: computing it would be circular (README question 105). Supplement no. 4 membership is an input until issue #41 (decided with the maintainer on 2026-12-22)."
+depends_on = ["code:s742_4.catala_en", "supp1_740_groups_D_E", "supp4_742"]
+drafting_notes = "Jurisdiction under § 734.4(a)(8)/§ 734.9(k) is an input: computing it would be circular (README question 105). Where the entity is located is an input, because \"located\" is not defined (README question 109); the country is looked up in supplement no. 4. Liechtenstein is treated as Switzerland under § 738.3(b) (decided with the maintainer on 2026-12-22; README question 110)."
 guidance = []
 
 [[paragraph]]
@@ -349,6 +371,216 @@ depends_on = ["code:s742_4.catala_en", "supp1_740_groups_D_E", "734.13(b)", "734
 drafting_notes = "The 'for ...' limits are one input; those after 3D907 and 3E905 read as describing the entry (README question 107). Numbered (1) with no (2)."
 guidance = []
 
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (1)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:ec15830be9c4a617"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ec15830be9c4a617"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (2)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:0c9d84c1c79a477d"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:0c9d84c1c79a477d"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Apparent typo in the text: \"a least 12.5 millimeters\". No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (3)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:5f5df381b148ad84"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5f5df381b148ad84"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (4)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:81da42b5ad2b1f75"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:81da42b5ad2b1f75"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (5)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:88dd644b0659df3d"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:88dd644b0659df3d"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (6)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:4cf40a14c6bbf9e3"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4cf40a14c6bbf9e3"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (7)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:c30630b189fdd51a"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c30630b189fdd51a"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Heading of (a) to (c). No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (7)(a)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:5f1f0d3ce2e90729"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:5f1f0d3ce2e90729"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (7)(b)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:b959bfc9b1c93ebb"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b959bfc9b1c93ebb"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (7)(c)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:dff1c26943fcb56a"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:dff1c26943fcb56a"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (8)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:ce4d6541447b39b8"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ce4d6541447b39b8"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (9)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:6a46b4ed5436487f"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:6a46b4ed5436487f"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (10)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:fb0bbb35733f365c"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:fb0bbb35733f365c"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
+[[paragraph]]
+cite = "Supp. 7 to Part 742, paragraph (11)"
+source = "supp7_742"
+file = "supp7_742.catala_en"
+text_hash = "sha256:b80089e8232f5c97"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b80089e8232f5c97"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "No code: used only by the licensing policy in § 742.4(b)(7)(i) (issue #28)."
+guidance = []
+
 [[code]]
 file = "s742_1.catala_en"
 code_hash = "sha256:7fea56c921f89898"
@@ -356,5 +588,5 @@ reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 
 [[code]]
 file = "s742_4.catala_en"
-code_hash = "sha256:07a63270d5e4eee4"
+code_hash = "sha256:5c5f91f9bbd37ea0"
 reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."

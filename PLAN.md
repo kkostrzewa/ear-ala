@@ -268,6 +268,15 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    says so; (4) supplement no. 4 to part 742 is an input until issue #41.
    § 742.4(b) to (d), the licensing policy, is issue #28. README questions
    101 to 108.
+   **Done (issue #41): Supplements no. 4 and no. 7 to part 742.** No. 4 is
+   generated (`tools/gen_supp4_742.py`, module `Supp4_742_countries`), and
+   replaces the input in (4) above: `S742_4` takes the entity's location and
+   looks it up. No. 7 is quoted in `supp7_742.catala_en`, included in
+   `S742_4`. Decided with the user on 2026-12-22: (1) an entity located in
+   Liechtenstein is treated as in Switzerland, in `S742_4` and not in the
+   generated list; (2) no. 7 has no code, because its only use is the
+   licensing policy in § 742.4(b)(7)(i) (issue #28), which is "not limited
+   to" it. README questions 109 and 110.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).
