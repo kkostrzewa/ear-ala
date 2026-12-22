@@ -257,6 +257,17 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    the Short Supply ECCNs, Part 746 for Cuba and Iran, and §§ 742.8, 742.19
    and Part 746 for Iran and North Korea. Not called by any other scope; no
    Part 742 license requirement is modelled. README questions 72 and 73.
+   **Done (issue #27): § 742.4(a)**, in `ear/part_742/s742_4.catala_en`
+   (module `S742_4`, `NationalSecurityRequirement`): which of (a)(1) to (a)(5)
+   require a license. Decided with the user on 2026-12-22: (1) it follows the
+   text, not the Country Chart, with a test comparing them on every row, and
+   Liechtenstein is treated as Switzerland; (2) it is not connected to
+   `S736_2` (an item may also fall under § 742.6, so no requirement here
+   cannot clear GP 1); (3) Hong Kong stays in no Country Group, but where
+   treating it as China would add a requirement, `hong_kong_not_determined`
+   says so; (4) supplement no. 4 to part 742 is an input until issue #41.
+   § 742.4(b) to (d), the licensing policy, is issue #28. README questions
+   101 to 108.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).

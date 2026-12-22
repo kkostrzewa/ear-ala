@@ -33,6 +33,7 @@ is what `tools/sync_check.py` compares the quotes against.
 | 15 CFR 738.4 | 2021-10-05 | 86 FR 54811 |
 | Supplement No. 1 to Part 738 | 2026-12-10 | 91 FR 80867 |
 | 15 CFR 742.1 | 2026-12-10 | 91 FR 80869 |
+| 15 CFR 742.4 | 2025-01-16 | not recorded yet |
 | 15 CFR 772.1 | 2026-12-15 | not recorded yet |
 
 To move to a newer snapshot: fetch the new XML into a new dated folder, run

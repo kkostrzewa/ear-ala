@@ -1,0 +1,1721 @@
+# Tests: § 742.4(a), national security (NS) license requirements
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S734_13
+
+> Using S738_4
+
+> Using S742_4
+
+> Using Test_helpers as H
+
+Expected answers were worked out from the text quoted in
+`ear/part_742/s742_4.catala_en`, the Country Groups and the Country Chart before
+the tests were run.
+
+## The text against the Country Chart
+
+For each row of the chart that has cells, (a)(1) and (a)(2) say the same as the
+"X" in NS Columns 1 and 2. If a new snapshot adds a row, add it here.
+
+```catala
+#[test] declaration scope TextAgreesWithChart:
+  internal rows content list of G.Country
+  output checked content integer
+
+scope TextAgreesWithChart:
+  definition rows equals [
+    G.Country.Afghanistan;
+    G.Country.Albania;
+    G.Country.Algeria;
+    G.Country.Andorra;
+    G.Country.Angola;
+    G.Country.AntiguaAndBarbuda;
+    G.Country.Argentina;
+    G.Country.Armenia;
+    G.Country.Aruba;
+    G.Country.Australia;
+    G.Country.Austria;
+    G.Country.Azerbaijan;
+    G.Country.BahamasThe;
+    G.Country.Bahrain;
+    G.Country.Bangladesh;
+    G.Country.Barbados;
+    G.Country.Belarus;
+    G.Country.Belgium;
+    G.Country.Belize;
+    G.Country.Benin;
+    G.Country.Bhutan;
+    G.Country.Bolivia;
+    G.Country.BosniaAndHerzegovina;
+    G.Country.Botswana;
+    G.Country.Brazil;
+    G.Country.Brunei;
+    G.Country.Bulgaria;
+    G.Country.BurkinaFaso;
+    G.Country.Burma;
+    G.Country.Burundi;
+    G.Country.Cambodia;
+    G.Country.Cameroon;
+    G.Country.Canada;
+    G.Country.CapeVerde;
+    G.Country.CentralAfricanRepublic;
+    G.Country.Chad;
+    G.Country.Chile;
+    G.Country.China;
+    G.Country.Colombia;
+    G.Country.Comoros;
+    G.Country.CongoDemocraticRepublic;
+    G.Country.CongoRepublic;
+    G.Country.CostaRica;
+    G.Country.CoteDIvoire;
+    G.Country.Croatia;
+    G.Country.Curacao;
+    G.Country.Cyprus;
+    G.Country.CzechRepublic;
+    G.Country.Denmark;
+    G.Country.Djibouti;
+    G.Country.Dominica;
+    G.Country.DominicanRepublic;
+    G.Country.Ecuador;
+    G.Country.Egypt;
+    G.Country.ElSalvador;
+    G.Country.EquatorialGuinea;
+    G.Country.Eritrea;
+    G.Country.Estonia;
+    G.Country.Eswatini;
+    G.Country.Ethiopia;
+    G.Country.Fiji;
+    G.Country.Finland;
+    G.Country.France;
+    G.Country.Gabon;
+    G.Country.GambiaThe;
+    G.Country.Georgia;
+    G.Country.Germany;
+    G.Country.Ghana;
+    G.Country.Greece;
+    G.Country.Grenada;
+    G.Country.Guatemala;
+    G.Country.Guinea;
+    G.Country.GuineaBissau;
+    G.Country.Guyana;
+    G.Country.Haiti;
+    G.Country.Honduras;
+    G.Country.Hungary;
+    G.Country.Iceland;
+    G.Country.India;
+    G.Country.Indonesia;
+    G.Country.Iraq;
+    G.Country.Ireland;
+    G.Country.Israel;
+    G.Country.Italy;
+    G.Country.Jamaica;
+    G.Country.Japan;
+    G.Country.Jordan;
+    G.Country.Kazakhstan;
+    G.Country.Kenya;
+    G.Country.Kiribati;
+    G.Country.SouthKorea;
+    G.Country.Kosovo;
+    G.Country.Kuwait;
+    G.Country.Kyrgyzstan;
+    G.Country.Laos;
+    G.Country.Latvia;
+    G.Country.Lebanon;
+    G.Country.Lesotho;
+    G.Country.Liberia;
+    G.Country.Libya;
+    G.Country.Liechtenstein;
+    G.Country.Lithuania;
+    G.Country.Luxembourg;
+    G.Country.Macau;
+    G.Country.Madagascar;
+    G.Country.Malawi;
+    G.Country.Malaysia;
+    G.Country.Maldives;
+    G.Country.Mali;
+    G.Country.Malta;
+    G.Country.MarshallIslands;
+    G.Country.Mauritania;
+    G.Country.Mauritius;
+    G.Country.Mexico;
+    G.Country.MicronesiaFederatedStateOf;
+    G.Country.Moldova;
+    G.Country.Monaco;
+    G.Country.Mongolia;
+    G.Country.Montenegro;
+    G.Country.Morocco;
+    G.Country.Mozambique;
+    G.Country.Namibia;
+    G.Country.Nauru;
+    G.Country.Nepal;
+    G.Country.Netherlands;
+    G.Country.NewZealand;
+    G.Country.Nicaragua;
+    G.Country.Niger;
+    G.Country.Nigeria;
+    G.Country.NorthMacedonia;
+    G.Country.Norway;
+    G.Country.Oman;
+    G.Country.Pakistan;
+    G.Country.Palau;
+    G.Country.Panama;
+    G.Country.PapuaNewGuinea;
+    G.Country.Paraguay;
+    G.Country.Peru;
+    G.Country.Philippines;
+    G.Country.Poland;
+    G.Country.Portugal;
+    G.Country.Qatar;
+    G.Country.Romania;
+    G.Country.Russia;
+    G.Country.Rwanda;
+    G.Country.StKittsAndNevis;
+    G.Country.StLucia;
+    G.Country.StVincentAndTheGrenadines;
+    G.Country.Samoa;
+    G.Country.SanMarino;
+    G.Country.SaoTomeAndPrincipe;
+    G.Country.SaudiArabia;
+    G.Country.Senegal;
+    G.Country.Serbia;
+    G.Country.Seycheles;
+    G.Country.SierraLeone;
+    G.Country.Singapore;
+    G.Country.SintMaartenTheDutchTwoFifthsOfTheIslandOfSaintMartin;
+    G.Country.Slovakia;
+    G.Country.Slovenia;
+    G.Country.SolomonIslands;
+    G.Country.Somalia;
+    G.Country.SouthAfrica;
+    G.Country.SouthSudan;
+    G.Country.Spain;
+    G.Country.SriLanka;
+    G.Country.Sudan;
+    G.Country.Suriname;
+    G.Country.Sweden;
+    G.Country.Switzerland;
+    G.Country.Syria;
+    G.Country.Taiwan;
+    G.Country.Tajikistan;
+    G.Country.Tanzania;
+    G.Country.Thailand;
+    G.Country.TimorLeste;
+    G.Country.Togo;
+    G.Country.Tonga;
+    G.Country.TrinidadAndTobago;
+    G.Country.Tunisia;
+    G.Country.Turkiye;
+    G.Country.Turkmenistan;
+    G.Country.Tuvalu;
+    G.Country.Uganda;
+    G.Country.Ukraine;
+    G.Country.UnitedArabEmirates;
+    G.Country.UnitedKingdom;
+    G.Country.Uruguay;
+    G.Country.Uzbekistan;
+    G.Country.Vanuatu;
+    G.Country.VaticanCity;
+    G.Country.Venezuela;
+    G.Country.Vietnam;
+    G.Country.WesternSahara;
+    G.Country.Yemen;
+    G.Country.Zambia;
+    G.Country.Zimbabwe ]
+  definition checked equals number of rows
+  assertion checked = 197
+  assertion for all c among rows we have
+    (S742_4.ns1_destination of c) = (S738_4.x_marked of c, C.Column.NS1)
+  assertion for all c among rows we have
+    (S742_4.ns2_destination of c) = (S738_4.x_marked of c, C.Column.NS2)
+```
+
+## NS Columns 1 and 2, and cameras ((a)(1) to (a)(3))
+
+NS Column 1 to Germany.
+
+```catala
+#[test] declaration scope Ns1Germany:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns1Germany:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals [C.Column.NS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsColumn1]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+NS Column 1 to Canada, one of the three exceptions.
+
+```catala
+#[test] declaration scope Ns1Canada:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns1Canada:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals [C.Column.NS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Canada
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A reexport is covered.
+
+```catala
+#[test] declaration scope Ns1Reexport:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns1Reexport:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals [C.Column.NS1]
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsColumn1]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A transfer (in-country) is not named in (a)(1) or (a)(2).
+
+```catala
+#[test] declaration scope Ns1Transfer:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns1Transfer:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals [C.Column.NS1; C.Column.NS2]
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+No activity, no requirement.
+
+```catala
+#[test] declaration scope Ns1NoActivity:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns1NoActivity:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals [C.Column.NS1]
+  definition r.activity equals S734_13.Activity.NoActivity
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+Cuba has no cells in the chart, but "all destinations" includes it (README question 101).
+
+```catala
+#[test] declaration scope Ns1Cuba:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns1Cuba:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 1, []
+  definition r.columns equals [C.Column.NS1]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Cuba
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsColumn1]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+NS Column 2 to China.
+
+```catala
+#[test] declaration scope Ns2China:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns2China:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 1, []
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsColumn2]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+NS Column 2 to Germany, in Country Group A:1.
+
+```catala
+#[test] declaration scope Ns2Germany:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns2Germany:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 1, []
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+Liechtenstein is treated as Switzerland, in A:1 (README question 102).
+
+```catala
+#[test] declaration scope Ns2Liechtenstein:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Ns2Liechtenstein:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 1, []
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Liechtenstein
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+No NS column and no (a)(5) reference: nothing under § 742.4(a).
+
+```catala
+#[test] declaration scope NoNsColumn:
+  r scope S742_4.NationalSecurityRequirement
+
+scope NoNsColumn:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.A, 991, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A 6A003.b.4.b camera of the lower specification falls under (a)(3), not (a)(2).
+
+```catala
+#[test] declaration scope CameraLowerSpecification:
+  r scope S742_4.NationalSecurityRequirement
+
+scope CameraLowerSpecification:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: true
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsCameras]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+The same to Germany, in A:1.
+
+```catala
+#[test] declaration scope CameraLowerSpecificationA1:
+  r scope S742_4.NationalSecurityRequirement
+
+scope CameraLowerSpecificationA1:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: true
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A 6A003.b.4.b camera above it falls under (a)(2).
+
+```catala
+#[test] declaration scope CameraHigherSpecification:
+  r scope S742_4.NationalSecurityRequirement
+
+scope CameraHigherSpecification:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsColumn2]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A camera exported under a § 742.6(a)(2)(iii) or (v) authorization falls under (a)(3) as well.
+
+```catala
+#[test] declaration scope CameraUnderSection742Authorization:
+  r scope S742_4.NationalSecurityRequirement
+
+scope CameraUnderSection742Authorization:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2]
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: true
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsColumn2; S742_4.Requirement.NsCameras]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+The specification matters only for 6A003.b.4.b.
+
+```catala
+#[test] declaration scope OtherItemLowerSpecification:
+  r scope S742_4.NationalSecurityRequirement
+
+scope OtherItemLowerSpecification:
+  definition r.classification equals H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 3]
+  definition r.columns equals [C.Column.NS2]
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: true
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsColumn2]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+## Semiconductor manufacturing equipment ((a)(4))
+
+3B001.a.4 to China, in D:5.
+
+```catala
+#[test] declaration scope SmeChina:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeChina:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+To Macau.
+
+```catala
+#[test] declaration scope SmeMacau:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeMacau:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Macau
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+To Germany: outside (a)(4).
+
+```catala
+#[test] declaration scope SmeGermany:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeGermany:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Germany
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A transfer (in-country) within China is covered.
+
+```catala
+#[test] declaration scope SmeTransfer:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeTransfer:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 11]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+3B001.b is not listed.
+
+```catala
+#[test] declaration scope Sme3B001B:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Sme3B001B:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 2]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+3B002.c is listed.
+
+```catala
+#[test] declaration scope Sme3B002C:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Sme3B002C:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 3]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+3D992 is listed.
+
+```catala
+#[test] declaration scope Sme3D992:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Sme3D992:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.D, 992, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+Deemed export of 3E992 technology to a national of China: excluded by (ii)(A).
+
+```catala
+#[test] declaration scope Sme3E992Deemed:
+  r scope S742_4.NationalSecurityRequirement
+
+scope Sme3E992Deemed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 992, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+3E992 technology whose NS entry also references (a)(5): both.
+
+```catala
+#[test] declaration scope SmeAndWorldwide:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeAndWorldwide:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 992, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment; S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+Reexport by a Dutch entity from a supplement no. 4 country: excluded by (ii)(B).
+
+```catala
+#[test] declaration scope SmeSupplement4:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSupplement4:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+From a country with equivalent controls: excluded by (ii)(C).
+
+```catala
+#[test] declaration scope SmeEquivalentControls:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeEquivalentControls:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: true
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+From neither: not excluded.
+
+```catala
+#[test] declaration scope SmeNeitherCountry:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeNeitherCountry:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+The parent is headquartered in the United States: excluded.
+
+```catala
+#[test] declaration scope SmeSupplement4UsParent:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSupplement4UsParent:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.UnitedStates]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+The ultimate parent is headquartered in China: not excluded.
+
+```catala
+#[test] declaration scope SmeSupplement4ChineseParent:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSupplement4ChineseParent:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.China]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+No headquarters entered: not excluded.
+
+```catala
+#[test] declaration scope SmeSupplement4NoHeadquarters:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSupplement4NoHeadquarters:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+The item is subject to the EAR on another ground: not excluded.
+
+```catala
+#[test] declaration scope SmeSupplement4OtherJurisdiction:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSupplement4OtherJurisdiction:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A transfer (in-country) is not named in (ii)(B).
+
+```catala
+#[test] declaration scope SmeSupplement4Transfer:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSupplement4Transfer:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+Nor is an export from the United States.
+
+```catala
+#[test] declaration scope SmeSupplement4Export:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeSupplement4Export:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+To Hong Kong: not a requirement as written, but not determined (README question 108).
+
+```catala
+#[test] declaration scope SmeHongKong:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeHongKong:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.HongKong
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion not r.general_order_6_to_check
+```
+
+The exclusion turns on a Hong Kong parent: not determined.
+
+```catala
+#[test] declaration scope SmeHongKongParent:
+  r scope S742_4.NationalSecurityRequirement
+
+scope SmeHongKongParent:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4]
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: true
+    -- entity_in_supplement_4_country: true
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.HongKong]
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion not r.general_order_6_to_check
+```
+
+## Worldwide controls ((a)(5))
+
+An item whose NS entry references (a)(5), to Canada: every destination counts.
+
+```catala
+#[test] declaration scope WorldwideCanada:
+  r scope S742_4.NationalSecurityRequirement
+
+scope WorldwideCanada:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 903, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.Canada
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A transfer (in-country) is not named.
+
+```catala
+#[test] declaration scope WorldwideTransfer:
+  r scope S742_4.NationalSecurityRequirement
+
+scope WorldwideTransfer:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.B, 903, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+Deemed export of 3E903 technology to a national of India, no exclusion.
+
+```catala
+#[test] declaration scope WorldwideDeemed:
+  r scope S742_4.NationalSecurityRequirement
+
+scope WorldwideDeemed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 903, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+The person was already employed on September 6, 2024: excluded by (ii)(A).
+
+```catala
+#[test] declaration scope GrandfatherIndia:
+  r scope S742_4.NationalSecurityRequirement
+
+scope GrandfatherIndia:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 903, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: true
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+(ii)(A) covers nationals of China too, for ECCNs other than 3E905.
+
+```catala
+#[test] declaration scope GrandfatherChina:
+  r scope S742_4.NationalSecurityRequirement
+
+scope GrandfatherChina:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 903, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: true
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A prohibited person under Part 744: not excluded.
+
+```catala
+#[test] declaration scope GrandfatherProhibited:
+  r scope S742_4.NationalSecurityRequirement
+
+scope GrandfatherProhibited:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 903, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: true
+    -- prohibited_person_under_part_744: true
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+The exclusion is only for deemed exports and reexports.
+
+```catala
+#[test] declaration scope GrandfatherNotDeemed:
+  r scope S742_4.NationalSecurityRequirement
+
+scope GrandfatherNotDeemed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 903, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: true
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+3E905 technology to a national of China, already employed: not excluded; General Order No. 6 to check.
+
+```catala
+#[test] declaration scope GaafetChina:
+  r scope S742_4.NationalSecurityRequirement
+
+scope GaafetChina:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 905, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: true
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion r.general_order_6_to_check
+```
+
+3E905 technology to a national of India: excluded by (ii)(B).
+
+```catala
+#[test] declaration scope GaafetIndia:
+  r scope S742_4.NationalSecurityRequirement
+
+scope GaafetIndia:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 905, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+2D910 software to a national of India: excluded by (ii)(B).
+
+```catala
+#[test] declaration scope LimitedExclusion2D910:
+  r scope S742_4.NationalSecurityRequirement
+
+scope LimitedExclusion2D910:
+  definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.D, 910, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+To a national of China: not excluded.
+
+```catala
+#[test] declaration scope LimitedExclusionD1:
+  r scope S742_4.NationalSecurityRequirement
+
+scope LimitedExclusionD1:
+  definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.D, 910, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.China
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+An actual export to India: not excluded.
+
+```catala
+#[test] declaration scope LimitedExclusionNotDeemed:
+  r scope S742_4.NationalSecurityRequirement
+
+scope LimitedExclusionNotDeemed:
+  definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.D, 910, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+3E901 technology for the items (ii)(B) names.
+
+```catala
+#[test] declaration scope LimitedExclusionNamed:
+  r scope S742_4.NationalSecurityRequirement
+
+scope LimitedExclusionNamed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 901, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: true
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+3E901 technology for other items.
+
+```catala
+#[test] declaration scope LimitedExclusionNotNamed:
+  r scope S742_4.NationalSecurityRequirement
+
+scope LimitedExclusionNotNamed:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 901, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.India
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = [S742_4.Requirement.NsWorldwide]
+  assertion r.hong_kong_not_determined = []
+  assertion not r.general_order_6_to_check
+```
+
+A person from Hong Kong: not determined (README question 108).
+
+```catala
+#[test] declaration scope LimitedExclusionHongKong:
+  r scope S742_4.NationalSecurityRequirement
+
+scope LimitedExclusionHongKong:
+  definition r.classification equals H.eccn_paragraph of 2, T.ProductGroup.D, 910, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.HongKong
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_4.Requirement.NsWorldwide]
+  assertion not r.general_order_6_to_check
+```
+
+3E905 technology to a person from Hong Kong, already employed: not determined, with General Order No. 6 to check.
+
+```catala
+#[test] declaration scope GaafetHongKong:
+  r scope S742_4.NationalSecurityRequirement
+
+scope GaafetHongKong:
+  definition r.classification equals H.eccn_paragraph of 3, T.ProductGroup.E, 905, []
+  definition r.columns equals []
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.destination equals G.Country.HongKong
+  definition r.facts equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less: false
+    -- camera_under_742_6_a_2_authorization: false
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_in_supplement_4_country: false
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- ns_entry_references_a_5: true
+    -- for_items_named_in_a_5_ii_B: false
+    -- employed_as_of_2024_09_06: true
+    -- prohibited_person_under_part_744: false
+  }
+  assertion r.requirements = []
+  assertion r.hong_kong_not_determined = [S742_4.Requirement.NsWorldwide]
+  assertion r.general_order_6_to_check
+```

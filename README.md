@@ -39,7 +39,9 @@ none of these) are coded in a scope that computes the activity from facts
 about one event; it is not connected to the top level yet. § 734.19 (access
 information and software keys) has two scopes of its own. § 734.20
 (activities that are not deemed reexports) is coded in the same scope as
-§§ 734.13 to 734.18. 556 tests pass.
+§§ 734.13 to 734.18. § 742.4(a)
+(national security license requirements) has a scope of its own, not connected
+to the top level. 608 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -98,6 +100,7 @@ ear/part_740/supp1_740_country_groups.catala_en   GENERATED Country Groups A, B,
                                     of Ukraine and Hong Kong, which are on no
                                     table)
 ear/part_742/s742_1.catala_en       § 742.1: what Part 742 covers (pointers only)
+ear/part_742/s742_4.catala_en       § 742.4(a): national security license requirements
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
@@ -198,6 +201,13 @@ column identifier names.
 requirements are modelled, so an empty list says nothing about them. No
 other scope calls it yet.
 
+`S742_4.NationalSecurityRequirement` says which paragraphs of § 742.4(a)
+require a license for national security reasons. An empty list means only that
+§ 742.4(a) requires none: other reasons for control, Part 744 and Part 746 are
+outside it. Always read it with `hong_kong_not_determined`, which lists the
+paragraphs that would require a license if Hong Kong is to be treated as China
+(question 108). No other scope calls it yet.
+
 `S740_2.RestrictionsOnLicenseExceptions` takes the License Exception
 provision the user relies on (a section of Part 740 and its paragraph, such
 as § 740.9(a)(4)) and checks it against the restrictions of § 740.2. It
@@ -296,6 +306,9 @@ only as good as they are:
 | Whether the item is (a)(9)(ii)(A)'s associated software and technology, or is listed in (B) (`a9_ii_other_listed_item`) | § 740.2(a)(9)(ii) | classification and "for" qualifiers |
 | Whether the destination is specified in § 742.6(a)(6)(iii)(A) (`destination_in_742_6_a6_iii_a`) | § 740.2(a)(9)(ii) | § 742.6 is not modelled |
 | Headquarters countries of the entity the item goes to and of its ultimate parent (`recipient_headquarters`) | § 740.2(a)(9)(ii) | a fact about the parties |
+| For § 742.4(a): the item's Country Chart columns; whether its NS entry references § 742.4(a)(5); whether a 6A003.b.4.b camera has 111,000 or fewer elements and a frame rate of 60 Hz or less; whether a camera goes under a § 742.6(a)(2)(iii) or (v) authorization | § 742.4(a)(1) to (a)(3), (a)(5)(i) | Part 774 and § 742.6 are not modelled |
+| Whether the item is subject to the EAR under § 734.4(a)(8) or § 734.9(k); whether the reexporting entity is in a supplement no. 4 country or one with equivalent controls; where it and its ultimate parent are headquartered | § 742.4(a)(4)(ii) | circular with § 734.4(a)(8); the supplement is not modelled; equivalence is a judgment |
+| For a deemed export or reexport: whether the person was already employed as of September 6, 2024; whether they are a prohibited person under Part 744; whether the "software" or "technology" is for the items (B)(1) names | § 742.4(a)(5)(ii) | facts about the person; Part 744 is not modelled; classification |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
 | Whether supplement no. 5 to part 774 identifies the exception relied on for the item's 0Y521 entry (`item_specific_0y521_exception`) | § 740.2(a)(14) | Part 774 is not modelled |
@@ -822,6 +835,43 @@ concerns.
 100. § 734.20(b)(4) requires the release to take place within "any such
     country". The model reads this as any country in Country Group A:5, not
     only the country the employee is a national of.
+
+§ 742.4(a), national security (NS) license requirements
+
+101. § 742.4(a)(1) requires a license to "all destinations" but three, and
+    (a)(2) to all but Country Group A:1. The model includes Cuba, Iran and
+    North Korea, though they have no cells in the Country Chart and § 742.1(c)
+    says that Part 742 "does not cover" the license requirements that apply to
+    Cuba and Iran.
+102. Liechtenstein is not in Country Group A:1, so § 742.4(a)(2) read alone
+    requires a license for it, but the Country Chart has no "X" in NS Column 2
+    and § 738.3(b) says to refer to Switzerland, which is in A:1. The model
+    treats Liechtenstein as Switzerland.
+103. § 742.4(a)(2) names no activity. The model reads it, like (a)(1), as
+    covering exports and reexports but not transfers (in-country), which only
+    (a)(4) names.
+104. § 742.4(a)(3) also covers "cameras being exported or reexported pursuant
+    to an authorization described in § 742.6(a)(2)(iii) or (v)". The heading
+    is "6A003.b.4.b", but these words are not limited to it, and neither is
+    the model. Such a camera can also fall under (a)(2); both are returned.
+105. § 742.4(a)(4)(ii)(B) and (C) apply to items subject to the EAR under
+    § 734.4(a)(8), which itself asks whether the item is excluded from the
+    § 742.4(a)(4) requirement. The model breaks the circle by taking the
+    jurisdiction ground as an input. "Equivalent controls" in (C), which needs
+    "the same license review policy", is also an input.
+106. § 742.4(a)(5)(ii)(A) takes 3E905 "technology" for nationals of D:1 and D:5
+    countries out of the exclusion and says to see General Order No. 6. That
+    order may itself authorize some of these releases. The model returns the
+    requirement and a flag to check the order (`general_order_6_to_check`).
+107. § 742.4(a)(5)(ii)(B)(1) limits some ECCNs with "for ..." and takes that
+    as an input. The words after 3D907 and 3E905 are read as describing the
+    whole entry, as in the CCL headings, so those two need no such input.
+108. § 742.4(a)(4) and (a)(5) turn on Macau and Country Groups D:1 and D:5, and
+    do not name Hong Kong, which the model keeps in no group (question 60). Is
+    Hong Kong to be treated as China here? The model does not decide: it
+    answers as written and lists in `hong_kong_not_determined` what would also
+    require a license if so.
+
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.
