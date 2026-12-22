@@ -16,6 +16,12 @@
 
 > Using S734_3
 
+> Using S734_13
+
+> Using S742_4
+
+> Using S742_6
+
 > Include: s736_1.catala_en
 
 Source: eCFR, 15 CFR 736.2, as of 2026-12-15. See `VERSION.md`.
@@ -35,7 +41,9 @@ answers:
   reach yet. This is never "no license required".
 
 General Prohibitions One to Three are modelled here, each through the Part it
-points to: GP 1 through the Commerce Country Chart (§ 738.4), GP 2 through
+points to: GP 1 through the Commerce Country Chart (§ 738.4) and the national
+security and regional stability requirements of §§ 742.4(a) and 742.6(a)
+(decided in issue #164), GP 2 through
 de minimis (§ 734.4, via § 734.3), GP 3 through the Foreign-Direct Product
 rules (§ 734.9, via § 734.3). General Prohibitions Four to Ten are
 `NotModelled` until Parts 744 and 746 and the denial orders are (issues #108
@@ -45,7 +53,7 @@ and #109). Their paragraphs are not quoted yet.
 
 Besides the facts § 734.3 takes (and through it §§ 734.4 and 734.9), and the
 facts the Country Chart takes (`chart_facts`, see `S738_4.CountryChart`), the
-top-level scope needs one more:
+top-level scope needs:
 
 * `activity`: whether the transaction is an export (from the United States),
   a reexport or a transfer (in-country). Which one it is follows the
@@ -53,6 +61,17 @@ top-level scope needs one more:
   them but is not connected here yet, so it is an input. GP 2 and GP 3 also say "export from abroad", which § 734.14(a)(1)
   covers as a reexport ("from one foreign country to another foreign
   country"). It is entered as `Reexport` (see the README questions).
+* `deemed`: whether the export or reexport is a deemed one (§§ 734.13(b),
+  734.14(b)). The destination is then the foreign person's most recent country
+  of citizenship or permanent residency.
+* `rs_facts`: the facts § 742.6(a) takes (`S742_6.RsFacts`). § 742.4(a) takes
+  those they share from here too, so they are entered once.
+* `ns_facts`: the two facts only § 742.4(a) takes.
+
+`chart_facts.refers_to_other_provision` says whether the ECCN's "License
+Requirements" section refers to a provision **other than § 742.4(a) or
+§ 742.6(a)**, which the model now reads for itself. `chart_outcome` is
+therefore the chart's answer only, and does not mention those two sections.
 
 The item's classification (`item.classification`) is the "classification of
 the item" of § 736.2(a)(1), and `destination` is the destination of
@@ -75,22 +94,42 @@ declaration structure ChartFacts:
   data refers_to_other_provision content boolean
   data listed_in_footnote_10 content boolean
 
+declaration structure NsOnlyFacts:
+  ## See S742_4.NsFacts. The other facts it takes come from S742_6.RsFacts.
+  data ns_entry_references_a_5 content boolean
+  data for_items_named_in_a_5_ii_B content boolean
+
 declaration scope GeneralProhibitions:
   input item content T.ForeignProducedItem
   input destination content G.Country
   input activity content Activity
+  input deemed content boolean
   input transaction content S734_9.Transaction
   input scope_facts content S734_3.ScopeFacts
   input de_minimis_facts content S734_4.DeMinimisFacts
   input chart_facts content ChartFacts
+  input ns_facts content NsOnlyFacts
+  input rs_facts content S742_6.RsFacts
   items_subject scope S734_3.ItemsSubjectToEar
   chart scope S738_4.CountryChart
+  ns scope S742_4.NationalSecurityRequirement
+  rs scope S742_6.RegionalStabilityRequirement
   output subject_to_ear condition
   output controlled_for_a_reason condition
   output chart_outcome content S738_4.Outcome
   output chart_grounds content list of S738_4.Ground
   output uncoded_chart_footnotes content list of integer
   output fdp_rules content list of S734_9.FdpRule
+  ## What §§ 742.4(a) and 742.6(a) require, whichever general prohibition (if
+  ## any) reaches the transaction. Empty for an item not subject to the EAR.
+  output ns_requirements content list of S742_4.Requirement
+  output rs_requirements content list of S742_6.Requirement
+  ## The same, only if Hong Kong is to be treated as China.
+  output ns_hong_kong_not_determined content list of S742_4.Requirement
+  output rs_hong_kong_not_determined content list of S742_6.Requirement
+  output general_order_6_to_check content boolean
+  output ccl_requirement_not_in_742_6 content boolean
+  internal chart_grounds_outside_ns_rs content list of S738_4.Ground
   output gp1_in_scope condition
   output gp1 content Outcome
   output gp2_in_scope condition
@@ -117,12 +156,48 @@ declaration chart_requires_license content boolean
 
 The sub-scopes get the same facts the user gives the top-level scope.
 `uncoded_chart_footnotes` are the footnotes on the destination's chart row
-that the model does not code: footnote 5 is § 738.3(b) (Liechtenstein as
-Switzerland), and footnotes 7 and 10 are coded in § 738.4. The others point
+that the model does not code: footnotes 2, 3 and 4 point to §§ 742.4(a) and
+742.6(a), which are modelled; footnote 5 is § 738.3(b) (Liechtenstein as
+Switzerland); and footnotes 7 and 10 are coded in § 738.4. The others point
 to rules outside the chart (for example footnote 9, § 746.6), so a chart with
 no "X" for such a row does not settle GP 1.
 
+§§ 742.4(a) and 742.6(a) assume that the item is subject to the EAR, so their
+requirements are returned only if it is. They also cover transactions that no
+general prohibition modelled here names, such as a transfer (in-country) of a
+U.S.-origin item within China: GP 1 to 3 are then `DoesNotApply`, but the
+requirement is in `ns_requirements` or `rs_requirements` (decided with the user
+on 2026-12-22, issue #164; README question 140).
+
 General Prohibitions Four to Ten are not modelled.
+
+```catala-metadata
+declaration activity_734_13 content S734_13.Activity
+  depends on a content Activity
+  equals
+    match a with pattern
+    -- Export: S734_13.Activity.Export
+    -- Reexport: S734_13.Activity.Reexport
+    -- TransferInCountry: S734_13.Activity.TransferInCountry
+
+declaration ns_facts_of content S742_4.NsFacts
+  depends on n content NsOnlyFacts, r content S742_6.RsFacts
+  equals S742_4.NsFacts {
+    -- camera_111000_elements_60_hz_or_less:
+         not r.over_111000_elements and not r.frame_rate_over_60_hz
+    -- camera_under_742_6_a_2_authorization:
+         r.authorized_under_a_2_iii or r.authorized_under_a_2_v
+    -- subject_under_734_4_a_8_or_734_9_k: r.subject_under_734_4_a_8_or_734_9_k
+    -- entity_location: r.entity_location
+    -- entity_in_equivalent_controls_country:
+         r.entity_in_equivalent_controls_country
+    -- entity_and_parent_headquarters: r.entity_and_parent_headquarters
+    -- ns_entry_references_a_5: n.ns_entry_references_a_5
+    -- for_items_named_in_a_5_ii_B: n.for_items_named_in_a_5_ii_B
+    -- employed_as_of_2024_09_06: r.employed_as_of_2024_09_06
+    -- prohibited_person_under_part_744: r.prohibited_person_under_part_744
+  }
+```
 
 ```catala
 scope GeneralProhibitions:
@@ -143,8 +218,34 @@ scope GeneralProhibitions:
   definition chart_grounds equals chart.grounds
   definition uncoded_chart_footnotes equals
     list of f among chart.footnotes_to_check such that
-      f != 5 and f != 7 and f != 10
+      not (f = 2 or f = 3 or f = 4 or f = 5 or f = 7 or f = 10)
   definition fdp_rules equals items_subject.fdp_rules
+
+  definition ns.classification equals item.classification
+  definition ns.columns equals chart_facts.columns
+  definition ns.activity equals activity_734_13 of activity
+  definition ns.deemed equals deemed
+  definition ns.destination equals destination
+  definition ns.facts equals ns_facts_of of ns_facts, rs_facts
+
+  definition rs.classification equals item.classification
+  definition rs.columns equals chart_facts.columns
+  definition rs.activity equals activity_734_13 of activity
+  definition rs.deemed equals deemed
+  definition rs.destination equals destination
+  definition rs.facts equals rs_facts
+
+  definition ns_requirements equals
+    if subject_to_ear then ns.requirements else []
+  definition rs_requirements equals
+    if subject_to_ear then rs.requirements else []
+  definition ns_hong_kong_not_determined equals
+    if subject_to_ear then ns.hong_kong_not_determined else []
+  definition rs_hong_kong_not_determined equals
+    if subject_to_ear then rs.hong_kong_not_determined else []
+  definition general_order_6_to_check equals
+    subject_to_ear and
+    (ns.general_order_6_to_check or rs.general_order_6_to_check)
 
   definition gp4 equals Outcome.NotModelled
   definition gp5 equals Outcome.NotModelled
@@ -266,36 +367,108 @@ scope GeneralProhibitions:
 The "1" after "Country Chart.)" is the mark of footnote 1, below. The last
 sentence, on License Exceptions, is not modelled.
 
-GP 1 applies when the Country Chart marks a license requirement
-(`LicenseRequired`, § 738.4(a)(2)(ii)(A)). It does not apply when the chart
-marks none and nothing else on the chart points elsewhere. Otherwise it is
-not modelled:
+Decided with the user on 2026-12-22 (issue #164):
 
-* the ECCN refers to another provision (`NoChartRequirementButSeeOtherProvision`,
-  § 738.4(a)(1)); footnote 1 points the same way;
-* the row has no cells (Cuba, Iran, North Korea: `CrossReference`), or the
-  destination is not on the chart (`NotOnChart`);
-* the row carries a footnote the model does not code.
+* A license requirement of § 742.4(a) or § 742.6(a) counts here even if the
+  Country Chart does not show it, as with § 742.6(a)(6). "As indicated on the
+  Country Chart" read alone would leave those requirements outside GP 1, but
+  footnote 1 speaks of controls "not specified on the Country Chart", and
+  § 740.1(a) describes GP 1 by what the ECCNs indicate (README question 136).
+* For the NS and RS columns, §§ 742.4(a) and 742.6(a) decide and the chart does
+  not. They agree on every row with cells, except where the text exempts
+  something the chart cannot show, such as a camera authorized under
+  § 742.6(a)(2)(iii). The chart decides the other columns (README question
+  137).
+* For Cuba, Iran and North Korea, whose rows have no cells, GP 1 applies when
+  § 742.4(a) or § 742.6(a) requires a license, and is otherwise not modelled
+  (README question 138). A destination not on the chart is handled the same way.
+
+So GP 1 applies when either section requires a license, or the chart marks one
+in another column or by footnote 7 or 10. Otherwise it is not modelled if:
+
+* a requirement depends on whether Hong Kong is treated as China;
+* the CCL states a requirement that § 742.6(a) does not (below);
+* the ECCN refers to a provision other than §§ 742.4(a) and 742.6(a)
+  (§ 738.4(a)(1)); footnote 1 points the same way;
+* the row has no cells, or the destination is not on the chart; or
+* the row carries a footnote the model does not code (1, 6, 8 and 9).
+
+Only when none of these holds does GP 1 not apply.
+
+The CCL controls 3A069 and 3E069 to Macau and Country Group D:5, 3A999 to Iraq,
+and 9A004.y to China, Russia and Venezuela for RS reasons, but the text of
+§ 742.6(a) does not (README questions 126 and 127). These are written out here,
+from the CCL as of 2026-12-15, so that GP 1 is not cleared by the gap. Part 774
+is not pinned, so **no check will notice if these entries change** (README
+question 139). Hong Kong is treated as China here, which can only make GP 1 not
+modelled.
+
+```catala-metadata
+declaration ccl_requirement_missing_from_742_6 content boolean
+  depends on classification content T.Classification,
+    destination content G.Country
+  equals
+    (T.matches_any of classification, [
+       T.entry of 3, T.ProductGroup.A, 69;
+       T.entry of 3, T.ProductGroup.E, 69 ] and
+     S742_4.macau_or_d5 of destination, true) or
+    (T.matches of classification, (T.entry of 3, T.ProductGroup.A, 999) and
+     destination = G.Country.Iraq) or
+    (T.matches of classification, (T.Eccn {
+       -- category: 9
+       -- product_group: T.ProductGroup.A
+       -- entry_number: 4
+       -- paragraph: [ T.ParagraphStep.Letter content 25 ]
+     }) and
+     (destination = G.Country.China or destination = G.Country.HongKong or
+      destination = G.Country.Russia or destination = G.Country.Venezuela))
+
+declaration is_ns_or_rs_ground content boolean
+  depends on g content S738_4.Ground
+  equals
+    match g with pattern
+    -- S738_4.Ground.ChartColumn content c:
+         c = C.Column.NS1 or c = C.Column.NS2 or
+         c = C.Column.RS1 or c = C.Column.RS2
+    -- S738_4.Ground.ChartFootnote content n: false
+```
 
 ```catala
 scope GeneralProhibitions:
+  definition ccl_requirement_not_in_742_6 equals
+    ccl_requirement_missing_from_742_6 of item.classification, destination
+
+  definition chart_grounds_outside_ns_rs equals
+    list of g among chart.grounds such that not (is_ns_or_rs_ground of g)
+
   definition gp1 equals
     if not gp1_in_scope or not controlled_for_a_reason
     then Outcome.DoesNotApply
+    else if number of ns_requirements > 0 or number of rs_requirements > 0 or
+            number of chart_grounds_outside_ns_rs > 0
+    then Outcome.Applies
+    else if number of ns_hong_kong_not_determined > 0 or
+            number of rs_hong_kong_not_determined > 0 or
+            ccl_requirement_not_in_742_6 or
+            chart_facts.refers_to_other_provision or
+            number of uncoded_chart_footnotes > 0
+    then Outcome.NotModelled
     else (
       match chart.outcome with pattern
-      -- S738_4.Outcome.LicenseRequired content grounds: Outcome.Applies
-      -- S738_4.Outcome.NoChartRequirement:
-           if number of uncoded_chart_footnotes > 0 then Outcome.NotModelled
-           else Outcome.DoesNotApply
+      -- S738_4.Outcome.LicenseRequired content grounds: Outcome.DoesNotApply
+      -- S738_4.Outcome.NoChartRequirement: Outcome.DoesNotApply
       -- anything: Outcome.NotModelled)
 ```
+
+In the last step `LicenseRequired` can only rest on an "X" in an NS or RS
+column, for a transaction that §§ 742.4(a) and 742.6(a) exempt.
 
 #### § 736.2(b)(1)(ii) footnote 1
 
 1 See part 738 of the EAR for selected controls that are not specified on the Country Chart.
 
-Read with § 738.4(a)(1): where the chart is not the whole answer, GP 1 is
+Read with § 738.4(a)(1): the controls of §§ 742.4(a) and 742.6(a) count under
+(ii), on the chart or not. Where the answer turns on another provision, GP 1 is
 `NotModelled` (see (ii) above).
 
 ### General Prohibition Two
@@ -382,8 +555,9 @@ transfer (in-country) of an item subject to the EAR under § 734.9
 
 The second condition, "subject to a license requirement in part 736, 742,
 744, 746, or 764", is not modelled: each FDP rule has its own license
-requirement (for example § 744.11 or § 746.8, slice 12), and none of those
-Parts is. So GP 3 is `NotModelled` whenever the item is a foreign "direct
+requirement (for example § 744.11 or § 746.8, slice 12), and most of those
+Parts are not modelled. §§ 742.4(a) and 742.6(a) are, but they are not connected
+to GP 3 yet. So GP 3 is `NotModelled` whenever the item is a foreign "direct
 product" caught by § 734.9, and `DoesNotApply` otherwise. `fdp_rules` lists
 the FDP rules that caught it, so the user can follow each rule's pointer.
 

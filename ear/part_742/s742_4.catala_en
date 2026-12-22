@@ -26,9 +26,8 @@ License Exception applies. The licensing policy in § 742.4(b) to (d) is not
 quoted (issue #28).
 
 Decided with the user on 2026-12-22 (issue #27): the scope follows the text and
-not the Country Chart; it is **not connected** to `S736_2.GeneralProhibitions`,
-because an item may also fall under § 742.6, so an empty list here cannot clear
-General Prohibition One. Decided with the user later that day (issue #41): the
+not the Country Chart. `S736_2.GeneralProhibitions` uses it for General
+Prohibition One, together with `S742_6` (issue #164). Decided with the user later that day (issue #41): the
 country of the entity in (a)(4)(ii)(B) is looked up in supplement no. 4 to part
 742 (generated), with Liechtenstein treated as Switzerland.
 

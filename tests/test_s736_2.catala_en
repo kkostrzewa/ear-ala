@@ -14,6 +14,12 @@
 
 > Using S734_3
 
+> Using S734_13
+
+> Using S742_4
+
+> Using S742_6
+
 > Using S736_2
 
 > Using Test_helpers as H
@@ -42,6 +48,44 @@ declaration ns2_at1 content S736_2.ChartFacts
 
 declaration no_columns content S736_2.ChartFacts
   equals ns2_at1 but replace { -- columns: [] }
+
+## No fact that §§ 742.4(a) and 742.6(a) ask about.
+declaration no_ns_facts content S736_2.NsOnlyFacts
+  equals S736_2.NsOnlyFacts {
+    -- ns_entry_references_a_5: false
+    -- for_items_named_in_a_5_ii_B: false
+  }
+
+declaration no_rs_facts content S742_6.RsFacts
+  equals S742_6.RsFacts {
+    -- frame_rate_over_60_hz: false
+    -- over_111000_elements: false
+    -- to_be_embedded_in_civil_product: false
+    -- fully_packaged_consumer_product: false
+    -- authorized_under_a_2_iii: false
+    -- authorized_under_a_2_v: false
+    -- military_deployment: S742_6.Deployment.NotADeployment
+    -- subject_under_734_4_a_8_or_734_9_k: false
+    -- entity_location: S734_13.Place.UnitedStates
+    -- entity_in_equivalent_controls_country: false
+    -- entity_and_parent_headquarters: []
+    -- for_items: []
+    -- exported_from: S734_13.Place.UnitedStates
+    -- developer_and_parent_headquarters: []
+    -- direct_product_of_software_subject_to_ear: false
+    -- for_production_of_listed_commodities: false
+    -- ultimate_consignee_and_parent_headquarters: []
+    -- end_users_and_parents_headquarters: []
+    -- follows_743_10_reporting: false
+    -- consignee_and_all_end_users_approved_in_uae: false
+    -- for_international_space_station: false
+    -- rs_entry_references_a_10: false
+    -- rs_entry_references_a_15: false
+    -- employed_as_of_2024_09_06: false
+    -- prohibited_person_under_part_744: false
+    -- to_footnote_5_entity: false
+    -- subject_under_734_4_a_9_or_734_9_e_3: false
+  }
 
 ## A U.S.-origin item in the United States.
 declaration us_item content T.ForeignProducedItem
@@ -79,10 +123,13 @@ scope Gp1ExportToChad:
   definition gp.item equals us_item of item_2a000a
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.gp1 = S736_2.Outcome.Applies
   assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.NS2]
@@ -109,10 +156,13 @@ scope Gp1ExportToCanada:
   definition gp.item equals us_item of item_2a000a
   definition gp.destination equals G.Country.Canada
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
   assertion gp.gp4 = S736_2.Outcome.NotModelled
@@ -129,10 +179,13 @@ scope Gp1ReexportUsOrigin:
   definition gp.item equals us_item_abroad of item_2a000a
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.gp1 = S736_2.Outcome.Applies
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
 ```
@@ -147,10 +200,13 @@ scope Gp1TransferNotNamed:
   definition gp.item equals us_item_abroad of item_2a000a
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
 ```
 
@@ -165,10 +221,13 @@ scope Gp1Ear99:
   definition gp.item equals us_item of T.Classification.Ear99
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion not gp.controlled_for_a_reason
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
 ```
@@ -184,6 +243,7 @@ scope Gp1NotSubjectToEar:
   definition gp.item equals us_item of item_2a000a
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals
     us_origin_facts but replace {
@@ -192,6 +252,8 @@ scope Gp1NotSubjectToEar:
     }
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion not gp.subject_to_ear
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
@@ -211,15 +273,20 @@ scope Gp1OtherProvision:
   definition gp.item equals us_item of item_2a000a
   definition gp.destination equals G.Country.Canada
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals
     ns2_at1 but replace { -- refers_to_other_provision: true }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.gp1 = S736_2.Outcome.NotModelled
 ```
 
-Cuba's row has no cells and sends the reader to Part 746.
+Cuba's row has no cells and sends the reader to Part 746. § 742.4(a)(2) requires
+a license for NS Column 2 items to "all destinations" outside Country Group A:1,
+so GP 1 applies (issue #164, README question 138).
 
 ```catala
 #[test] declaration scope Gp1Cuba:
@@ -229,33 +296,41 @@ scope Gp1Cuba:
   definition gp.item equals us_item of item_2a000a
   definition gp.destination equals G.Country.Cuba
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
-  assertion gp.gp1 = S736_2.Outcome.NotModelled
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.chart_outcome = S738_4.Outcome.CrossReference content C.NoCells.SeePart746
+  assertion gp.ns_requirements = [S742_4.Requirement.NsColumn2]
+  assertion gp.gp1 = S736_2.Outcome.Applies
 ```
 
-A row with a footnote the model does not code: Germany carries footnote 3
-(§ 742.6(a)(3), 0A919). With AT 1 only, Germany's row marks nothing, but the
-footnote is not checked, so GP 1 is not modelled.
+Germany carries footnote 3, which points to § 742.6(a)(3) (0A919). That is
+modelled, so the footnote no longer holds GP 1 back: with AT 1 only, nothing
+requires a license.
 
 ```catala
-#[test] declaration scope Gp1UncodedFootnote:
+#[test] declaration scope Gp1Footnote3:
   gp scope S736_2.GeneralProhibitions
 
-scope Gp1UncodedFootnote:
+scope Gp1Footnote3:
   definition gp.item equals us_item of item_2a000a
   definition gp.destination equals G.Country.Germany
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals
     ns2_at1 but replace { -- columns: [C.Column.AT1] }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
-  assertion gp.uncoded_chart_footnotes = [3]
-  assertion gp.gp1 = S736_2.Outcome.NotModelled
+  assertion gp.uncoded_chart_footnotes = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
 ```
 
 Footnotes 5, 7 and 10 are coded, so they do not hold GP 1 back. India carries
@@ -270,13 +345,814 @@ scope Gp1CodedFootnote:
   definition gp.item equals us_item of item_2a000a
   definition gp.destination equals G.Country.India
   definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals us_origin_facts
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals
     ns2_at1 but replace { -- columns: [C.Column.AT1] }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.uncoded_chart_footnotes = []
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+## §§ 742.4(a) and 742.6(a) under General Prohibition One
+
+3A090.a to Saudi Arabia: § 742.6(a)(6)(iii)(A)(2) requires a license (Country
+Group D:4). Only AT 1 is entered as a column, so that the chart marks nothing
+and the requirement is off the chart. GP 1 applies.
+
+```catala
+#[test] declaration scope Gp1OffChart:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1OffChart:
+  definition gp.item equals us_item of (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.SaudiArabia
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
+  assertion gp.rs_requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+Semiconductor manufacturing equipment, 3B001.d, to China, with no chart column:
+both § 742.4(a)(4) and § 742.6(a)(6)(i)(A) require a license.
+
+```catala
+#[test] declaration scope Gp1SmeToChina:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1SmeToChina:
+  definition gp.item equals us_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 4])
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
+  assertion gp.ns_requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+A deemed export of 3E992 "technology" to a Chinese national is excluded from
+both paragraphs, and the chart marks nothing else. GP 1 does not apply.
+
+```catala
+#[test] declaration scope Gp1SmeDeemed:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1SmeDeemed:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.E, 992)
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals true
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+The same item to Hong Kong: no requirement as written, but one if Hong Kong is
+treated as China. GP 1 is not modelled.
+
+```catala
+#[test] declaration scope Gp1SmeToHongKong:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1SmeToHongKong:
+  definition gp.item equals us_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 4])
+  definition gp.destination equals G.Country.HongKong
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.ns_hong_kong_not_determined = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion gp.rs_hong_kong_not_determined = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+A transfer (in-country) of 3A090.a within China: GP 1 does not name transfers
+and GP 2 and 3 do not reach a U.S.-origin item, but the requirement of
+§ 742.6(a)(6)(iii) is returned.
+
+```catala
+#[test] declaration scope Gp1TransferWithinChina:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1TransferWithinChina:
+  definition gp.item equals us_item_abroad of (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1])
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.rs_requirements = [S742_6.Requirement.RsAdvancedComputing]
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+A foreign-made item that is not subject to the EAR: the assumption of both
+sections fails, so no requirement is returned.
+
+```catala
+#[test] declaration scope Gp1RequirementsNeedSubjectToEar:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1RequirementsNeedSubjectToEar:
+  definition gp.item equals H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 4])
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.subject_to_ear
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+### Where the chart and the text differ
+
+A 0A919 item reexported to Chad as part of a deployment by a unit of the French
+government. The chart marks RS 1, but § 742.6(a)(3) exempts the reexport, so
+GP 1 does not apply. Without the deployment it does.
+
+```catala
+#[test] declaration scope Gp1TextExemptsChartX:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1TextExemptsChartX:
+  definition gp.item equals us_item_abroad of (H.eccn of 0, T.ProductGroup.A, 919)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1; C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
+         (S734_13.Place.Abroad content G.Country.France)
+  }
+  assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.RS1]
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+```catala
+#[test] declaration scope Gp1NoDeployment:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1NoDeployment:
+  definition gp.item equals us_item_abroad of (H.eccn of 0, T.ProductGroup.A, 919)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1; C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.RS1]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsMilitaryCommodities]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+The exemption lifts only the RS requirement: an "X" in another column (CC 1 for
+Chad) still makes GP 1 apply. So does a reference to another provision keep it
+from being cleared.
+
+```catala
+#[test] declaration scope Gp1OtherColumnStillCounts:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1OtherColumnStillCounts:
+  definition gp.item equals us_item_abroad of (H.eccn of 0, T.ProductGroup.A, 919)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1; C.Column.CC1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
+         (S734_13.Place.Abroad content G.Country.France)
+  }
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope Gp1ExemptButRefersElsewhere:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1ExemptButRefersElsewhere:
+  definition gp.item equals us_item_abroad of (H.eccn of 0, T.ProductGroup.A, 919)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1; C.Column.AT1]
+    -- refers_to_other_provision: true
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
+         (S734_13.Place.Abroad content G.Country.France)
+  }
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+A 6A003.b.4.b camera with more than 111,000 elements to Germany, authorized
+under § 742.6(a)(2)(iii). § 742.6(a)(2) is lifted, though the chart marks RS 1.
+§ 742.4(a)(3) covers a camera under such an authorization, but not to Country
+Group A:1. GP 1 does not apply.
+
+```catala
+#[test] declaration scope Gp1AuthorizedCameraGermany:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1AuthorizedCameraGermany:
+  definition gp.item equals us_item of (H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2])
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS2; C.Column.RS1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- over_111000_elements: true
+    -- authorized_under_a_2_iii: true
+  }
+  assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.RS1]
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+A camera with 111,000 or fewer elements and 60 Hz or less to Chad: § 742.4(a)(2)
+leaves it to (a)(3). The facts come from the regional stability facts.
+
+```catala
+#[test] declaration scope Gp1SharedCameraFacts:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1SharedCameraFacts:
+  definition gp.item equals us_item of (H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2])
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS2]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = [S742_4.Requirement.NsCameras]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope Gp1SharedCameraFactsLarge:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1SharedCameraFactsLarge:
+  definition gp.item equals us_item of (H.eccn_paragraph of 6, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 4; T.ParagraphStep.Letter content 2])
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS2]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- over_111000_elements: true
+  }
+  assertion gp.ns_requirements = [S742_4.Requirement.NsColumn2]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+Footnote 7: a 9A515.e item to India for RS Column 2 reasons. § 742.6(a)(4)(i)
+says the same as the footnote.
+
+```catala
+#[test] declaration scope Gp1Footnote7:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Footnote7:
+  definition gp.item equals us_item of (H.eccn_paragraph of 9, T.ProductGroup.A, 515, [T.ParagraphStep.Letter content 5])
+  definition gp.destination equals G.Country.India
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS2]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.chart_grounds = [S738_4.Ground.ChartFootnote content 7]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsColumn2]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+Footnote 10: a firearm to the United Kingdom, which no NS or RS column reaches.
+
+```catala
+#[test] declaration scope Gp1Footnote10:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Footnote10:
+  definition gp.item equals us_item of (H.eccn of 0, T.ProductGroup.A, 501)
+  definition gp.destination equals G.Country.UnitedKingdom
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.NS1; C.Column.RS1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: true
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+### Rows with no cells, and rows with other footnotes
+
+An item with only AT 1 to Cuba and to Iran: neither section requires a license,
+and the rest is in Part 746. GP 1 is not modelled. North Korea with RS 1 applies.
+
+```catala
+#[test] declaration scope Gp1CubaAtOnly:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1CubaAtOnly:
+  definition gp.item equals us_item of (H.eccn of 9, T.ProductGroup.A, 991)
+  definition gp.destination equals G.Country.Cuba
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1IranAtOnly:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1IranAtOnly:
+  definition gp.item equals us_item of (H.eccn of 9, T.ProductGroup.A, 991)
+  definition gp.destination equals G.Country.Iran
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1NorthKoreaRs1:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1NorthKoreaRs1:
+  definition gp.item equals us_item of (H.eccn of 6, T.ProductGroup.A, 2)
+  definition gp.destination equals G.Country.NorthKorea
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.RS1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.rs_requirements = [S742_6.Requirement.RsColumn1]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+Lebanon carries footnote 1, Russia footnote 6: still not modelled when nothing
+else requires a license.
+
+```catala
+#[test] declaration scope Gp1LebanonFootnote1:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1LebanonFootnote1:
+  definition gp.item equals us_item of (H.eccn of 9, T.ProductGroup.A, 991)
+  definition gp.destination equals G.Country.Lebanon
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.uncoded_chart_footnotes = [1]
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1RussiaFootnote6:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1RussiaFootnote6:
+  definition gp.item equals us_item of (H.eccn of 9, T.ProductGroup.A, 991)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.uncoded_chart_footnotes = [6]
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+### Requirements only the CCL states
+
+3A069 to Macau, 9A004.y to China and to Venezuela, and 3A999 to Iraq: § 742.6(a)
+requires nothing, but the CCL does, so GP 1 is not modelled (README questions
+126, 127 and 139). To other destinations the same items are not held back.
+
+```catala
+#[test] declaration scope Gp1Ccl3A069Macau:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl3A069Macau:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.A, 69)
+  definition gp.destination equals G.Country.Macau
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1Ccl3E069China:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl3E069China:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.E, 69)
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1Ccl9A004yChina:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl9A004yChina:
+  definition gp.item equals us_item of (H.eccn_paragraph of 9, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 25])
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1Ccl9A004yHongKong:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl9A004yHongKong:
+  definition gp.item equals us_item of (H.eccn_paragraph of 9, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 25])
+  definition gp.destination equals G.Country.HongKong
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1Ccl9A004yVenezuela:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl9A004yVenezuela:
+  definition gp.item equals us_item of (H.eccn_paragraph of 9, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 25])
+  definition gp.destination equals G.Country.Venezuela
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1Ccl3A999Iraq:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl3A999Iraq:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.A, 999)
+  definition gp.destination equals G.Country.Iraq
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.NotModelled
+```
+
+```catala
+#[test] declaration scope Gp1Ccl3A069Chad:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl3A069Chad:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.A, 69)
+  definition gp.destination equals G.Country.Chad
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+```catala
+#[test] declaration scope Gp1Ccl9A004xChina:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1Ccl9A004xChina:
+  definition gp.item equals us_item of (H.eccn_paragraph of 9, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 24])
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: [C.Column.AT1]
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.ccl_requirement_not_in_742_6
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+```
+
+### General Order No. 6
+
+A deemed export of 3E905 "technology" whose NS entry references § 742.4(a)(5), to
+a Chinese national: GP 1 applies, with the flag to check General Order No. 6. An
+Export of it that is not deemed carries no flag.
+
+```catala
+#[test] declaration scope Gp1GeneralOrder6:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1GeneralOrder6:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.E, 905)
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals true
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: []
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts but replace { -- ns_entry_references_a_5: true }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = [S742_4.Requirement.NsWorldwide]
+  assertion gp.general_order_6_to_check
+  assertion gp.gp1 = S736_2.Outcome.Applies
+```
+
+```catala
+#[test] declaration scope Gp1GeneralOrder6NotDeemed:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp1GeneralOrder6NotDeemed:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.E, 905)
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals S736_2.ChartFacts {
+    -- columns: []
+    -- refers_to_other_provision: false
+    -- listed_in_footnote_10: false
+  }
+  definition gp.ns_facts equals no_ns_facts but replace { -- ns_entry_references_a_5: true }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.ns_requirements = [S742_4.Requirement.NsWorldwide]
+  assertion not gp.general_order_6_to_check
+  assertion gp.gp1 = S736_2.Outcome.Applies
 ```
 
 ## General Prohibition Two
@@ -296,11 +1172,14 @@ scope Gp2AboveDeMinimis:
   definition gp.item equals H.foreign_item of item_2a000a
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.gp2_a_above_de_minimis
   assertion gp.gp2 = S736_2.Outcome.Applies
@@ -319,11 +1198,14 @@ scope Gp2BelowDeMinimis:
   definition gp.item equals H.foreign_item of item_2a000a
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $100
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion not gp.gp2_a_above_de_minimis
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
 ```
@@ -340,11 +1222,14 @@ scope Gp2Ear99AboveDeMinimis:
   definition gp.item equals H.foreign_item of T.Classification.Ear99
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
   definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.gp2_a_above_de_minimis
   assertion gp.gp2 = S736_2.Outcome.NotModelled
 ```
@@ -360,11 +1245,14 @@ scope Gp2TransferNotNamed:
   definition gp.item equals H.foreign_item of item_2a000a
   definition gp.destination equals G.Country.Chad
   definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
   definition gp.chart_facts equals ns2_at1
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
 ```
 
@@ -383,10 +1271,13 @@ scope Gp3ForeignDirectProduct:
   definition gp.item equals fdp_item
   definition gp.destination equals G.Country.China
   definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.gp3_in_scope
   assertion gp.gp3 = S736_2.Outcome.NotModelled
@@ -407,12 +1298,15 @@ scope Gp3IsInformed:
   definition gp.item equals H.foreign_item of (H.eccn of 3, T.ProductGroup.A, 1)
   definition gp.destination equals G.Country.Canada
   definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known but replace {
     -- informed_by_bis_subject_to_ear: true
   }
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.fdp_rules = [S734_9.FdpRule.IsInformed]
   assertion gp.gp3 = S736_2.Outcome.NotModelled
@@ -428,10 +1322,13 @@ scope Gp3Transfer:
   definition gp.item equals fdp_item
   definition gp.destination equals G.Country.China
   definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion gp.gp3 = S736_2.Outcome.NotModelled
 ```
 
@@ -447,10 +1344,13 @@ scope Gp3NotCaught:
   definition gp.item equals fdp_item
   definition gp.destination equals G.Country.Canada
   definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
   definition gp.transaction equals H.nothing_known
   definition gp.scope_facts equals H.foreign_made
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
   assertion not gp.subject_to_ear
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
 ```
