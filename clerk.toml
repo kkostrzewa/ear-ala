@@ -4,5 +4,5 @@ include_dirs = [ "common", "ear/part_734", "ear/part_736", "ear/part_738", "ear/
 
 [[target]]
 name = "ear"
-modules = [ "Ear_types", "Supp1_740_country_groups", "Supp1_738_country_chart", "S738_4", "S738_2", "S772_1", "S734_9", "S734_4", "S734_3", "S734_13", "S734_19", "S736_2", "S740_2", "S740_3", "S740_4", "S742_1", "Test_helpers" ]
+modules = [ "Ear_types", "Supp1_740_country_groups", "Supp1_738_country_chart", "S738_4", "S738_2", "S772_1", "S734_9", "S734_4", "S734_3", "S734_13", "S734_19", "S736_2", "S740_2", "S740_3", "S740_4", "S742_1", "S742_4", "Test_helpers" ]
 tests = [ "tests" ]

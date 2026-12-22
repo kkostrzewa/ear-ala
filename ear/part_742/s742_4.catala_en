@@ -1,0 +1,438 @@
+# § 742.4(a) National security (NS) license requirements
+
+> Module S742_4
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S734_4
+
+> Using S734_13
+
+Source: eCFR, 15 CFR 742.4(a), as of 2026-12-15. See `VERSION.md`.
+
+`NationalSecurityRequirement` says which paragraphs of § 742.4(a) require a
+license for an item, an activity and a destination. An empty list means only
+that § 742.4(a) requires none: the item may need a license for another reason
+for control, or under Part 744 or 746. A requirement found here stands unless a
+License Exception applies. The licensing policy in § 742.4(b) to (d) is not
+quoted (issue #28).
+
+Decided with the user on 2026-12-22 (issue #27): the scope follows the text and
+not the Country Chart; it is **not connected** to `S736_2.GeneralProhibitions`,
+because an item may also fall under § 742.6, so an empty list here cannot clear
+General Prohibition One; and supplement no. 4 to part 742 is an input until it
+is modelled (issue #41).
+
+The inputs `activity`, `deemed` and `destination` are what
+`S734_13.ActivityDefinitions` computes. For a deemed export or reexport the
+destination is the foreign person's most recent country of citizenship or
+permanent residency. The item is assumed to be subject to the EAR.
+
+## Hong Kong
+
+The text names Macau and Country Group D:5, and this model keeps Hong Kong as a
+destination of its own in no Country Group (README question 60). If Hong Kong
+is to be treated as part of China, which is in D:1 and D:5, an empty answer
+would be wrong. So the paragraphs are evaluated twice, with Hong Kong as in no
+group and with Hong Kong as in China's groups. `requirements` is the first
+answer; `hong_kong_not_determined` lists the paragraphs that require a license
+only on the second. It covers Hong Kong as a destination, a headquarters or the
+country of a foreign person, under (a)(4) and (a)(5) (README question 108).
+
+```catala-metadata
+declaration structure NsFacts:
+  ## 6A003.b.4.b: 111,000 or fewer elements, 60 Hz or less ((a)(2), (a)(3)).
+  data camera_111000_elements_60_hz_or_less content boolean
+  ## A camera exported or reexported pursuant to an authorization described in
+  ## § 742.6(a)(2)(iii) or (v) ((a)(3)).
+  data camera_under_742_6_a_2_authorization content boolean
+  data subject_under_734_4_a_8_or_734_9_k content boolean
+  ## The entity reexporting or exporting from abroad ((a)(4)(ii)(B), (C)).
+  data entity_in_supplement_4_country content boolean
+  data entity_in_equivalent_controls_country content boolean
+  data entity_and_parent_headquarters content list of S734_13.Place
+  ## The ECCN has an NS license requirement that references § 742.4(a)(5) for
+  ## this item.
+  data ns_entry_references_a_5 content boolean
+  ## The "software" or "technology" is for the items (a)(5)(ii)(B)(1) names.
+  data for_items_named_in_a_5_ii_B content boolean
+  ## An employee or contractor already employed, as of September 6, 2024, by
+  ## an entity subject to the control ((a)(5)(ii)(A)).
+  data employed_as_of_2024_09_06 content boolean
+  data prohibited_person_under_part_744 content boolean
+
+declaration enumeration Requirement:
+  -- NsColumn1                    # (a)(1)
+  -- NsColumn2                    # (a)(2)
+  -- NsCameras                    # (a)(3)
+  -- NsSemiconductorEquipment     # (a)(4)
+  -- NsWorldwide                  # (a)(5)
+
+declaration macau_or_d5 content boolean
+  depends on c content G.Country, hong_kong_as_china content boolean
+  equals
+    c = G.Country.Macau or G.in_d5 of c or
+    (hong_kong_as_china and c = G.Country.HongKong)
+
+declaration d1_or_d5 content boolean
+  depends on c content G.Country, hong_kong_as_china content boolean
+  equals
+    G.in_d1 of c or G.in_d5 of c or
+    (hong_kong_as_china and c = G.Country.HongKong)
+
+## The paragraphs, on one treatment of Hong Kong.
+declaration scope NsParagraphs:
+  input hong_kong_as_china content boolean
+  input classification content T.Classification
+  input columns content list of C.Column
+  input activity content S734_13.Activity
+  input deemed content boolean
+  input destination content G.Country
+  input facts content NsFacts
+  internal export_or_reexport content boolean
+  internal lower_specification_camera condition
+  internal a_1 condition
+  internal a_2 condition
+  internal a_3 condition
+  internal a_4_scope condition
+  internal a_4_ii_not_headquartered_there condition
+  internal a_4_ii_B condition
+  internal a_4_ii_C condition
+  internal a_4 condition
+  output gaafet_to_d1_or_d5_national condition
+  internal a_5_ii_A condition
+  internal a_5_ii_B condition
+  internal a_5 condition
+  output requirements content list of Requirement
+
+scope NsParagraphs:
+  definition export_or_reexport equals
+    activity = S734_13.Activity.Export or activity = S734_13.Activity.Reexport
+
+  definition requirements equals
+    (if a_1 then [NsColumn1] else []) ++
+    (if a_2 then [NsColumn2] else []) ++
+    (if a_3 then [NsCameras] else []) ++
+    (if a_4 then [NsSemiconductorEquipment] else []) ++
+    (if a_5 then [NsWorldwide] else [])
+
+declaration scope NationalSecurityRequirement:
+  input classification content T.Classification
+  input columns content list of C.Column
+  input activity content S734_13.Activity
+  input deemed content boolean
+  input destination content G.Country
+  input facts content NsFacts
+  as_written scope NsParagraphs
+  as_china scope NsParagraphs
+  output requirements content list of Requirement
+  output hong_kong_not_determined content list of Requirement
+  output general_order_6_to_check content boolean
+
+scope NationalSecurityRequirement:
+  definition as_written.hong_kong_as_china equals false
+  definition as_written.classification equals classification
+  definition as_written.columns equals columns
+  definition as_written.activity equals activity
+  definition as_written.deemed equals deemed
+  definition as_written.destination equals destination
+  definition as_written.facts equals facts
+
+  definition as_china.hong_kong_as_china equals true
+  definition as_china.classification equals classification
+  definition as_china.columns equals columns
+  definition as_china.activity equals activity
+  definition as_china.deemed equals deemed
+  definition as_china.destination equals destination
+  definition as_china.facts equals facts
+
+  definition requirements equals as_written.requirements
+  definition hong_kong_not_determined equals
+    list of q among as_china.requirements such that
+      not (exists w among as_written.requirements such that w = q)
+  definition general_order_6_to_check equals
+    as_china.gaafet_to_d1_or_d5_national and
+    exists q among as_china.requirements such that q = NsWorldwide
+```
+
+#### § 742.4(a)
+
+(a) License requirements. It is the policy of the United States to restrict the export and reexport of items that would make a significant contribution to the military potential of any other destination or combination of destinations that would prove detrimental to the national security (NS) of the United States. Generally, items on the Commerce Control List in supplement no. 1 to part 774 of the EAR that have a reason for control of NS are those that are also listed on the Wassenaar Arrangement's “List of Dual-use Goods and Technologies,” as well as some items listed on the Wassenaar Arrangement's “Munitions List.” “600 series” items and 9x515 items are also controlled for NS reasons.
+
+No code: the policy, and a general description of what is controlled for NS
+reasons. Whether an item is, and in which column, is read from its ECCN
+(`columns` and `ns_entry_references_a_5`).
+
+#### § 742.4(a)(1)
+
+(1) National Security column 1 (NS:1). A license is required for exports and reexports to all destinations, except Australia, Canada, or the United Kingdom, for all items in ECCNs on the CCL that include NS Column 1 in the Country Chart column of the “License Requirements” section.
+
+Coded from the text, not from the Country Chart. The item's columns are the
+input `columns`, as for `S738_4.CountryChart`. A test checks that the text and
+the chart agree on every row of the chart that has cells.
+
+"All destinations" is read literally, so Cuba, Iran and North Korea, which
+have no cells in the chart, are included (README question 101).
+
+```catala-metadata
+declaration ns1_destination content boolean
+  depends on c content G.Country
+  equals
+    not (c = G.Country.Australia or c = G.Country.Canada or
+         c = G.Country.UnitedKingdom)
+```
+
+```catala
+scope NsParagraphs:
+  rule a_1 under condition
+    export_or_reexport and
+    (exists col among columns such that col = C.Column.NS1) and
+    ns1_destination of destination
+  consequence fulfilled
+```
+
+#### § 742.4(a)(2)
+
+(2) National Security column 2 (NS:2). A license is required to all destinations except those specified in Country Group A:1 (see supplement no. 1 to part 740 of the EAR), for all items in ECCNs on the CCL that include NS column 2 in the Commerce Country Chart column of the “License Requirements” section except those cameras in ECCN 6A003.b.4.b that have a focal plane array with 111,000 or fewer elements and a frame rate of 60 Hz or less.
+
+As (1). Liechtenstein is not in Country Group A:1, but § 738.3(b) says to refer
+to Switzerland for it, and Switzerland is; the chart has no "X" for either.
+The model treats it as Switzerland (decided with the user on 2026-12-22;
+README question 102). The text names no activity; it is read as exports and
+reexports, like (1), because only (4) names transfers (in-country) (README
+question 103).
+
+The cameras excepted here are those in (3).
+
+```catala-metadata
+declaration in_a1_or_liechtenstein content boolean
+  depends on c content G.Country
+  equals G.in_a1 of c or c = G.Country.Liechtenstein
+
+declaration ns2_destination content boolean
+  depends on c content G.Country
+  equals not (in_a1_or_liechtenstein of c)
+```
+
+```catala
+scope NsParagraphs:
+  rule a_2 under condition
+    export_or_reexport and
+    (exists col among columns such that col = C.Column.NS2) and
+    ns2_destination of destination and
+    not lower_specification_camera
+  consequence fulfilled
+```
+
+#### § 742.4(a)(3)
+
+(3) 6A003.b.4.b. A license is required to all destinations except those specified in Country Group A:1 (see supplement no. 1 to part 740 of the EAR) for those cameras in ECCN 6A003.b.4.b that have a focal plane array with 111,000 or fewer elements and a frame rate of 60 Hz or less and for cameras being exported or reexported pursuant to an authorization described in § 742.6(a)(2)(iii) or (v). The purpose of this control is to ensure that these items do not contribute to the military potential of destinations specified in Country Group D:1 (see supplement no. 1 to part 740 of the EAR) that would prove detrimental to the national security of the United States.
+
+Two groups: cameras in 6A003.b.4.b with the focal plane array and frame rate
+described, and cameras exported or reexported under an authorization described
+in § 742.6(a)(2)(iii) or (v). Both facts are inputs; § 742.6 is not modelled.
+The second group is not limited to 6A003.b.4.b, because its words are not,
+although the heading is (README question 104). The last sentence is the
+purpose, not a condition.
+
+```catala
+scope NsParagraphs:
+  rule lower_specification_camera under condition
+    facts.camera_111000_elements_60_hz_or_less and
+    T.matches of classification, (T.Eccn {
+      -- category: 6
+      -- product_group: T.ProductGroup.A
+      -- entry_number: 3
+      -- paragraph: [ T.ParagraphStep.Letter content 2;
+                      T.ParagraphStep.Numeral content 4;
+                      T.ParagraphStep.Letter content 2 ]
+    })
+  consequence fulfilled
+
+  rule a_3 under condition
+    export_or_reexport and
+    (lower_specification_camera or
+     facts.camera_under_742_6_a_2_authorization) and
+    ns2_destination of destination
+  consequence fulfilled
+```
+
+#### § 742.4(a)(4)(i)
+
+(4) Certain semiconductor manufacturing equipment and associated software and technology—(i) Scope. A license is required for exports, reexports, exports from abroad, and transfers (in-country) to or within either Macau or a destination specified in Country Group D:5 in supplement no. 1 to part 740 of the EAR of items specified in 3B001.a.4, c, d, f.1, f.5, f.6, k to n, p.2, p.4, r, 3B002.c, 3D992, or 3E992.
+
+The 3B001 and 3B002 paragraphs are the same list as in § 734.4(a)(8), so
+`S734_4.sme_list` is used; 3D992 and 3E992 are whole entries. An export from
+abroad is entered as a `Reexport`, as in `S736_2`. "To or within" is read from
+the destination: for a transfer (in-country), the country it takes place in.
+
+Hong Kong is not named and is in no Country Group in this model (README
+question 60). See `hong_kong_not_determined`, above.
+
+```catala
+scope NsParagraphs:
+  rule a_4_scope under condition
+    not (activity = S734_13.Activity.NoActivity) and
+    (T.matches_any of classification, S734_4.sme_list or
+     T.matches_any of classification, [
+       T.entry of 3, T.ProductGroup.D, 992;
+       T.entry of 3, T.ProductGroup.E, 992 ]) and
+    macau_or_d5 of destination, hong_kong_as_china
+  consequence fulfilled
+
+  rule a_4 under condition
+    a_4_scope and not deemed and not a_4_ii_B and not a_4_ii_C
+  consequence fulfilled
+```
+
+#### § 742.4(a)(4)(ii)
+
+(ii) Exclusions. The license requirements in this paragraph (a)(4) do not apply to any of the following:
+
+Any one of (A) to (C) is enough. Coded under (i).
+
+#### § 742.4(a)(4)(ii)(A)
+
+(A) Deemed exports or deemed reexports.
+
+The input `deemed`, which `S734_13.ActivityDefinitions` computes. Coded under
+(i).
+
+#### § 742.4(a)(4)(ii)(B)
+
+(B) An item subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k) if the item is reexported or exported from abroad by an entity located in a country specified in supplement no. 4 to this part, and the entity is not headquartered or have an ultimate parent company headquartered in either Macau or a destination specified in Country Group D:5.
+
+Whether the item is subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k)
+is an input. Computing it would be circular: § 734.4(a)(8) itself asks whether
+the item is excluded from the requirement in this paragraph (README question
+105). Supplement no. 4 is not modelled yet (issue #41), so whether the entity
+is located in a listed country is an input (decided with the user on
+2026-12-22). Only reexports and exports from abroad are named, so a transfer
+(in-country) is not excluded.
+
+The user lists where the entity and its ultimate parent are headquartered;
+none may be Macau or in Country Group D:5. An empty list does not qualify.
+
+```catala
+scope NsParagraphs:
+  rule a_4_ii_not_headquartered_there under condition
+    number of facts.entity_and_parent_headquarters > 0 and
+    (for all p among facts.entity_and_parent_headquarters we have
+       (match p with pattern
+        -- UnitedStates: true
+        -- Abroad content c: not (macau_or_d5 of c, hong_kong_as_china)))
+  consequence fulfilled
+
+  rule a_4_ii_B under condition
+    facts.subject_under_734_4_a_8_or_734_9_k and
+    activity = S734_13.Activity.Reexport and
+    facts.entity_in_supplement_4_country and
+    a_4_ii_not_headquartered_there
+  consequence fulfilled
+```
+
+#### § 742.4(a)(4)(ii)(C)
+
+(C) An item subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k) if the item is reexported or exported from abroad by an entity located in a country that has implemented equivalent controls for items specified in paragraph (a)(4)(i) of this section, and the entity is not headquartered or have an ultimate parent company headquartered in either Macau or a destination specified in Country Group D:5. For the purposes of this paragraph, equivalent means the item is listed on the country's export control list and the country applies the same license review policy. To receive assistance in determining countries with equivalent controls, you may submit an advisory opinion in accordance with § 748.3(c) of the EAR.
+
+As (B), but whether the entity's country has implemented equivalent controls is
+an input, a judgment: it needs the same license review policy as well as a
+listing (README question 105).
+
+```catala
+scope NsParagraphs:
+  rule a_4_ii_C under condition
+    facts.subject_under_734_4_a_8_or_734_9_k and
+    activity = S734_13.Activity.Reexport and
+    facts.entity_in_equivalent_controls_country and
+    a_4_ii_not_headquartered_there
+  consequence fulfilled
+```
+
+#### § 742.4(a)(5)(i)
+
+(5)(i) Scope. A license is required for national security reasons to export or reexport any item subject to the EAR and specified on the Commerce Control List (supplement no. 1 to part 774) to any destination worldwide when the ECCN includes an NS license requirement that references this paragraph (a)(5) in the license requirement table of the ECCN.
+
+Whether the ECCN's NS entry references (a)(5) for this item is an input, as
+Part 774 is not modelled. Every destination counts. Exports and reexports only;
+a transfer (in-country) is not named. An item can fall under (4) and (5) at
+once, and both are then returned.
+
+```catala
+scope NsParagraphs:
+  rule a_5 under condition
+    export_or_reexport and
+    facts.ns_entry_references_a_5 and
+    not a_5_ii_A and not a_5_ii_B
+  consequence fulfilled
+```
+
+#### § 742.4(a)(5)(ii)
+
+(ii) Deemed export and deemed reexport exclusions. The license requirements in paragraph (a)(5)(i) of this section do not apply to deemed exports or deemed reexports of “technology” or “software” to the extent consistent with paragraphs (a)(5)(ii)(A) and (B) of this section.
+
+Coded under (A) and (B), and used under (i).
+
+#### § 742.4(a)(5)(ii)(A)
+
+(A) Grandfather Exclusion. Except for deemed exports or deemed reexports of “technology” in ECCN 3E905 to foreign persons whose most recent country of citizenship or permanent residency is a destination specified in Country Group D:1 or D:5 in supplement no. 1 to part 740 of the EAR (see GAAFET General License in supplement no. 1 to part 736 general order no. 6), the license requirements in paragraph (a)(5)(i) of this section do not apply to deemed exports or deemed reexports of “technology” or “software,” including for future advancements or versions of the same “technology” or “software,” to employees or contractors already employed by entities subject to this control as of September 6, 2024, and who are not prohibited persons under part 744 of the EAR, e.g., not listed on the Entity List (supplement no. 4 to part 744), Unverified List (supplement no. 6 to part 744), Military End-User List (supplement no. 7 to part 744) or listed on the Denied Persons List (https://www.bis.doc.gov). For purposes of this paragraph (a)(5)(ii), the employee need not be a permanent and regular employee as that term is defined in § 734.20(d), e.g., they may be newly hired.
+
+For a deemed export or reexport, `destination` is the foreign person's most
+recent country of citizenship or permanent residency (§§ 734.13(b),
+734.14(b)). The employment and the status under Part 744 are inputs. For 3E905
+"technology" to a person whose country is in D:1 or D:5 the exclusion does not
+apply; the text points to General Order No. 6 (the GAAFET General License),
+which is not modelled and is returned as `general_order_6_to_check` (README
+question 106).
+
+```catala
+scope NsParagraphs:
+  rule gaafet_to_d1_or_d5_national under condition
+    deemed and
+    T.matches of classification, (T.entry of 3, T.ProductGroup.E, 905) and
+    d1_or_d5 of destination, hong_kong_as_china
+  consequence fulfilled
+
+  rule a_5_ii_A under condition
+    deemed and
+    not gaafet_to_d1_or_d5_national and
+    facts.employed_as_of_2024_09_06 and
+    not facts.prohibited_person_under_part_744
+  consequence fulfilled
+```
+
+#### § 742.4(a)(5)(ii)(B)(1)
+
+(B) Deemed export and deemed reexport exclusion—(1) Limited exclusion. There is a limited deemed export or deemed reexport exclusion from the license requirements in paragraph (a)(5)(i) of this section for the following “software” or “technology” ECCNs unless for foreign persons whose most recent citizenship or permanent residency is a destination specified in Country Group D:1 or D:5: ECCNs 2D910; 2E910; 3D001 (“software” for “EUV” masks and reticles in ECCN 3B001.q); 3D901 (for “software” for quantum items in ECCNs 3A901.b and 3B904 and for scanning electron microscopes (SEM) in ECCN 3B903); 3D907 “software” designed to extract “GDSII” or equivalent data; 3E001 (“technology” for “EUV” masks and reticles in ECCN 3B001.q); and 3E901 (for “technology” for quantum items in 3A901, 3A904, 3B904, 3C907, 3C908, and 3C909, and for SEMs in ECCN 3B903); 3E905 (“technology” according to the General Technology Note for the “development” or “production” of integrated circuits or devices, using “Gate all-around Field-Effect Transistor” (“GAAFET”) structures); 4D906 “software” (for quantum items in 4A906), and 4E906 “technology” (for quantum items in ECCNs 4A906 or 4D906).
+
+The ECCN is matched from the classification. For the entries the paragraph
+limits with "for ..." (3D001, 3D901, 3E001, 3E901, 4D906 and 4E906), whether
+the "software" or "technology" is for the items named is an input. The words
+after 3D907 and 3E905 are read as describing the whole entry, as their headings
+do in the CCL (README question 107). The paragraph is numbered (1) but no (2)
+follows it.
+
+```catala
+scope NsParagraphs:
+  rule a_5_ii_B under condition
+    deemed and
+    not (d1_or_d5 of destination, hong_kong_as_china) and
+    (T.matches_any of classification, [
+       T.entry of 2, T.ProductGroup.D, 910;
+       T.entry of 2, T.ProductGroup.E, 910;
+       T.entry of 3, T.ProductGroup.D, 907;
+       T.entry of 3, T.ProductGroup.E, 905 ] or
+     (facts.for_items_named_in_a_5_ii_B and
+      T.matches_any of classification, [
+        T.entry of 3, T.ProductGroup.D, 1;
+        T.entry of 3, T.ProductGroup.D, 901;
+        T.entry of 3, T.ProductGroup.E, 1;
+        T.entry of 3, T.ProductGroup.E, 901;
+        T.entry of 4, T.ProductGroup.D, 906;
+        T.entry of 4, T.ProductGroup.E, 906 ]))
+  consequence fulfilled
+```
