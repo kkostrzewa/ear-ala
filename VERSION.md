@@ -42,7 +42,9 @@ is what `tools/sync_check.py` compares the quotes against.
 To move to a newer snapshot: fetch the new XML into a new dated folder, run
 `python3 tools/sync_check.py check --online`, update each quote whose state is
 not `in_sync`, re-review the code under it, then update the hashes in the
-`sync.toml` files and this table.
+`sync.toml` files and this table. Then run
+`python3 tools/sync_status.py words`, which counts the section words of the new
+snapshot for the coverage figures.
 
 This model is not legal advice and has not been reviewed by an export-control
 professional. See `PLAN.md` for its scope and limits.

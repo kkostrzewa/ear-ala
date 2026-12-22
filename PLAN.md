@@ -105,6 +105,13 @@ in CI (`.github/workflows/`):
   opened: an API failure says nothing about the law. A run that fails this
   way needs a look, and a re-run once eCFR is back.
 
+* `sync-status.yml`, weekly, on each push to `main` and by hand: writes the
+  sync status file with `tools/sync_status.py` and publishes it on the
+  `status` branch for ear-ala-web (issue #168; fields in `README.md`). Unlike
+  `check --online`, it compares generated tables with today's text, treats a
+  removed section as drift (for `check --online` its 404 is an API failure),
+  and does not count an amendment that leaves our quotes alone as drift.
+
 GitHub disables scheduled workflows in a public repository after 60 days
 without repository activity, and says so only by email. When work pauses
 for that long, re-enable `ecfr-drift` in the Actions tab, or run it by hand.

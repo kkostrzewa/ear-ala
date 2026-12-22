@@ -1,0 +1,73 @@
+# Write the sync status file (tools/sync_status.py) and publish it on the
+# `status` branch, where ear-ala-web reads it. Nothing is committed to main.
+# Weekly, on every push to main, and by hand. It opens no issue: that is
+# ecfr-drift.yml's job.
+#
+# If the check fails, a file with state "unknown" is still published, and then
+# the run fails. See README.md, "Sync status file".
+name: sync-status
+
+on:
+  schedule:
+    - cron: "13 6 * * 1"   # Mondays, 06:13 UTC, after ecfr-drift
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to push the status branch
+
+concurrency:
+  group: sync-status
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the status branch, or start it
+        run: |
+          rc=0
+          git ls-remote --exit-code --heads origin status || rc=$?
+          case $rc in
+            0) git fetch --depth 1 origin status
+               git worktree add -B status "$RUNNER_TEMP/status" FETCH_HEAD ;;
+            2) git worktree add --orphan -b status "$RUNNER_TEMP/status" ;;
+            *) echo "::error::cannot tell whether the status branch exists"; exit 1 ;;
+          esac
+
+      - name: Check
+        id: check
+        run: |
+          rc=0
+          python3 tools/sync_status.py status \
+            --previous "$RUNNER_TEMP/status/sync-status.json" \
+            --output "$RUNNER_TEMP/sync-status.json" || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        working-directory: ${{ runner.temp }}/status
+        run: |
+          cp "$RUNNER_TEMP/sync-status.json" sync-status.json
+          cat > README.md <<'EOF'
+          `sync-status.json` is written by the `sync-status` workflow. Do not edit
+          or delete this branch: ear-ala-web reads the file from it. The fields are
+          explained in the README on `main`.
+
+          This project is not legal advice.
+          EOF
+          git add sync-status.json README.md
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Sync status for ${GITHUB_SHA::7}"
+          git push origin status
+
+      - name: Fail if the check gave no result
+        if: steps.check.outputs.rc != '0'
+        run: |
+          echo "::error::The check gave no result (exit ${{ steps.check.outputs.rc }}; 3 is an eCFR API failure). State published: unknown."
+          exit 1
