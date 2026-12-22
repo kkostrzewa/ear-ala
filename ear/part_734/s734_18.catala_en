@@ -15,7 +15,8 @@ is `NoActivity`, whatever definition in §§ 734.13 to 734.17 it meets.
 § 734.18 to it too (README question 92). `not_an_activity_under` lists the
 paragraphs that apply, among those that need facts of their own: (1), (3) and
 (5). An event (2) or (4) describes meets no definition to begin with, so they
-are not listed.
+are not listed. The list also takes the paragraphs of § 734.20
+(`s734_20.catala_en`).
 
 ```catala
 scope ActivityDefinitions:
@@ -25,7 +26,13 @@ scope ActivityDefinitions:
     (if transfer_among_non_foreign_persons
      then [NonActivity.Section734_18_a_3] else []) ++
     (if protected_sending_or_storage
-     then [NonActivity.Section734_18_a_5] else [])
+     then [NonActivity.Section734_18_a_5] else []) ++
+    (if authorized_release
+     then [NonActivity.Section734_20_a] else []) ++
+    (if release_to_a5_national
+     then [NonActivity.Section734_20_b] else []) ++
+    (if release_to_other_national
+     then [NonActivity.Section734_20_c] else [])
 ```
 
 #### § 734.18(a)(1)

@@ -91,7 +91,7 @@ scope ReexportShipment:
   assertion r.activity = S734_13.Activity.Reexport
   assertion r.destinations = [G.Country.China]
   assertion not r.deemed
-  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_20]
+  assertion r.exceptions_to_check = []
 ```
 
 The same, for an item not subject to the EAR: no reexport.
@@ -190,6 +190,7 @@ scope DeemedExport:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.Export
@@ -211,6 +212,7 @@ scope DeemedExportSourceCode:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.India
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.Export
@@ -231,6 +233,7 @@ scope ObjectCodeNotDeemedExport:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.NoActivity
@@ -251,6 +254,7 @@ scope ReleaseToUsPerson:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: false
       -- recipient_country: G.Country.Germany
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.NoActivity
@@ -271,6 +275,7 @@ scope DeemedReexport:
       -- location: S734_13.Place.Abroad content G.Country.Germany
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.India
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.Reexport
@@ -292,6 +297,7 @@ scope ReleaseAbroadSameCountry:
       -- location: S734_13.Place.Abroad content G.Country.Germany
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.Germany
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.NoActivity
@@ -312,6 +318,7 @@ scope DeemedReexportNotSubject:
       -- location: S734_13.Place.Abroad content G.Country.Germany
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.India
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals false
   assertion r.activity = S734_13.Activity.NoActivity
@@ -512,6 +519,7 @@ scope EncryptionSourceDeemedExport:
       -- location: S734_13.Place.UnitedStates
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.Export
@@ -535,6 +543,7 @@ scope EncryptionSourceReleaseAbroad:
       -- location: S734_13.Place.Abroad content G.Country.Germany
       -- recipient_foreign_person: true
       -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
     }
   definition r.item_subject_to_ear equals true
   assertion r.activity = S734_13.Activity.Reexport

@@ -1,0 +1,2073 @@
+# Tests: § 734.20, activities that are not deemed reexports
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_13
+
+Each test runs `S734_13.ActivityDefinitions` for one release of an item
+subject to the EAR. Expected answers were worked out from the text quoted in
+`ear/part_734/s734_20.catala_en` and the Country Groups before the tests were
+run. Unless a test says otherwise, an authorized entity in Germany releases
+technology there to its permanent employee, whose most recent country is China.
+
+## Scope of the section
+
+The § 734.20 facts are not given: a deemed reexport, with § 734.20 left to check.
+
+```catala
+#[test] declaration scope FactsNotGiven:
+  r scope S734_13.ActivityDefinitions
+
+scope FactsNotGiven:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.NotGiven
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = [S734_13.ExceptionToCheck.Section734_20]
+```
+
+All of (b) would be met but for the place, the United States: still a deemed export (README question 96).
+
+```catala
+#[test] declaration scope ReleaseInTheUnitedStates:
+  r scope S734_13.ActivityDefinitions
+
+scope ReleaseInTheUnitedStates:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.UnitedStates
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Export
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+## Authorized release (§ 734.20(a))
+
+The entity is authorized and knows that export to the person's country would be. (a) does not ask about employment.
+
+```catala
+#[test] declaration scope AuthorizedRelease:
+  r scope S734_13.ActivityDefinitions
+
+scope AuthorizedRelease:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: true
+        -- bona_fide_employee: false
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_a]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+Without the knowledge of (a)(2): a deemed reexport.
+
+```catala
+#[test] declaration scope AuthorizedReleaseNoKnowledge:
+  r scope S734_13.ActivityDefinitions
+
+scope AuthorizedReleaseNoKnowledge:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: false
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The entity is not itself authorized to receive the technology: (a), (b) and (c) all fail.
+
+```catala
+#[test] declaration scope AuthorizedReleaseEntityNotAuthorized:
+  r scope S734_13.ActivityDefinitions
+
+scope AuthorizedReleaseEntityNotAuthorized:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: false
+        -- knows_export_to_recipient_country_authorized: true
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The releasing entity is not outside the United States: all three fail.
+
+```catala
+#[test] declaration scope AuthorizedReleaseEntityInUs:
+  r scope S734_13.ActivityDefinitions
+
+scope AuthorizedReleaseEntityInUs:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: false
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: true
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+## Release to Country Group A:5 nationals (§ 734.20(b))
+
+In these tests (c) is not met, because the entity has no effective procedures against diversion.
+
+A national of France only, in Germany: not a deemed reexport.
+
+```catala
+#[test] declaration scope A5National:
+  r scope S734_13.ActivityDefinitions
+
+scope A5National:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_b]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+A national of France and Germany: no nationality outside A:5 (README question 97).
+
+```catala
+#[test] declaration scope A5DualNational:
+  r scope S734_13.ActivityDefinitions
+
+scope A5DualNational:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France; G.Country.Germany]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_b]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+A national of France and China: not exclusively A:5.
+
+```catala
+#[test] declaration scope A5AndOtherNational:
+  r scope S734_13.ActivityDefinitions
+
+scope A5AndOtherNational:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France; G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+No nationality entered: (b)(3) is not met.
+
+```catala
+#[test] declaration scope NoNationalityGiven:
+  r scope S734_13.ActivityDefinitions
+
+scope NoNationalityGiven:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: []
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The release is in Brazil, not in A:5: (b)(4) fails.
+
+```catala
+#[test] declaration scope A5NationalReleaseOutsideA5:
+  r scope S734_13.ActivityDefinitions
+
+scope A5NationalReleaseOutsideA5:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Brazil
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The release is not entirely within Germany: (b)(4) fails.
+
+```catala
+#[test] declaration scope A5NationalNotEntirely:
+  r scope S734_13.ActivityDefinitions
+
+scope A5NationalNotEntirely:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: false
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+A proscribed person: (b)(2) fails.
+
+```catala
+#[test] declaration scope A5NationalProscribed:
+  r scope S734_13.ActivityDefinitions
+
+scope A5NationalProscribed:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: true
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+Not a bona fide employee: (b)(2) fails.
+
+```catala
+#[test] declaration scope A5NationalNotBonaFide:
+  r scope S734_13.ActivityDefinitions
+
+scope A5NationalNotBonaFide:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: false
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+Not employed by the entity: (b)(2) fails.
+
+```catala
+#[test] declaration scope A5NationalNotEmployee:
+  r scope S734_13.ActivityDefinitions
+
+scope A5NationalNotEmployee:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.NotEmployed
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+## Permanent and regular employee (§ 734.20(d)(2))
+
+A contract employee meeting (ii)(A) to (D).
+
+```catala
+#[test] declaration scope ContractEmployee:
+  r scope S734_13.ActivityDefinitions
+
+scope ContractEmployee:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: true
+          -- under_entity_direction_and_control: true
+          -- full_time_and_exclusive: true
+          -- nondisclosure_certification: true
+          -- secondment: S734_13.Secondment.NotSeconded
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_b]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The same without (ii)(A).
+
+```catala
+#[test] declaration scope ContractEmployeeNotA:
+  r scope S734_13.ActivityDefinitions
+
+scope ContractEmployeeNotA:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: false
+          -- under_entity_direction_and_control: true
+          -- full_time_and_exclusive: true
+          -- nondisclosure_certification: true
+          -- secondment: S734_13.Secondment.NotSeconded
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The same without (ii)(B).
+
+```catala
+#[test] declaration scope ContractEmployeeNotB:
+  r scope S734_13.ActivityDefinitions
+
+scope ContractEmployeeNotB:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: true
+          -- under_entity_direction_and_control: false
+          -- full_time_and_exclusive: true
+          -- nondisclosure_certification: true
+          -- secondment: S734_13.Secondment.NotSeconded
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The same without (ii)(C).
+
+```catala
+#[test] declaration scope ContractEmployeeNotC:
+  r scope S734_13.ActivityDefinitions
+
+scope ContractEmployeeNotC:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: true
+          -- under_entity_direction_and_control: true
+          -- full_time_and_exclusive: false
+          -- nondisclosure_certification: true
+          -- secondment: S734_13.Secondment.NotSeconded
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The same without (ii)(D).
+
+```catala
+#[test] declaration scope ContractEmployeeNotD:
+  r scope S734_13.ActivityDefinitions
+
+scope ContractEmployeeNotD:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: true
+          -- under_entity_direction_and_control: true
+          -- full_time_and_exclusive: true
+          -- nondisclosure_certification: false
+          -- secondment: S734_13.Secondment.NotSeconded
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+Seconded by a staffing agency that has no other role and no access.
+
+```catala
+#[test] declaration scope SecondedEmployee:
+  r scope S734_13.ActivityDefinitions
+
+scope SecondedEmployee:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: true
+          -- under_entity_direction_and_control: true
+          -- full_time_and_exclusive: true
+          -- nondisclosure_certification: true
+          -- secondment: S734_13.Secondment.SecondedByAgency content S734_13.AgencyFacts {
+            -- no_role_other_than_providing_individual: true
+            -- no_access_to_controlled_technology: true
+          }
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_b]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The agency has another role in the work (note).
+
+```catala
+#[test] declaration scope SecondedAgencyRole:
+  r scope S734_13.ActivityDefinitions
+
+scope SecondedAgencyRole:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: true
+          -- under_entity_direction_and_control: true
+          -- full_time_and_exclusive: true
+          -- nondisclosure_certification: true
+          -- secondment: S734_13.Secondment.SecondedByAgency content S734_13.AgencyFacts {
+            -- no_role_other_than_providing_individual: false
+            -- no_access_to_controlled_technology: true
+          }
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The agency has access to controlled technology (note).
+
+```catala
+#[test] declaration scope SecondedAgencyAccess:
+  r scope S734_13.ActivityDefinitions
+
+scope SecondedAgencyAccess:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.ContractEmployee content S734_13.ContractFacts {
+          -- long_term_at_entity_locations: true
+          -- under_entity_direction_and_control: true
+          -- full_time_and_exclusive: true
+          -- nondisclosure_certification: true
+          -- secondment: S734_13.Secondment.SecondedByAgency content S734_13.AgencyFacts {
+            -- no_role_other_than_providing_individual: true
+            -- no_access_to_controlled_technology: false
+          }
+        }
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+## Release to other nationals (§ 734.20(c))
+
+In these tests the person is a national of China, so (b) is not met.
+
+Screened under (c)(5)(ii), no substantive contacts: not a deemed reexport.
+
+```catala
+#[test] declaration scope OtherNationalScreened:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalScreened:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+Substantive contacts with D:5 countries: (ii) is not met (README question 98).
+
+```catala
+#[test] declaration scope OtherNationalContacts:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalContacts:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: true
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The same, but BIS has determined otherwise.
+
+```catala
+#[test] declaration scope OtherNationalContactsBis:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalContactsBis:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: true
+          -- bis_determined_otherwise: true
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+Substantive contacts, but a host government security clearance: (i) is enough.
+
+```catala
+#[test] declaration scope OtherNationalContactsClearance:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalContactsClearance:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: true
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: true
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The screening of (ii) without (A).
+
+```catala
+#[test] declaration scope ScreeningNotA:
+  r scope S734_13.ActivityDefinitions
+
+scope ScreeningNotA:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: false
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The screening of (ii) without (B).
+
+```catala
+#[test] declaration scope ScreeningNotB:
+  r scope S734_13.ActivityDefinitions
+
+scope ScreeningNotB:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: false
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The screening of (ii) without (C).
+
+```catala
+#[test] declaration scope ScreeningNotC:
+  r scope S734_13.ActivityDefinitions
+
+scope ScreeningNotC:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: false
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The screening of (ii) without (D).
+
+```catala
+#[test] declaration scope ScreeningNotD:
+  r scope S734_13.ActivityDefinitions
+
+scope ScreeningNotD:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: false
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The screening of (ii) without (E).
+
+```catala
+#[test] declaration scope ScreeningNotE:
+  r scope S734_13.ActivityDefinitions
+
+scope ScreeningNotE:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: false
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+No screening, but (iii) applies.
+
+```catala
+#[test] declaration scope ItarUk:
+  r scope S734_13.ActivityDefinitions
+
+scope ItarUk:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: false
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: true
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+No screening, but (iv) applies.
+
+```catala
+#[test] declaration scope ItarCanada:
+  r scope S734_13.ActivityDefinitions
+
+scope ItarCanada:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: false
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: true
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+No screening, but (v) applies.
+
+```catala
+#[test] declaration scope ItarAustralia:
+  r scope S734_13.ActivityDefinitions
+
+scope ItarAustralia:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: false
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: true
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+No screening, but (vi) applies.
+
+```catala
+#[test] declaration scope ItarNetherlands:
+  r scope S734_13.ActivityDefinitions
+
+scope ItarNetherlands:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: false
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: true
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+No effective procedures against diversion: (c)(4) fails.
+
+```catala
+#[test] declaration scope OtherNationalNoProcedures:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalNoProcedures:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: false
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The release is in Brazil, where the entity has no presence: (c)(3) fails.
+
+```catala
+#[test] declaration scope OtherNationalElsewhere:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalElsewhere:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Brazil
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+The entity also operates in Brazil: (c)(3) is met.
+
+```catala
+#[test] declaration scope OtherNationalWhereEntityOperates:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalWhereEntityOperates:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Brazil
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany; G.Country.Brazil]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+Not entirely within Germany: (c)(3) fails.
+
+```catala
+#[test] declaration scope OtherNationalNotEntirely:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalNotEntirely:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: false
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+A proscribed person: (c)(2) fails.
+
+```catala
+#[test] declaration scope OtherNationalProscribed:
+  r scope S734_13.ActivityDefinitions
+
+scope OtherNationalProscribed:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: true
+        -- nationalities: [G.Country.China]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.Reexport
+  assertion r.not_an_activity_under = []
+  assertion r.destinations = [G.Country.China]
+  assertion r.deemed
+  assertion r.exceptions_to_check = []
+```
+
+An A:5 national can meet (c) as well as (b), whatever its heading says (README question 99).
+
+```catala
+#[test] declaration scope A5NationalUnderC:
+  r scope S734_13.ActivityDefinitions
+
+scope A5NationalUnderC:
+  definition r.event equals
+    S734_13.Event.Release content S734_13.Release {
+      -- released: S734_13.ReleasedContent.Technology
+      -- location: S734_13.Place.Abroad content G.Country.Germany
+      -- recipient_foreign_person: true
+      -- recipient_country: G.Country.China
+      -- deemed_reexport_facts: S734_13.DeemedReexportFacts.Given content S734_13.ReleasingEntityAndRecipient {
+        -- entity_outside_us: true
+        -- entity_authorized_to_receive: true
+        -- knows_export_to_recipient_country_authorized: false
+        -- bona_fide_employee: true
+        -- employment: S734_13.Employment.EmployedForAtLeastAYear
+        -- proscribed_person: false
+        -- nationalities: [G.Country.France]
+        -- entirely_within_location: true
+        -- entity_countries: [G.Country.Germany]
+        -- effective_diversion_procedures: true
+        -- host_government_security_clearance: false
+        -- screening: S734_13.EmployeeScreening {
+          -- screening_process_and_nda: true
+          -- screens_for_substantive_contacts: true
+          -- has_substantive_contacts: false
+          -- bis_determined_otherwise: false
+          -- security_plan_with_screening_procedures: true
+          -- keeps_records: true
+          -- makes_plans_and_records_available: true
+        }
+        -- uk_itar_126_18: false
+        -- canada_itar_126_18: false
+        -- australia_itar_3_7b: false
+        -- netherlands_itar_3_7c: false
+      }
+    }
+  definition r.item_subject_to_ear equals true
+  assertion r.activity = S734_13.Activity.NoActivity
+  assertion r.not_an_activity_under = [S734_13.NonActivity.Section734_20_b; S734_13.NonActivity.Section734_20_c]
+  assertion r.destinations = []
+  assertion not r.deemed
+  assertion r.exceptions_to_check = []
+```

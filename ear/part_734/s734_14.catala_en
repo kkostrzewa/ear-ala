@@ -9,8 +9,9 @@ to 734.16.
 
 (a) Except as set forth in §§ 734.18 and 734.20, Reexport means:
 
-§ 734.18 is applied in `activity` (`s734_13.catala_en`); § 734.20, not modelled
-yet (issue #107), is returned in `exceptions_to_check`.
+§§ 734.18 and 734.20 are applied in `activity` (`s734_13.catala_en`). Every
+paragraph of § 734.20 is about a release, so it is never an exception to
+(a)(1) or (a)(3).
 Every alternative below requires the item, "technology" or source code to be
 subject to the EAR (the input `item_subject_to_ear`).
 
@@ -98,9 +99,9 @@ D:5, including the transferor's own. Coded under (a)(3).
 
 (b) Any release outside of the United States of “technology” or source code subject to the EAR to a foreign person of another country is a deemed reexport to the foreign person's most recent country of citizenship or permanent residency, except as described in § 734.20.
 
-The destination is `recipient_country`, as for § 734.13(b). § 734.20 is
-returned in `exceptions_to_check`. Coded in `destinations`
-(`s734_13.catala_en`).
+The destination is `recipient_country`, as for § 734.13(b). Coded in
+`destinations` (`s734_13.catala_en`). § 734.20 is in `s734_20.catala_en`; it is
+returned in `exceptions_to_check` when the user has not given its facts.
 
 #### § 734.14(c)
 

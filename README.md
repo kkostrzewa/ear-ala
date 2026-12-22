@@ -37,7 +37,9 @@ are coded under § 734.3(b)(3). §§ 734.13 to 734.18 (export, reexport,
 release, transfer (in-country), encryption software, and activities that are
 none of these) are coded in a scope that computes the activity from facts
 about one event; it is not connected to the top level yet. § 734.19 (access
-information and software keys) has two scopes of its own. 514 tests pass.
+information and software keys) has two scopes of its own. § 734.20
+(activities that are not deemed reexports) is coded in the same scope as
+§§ 734.13 to 734.18. 556 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -69,6 +71,7 @@ ear/part_734/s734_16.catala_en      § 734.16: transfer (in-country), included b
 ear/part_734/s734_17.catala_en      § 734.17: export of encryption software, included by s734_13.catala_en
 ear/part_734/s734_18.catala_en      § 734.18: activities that are not exports, included by s734_13.catala_en
 ear/part_734/s734_19.catala_en      § 734.19: access information and software keys
+ear/part_734/s734_20.catala_en      § 734.20: activities that are not deemed reexports, included by s734_13.catala_en
 ear/part_734/s734_9.catala_en       § 734.9: shared product-scope scope, top level
 ear/part_734/s734_9_a.catala_en     § 734.9(a), included by s734_9.catala_en
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
@@ -155,7 +158,7 @@ Four through Ten, license requirements an ECCN states outside the chart, and
 the rules the chart's footnotes point to are all outside it. `S734_9.ForeignDirectProductRules`
 can still be called on its own for the FDP question alone.
 
-`S734_13.ActivityDefinitions` reads §§ 734.13 to 734.18: from facts about one
+`S734_13.ActivityDefinitions` reads §§ 734.13 to 734.18 and 734.20: from facts about one
 event (a shipment or transmission, a release, a spacecraft transfer, a change
 of end use or end user abroad, a transfer of encryption software to an embassy
 or affiliate, making encryption software available abroad, or a launch into
@@ -163,10 +166,10 @@ space) it says whether the event is an export, a reexport, a transfer
 (in-country) or none of them, whether it is a deemed export or reexport, and
 the destinations it counts as going to (the final destination; for a release,
 the person's most recent country of citizenship or permanent residency). When
-§ 734.18 makes it none of them, `not_an_activity_under` names the paragraph.
+§ 734.18 or § 734.20 makes it none of them, `not_an_activity_under` names the paragraph.
 `destination_not_stated` marks an export for which the text names no
-destination. `exceptions_to_check` lists what is left to check: § 734.20 (not
-modelled yet) for a reexport, and § 734.17 for a release of encryption source
+destination. `exceptions_to_check` lists what is left to check: § 734.20 for a deemed
+reexport when the facts it asks about are not given, and § 734.17 for a release of encryption source
 code (question 88). It is not connected to `S736_2.GeneralProhibitions`, which
 still takes the activity and destination as inputs.
 
@@ -265,6 +268,9 @@ only as good as they are:
 | For "technology" or "software" sent, taken or made available (`Protection`): whether it is unclassified, is never unencrypted between originator and recipient, has its means of decryption given to a third party, and is secured by FIPS 140-2 modules with the NIST procedures or by equally effective means; and the countries where it is intentionally stored | § 734.18(a)(5), (b) | technical judgments; "intentionally" is a judgment |
 | The transfer of the "technology" or "software" that a transfer of access information is compared with (`comparable_transfer`), and whether there is "knowledge" that it would result in an unauthorized release | § 734.19(a) | "knowledge" |
 | The classification of the software or hardware a software key is for, and whether the key allows use, renews a license or unlocks dormant functionality | § 734.19(b) | classification; a fact about the key |
+| For a release abroad, the facts of § 734.20 (`deemed_reexport_facts`), or that they are not given: whether the releasing entity is outside the United States and authorized to receive the "technology" or source code, and its "knowledge" that export to the person's country would be authorized | § 734.20(a), (b)(1), (c)(1) | "knowledge"; license requirements are not computed |
+| The person's employment (employed for at least a year, or a contract employee and the conditions of (d)(2)(ii) and its note), whether it is bona fide, whether they are a proscribed person, and every country they are a national of | § 734.20(b), (c)(2), (d)(2) | judgments and facts about the person |
+| Whether the release is entirely within the country named; the countries where the entity is located, conducts official business or operates; whether it has effective procedures to prevent diversion; which situation of (c)(5) applies, including screening for "substantive contacts" and what it found | § 734.20(b)(4), (c)(3) to (c)(5), (d)(1) | judgments and facts about the entity; the ITAR is not modelled |
 | Whether the foreign-made item is a commodity, software or technology, and its total value | § 734.3(a)(3), § 734.4 | EAR99 has no product group to read it from; values follow supplement no. 2 to part 734 |
 | Each piece of U.S.-origin content: classification, kind, value, and whether it is "controlled" | § 734.3(a)(3), § 734.4 | "controlled" depends on whether it would need a license to the destination (supplement no. 2 to part 734), which needs the Commerce Country Chart |
 | For content: AT-only software, integrated circuit, memory circuit, and its License Exception ENC history | § 734.4(a)(1), (a)(8), (a)(9), (b), notes to (c)(1) and (d)(1) | CCL lookups and facts about how it was exported |
@@ -795,6 +801,27 @@ concerns.
     the corresponding item. An EAR99 item has no ECCN; the model reads its key
     as EAR99. Note 2 takes keys that unlock dormant functionality out of (b)
     without saying how they are classified; the model gives no answer.
+96. § 734.20(b)(4) and (c)(3) allow a release "within the United States", but
+    § 734.20 only says what is not a deemed reexport, and a release in the
+    United States is a deemed export (§ 734.13(a)(2)). The model does not let
+    § 734.20 change a release in the United States, which leaves those words
+    with little or no effect.
+97. § 734.20(b)(3) requires "a national exclusively of a country in Country
+    Group A:5". The model reads this as having no nationality outside A:5, so
+    a national of two A:5 countries qualifies. It could also mean exactly one
+    nationality, which would be stricter.
+98. § 734.20(c)(5)(ii)(B) requires that the entity screen the employee for
+    substantive contacts with D:5 countries, and says that an employee who has
+    them "shall be presumed to raise a risk of diversion, unless BIS
+    determines otherwise". It does not say that such an employee cannot
+    qualify. The model treats the contacts as defeating (ii) unless BIS has
+    determined otherwise; the other situations in (c)(5) stay available.
+99. § 734.20(c) is headed "Release to other than Country Group A:5 nationals",
+    but its text does not exclude them. The model follows the text, so an A:5
+    national can qualify under (c) too.
+100. § 734.20(b)(4) requires the release to take place within "any such
+    country". The model reads this as any country in Country Group A:5, not
+    only the country the employee is a national of.
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs
 are modelled, are listed in `PLAN.md`.

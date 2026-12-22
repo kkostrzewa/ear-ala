@@ -18,6 +18,7 @@ is what `tools/sync_check.py` compares the quotes against.
 | 15 CFR 734.17 | 2024-04-19 | not recorded yet |
 | 15 CFR 734.18 | 2024-05-30 | not recorded yet |
 | 15 CFR 734.19 | 2024-12-05 | not recorded yet |
+| 15 CFR 734.20 | 2018-10-25 | not recorded yet |
 | 15 CFR 734.9 | 2026-11-19 | 91 FR 74976 |
 | 15 CFR 740.1 | 2017-01-03 | not recorded yet |
 | 15 CFR 740.2 | 2026-12-15 | not recorded yet |
