@@ -8,7 +8,7 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-21):** The top-level scope, `S736_2.GeneralProhibitions`
+**Status (2026-12-22):** The top-level scope, `S736_2.GeneralProhibitions`
 (§ 736.2), returns for each of the ten general prohibitions *applies*, *does
 not apply* or *not modelled*. General Prohibitions One to Three are modelled;
 Four to Ten are *not modelled*, so the model never says "no license
@@ -40,11 +40,11 @@ about one event; it is not connected to the top level yet. § 734.19 (access
 information and software keys) has two scopes of its own. § 734.20
 (activities that are not deemed reexports) is coded in the same scope as
 §§ 734.13 to 734.18. § 742.4(a)
-(national security license requirements) has a scope of its own, not connected
-to the top level. Supplement no. 4 to part 742 is generated, and no. 7 is
+(national security license requirements) has a scope of its own, used by General
+Prohibition One. Supplement no. 4 to part 742 is generated, and no. 7 is
 quoted without code. § 742.6(a) (regional stability license requirements) has a
-scope of its own too, also not connected; the rest of § 742.6 is not modelled.
-813 tests pass.
+scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
+843 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -145,11 +145,16 @@ a destination, and whether it is an export, a reexport or a transfer
 license is needed unless a License Exception or other authorization overcomes
 it; whether a License Exception is available is not modelled yet (see
 `S740_2` below). *Not modelled* is never "no
-license required". GP 1 is read through the Commerce Country Chart, GP 2
+license required". GP 1 is read through the Commerce Country Chart and the
+license requirements of §§ 742.4(a) and 742.6(a), GP 2
 through de minimis, and GP 3 through the FDP rules, as described below. GP 3
 is *not modelled* whenever § 734.9 catches the item, because the license
-requirements it points to (Parts 742, 744, 746) are not modelled. GP 4 to 10
-are always *not modelled*.
+requirements it points to (Parts 742, 744, 746) are not modelled, or, for
+§§ 742.4(a) and 742.6(a), not connected to it yet. GP 4 to 10
+are always *not modelled*. `ns_requirements` and `rs_requirements` list what
+§§ 742.4(a) and 742.6(a) require even when no general prohibition modelled here
+names the transaction, such as a transfer (in-country) of a U.S.-origin item:
+**read them together with the ten answers**.
 
 Underneath, the model answers one question: is an item "subject to the EAR" under § 734.3, and
 on which grounds? Those are: being in the United States, U.S. origin, U.S.
@@ -306,7 +311,8 @@ only as good as they are:
 | Whether the one-time report for commingled technology was filed | § 734.4(c)(3), (d)(3) | a fact |
 | The destination as a row of the Commerce Country Chart: a territory, possession, dependency or department not on the chart is entered as its country | § 738.3(b) | whether a place is such a territory is a fact outside the chart |
 | The item's Country Chart column identifiers (e.g. NS Column 2, AT Column 1), for its own ECCN paragraph | § 738.4(a)(2)(i) | read from the ECCN's "License Requirements" section; part 774 is not modelled |
-| Whether the ECCN's "License Requirements" section refers to another provision of the EAR | § 738.4(a)(1), (a)(2)(ii)(B) | a CCL lookup |
+| Whether the ECCN's "License Requirements" section refers to another provision of the EAR; at the top level, to one other than § 742.4(a) or § 742.6(a) | § 738.4(a)(1), (a)(2)(ii)(B) | a CCL lookup |
+| Whether the export or reexport is a deemed one (`deemed`) | §§ 742.4(a), 742.6(a) | computed by `S734_13.ActivityDefinitions`, not connected yet |
 | Whether the item is in the list of ECCNs in footnote 10 to the chart (firearms to Australia and the United Kingdom) | supp. no. 1 to part 738, footnote 10 | some entries turn on facts the classification does not carry |
 | The License Exception provision relied on: its section of Part 740 and paragraph path (e.g. § 740.9(a)(4)) | § 740.2(a) | which exception and paragraph to use is the user's choice; their terms are not modelled |
 | Whether the user's authorization to use License Exceptions has been suspended or revoked (`authorization_suspended_or_revoked`) | § 740.2(a)(1) | a fact |
@@ -556,12 +562,9 @@ concerns.
 49. GP 1 is read through the Country Chart. Where the chart marks no "X" but
     the ECCN refers to another provision, the row has no cells (Cuba, Iran,
     North Korea), the destination is not on the chart, or the row carries a
-    footnote the model does not code (footnotes 2, 3, 4, 6, 8 and 9, which
-    point to §§ 742.4, 742.6, 746.5, 746.6 and 746.8), GP 1 is *not
-    modelled*. Footnotes 2, 3 and 4 concern only some items (thermal imaging
-    cameras, 0A919), but they are on most European rows, so GP 1 is *not
-    modelled* there for any item with no "X". Coding them, or asking the user
-    whether they reach the item, would narrow this.
+    footnote the model does not code (footnotes 1, 6, 8 and 9, which
+    point to Part 746), GP 1 is *not modelled*. Footnotes 2, 3 and 4 point to
+    §§ 742.4(a) and 742.6(a), which GP 1 now reads too (questions 136 to 141).
 50. GP 2 (b)(2)(i) is a complete sentence: the foreign-made item must
     "require a license according to any of the provisions in the EAR" and
     incorporate more than a de minimis amount of controlled U.S. content.
@@ -1035,6 +1038,55 @@ concerns.
     paragraph names. Hong Kong is not among them (question 60), so the restriction
     does not apply to it by destination, and unlike § 742.6 (question 118) the
     model does not flag this.
+
+§§ 742.4(a) and 742.6(a) under General Prohibition One
+
+136. GP 1 (ii) asks whether a license is required "as indicated on the Country
+    Chart", and says that its scope is the item and destination "as that
+    combination is reflected on the Country Chart". Many requirements of
+    §§ 742.4(a) and 742.6(a), such as § 742.6(a)(6) for advanced computing items,
+    are not on the chart. The model counts them under GP 1. For this: footnote 1
+    to (ii) speaks of "selected controls that are not specified on the Country
+    Chart", and § 740.1(a) describes GP 1 by what the ECCNs indicate. Against it:
+    the words of (ii). Read literally, those requirements would fall under none
+    of the ten prohibitions for an export from the United States. Decided with
+    the maintainer.
+137. The chart marks an "X" in an NS or RS column for some transactions that the
+    text of § 742.4(a) or § 742.6(a) exempts, such as a camera authorized under
+    § 742.6(a)(2)(iii) or a military deployment under (a)(3). For those columns
+    the model follows the text, so GP 1 does not apply on that ground. **This
+    reading is permissive**: § 738.4(a)(2)(ii)(A) says that an "X" means a license
+    application "must be submitted" unless a License Exception applies. Decided
+    with the maintainer.
+138. For Cuba, Iran and North Korea the chart has no cells. The model returns that
+    GP 1 applies when § 742.4(a) or § 742.6(a) requires a license, which rests on
+    reading "all destinations" literally (question 101), and *not modelled*
+    otherwise. § 742.1(c) says that Part 742 "does not cover" the requirements for
+    Cuba and Iran, which points to GP 6 and Part 746 instead. Decided with the
+    maintainer. The model treats a destination that is not on the chart (Hong
+    Kong, Crimea, the DNR and LNR regions) in the same way.
+139. For the items that the CCL controls for RS reasons and § 742.6(a) does not
+    (questions 126 and 127), GP 1 is *not modelled* instead of *does not apply*:
+    3A069 and 3E069 to Macau and Country Group D:5, 3A999 to Iraq, and 9A004.y to
+    China, Russia and Venezuela, with Hong Kong as China. The list is written by
+    hand from the CCL as of 2026-12-15. Part 774 is not pinned, so no check will
+    notice a change to it, and there may be other such items. Decided with the
+    maintainer.
+140. GP 1 does not name transfers (in-country), and GP 2 and GP 3 do not reach a
+    U.S.-origin item. So a transfer within China of a U.S.-origin 3A090.a item,
+    for which § 742.6(a)(6)(iii) requires a license, is under none of the three as
+    written (see question 48). The model keeps to the text and returns the
+    requirement separately, in `rs_requirements`. Decided with the maintainer. Is
+    it meant to fall under another prohibition, or does § 742.6 apply of its own
+    force?
+141. § 738.3(a) says that some ECCNs "state their license requirements in full"
+    instead of through the chart or another provision; § 738.3(a)(1) lists several
+    (such as 5A980) that need a license to all destinations. The model does not
+    code § 738.3(a) and has no input for this, so **GP 1 can wrongly be *does not
+    apply* for such an item** unless the user also enters that the ECCN refers to
+    another provision. This gap is older than the connection to §§ 742.4(a) and
+    742.6(a), but it now reaches more destinations, because footnotes 2, 3 and 4
+    no longer hold GP 1 back. Not decided.
 
 
 Other apparent inconsistencies in § 734.9, recorded before their paragraphs

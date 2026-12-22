@@ -28,11 +28,12 @@ License Exception applies. The licensing policy in § 742.6(b) is not quoted
 The CCL states regional stability requirements that the text of § 742.6(a) does
 not contain: 3A069 and 3E069 to Macau and Country Group D:5, 3A999 to Iraq, and
 9A004.y to China, Russia and Venezuela. The model follows § 742.6(a), so **it
-does not return them** (README questions 126 and 127).
+does not return them** (README questions 126 and 127). `S736_2` does not clear
+General Prohibition One for them.
 
 Decided with the user on 2026-12-22 (issue #30): the scope follows the text and
-not the Country Chart, and is **not connected** to
-`S736_2.GeneralProhibitions`, like `S742_4`; (a)(9) is coded here because (a)(1)
+not the Country Chart, like `S742_4` (`S736_2.GeneralProhibitions` uses both for
+General Prohibition One, issue #164); (a)(9) is coded here because (a)(1)
 leaves its items to it; a 6A003.b.4.b camera to India keeps the requirement of
 (a)(4)(i); and a transaction that (a)(2), (3) or (9) describes but exempts does
 not fall back to (a)(1). Decided with the user later that day (issue #31), for

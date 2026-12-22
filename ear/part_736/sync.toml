@@ -241,9 +241,9 @@ in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:872c455f92b3c596"
 code_hash = "sha256:9d8450fd45858350"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
 depends_on = ["736.2(b)", "734.3(a)(2)", "code:s736_2.catala_en"]
-drafting_notes = "Export (from the United States) of any item subject to the EAR, or reexport of a U.S.-origin item. Transfers (in-country) are not named. Whether the transaction is an export, reexport or transfer is an input (§§ 734.13 to 734.16 not modelled). README question 48."
+drafting_notes = "Export (from the United States) of any item subject to the EAR, or reexport of a U.S.-origin item. Transfers (in-country) are not named; §§ 742.4(a) and 742.6(a) requirements for them are returned in ns_requirements and rs_requirements. Whether the transaction is an export, reexport or transfer is an input (S734_13 is not connected). README questions 48 and 140."
 guidance = []
 
 [[paragraph]]
@@ -270,10 +270,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:dac26207f6aebb6c"
-code_hash = "sha256:a1afc38e1dc0b465"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
-depends_on = ["738.4(a)(1)", "738.4(a)(2)(ii)(A)", "738.4(a)(2)(ii)(B)", "Supp. 1 to Part 738, footnote 7", "Supp. 1 to Part 738, footnote 10", "code:s736_2.catala_en"]
-drafting_notes = "The '1' after 'Country Chart.)' is the footnote mark. Applies when the chart marks a license requirement; does not apply when it marks none and nothing points elsewhere; otherwise not modelled (ECCN refers to another provision, row with no cells or not on the chart, or a row footnote other than 5, 7 or 10). Footnotes 2, 3 and 4 concern only some items (thermal imaging cameras, 0A919) but are not coded, so GP 1 is not modelled for those rows when the chart marks nothing. README question 49. Last sentence (License Exceptions) not modelled."
+code_hash = "sha256:0bd46bda181b54e5"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+depends_on = ["738.4(a)(1)", "738.4(a)(2)(ii)(A)", "738.4(a)(2)(ii)(B)", "Supp. 1 to Part 738, footnote 7", "Supp. 1 to Part 738, footnote 10", "742.4(a)", "742.6(a)", "code:s742_4.catala_en", "code:s742_6.catala_en", "code:s736_2.catala_en"]
+drafting_notes = "The '1' after 'Country Chart.)' is the footnote mark. Decided with the user on 2026-12-22 (issue #164): a requirement of § 742.4(a) or § 742.6(a) counts even if it is not on the Country Chart; those sections decide the NS and RS columns and the chart the others, so an 'X' the text exempts does not count (permissive); for rows with no cells or destinations not on the chart, applies when either section requires a license, else not modelled. Also not modelled: Hong Kong not determined; the ECCN refers to a provision other than those two; a row footnote other than 2, 3, 4, 5, 7 or 10; and items only the CCL controls for RS reasons (3A069, 3E069, 3A999, 9A004.y), hand-written from the CCL as of 2026-12-15, which is not pinned. README questions 49 and 136 to 141. Last sentence (License Exceptions) not modelled."
 guidance = []
 
 [[paragraph]]
@@ -286,9 +286,9 @@ in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:fae1042506aa48f4"
 code_hash = "sha256:e3b0c44298fc1c14"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
 depends_on = ["736.2(b)(1)(ii)"]
-drafting_notes = "Implemented by the not modelled outcomes of (b)(1)(ii)."
+drafting_notes = "Implemented by (b)(1)(ii): requirements of §§ 742.4(a) and 742.6(a) count though not on the chart; other provisions give not modelled. README question 136."
 guidance = []
 
 [[paragraph]]
@@ -398,5 +398,5 @@ guidance = []
 
 [[code]]
 file = "s736_2.catala_en"
-code_hash = "sha256:fe8ac274b9c844d2"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+code_hash = "sha256:4bbb69de4fd6dffe"
+reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
