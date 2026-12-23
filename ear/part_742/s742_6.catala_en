@@ -120,7 +120,6 @@ declaration structure RsFacts:
   data prohibited_person_under_part_744 content boolean
   ## Facts for (a)(11).
   data to_footnote_5_entity content boolean
-  data subject_under_734_4_a_9_or_734_9_e_3 content boolean
 
 ## The facts above, except for_items, by name: see "Which facts can matter".
 declaration enumeration Fact:
@@ -149,7 +148,6 @@ declaration enumeration Fact:
   -- EmployedAsOf20240906
   -- ProhibitedPersonUnderPart744
   -- ToFootnote5Entity
-  -- SubjectUnder7344A9Or7349E3
 
 declaration enumeration Requirement:
   -- RsColumn1                # (a)(1)
@@ -189,6 +187,7 @@ declaration scope RsParagraphs:
   input deemed content boolean
   input destination content G.Country
   input facts content RsFacts
+  input subject_under_734_4_a_9_or_734_9_e_3 content boolean
   internal export_or_reexport content boolean
   internal camera content boolean
   internal described_in_a_2_i condition
@@ -259,6 +258,9 @@ declaration scope RegionalStabilityRequirement:
   input deemed content boolean
   input destination content G.Country
   input facts content RsFacts
+  ## The ground of jurisdiction (a)(11) asks about. Not one of RsFacts, because
+  ## § 734.3 computes it: S736_2 passes its answer on.
+  input subject_under_734_4_a_9_or_734_9_e_3 content boolean
   as_written scope RsParagraphs
   as_china scope RsParagraphs
   output requirements content list of Requirement
@@ -275,6 +277,8 @@ scope RegionalStabilityRequirement:
   definition as_written.deemed equals deemed
   definition as_written.destination equals destination
   definition as_written.facts equals facts
+  definition as_written.subject_under_734_4_a_9_or_734_9_e_3 equals
+    subject_under_734_4_a_9_or_734_9_e_3
 
   definition as_china.hong_kong_as_china equals true
   definition as_china.classification equals classification
@@ -283,6 +287,8 @@ scope RegionalStabilityRequirement:
   definition as_china.deemed equals deemed
   definition as_china.destination equals destination
   definition as_china.facts equals facts
+  definition as_china.subject_under_734_4_a_9_or_734_9_e_3 equals
+    subject_under_734_4_a_9_or_734_9_e_3
 
   definition requirements equals as_written.requirements
   definition hong_kong_not_determined equals
@@ -1383,9 +1389,11 @@ scope RsParagraphs:
 
 (11) License requirement for ECCN 3B993, 3B994, 3D993, 3D994, 3E993, and 3E994. A license is required for the export, reexport, or transfer (in-country) of items specified in ECCN 3B993, 3B994, 3D993, 3D994, 3E993, or 3E994 to a Footnote 5 designated entity listed on the Entity List in supplement no. 4 to part 744 of the EAR when the item is not subject to the EAR pursuant to § 734.4(a)(9) or § 734.9(e)(3) of the EAR. See § 744.11(a)(2)(v)(a) for license requirements for these items when subject to the EAR pursuant to §§ 734.4(a)(9) and 734.9(e)(3) of the EAR.
 
-Whether the item goes to an entity with a Footnote 5 designation, and whether
-the item is subject to the EAR under § 734.4(a)(9) or § 734.9(e)(3), are inputs.
-In the second case § 744.11 applies instead, which is not modelled. An item
+Whether the item goes to an entity with a Footnote 5 designation is an input.
+Whether the item is subject to the EAR under § 734.4(a)(9) or § 734.9(e)(3) is an
+input of the scope, but not one of the user's facts: `S736_2` computes it from
+§§ 734.3, 734.4 and 734.9. If it is, § 744.11 applies instead, which is not
+modelled. An item
 subject to the EAR on one of those grounds and on another is read as left to
 § 744.11 (README question 133). The destination does not matter.
 
@@ -1395,7 +1403,7 @@ scope RsParagraphs:
     not (activity = S734_13.Activity.NoActivity) and
     T.matches_any of classification, a_11_entries and
     facts.to_footnote_5_entity and
-    not facts.subject_under_734_4_a_9_or_734_9_e_3
+    not subject_under_734_4_a_9_or_734_9_e_3
   consequence fulfilled
 ```
 
@@ -1416,7 +1424,7 @@ declaration facts_a_11 content list of Fact
   equals
     if not (k.activity = S734_13.Activity.NoActivity) and
        T.matches_any of k.classification, a_11_entries
-    then [ToFootnote5Entity; SubjectUnder7344A9Or7349E3] else []
+    then [ToFootnote5Entity] else []
 ```
 
 #### § 742.6(a)(12)

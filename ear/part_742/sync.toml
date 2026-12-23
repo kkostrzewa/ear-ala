@@ -1094,10 +1094,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:4be37f4d59632d8b"
-code_hash = "sha256:1356fa31cd6cd001"
-reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+code_hash = "sha256:4b7860032add01f5"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["code:s742_6.catala_en"]
-drafting_notes = "Footnote 5 status and the ground of jurisdiction are inputs (README question 133). Apparent typo: \"§ 744.11(a)(2)(v)(a)\"."
+drafting_notes = "Footnote 5 status is an input. S736_2 computes the ground of jurisdiction from §§ 734.3, 734.4 and 734.9 (issue #180; README question 133). Apparent typo: \"§ 744.11(a)(2)(v)(a)\"."
 guidance = []
 
 [[paragraph]]
@@ -1157,5 +1157,5 @@ reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
 
 [[code]]
 file = "s742_6.catala_en"
-code_hash = "sha256:cf2ab89fc5354705"
-reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
+code_hash = "sha256:7ccf3a4908037ac3"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."

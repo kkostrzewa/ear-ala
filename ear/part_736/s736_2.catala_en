@@ -68,6 +68,12 @@ top-level scope needs:
   those they share from here too, so they are entered once.
 * `ns_facts`: the two facts only § 742.4(a) takes.
 
+`subject_under_734_4_a_9_or_734_9_e_3` is not an input. § 742.6(a)(11) asks
+for it, and the model works it out from what §§ 734.3(a)(3)(i) and 734.3(a)(4)
+found, so that the user's answers cannot contradict it (decided with the user on
+2026-12-23, issue #180). It is true if one of the two grounds is met, even if the
+item is subject to the EAR on another ground too (README question 133).
+
 `chart_facts.refers_to_other_provision` says whether the ECCN's "License
 Requirements" section refers to a provision **other than § 742.4(a) or
 § 742.6(a)**, which the model now reads for itself. `chart_outcome` is
@@ -128,6 +134,9 @@ declaration scope GeneralProhibitions:
   output ns_hong_kong_not_determined content list of S742_4.Requirement
   output rs_hong_kong_not_determined content list of S742_6.Requirement
   output general_order_6_to_check content boolean
+  ## For § 742.6(a)(11): § 734.4(a)(9) or § 734.9(e)(3) makes the item subject
+  ## to the EAR, whatever else does.
+  output subject_under_734_4_a_9_or_734_9_e_3 content boolean
   ## § 738.3(a)(1). False for an item not subject to the EAR.
   output license_to_all_destinations content boolean
   output ccl_requirement_not_in_742_6 content boolean
@@ -236,6 +245,17 @@ scope GeneralProhibitions:
   definition rs.deemed equals deemed
   definition rs.destination equals destination
   definition rs.facts equals rs_facts
+  definition rs.subject_under_734_4_a_9_or_734_9_e_3 equals
+    subject_under_734_4_a_9_or_734_9_e_3
+
+  definition subject_under_734_4_a_9_or_734_9_e_3 equals
+    subject_to_ear and
+    ((items_subject.a3_i_no_de_minimis_level and
+      (exists r among items_subject.no_de_minimis_reasons such that
+         r = S734_4.NoDeMinimisLevel.Footnote5WithUsIntegratedCircuit)) or
+     (items_subject.a4_a5_foreign_direct_product and
+      (exists f among items_subject.fdp_rules such that
+         f = S734_9.FdpRule.EntityListFootnote5)))
 
   definition ns_requirements equals
     if subject_to_ear then ns.requirements else []

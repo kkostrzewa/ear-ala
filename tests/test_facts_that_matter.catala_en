@@ -50,7 +50,6 @@ declaration no_facts content S742_6.RsFacts
     -- employed_as_of_2024_09_06: false
     -- prohibited_person_under_part_744: false
     -- to_footnote_5_entity: false
-    -- subject_under_734_4_a_9_or_734_9_e_3: false
   }
 
 declaration structure Case:
@@ -83,6 +82,7 @@ scope Change:
       -- deemed: c.deemed
       -- destination: c.destination
       -- facts: rs_before
+      -- subject_under_734_4_a_9_or_734_9_e_3: false
     }).requirements
   definition rs_required_after equals
     (output of S742_6.RegionalStabilityRequirement with {
@@ -92,6 +92,7 @@ scope Change:
       -- deemed: c.deemed
       -- destination: c.destination
       -- facts: rs_after
+      -- subject_under_734_4_a_9_or_734_9_e_3: false
     }).requirements
   definition ns_required_before equals
     (output of S742_4.NationalSecurityRequirement with {
@@ -895,35 +896,6 @@ scope MattersToFootnote5Entity:
     f = S742_6.Fact.ToFootnote5Entity
 ```
 
-§ 742.6(a)(11):
-
-```catala
-#[test] declaration scope MattersSubjectUnder7344A9Or7349E3:
-  internal facts content S742_6.RsFacts
-  change scope Change
-
-scope MattersSubjectUnder7344A9Or7349E3:
-  definition change.c equals Case {
-    -- item: H.eccn of 3, T.ProductGroup.B, 993
-    -- destination: G.Country.Germany
-    -- activity: S736_2.Activity.Reexport
-    -- deemed: false
-  }
-  definition change.ns_before equals no_ns_facts
-  definition change.ns_after equals no_ns_facts
-  definition facts equals no_facts but replace {
-      -- to_footnote_5_entity: true
-    }
-  definition change.rs_before equals facts
-  definition change.rs_after equals facts but replace {
-    -- subject_under_734_4_a_9_or_734_9_e_3: true
-  }
-  assertion change.rs_required_before = [S742_6.Requirement.RsFootnote5Entity]
-  assertion change.rs_required_after = []
-  assertion exists f among change.listed.rs_facts such that
-    f = S742_6.Fact.SubjectUnder7344A9Or7349E3
-```
-
 ## The facts of § 742.4(a)
 
 § 742.4(a)(5)(i):
@@ -1146,7 +1118,6 @@ scope ListedTransfer:
   definition l.deemed equals S736_2.Deemed.No
   assertion l.ns_facts = []
   assertion l.rs_facts = [ S742_6.Fact.ToFootnote5Entity;
-    S742_6.Fact.SubjectUnder7344A9Or7349E3;
     S742_6.Fact.RsEntryReferencesA15 ]
 ```
 
