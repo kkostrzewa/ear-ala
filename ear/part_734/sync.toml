@@ -2326,10 +2326,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:beba6226947e9f13"
-code_hash = "sha256:b9735b92903d5107"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
-depends_on = []
-drafting_notes = "\"Related to the SME FDP rule\" is read as a label, not as a further condition that the item be within § 734.9(k). If it is a condition, (a)(8) would apply only where § 734.9(k) is also being assessed."
+code_hash = "sha256:8095e62acbb7b4e1"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s734_3.catala_en", "code:s734_4.catala_en", "supp1_740_groups_D_E", "742.4(a)(4)(ii)(B)", "742.4(a)(4)(ii)(C)", "742.6(a)(6)(i)(A)(2)(ii)", "742.6(a)(6)(i)(A)(2)(iii)"]
+drafting_notes = "\"Related to the SME FDP rule\" is read as a label, not as a further condition that the item be within § 734.9(k). If it is a condition, (a)(8) would apply only where § 734.9(k) is also being assessed. \"Unless excluded\" is read as: would be excluded if (a)(8) applied, because the exclusions cover only items subject under (a)(8) or § 734.9(k), which read literally is contradictory (issue #184; README question 152). An entity headquartered in Hong Kong is treated as headquartered in China here (README question 108), and a deemed reexport is never excluded (README question 153). Decided with the maintainer on 2026-12-23."
 guidance = []
 
 [[paragraph]]
@@ -4512,13 +4512,13 @@ guidance = []
 
 [[code]]
 file = "s734_3.catala_en"
-code_hash = "sha256:fe0a2b9d1183ffba"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+code_hash = "sha256:1979d32f70565bbe"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 
 [[code]]
 file = "s734_4.catala_en"
-code_hash = "sha256:87e4387ecf989ca4"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+code_hash = "sha256:e5126d02145a8b4d"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 
 [[code]]
 file = "s734_9.catala_en"

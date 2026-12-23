@@ -80,10 +80,17 @@ exclusions in §§ 742.4(a)(4)(ii)(B) and (C) and 742.6(a)(6)(i)(A)(2)(ii) and
 
 * It is true if one of the two grounds is met, even if the item is subject to the
   EAR on another ground too (README question 151).
-* If § 734.4(a)(8) does not apply because the user says that the item is excluded
-  (`de_minimis_facts.excluded_by_742_4a4_or_742_6a6`), that ground is not met. If
-  the item is subject to the EAR in another way, for example above the de minimis
-  levels, the license requirement then stands.
+* An item that § 734.4(a)(8) would catch but for the exclusion counts as on that
+  ground (decided with the user on 2026-12-23, issue #184; README question 151). If it
+  is subject to the EAR in another way, for example above the de minimis levels, the
+  two license requirements do not apply to it. **This reading removes a license
+  requirement**, so `a_8_ground_but_for_exclusion` is true when the ground rests on it
+  alone. It is also true for an entity headquartered in Hong Kong, which is excluded
+  as § 742.4(a)(4)(ii) is written.
+
+The exclusion itself is computed too (`S734_3.exclusion_from_742`), from `activity`,
+`deemed` and the entity facts in `rs_facts`, the same that §§ 742.4(a) and 742.6(a)
+take (issue #184). `a8_status` says what § 734.4(a)(8) did with it.
 
 An item is excluded only from those two requirements. Whenever this ground is true
 for a reexport, GP 2 or GP 3 is in scope and is at least `NotModelled`.
@@ -154,6 +161,11 @@ declaration scope GeneralProhibitions:
   ## For §§ 742.4(a)(4)(ii) and 742.6(a)(6)(i)(A)(2): the same for § 734.4(a)(8)
   ## or § 734.9(k).
   output subject_under_734_4_a_8_or_734_9_k content boolean
+  ## That ground rests only on § 734.4(a)(8), for an item excluded from it, or
+  ## excluded unless Hong Kong is to be treated as China (README question 151).
+  output a_8_ground_but_for_exclusion content boolean
+  output a8_status content S734_4.A8Status
+  internal subject_under_734_9_k content boolean
   ## § 738.3(a)(1). False for an item not subject to the EAR.
   output license_to_all_destinations content boolean
   output ccl_requirement_not_in_742_6 content boolean
@@ -233,6 +245,15 @@ scope GeneralProhibitions:
   definition items_subject.transaction equals transaction
   definition items_subject.facts equals scope_facts
   definition items_subject.de_minimis_facts equals de_minimis_facts
+  definition items_subject.reexport_facts equals
+    S734_3.StatedReexportFacts.Stated content (S734_3.ReexportFacts {
+      -- activity: activity_734_13 of activity
+      -- deemed: deemed
+      -- entity_location: rs_facts.entity_location
+      -- entity_in_equivalent_controls_country:
+           rs_facts.entity_in_equivalent_controls_country
+      -- entity_and_parent_headquarters: rs_facts.entity_and_parent_headquarters
+    })
 
   definition chart.destination equals destination
   definition chart.classification equals item.classification
@@ -279,12 +300,19 @@ scope GeneralProhibitions:
 
   definition subject_under_734_4_a_8_or_734_9_k equals
     subject_to_ear and
-    ((items_subject.a3_i_no_de_minimis_level and
-      (exists r among items_subject.no_de_minimis_reasons such that
-         r = S734_4.NoDeMinimisLevel.SmeWithUsIntegratedCircuit)) or
-     (items_subject.a4_a5_foreign_direct_product and
-      (exists f among items_subject.fdp_rules such that
-         f = S734_9.FdpRule.SemiconductorManufacturingEquipment)))
+    (not (a8_status = S734_4.A8Status.NotReached) or subject_under_734_9_k)
+
+  definition a_8_ground_but_for_exclusion equals
+    subject_to_ear and not subject_under_734_9_k and
+    (a8_status = S734_4.A8Status.NotAppliedExcluded or
+     a8_status = S734_4.A8Status.AppliesIfHongKongIsChina)
+
+  definition a8_status equals items_subject.a8_status
+
+  definition subject_under_734_9_k equals
+    items_subject.a4_a5_foreign_direct_product and
+    (exists f among items_subject.fdp_rules such that
+       f = S734_9.FdpRule.SemiconductorManufacturingEquipment)
 
   definition ns_requirements equals
     if subject_to_ear then ns.requirements else []

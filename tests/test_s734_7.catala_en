@@ -20,6 +20,7 @@ worked out from the text before the tests were run.
   s scope S734_3.ItemsSubjectToEar
 
 scope PublishedByPublicDissemination:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -43,6 +44,7 @@ scope PublishedByPublicDissemination:
   s scope S734_3.ItemsSubjectToEar
 
 scope ClassifiedNotPublished:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -66,6 +68,7 @@ scope ClassifiedNotPublished:
   s scope S734_3.ItemsSubjectToEar
 
 scope SubmittedToReviewers:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -89,6 +92,7 @@ scope SubmittedToReviewers:
   s scope S734_3.ItemsSubjectToEar
 
 scope SubmittedWithoutIntent:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -112,6 +116,7 @@ scope SubmittedWithoutIntent:
   s scope S734_3.ItemsSubjectToEar
 
 scope EncryptionSoftwareRemains:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn of 5, T.ProductGroup.D, 2)
   definition s.destination equals G.Country.OtherCountry
@@ -135,6 +140,7 @@ scope EncryptionSoftwareRemains:
   s scope S734_3.ItemsSubjectToEar
 
 scope EncryptionObjectCodeExcluded:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn of 5, T.ProductGroup.D, 2)
   definition s.destination equals G.Country.OtherCountry
@@ -159,6 +165,7 @@ scope EncryptionObjectCodeExcluded:
   s scope S734_3.ItemsSubjectToEar
 
 scope FirearmFilesRemain:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn of 0, T.ProductGroup.E, 501)
   definition s.destination equals G.Country.OtherCountry

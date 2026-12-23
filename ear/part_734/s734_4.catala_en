@@ -96,10 +96,14 @@ lookup the model does not make:
   for (a)(3);
 * `military_commodity`, for (a)(5) ("military commodity" is defined in
   § 772.1);
-* `excluded_by_742_4a4_or_742_6a6`, for (a)(8);
 * `to_footnote5_entity` and `known_advanced_node_logic_or_dram_production`,
   for (a)(9);
 * `one_time_report_filed`, for technology under (c)(3) and (d)(3).
+
+Whether the item is excluded from the § 742.4(a)(4) or § 742.6(a)(6) license
+requirement, for (a)(8), is not one of these facts. `S734_3` works it out from the
+facts about the reexport and gives it to the scope as `exclusion_from_742`
+(issue #184).
 
 ```catala-metadata
 declaration structure DeMinimisFacts:
@@ -112,7 +116,6 @@ declaration structure DeMinimisFacts:
   data for_advanced_node_ic_production content boolean
   data first_exporting_country_controls_it content boolean
   data military_commodity content boolean
-  data excluded_by_742_4a4_or_742_6a6 content boolean
   data to_footnote5_entity content boolean
   data known_advanced_node_logic_or_dram_production content boolean
   data one_time_report_filed content boolean
@@ -178,10 +181,27 @@ declaration enumeration NoDeMinimisLevel:
   -- Footnote5WithUsIntegratedCircuit  # (a)(9)
   -- Category5Part2              # (b)
 
+## Whether the item is excluded from the license requirement in § 742.4(a)(4) or
+## § 742.6(a)(6), if (a)(8) makes it subject to the EAR: see (a)(8).
+declaration enumeration ExclusionFrom742:
+  -- NotStated                      # the facts it turns on are not given
+  -- NotExcluded
+  -- ExcludedUnlessHongKongIsChina  # headquartered in Hong Kong
+  -- Excluded
+
+## What (a)(8) does for the item.
+declaration enumeration A8Status:
+  -- NotReached                     # a condition other than the exclusion is not met
+  -- Applies
+  -- AppliesExclusionNotStated
+  -- AppliesIfHongKongIsChina
+  -- NotAppliedExcluded
+
 declaration scope DeMinimis:
   input item content T.ForeignProducedItem
   input destination content G.Country
   input facts content DeMinimisFacts
+  input exclusion_from_742 content ExclusionFrom742
   internal content_in_scope content list of UsOriginContent
   output a1_high_performance_computer condition
   output a2_encryption_technology condition
@@ -190,6 +210,7 @@ declaration scope DeMinimis:
   output a5_military_commodity_0a919 condition
   output a6_i_9x515_or_600_series_a_to_x condition
   output a6_ii_9x515_or_600_series_y condition
+  output a8_status content A8Status
   output a8_sme_with_us_ic condition
   output a9_footnote5_with_us_ic condition
   output b_category5_part2_requirements_unmet condition
@@ -447,8 +468,26 @@ subject to the EAR, so it is not encoded.
 
 "k to n" is written out as k, l, m and n, as in § 734.9(k). "Related to the
 SME FDP rule" is read as a label, not as a further condition that the item
-fall under § 734.9(k). Whether the item is excluded from the § 742.4(a)(4) or
-§ 742.6(a)(6) license requirement is an input.
+fall under § 734.9(k).
+
+**The exclusion.** Read literally, the text contradicts itself. The exclusions in
+§§ 742.4(a)(4)(ii)(B) and (C) and 742.6(a)(6)(i)(A)(2)(ii) and (iii) cover only an
+item "subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k)". An item that is
+excluded is not subject to the EAR pursuant to (a)(8), so, unless § 734.9(k)
+catches it, it is not excluded, so (a)(8) applies, and so on. The model reads
+"excluded" here as: would be excluded if (a)(8) applied. Decided with the user on
+2026-12-23 (issue #184; README question 152). `S734_3.exclusion_from_742` works it
+out from the activity and the facts about the entity:
+
+* If those facts are not given, (a)(8) applies. A missing answer never takes an
+  item out of the EAR.
+* An entity headquartered in Hong Kong is treated here as headquartered in China,
+  so (a)(8) applies. `a8_status` then says `AppliesIfHongKongIsChina`, and
+  `hong_kong_not_determined` in `S742_4` and `S742_6` lists the requirement (README
+  question 108).
+* A deemed export or reexport is never excluded here: it is a release of
+  "technology" or source code (§§ 734.13(b), 734.14(b)), and (a)(8) covers
+  commodities only (README question 153).
 
 ```catala-metadata
 declaration sme_list content list of T.Eccn
@@ -471,11 +510,20 @@ declaration sme_list content list of T.Eccn
 
 ```catala
 scope DeMinimis:
+  definition a8_status equals
+    if not (T.matches_any of item.classification, sme_list and
+            (exists c among content_in_scope such that is_us_ic_cat_3_4_5 of c) and
+            macau_or_d5 of destination)
+    then NotReached
+    else (
+      match exclusion_from_742 with pattern
+      -- NotStated: AppliesExclusionNotStated
+      -- NotExcluded: Applies
+      -- ExcludedUnlessHongKongIsChina: AppliesIfHongKongIsChina
+      -- Excluded: NotAppliedExcluded)
+
   rule a8_sme_with_us_ic under condition
-    T.matches_any of item.classification, sme_list and
-    (exists c among content_in_scope such that is_us_ic_cat_3_4_5 of c) and
-    macau_or_d5 of destination and
-    not facts.excluded_by_742_4a4_or_742_6a6
+    not (a8_status = NotReached or a8_status = NotAppliedExcluded)
   consequence fulfilled
 ```
 

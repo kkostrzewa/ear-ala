@@ -129,7 +129,6 @@ declaration scope NsParagraphs:
   internal a_2 condition
   internal a_3 condition
   internal a_4_scope condition
-  internal a_4_ii_not_headquartered_there condition
   internal a_4_ii_B condition
   internal a_4_ii_C condition
   internal a_4 condition
@@ -396,9 +395,11 @@ Whether the item is subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k)
 is an input of the scope, but not one of the user's facts: `S736_2` computes it
 from §§ 734.3, 734.4 and 734.9 (issue #183). The text is circular, as
 § 734.4(a)(8) itself asks whether the item is excluded from the requirement in
-this paragraph. The model breaks the circle there, where that is an input
-(README question 105). An item on one of the two grounds and on another too can
-be excluded (README question 151). Only reexports and exports from abroad are named, so a transfer
+this paragraph. The model breaks the circle there, by asking whether the item would
+be excluded if (a)(8) applied (README questions 105 and 152). It uses
+`a_4_ii_B_reexport`, below, so the two cannot differ. An item that (a)(8) would
+catch but for the exclusion counts as on that ground here, and an item on one of the
+two grounds and on another too can be excluded (README question 151). Only reexports and exports from abroad are named, so a transfer
 (in-country) is not excluded.
 
 The user lists where the entity and its ultimate parent are headquartered;
@@ -422,23 +423,36 @@ declaration in_supplement_4_country content boolean
     -- UnitedStates: false
     -- Abroad content c:
       Supp4.in_supplement_4 of c or c = G.Country.Liechtenstein
+
+## The entity and its ultimate parent: none in Macau or Country Group D:5.
+declaration headquartered_elsewhere content boolean
+  depends on headquarters content list of S734_13.Place,
+    hong_kong_as_china content boolean
+  equals
+    number of headquarters > 0 and
+    (for all p among headquarters we have
+       (match p with pattern
+        -- UnitedStates: true
+        -- Abroad content c: not (macau_or_d5 of c, hong_kong_as_china)))
+
+## (B), but for the ground on which the item is subject to the EAR.
+declaration a_4_ii_B_reexport content boolean
+  depends on activity content S734_13.Activity,
+    entity_location content S734_13.Place,
+    headquarters content list of S734_13.Place,
+    hong_kong_as_china content boolean
+  equals
+    activity = S734_13.Activity.Reexport and
+    in_supplement_4_country of entity_location and
+    headquartered_elsewhere of headquarters, hong_kong_as_china
 ```
 
 ```catala
 scope NsParagraphs:
-  rule a_4_ii_not_headquartered_there under condition
-    number of facts.entity_and_parent_headquarters > 0 and
-    (for all p among facts.entity_and_parent_headquarters we have
-       (match p with pattern
-        -- UnitedStates: true
-        -- Abroad content c: not (macau_or_d5 of c, hong_kong_as_china)))
-  consequence fulfilled
-
   rule a_4_ii_B under condition
     subject_under_734_4_a_8_or_734_9_k and
-    activity = S734_13.Activity.Reexport and
-    in_supplement_4_country of facts.entity_location and
-    a_4_ii_not_headquartered_there
+    a_4_ii_B_reexport of activity, facts.entity_location,
+      facts.entity_and_parent_headquarters, hong_kong_as_china
   consequence fulfilled
 ```
 
@@ -448,15 +462,27 @@ scope NsParagraphs:
 
 As (B), but whether the entity's country has implemented equivalent controls is
 an input, a judgment: it needs the same license review policy as well as a
-listing (README question 105).
+listing (README question 105). § 734.4(a)(8) uses `a_4_ii_C_reexport`.
+
+```catala-metadata
+## (C), but for the ground on which the item is subject to the EAR.
+declaration a_4_ii_C_reexport content boolean
+  depends on activity content S734_13.Activity,
+    equivalent_controls content boolean,
+    headquarters content list of S734_13.Place,
+    hong_kong_as_china content boolean
+  equals
+    activity = S734_13.Activity.Reexport and
+    equivalent_controls and
+    headquartered_elsewhere of headquarters, hong_kong_as_china
+```
 
 ```catala
 scope NsParagraphs:
   rule a_4_ii_C under condition
     subject_under_734_4_a_8_or_734_9_k and
-    activity = S734_13.Activity.Reexport and
-    facts.entity_in_equivalent_controls_country and
-    a_4_ii_not_headquartered_there
+    a_4_ii_C_reexport of activity, facts.entity_in_equivalent_controls_country,
+      facts.entity_and_parent_headquarters, hong_kong_as_china
   consequence fulfilled
 ```
 

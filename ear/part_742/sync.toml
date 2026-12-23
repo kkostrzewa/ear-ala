@@ -299,10 +299,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:d076f88083aa679e"
-code_hash = "sha256:09784066a5195fbc"
+code_hash = "sha256:09e26da61cc1a46c"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["code:s742_4.catala_en", "supp1_740_groups_D_E", "supp4_742"]
-drafting_notes = "S736_2 computes jurisdiction under § 734.4(a)(8)/§ 734.9(k) from §§ 734.3, 734.4 and 734.9 (issue #183; README questions 105 and 151). Where the entity is located is an input, because \"located\" is not defined (README question 109); the country is looked up in supplement no. 4. Liechtenstein is treated as Switzerland under § 738.3(b) (decided with the maintainer on 2026-12-22; README question 110)."
+drafting_notes = "S736_2 computes jurisdiction under § 734.4(a)(8)/§ 734.9(k) from §§ 734.3, 734.4 and 734.9 (issue #183; README questions 105 and 151). An item that § 734.4(a)(8) would catch but for this exclusion counts as on that ground, which removes a license requirement (issue #184; README question 151). Where the entity is located is an input, because \"located\" is not defined (README question 109); the country is looked up in supplement no. 4. Liechtenstein is treated as Switzerland under § 738.3(b) (decided with the maintainer on 2026-12-22; README question 110)."
 guidance = []
 
 [[paragraph]]
@@ -314,7 +314,7 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:741b5e2ae0992294"
-code_hash = "sha256:4031a5438e40c07f"
+code_hash = "sha256:8f722cfc3170986e"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["code:s742_4.catala_en", "742.4(a)(4)(ii)(B)", "742.4(a)(4)(i)"]
 drafting_notes = "Equivalent controls are an input, a judgment (README question 105)."
@@ -809,7 +809,7 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:2263b821fbec75a3"
-code_hash = "sha256:2c265cbd23b704cb"
+code_hash = "sha256:632f444ec96dfb26"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["code:s742_6.catala_en", "742.4(a)(4)(ii)(B)", "supp4_742", "supp1_740_groups_D_E", "742.6(a)(6)(ii)"]
 drafting_notes = "Read as § 742.4(a)(4)(ii)(B) (README questions 105, 109, 110 and 151). Apparent typo in the text: \"supplement. no. 4\"."
@@ -824,7 +824,7 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:2561392a02f102de"
-code_hash = "sha256:7f9de831da222827"
+code_hash = "sha256:34598784e47a1953"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["code:s742_6.catala_en", "742.6(a)(6)(i)(A)(2)(ii)", "742.6(a)(6)(i)(A)(1)"]
 drafting_notes = "Equivalent controls are an input, a judgment (README question 105)."
@@ -1152,10 +1152,10 @@ reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 
 [[code]]
 file = "s742_4.catala_en"
-code_hash = "sha256:ec1c2cf4ece95843"
+code_hash = "sha256:44408f119fb21c2c"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 
 [[code]]
 file = "s742_6.catala_en"
-code_hash = "sha256:8433c1d37c58adf0"
+code_hash = "sha256:f370f5dec4bf04c0"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."

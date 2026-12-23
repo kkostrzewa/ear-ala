@@ -10,6 +10,12 @@
 
 > Using S734_9
 
+> Using S734_13
+
+> Using S742_4
+
+> Using S742_6
+
 Source: eCFR, 15 CFR 734.3, as of 2026-12-15. See `VERSION.md`.
 
 § 734.3 is the jurisdiction question: is an item "subject to the EAR"?
@@ -36,6 +42,8 @@ Besides the facts § 734.4 and § 734.9 take, § 734.3 needs:
   are computed from them, so the exceptions in those sections (for example
   § 734.7(b) and (c)) apply automatically. The judgments in them stay
   inputs; see each section's file.
+* `reexport_facts`: what the exclusion in § 734.4(a)(8) turns on, or `NotStated`.
+  See the next section.
 
 "Items in the United States" in (a)(1) is read from the item's
 `located_outside_us`, the same fact § 734.9 uses.
@@ -154,12 +162,73 @@ declaration enumeration Ground:
   -- EncryptionFromEnc        # note to (a)(4)
 ```
 
+## Whether § 734.4(a)(8) excludes the item
+
+§ 734.4(a)(8) sets no de minimis level "unless excluded" from the license
+requirement in § 742.4(a)(4) or § 742.6(a)(6). `exclusion_from_742` works that out
+with the same functions as `S742_4` and `S742_6`, as if (a)(8) applied (decided with
+the user on 2026-12-23, issue #184; README question 152). It needs the activity,
+whether it is a deemed export or reexport, and the facts about the entity.
+`S736_2.GeneralProhibitions` passes on the ones it has. A caller that asks only
+whether the item is subject to the EAR may not have them, and says `NotStated`: the
+item then stays subject to the EAR if (a)(8) otherwise reaches it. **Two callers
+that ask about the same transaction must give the same `reexport_facts`**, or their
+answers can differ.
+
+For a reexport, an empty list of headquarters means the facts are not stated.
+
+```catala-metadata
+declaration structure ReexportFacts:
+  data activity content S734_13.Activity
+  data deemed content boolean
+  ## As in S742_4.NsFacts and S742_6.RsFacts.
+  data entity_location content S734_13.Place
+  data entity_in_equivalent_controls_country content boolean
+  data entity_and_parent_headquarters content list of S734_13.Place
+
+declaration enumeration StatedReexportFacts:
+  -- NotStated
+  -- Stated content ReexportFacts
+
+## "The license requirement in § 742.4(a)(4) or ... § 742.6(a)(6)": either.
+declaration excluded_from_742 content boolean
+  depends on f content ReexportFacts, hong_kong_as_china content boolean
+  equals
+    S742_4.a_4_ii_B_reexport of f.activity, f.entity_location,
+      f.entity_and_parent_headquarters, hong_kong_as_china or
+    S742_4.a_4_ii_C_reexport of f.activity,
+      f.entity_in_equivalent_controls_country,
+      f.entity_and_parent_headquarters, hong_kong_as_china or
+    S742_6.a_6_i_A_ii_reexport of f.activity, f.entity_location,
+      f.entity_and_parent_headquarters, hong_kong_as_china or
+    S742_6.a_6_i_A_iii_reexport of f.activity,
+      f.entity_in_equivalent_controls_country,
+      f.entity_and_parent_headquarters, hong_kong_as_china
+
+declaration exclusion_from_742 content S734_4.ExclusionFrom742
+  depends on stated content StatedReexportFacts
+  equals
+    match stated with pattern
+    -- NotStated: S734_4.ExclusionFrom742.NotStated
+    -- Stated content f:
+      if f.deemed or not (f.activity = S734_13.Activity.Reexport)
+      then S734_4.ExclusionFrom742.NotExcluded
+      else if number of f.entity_and_parent_headquarters = 0
+      then S734_4.ExclusionFrom742.NotStated
+      else if excluded_from_742 of f, true
+      then S734_4.ExclusionFrom742.Excluded
+      else if excluded_from_742 of f, false
+      then S734_4.ExclusionFrom742.ExcludedUnlessHongKongIsChina
+      else S734_4.ExclusionFrom742.NotExcluded
+```
+
 ## Putting it together
 
 `grounds` lists every paragraph of (a) that makes the item subject to the
 EAR, and `excluded` says whether (b) takes it out. The item is subject to the
 EAR when there is a ground and no exclusion. The other outputs pass on what
-§ 734.9 and § 734.4 found, for callers that need the detail.
+§ 734.9 and § 734.4 found, for callers that need the detail. `a8_status` is
+`NotReached` for an item that § 734.3(a)(3) does not reach.
 
 ```catala-metadata
 declaration scope ItemsSubjectToEar:
@@ -168,6 +237,7 @@ declaration scope ItemsSubjectToEar:
   input transaction content S734_9.Transaction
   input facts content ScopeFacts
   input de_minimis_facts content S734_4.DeMinimisFacts
+  input reexport_facts content StatedReexportFacts
   fdp scope S734_9.ForeignDirectProductRules
   de_minimis scope S734_4.DeMinimis
   output a1_in_united_states condition
@@ -182,6 +252,7 @@ declaration scope ItemsSubjectToEar:
   output subject_to_ear condition
   output fdp_rules content list of S734_9.FdpRule
   output no_de_minimis_reasons content list of S734_4.NoDeMinimisLevel
+  output a8_status content S734_4.A8Status
   output us_content_share content decimal
   output bundled_software_needs_own_assessment condition
   output published condition
@@ -208,6 +279,8 @@ scope ItemsSubjectToEar:
   definition de_minimis.item equals item
   definition de_minimis.destination equals destination
   definition de_minimis.facts equals de_minimis_facts
+  definition de_minimis.exclusion_from_742 equals
+    exclusion_from_742 of reexport_facts
 
   definition grounds equals
     (if a1_in_united_states then [InUnitedStates] else []) ++
@@ -223,6 +296,9 @@ scope ItemsSubjectToEar:
 
   definition fdp_rules equals fdp.applicable_rules
   definition no_de_minimis_reasons equals de_minimis.no_level_reasons
+  definition a8_status equals
+    if a3_foreign_made_with_controlled_us_content then de_minimis.a8_status
+    else S734_4.A8Status.NotReached
   definition us_content_share equals de_minimis.us_content_share
   rule bundled_software_needs_own_assessment under condition
     a3_foreign_made_with_controlled_us_content and

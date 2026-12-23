@@ -202,7 +202,6 @@ declaration scope RsParagraphs:
   internal a_4_i condition
   internal a_4_ii condition
   internal a_5 condition
-  internal a_6_not_headquartered_there condition
   internal a_6_i_A_scope condition
   internal a_6_i_A_ii condition
   internal a_6_i_A_iii condition
@@ -698,21 +697,36 @@ ground on which the item is subject to the EAR is not one of the user's facts, b
 computed by `S736_2`; the entity's location is
 looked up in supplement no. 4, with Liechtenstein treated as Switzerland; and
 only reexports and exports from abroad are excluded. An empty list of
-headquarters does not qualify.
+headquarters does not qualify. § 734.4(a)(8) asks whether an item would be excluded
+here, and uses `a_6_i_A_ii_reexport` (README question 152).
+
+```catala-metadata
+## The entity and its ultimate parent: none in Country Group D:5 or Macau.
+declaration headquartered_elsewhere content boolean
+  depends on headquarters content list of S734_13.Place,
+    hong_kong_as_china content boolean
+  equals
+    number of headquarters > 0 and
+    not (any_in_macau_or_d5 of headquarters, hong_kong_as_china)
+
+## (ii), but for the ground on which the item is subject to the EAR.
+declaration a_6_i_A_ii_reexport content boolean
+  depends on activity content S734_13.Activity,
+    entity_location content S734_13.Place,
+    headquarters content list of S734_13.Place,
+    hong_kong_as_china content boolean
+  equals
+    activity = S734_13.Activity.Reexport and
+    S742_4.in_supplement_4_country of entity_location and
+    headquartered_elsewhere of headquarters, hong_kong_as_china
+```
 
 ```catala
 scope RsParagraphs:
-  rule a_6_not_headquartered_there under condition
-    number of facts.entity_and_parent_headquarters > 0 and
-    not (any_in_macau_or_d5 of
-           facts.entity_and_parent_headquarters, hong_kong_as_china)
-  consequence fulfilled
-
   rule a_6_i_A_ii under condition
     subject_under_734_4_a_8_or_734_9_k and
-    activity = S734_13.Activity.Reexport and
-    S742_4.in_supplement_4_country of facts.entity_location and
-    a_6_not_headquartered_there
+    a_6_i_A_ii_reexport of activity, facts.entity_location,
+      facts.entity_and_parent_headquarters, hong_kong_as_china
   consequence fulfilled
 ```
 
@@ -723,13 +737,25 @@ scope RsParagraphs:
 As (ii), but whether the entity's country has implemented equivalent controls
 is an input, a judgment, as for § 742.4(a)(4)(ii)(C).
 
+```catala-metadata
+## (iii), but for the ground on which the item is subject to the EAR.
+declaration a_6_i_A_iii_reexport content boolean
+  depends on activity content S734_13.Activity,
+    equivalent_controls content boolean,
+    headquarters content list of S734_13.Place,
+    hong_kong_as_china content boolean
+  equals
+    activity = S734_13.Activity.Reexport and
+    equivalent_controls and
+    headquartered_elsewhere of headquarters, hong_kong_as_china
+```
+
 ```catala
 scope RsParagraphs:
   rule a_6_i_A_iii under condition
     subject_under_734_4_a_8_or_734_9_k and
-    activity = S734_13.Activity.Reexport and
-    facts.entity_in_equivalent_controls_country and
-    a_6_not_headquartered_there
+    a_6_i_A_iii_reexport of activity, facts.entity_in_equivalent_controls_country,
+      facts.entity_and_parent_headquarters, hong_kong_as_china
   consequence fulfilled
 ```
 
