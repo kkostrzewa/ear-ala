@@ -13,10 +13,11 @@
   "734.10",
   "740.2",
   "746.8",
-  "772.1"
+  "772.1",
+  "Supplement No. 1 to Part 774"
  ],
  "last_successful_result": null,
- "model_commit": "937cc3243a1162c97cb7053d08be12cfb5fb809b",
+ "model_commit": "c4529142928993621750560f7e3e732f4366ab18",
  "model_commit_date": "2026-12-23",
- "scope_note": "Covers only the text the model quotes, not the Commerce Control List (Part 774). A new section or paragraph that the model does not quote is not detected as drift. No person has reviewed the code against the regulation. This project is not legal advice."
+ "scope_note": "Covers only the text the model quotes and the tables generated from the eCFR. One of these is the text of the Commerce Control List (Supplement No. 1 to Part 774), which the model does not use in its answers. A new section or paragraph that the model does not quote is not detected as drift. No person has reviewed the code against the regulation. This project is not legal advice."
 }
