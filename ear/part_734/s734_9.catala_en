@@ -14,8 +14,8 @@ Each paragraph of the regulation is quoted under a heading that gives its
 citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
-Implemented so far: the introductory text and paragraphs (b), (c), (d), (f),
-(h), (i), (j) and (k). Paragraphs (a), (e) and (g) are not yet implemented.
+Implemented so far: the introductory text and paragraphs (a) to (f) and (h) to
+(k). Paragraph (g) is not yet implemented.
 
 #### § 734.9 introductory text
 
@@ -36,9 +36,9 @@ declaration enumeration FdpRule:
   -- NationalSecurity          # (b)
   -- NineX515                  # (c)
   -- Series600                 # (d)
-  -- EntityListFootnote1       # (e)(1), not yet implemented
-  -- EntityListFootnote4       # (e)(2), not yet implemented
-  -- EntityListFootnote5       # (e)(3), not yet implemented
+  -- EntityListFootnote1       # (e)(1)
+  -- EntityListFootnote4       # (e)(2)
+  -- EntityListFootnote5       # (e)(3)
   -- RussiaBelarusCrimea       # (f)
   -- RussiaBelarusMilitary     # (g), not yet implemented
   -- AdvancedComputing         # (h)
@@ -114,6 +114,8 @@ scope FdpProductScope:
 
 > Include: s734_9_d.catala_en
 
+> Include: s734_9_e.catala_en
+
 > Include: s734_9_f.catala_en
 
 > Include: s734_9_h.catala_en
@@ -126,7 +128,7 @@ scope FdpProductScope:
 
 ## What the reexporter or transferor knows
 
-Some rules, such as (f), (h), (i), (j) and (k), apply only if there is "knowledge" (§ 772.1)
+Some rules, such as (e), (f), (h), (i), (j) and (k), apply only if there is "knowledge" (§ 772.1)
 of a fact about the transaction. Whether there is knowledge is a judgment, so
 the user supplies the facts known. `destinations_known` lists the
 destinations the item is known to be headed to. It is separate from
@@ -166,6 +168,28 @@ incorporated into, or used in the "production" or "development" of, is
 produced or to which it is destined, counting only those specified in any ECCN
 on the CCL or in supplement no. 6 or 7 to part 746.
 
+(e) adds eight. In all of them, what counts is an entity that itself carries
+the footnote designation in the license requirement column of the Entity List
+(supplement no. 4 to part 744). An entity that is only owned 50 percent or more
+by such entities does not count while the sentences of (e) that say so are
+stayed, until January 10, 2027 (see § 734.9(e)).
+
+* `known_footnote1_incorporation_or_use` and
+  `known_footnote4_incorporation_or_use`: the item is known to be going to be
+  incorporated into, or used in the "production" or "development" of, any
+  "part", "component" or "equipment" produced, purchased or ordered by a
+  footnote 1 (or footnote 4) entity ((e)(1)(ii)(A), (e)(2)(ii)(A)).
+* `known_footnote5_incorporation`: the same for a footnote 5 entity, but
+  incorporation only ((e)(3)(ii)(A)).
+* `known_footnote1_party`, `known_footnote4_party` and `known_footnote5_party`:
+  such an entity is known to be a party to any transaction involving the item
+  ((e)(1)(ii)(B), (e)(2)(ii)(B), (e)(3)(ii)(B)).
+* `known_advanced_node_facility_incorporation_locations` and
+  `known_advanced_node_facility_party_locations`: the same two facts as for a
+  footnote 5 entity, for an entity located at a "facility" where the
+  "production" of logic or DRAM "advanced-node integrated circuits" occurs.
+  They list the countries where such facilities are located ((e)(3)(ii)).
+
 ```catala-metadata
 declaration structure Transaction:
   data destinations_known content list of G.Country
@@ -179,8 +203,16 @@ declaration structure Transaction:
   data known_government_parties content list of G.Country
   data known_ccl_or_supp6_7_incorporation_locations content list of G.Country
   data informed_by_bis_subject_to_ear content boolean
+  data known_footnote1_incorporation_or_use content boolean
+  data known_footnote1_party content boolean
+  data known_footnote4_incorporation_or_use content boolean
+  data known_footnote4_party content boolean
+  data known_footnote5_incorporation content boolean
+  data known_footnote5_party content boolean
+  data known_advanced_node_facility_incorporation_locations content list of G.Country
+  data known_advanced_node_facility_party_locations content list of G.Country
 
-## Macau or a destination in Country Group D:5, as (h) and (k) both say.
+## Macau or a destination in Country Group D:5, as (e)(3), (h) and (k) say.
 declaration macau_or_d5 content boolean
   depends on c content G.Country
   equals c = G.Country.Macau or G.in_d5 of c
@@ -201,6 +233,9 @@ declaration scope ForeignDirectProductRules:
   rule_b scope RuleNationalSecurity
   rule_c scope Rule9x515
   rule_d scope Rule600Series
+  rule_e1 scope RuleEntityListFootnote1
+  rule_e2 scope RuleEntityListFootnote4
+  rule_e3 scope RuleEntityListFootnote5
   rule_f scope RuleRussiaBelarusCrimea
   rule_h scope RuleAdvancedComputing
   rule_i scope RuleSupercomputer
@@ -219,6 +254,12 @@ scope ForeignDirectProductRules:
   definition rule_c.destination equals destination
   definition rule_d.item equals item
   definition rule_d.destination equals destination
+  definition rule_e1.item equals item
+  definition rule_e1.transaction equals transaction
+  definition rule_e2.item equals item
+  definition rule_e2.transaction equals transaction
+  definition rule_e3.item equals item
+  definition rule_e3.transaction equals transaction
   definition rule_f.item equals item
   definition rule_f.transaction equals transaction
   definition rule_h.item equals item
@@ -236,6 +277,9 @@ scope ForeignDirectProductRules:
       (if rule_b.applies then [NationalSecurity] else []) ++
       (if rule_c.applies then [NineX515] else []) ++
       (if rule_d.applies then [Series600] else []) ++
+      (if rule_e1.applies then [EntityListFootnote1] else []) ++
+      (if rule_e2.applies then [EntityListFootnote4] else []) ++
+      (if rule_e3.applies then [EntityListFootnote5] else []) ++
       (if rule_f.applies then [RussiaBelarusCrimea] else []) ++
       (if rule_h.applies then [AdvancedComputing] else []) ++
       (if rule_i.applies then [Supercomputer] else []) ++

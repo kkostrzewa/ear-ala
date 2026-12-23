@@ -1733,6 +1733,36 @@ scope Gp3IsInformed:
   assertion gp.gp3 = S736_2.Outcome.NotModelled
 ```
 
+A foreign-made EAR99 item, a "direct product" of 5E991 "technology", reexported
+to Germany with a footnote 1 entity as a party (§ 734.9(e)(1)). Its license
+requirement is in § 744.11(a)(2)(i), which is not modelled: GP 3 is not
+modelled, and does not read "does not apply".
+
+```catala
+#[test] declaration scope Gp3EntityListFootnote1:
+  gp scope S736_2.GeneralProhibitions
+
+scope Gp3EntityListFootnote1:
+  definition gp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- known_footnote1_party: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.subject_to_ear
+  assertion gp.fdp_rules = [S734_9.FdpRule.EntityListFootnote1]
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
 A transfer (in-country) of the same part is named in GP 3.
 
 ```catala

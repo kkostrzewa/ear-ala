@@ -1,0 +1,462 @@
+## § 734.9(e) Entity List FDP rules
+
+Included by `s734_9.catala_en`.
+
+#### § 734.9(e)
+
+(e) Entity List FDP rules. A foreign-produced item is subject to the EAR if it meets the product scope and end-user scope in either Entity List FDP rule footnote 1 provision in paragraph (e)(1) of this section; the Entity List FDP rule footnote 4 provision in paragraph (e)(2) of this section; or the Entity List FDP rule Footnote 5 provision in paragraph (e)(3) of this section. Consistent with the introductory text to the Entity List in supplement no. 4 to part 744, the end-user scope of the Entity List FDP rules also includes any foreign entity that is owned, directly or indirectly, individually or in aggregate, 50 percent or more by one or more listed entities or unlisted entities that are subject to license requirements or other restrictions based upon their ownership, including at least one entity that meets the end-user scope under this provision. This end-user scope applies to all entities on the Entity List with a footnote referenced under this paragraph (e). If the foreign entity is owned 50 percent or more by one or more listed entities or unlisted entities that are subject to Entity List license requirements or other Entity List restrictions based upon their ownership, including at least one entity with a footnote referenced under this paragraph (e), these Entity List FDP requirements are applicable, even when only one of the owners meets the end-user criteria under this paragraph (e).
+
+Each of the three rules is a scope of its own below, and
+`ForeignDirectProductRules` lists the ones that apply. One is enough.
+
+**The last three sentences are stayed until January 10, 2027**, and are not
+coded. They extend the end-user scope to foreign entities owned 50 percent or
+more by listed entities. The eCFR's effective date note to § 734.9 records the
+stay (90 FR 50857, November 12, 2025, extended at 91 FR 70789, November 9,
+2026). Decided with the user on 2026-12-23: the inputs below ask about entities
+that carry the footnote designation themselves, so while the stay lasts an
+entity that is only owned by such an entity does not count. If the stay ends,
+this must change, even if the text above does not (README question 144).
+
+Which entities are on the Entity List, and with which footnote, is a lookup in
+supplement no. 4 to part 744. It stays an input, as does "knowledge".
+
+None of the three rules tests a destination as such. (e)(3) tests only where a
+"facility" is.
+
+## § 734.9(e)(1) Footnote 1
+
+#### § 734.9(e)(1)
+
+(1) Entity List FDP rule: Footnote 1. A foreign-produced item is subject to the EAR if it meets both the product scope in paragraph (e)(1)(i) of this section and the end-user scope in paragraph (e)(1)(ii) of this section. See § 744.11(a)(2)(i) of the EAR for license requirements, license review policy, and license exceptions applicable to foreign-produced items that are subject to the EAR pursuant to this paragraph (e)(1).
+
+The license requirements of § 744.11(a)(2)(i) are not modelled yet.
+
+```catala-metadata
+declaration scope RuleEntityListFootnote1:
+  input item content T.ForeignProducedItem
+  input transaction content Transaction
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output end_user_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleEntityListFootnote1:
+  rule applies under condition product_scope_met and end_user_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(e)(1)(i)
+
+(i) Product Scope Entity List FDP rule: Footnote 1. The product scope applies if a foreign-produced item meets the conditions of either paragraph (e)(1)(i)(A) or (B) of this section.
+
+There is no test on the item itself, so an EAR99 item can be caught.
+
+```catala
+scope RuleEntityListFootnote1:
+  definition product_scope.item equals item
+  definition product_scope.item_qualifies_for_direct_product equals true
+  definition product_scope.item_qualifies_for_plant equals true
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(e)(1)(i)(A)
+
+(A) “Direct product” of “technology” or “software.” A foreign-produced item meets the product scope of this paragraph (e)(1)(i)(A) if the foreign-produced item is a “direct product” of “technology” or “software” subject to the EAR and specified in ECCN 3D001, 3D901, 3D991, 3D992, 3D993, 3D994, 3E001, 3E002, 3E003, 3E901, 3E991, 3E992, 3E993, 3E994, 4D001, 4D993, 4D994, 4E001, 4E992, 4E993, 5D001, 5D991, 5E001, or 5E991 of the Commerce Control List (CCL) in supplement no. 1 to part 774 of the EAR; or
+
+This prong asks only that the "technology" or "software" be subject to the
+EAR, not that it be of U.S. origin. (e)(1)(i)(B) names the same 24 ECCNs, so
+the code uses one list for both.
+
+```catala-metadata
+declaration footnote1_inputs content list of T.Eccn
+  equals
+    [ T.entry of 3, T.ProductGroup.D, 1;   T.entry of 3, T.ProductGroup.D, 901;
+      T.entry of 3, T.ProductGroup.D, 991; T.entry of 3, T.ProductGroup.D, 992;
+      T.entry of 3, T.ProductGroup.D, 993; T.entry of 3, T.ProductGroup.D, 994;
+      T.entry of 3, T.ProductGroup.E, 1;   T.entry of 3, T.ProductGroup.E, 2;
+      T.entry of 3, T.ProductGroup.E, 3;   T.entry of 3, T.ProductGroup.E, 901;
+      T.entry of 3, T.ProductGroup.E, 991; T.entry of 3, T.ProductGroup.E, 992;
+      T.entry of 3, T.ProductGroup.E, 993; T.entry of 3, T.ProductGroup.E, 994;
+      T.entry of 4, T.ProductGroup.D, 1;   T.entry of 4, T.ProductGroup.D, 993;
+      T.entry of 4, T.ProductGroup.D, 994; T.entry of 4, T.ProductGroup.E, 1;
+      T.entry of 4, T.ProductGroup.E, 992; T.entry of 4, T.ProductGroup.E, 993;
+      T.entry of 5, T.ProductGroup.D, 1;   T.entry of 5, T.ProductGroup.D, 991;
+      T.entry of 5, T.ProductGroup.E, 1;   T.entry of 5, T.ProductGroup.E, 991 ]
+```
+
+```catala
+scope RuleEntityListFootnote1:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.subject_to_ear and
+    T.matches_any of t.classification, footnote1_inputs
+```
+
+#### § 734.9(e)(1)(i)(B)
+
+(B) Product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced item meets the product scope of this paragraph if the foreign-produced item is produced by any complete plant or 'major component' of a plant that is located outside the United States, when the complete plant or 'major component' of a plant, whether made in the U.S. or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in ECCN 3D001, 3D901, 3D991, 3D992, 3D993, 3D994, 3E001, 3E002, 3E003, 3E901, 3E991, 3E992, 3E993, 3E994, 4D001, 4D993, 4D994, 4E001, 4E992, 4E993, 5D001, 5D991, 5E001, or 5E991 of the CCL.
+
+Unlike (A), this prong requires U.S. origin. As in (k)(1)(ii)(A), the plant
+"located outside the United States" is implied for a foreign-produced item.
+
+```catala
+scope RuleEntityListFootnote1:
+  definition product_scope.plant_input_qualifies of t equals
+    t.us_origin and
+    T.matches_any of t.classification, footnote1_inputs
+```
+
+#### § 734.9(e)(1)(i) Note 2
+
+A foreign-produced item includes any foreign-produced wafer whether finished or unfinished.
+
+No code: a wafer, finished or not, is entered as an item like any other.
+
+#### § 734.9(e)(1)(ii)
+
+(ii) End-user scope of the Entity List FDP rule: Footnote 1. A foreign-produced item meets the end-user scope of this paragraph (e)(1)(ii) if there is “knowledge” that:
+
+"Knowledge" is a judgment, so the user supplies what is known (see
+`Transaction`). It governs both (A) and (B).
+
+```catala
+scope RuleEntityListFootnote1:
+  rule end_user_scope_met under condition
+    transaction.known_footnote1_incorporation_or_use or
+    transaction.known_footnote1_party
+  consequence fulfilled
+```
+
+#### § 734.9(e)(1)(ii)(A)
+
+(A) Activities involving Footnote 1 designated entities. The foreign-produced item will be incorporated into, or will be used in the “production” or “development” of any “part,” “component,” or “equipment” produced, purchased, or ordered by any entity with a footnote 1 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR; or
+
+This is the input `known_footnote1_incorporation_or_use`. Its code is under
+(e)(1)(ii).
+
+#### § 734.9(e)(1)(ii)(B)
+
+(B) Footnote 1 designated entities as transaction parties. Any entity with a footnote 1 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR is a party to any transaction involving the foreign-produced item, e.g., as a “purchaser,” “intermediate consignee,” “ultimate consignee,” or “end-user.”
+
+This is the input `known_footnote1_party`. Its code is under (e)(1)(ii). The
+four roles named are examples ("e.g.").
+
+## § 734.9(e)(2) Footnote 4
+
+#### § 734.9(e)(2)
+
+(2) Entity List FDP rule: Footnote 4. A foreign-produced item is subject to the EAR if it meets both the product scope in paragraph (e)(2)(i) of this section and the end-user scope in paragraph (e)(2)(ii) of this section. See § 744.11(a)(2)(ii) of the EAR for license requirements, license review policy, and license exceptions applicable to foreign-produced items that are subject to the EAR pursuant to this paragraph (e)(2).
+
+§ 744.11(a)(2)(ii) is "[Reserved]". The requirements for footnote 4 entities
+are in § 744.11(a)(2)(iv), which footnote 4 of the Entity List itself cites
+(README question 145). They are not modelled yet.
+
+```catala-metadata
+declaration scope RuleEntityListFootnote4:
+  input item content T.ForeignProducedItem
+  input transaction content Transaction
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output end_user_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleEntityListFootnote4:
+  rule applies under condition product_scope_met and end_user_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(e)(2)(i)
+
+(i) Product Scope Entity List FDP rule: Footnote 4. The product scope applies if a foreign-produced item meets the conditions of either paragraph (e)(2)(i)(A) or (B) of this section.
+
+As in (e)(1)(i), there is no test on the item itself.
+
+```catala
+scope RuleEntityListFootnote4:
+  definition product_scope.item equals item
+  definition product_scope.item_qualifies_for_direct_product equals true
+  definition product_scope.item_qualifies_for_plant equals true
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(e)(2)(i)(A)
+
+(A) “Direct product” of “technology” or “software.” The foreign-produced item is a “direct product” of “technology” or “software” subject to the EAR and specified in ECCN 3D001, 3D901 3D991, 3D992, 3D993, 3D994, 3E001, 3E002, 3E003, 3E901, 3E991, 3E992, 3E993, 3E994, 4D001, 4D993, 4D994, 4E001, 4E992, 4E993, 5D001, 5D002, 5D991, 5E001, 5E002, or 5E991 of the CCL; or
+
+The list is that of (e)(1)(i)(A) plus 5D002 and 5E002. (e)(2)(i)(B) names the
+same 26 ECCNs. "3D901 3D991" lacks a comma and is read as two entries, as in
+(B).
+
+```catala-metadata
+declaration footnote4_inputs content list of T.Eccn
+  equals
+    footnote1_inputs ++
+    [ T.entry of 5, T.ProductGroup.D, 2; T.entry of 5, T.ProductGroup.E, 2 ]
+```
+
+```catala
+scope RuleEntityListFootnote4:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.subject_to_ear and
+    T.matches_any of t.classification, footnote4_inputs
+```
+
+#### § 734.9(e)(2)(i)(B)
+
+(B) Product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced item meets the product scope of this paragraph if the foreign-produced item is produced by any complete plant or 'major component' of a plant that is located outside the United States, when the complete plant or 'major component' of a plant, whether made in the U.S. or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in ECCN 3D001, 3D901, 3D991, 3D992, 3D993, 3D994, 3E001, 3E002, 3E003, 3E901, 3E991, 3E992, 3E993, 3E994, 4D001, 4D993, 4D994, 4E001, 4E992, 4E993, 5D001, 5D002, 5D991, 5E001, 5E002, or 5E991 of the CCL.
+
+As in (e)(1)(i)(B), U.S. origin is required.
+
+```catala
+scope RuleEntityListFootnote4:
+  definition product_scope.plant_input_qualifies of t equals
+    t.us_origin and
+    T.matches_any of t.classification, footnote4_inputs
+```
+
+#### § 734.9(e)(2)(ii)
+
+(ii) End user scope of the Entity List FDP rule: Footnote 4. A foreign-produced item meets the end-user scope of this paragraph (e)(2)(ii) if there is “knowledge” that:
+
+```catala
+scope RuleEntityListFootnote4:
+  rule end_user_scope_met under condition
+    transaction.known_footnote4_incorporation_or_use or
+    transaction.known_footnote4_party
+  consequence fulfilled
+```
+
+#### § 734.9(e)(2)(ii)(A)
+
+(A) Activities involving Footnote 4 designated entities. The foreign-produced item will be incorporated into, or will be used in the “production” or “development” of any “part,” “component,” or “equipment” produced, purchased, or ordered by any entity with a footnote 4 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR; or
+
+This is the input `known_footnote4_incorporation_or_use`. Its code is under
+(e)(2)(ii).
+
+#### § 734.9(e)(2)(ii)(B)
+
+(B) Footnote 4 designated entities as transaction parties. Any entity with a footnote 4 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR is a party to any transaction involving the foreign-produced item, e.g., as a “purchaser,” “intermediate consignee,” “ultimate consignee,” or “end-user.”
+
+This is the input `known_footnote4_party`. Its code is under (e)(2)(ii).
+
+## § 734.9(e)(3) Footnote 5 and "advanced-node integrated circuits"
+
+#### § 734.9(e)(3)
+
+(3) Entity List FDP rule: Footnote 5 and “advanced-node integrated circuit” “production.” A foreign-produced commodity is subject to the EAR if it meets both the product scope in paragraph (e)(3)(i) of this section and the end-user scope in paragraph (e)(3)(ii) of this section. See § 744.11(a)(2)(v) of the EAR for license requirements, exclusion from license requirements, and license review policy, applicable to foreign-produced commodities that are subject to the EAR pursuant to this paragraph (e)(3).
+
+Every ECCN in the (e)(3)(i) list is in product group B, so only commodities can
+qualify and the model needs no separate test. The license requirements of
+§ 744.11(a)(2)(v), and its exclusions, are not modelled yet: an item this rule
+catches does not always need a license under them.
+
+```catala-metadata
+declaration scope RuleEntityListFootnote5:
+  input item content T.ForeignProducedItem
+  input transaction content Transaction
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output end_user_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleEntityListFootnote5:
+  rule applies under condition product_scope_met and end_user_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(e)(3)(i)
+
+(i) Product scope Entity List FDP rule: footnote 5 and “advanced-node integrated Circuit” “Production.” The product scope applies if a foreign-produced commodity is specified in ECCN 3B001 (except 3B001.a.4, c, d, f.1, f.5, f.6, g, h, k to n, p.2, p.4, r), 3B002 (except 3B002.c), 3B903, 3B991 (except 3B991.b.2.a through 3B991.b.2.b), 3B992, 3B993, or 3B994, and meets the conditions of either paragraph (e)(3)(i)(A) or (B) of this section.
+
+The list applies to all the prongs. "k to n" is written out as k, l, m and n,
+and "3B991.b.2.a through 3B991.b.2.b" as those two paragraphs. A classification
+that stops above an excepted paragraph, such as a bare "3B001", is not
+excepted, so it is caught. The user must classify to the paragraph (README
+question 149).
+
+```catala-metadata
+declaration footnote5_items content list of T.Eccn
+  equals
+    [ T.entry of 3, T.ProductGroup.B, 1;
+      T.entry of 3, T.ProductGroup.B, 2;
+      T.entry of 3, T.ProductGroup.B, 903;
+      T.entry of 3, T.ProductGroup.B, 991;
+      T.entry of 3, T.ProductGroup.B, 992;
+      T.entry of 3, T.ProductGroup.B, 993;
+      T.entry of 3, T.ProductGroup.B, 994 ]
+
+declaration footnote5_3b content T.Eccn
+  depends on num content integer, para content list of T.ParagraphStep
+  equals T.Eccn {
+    -- category: 3 -- product_group: T.ProductGroup.B -- entry_number: num
+    -- paragraph: para
+  }
+
+declaration footnote5_excepted_items content list of T.Eccn
+  equals
+    [ # 3B001.a.4, c, d, f.1, f.5, f.6, g, h
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 3];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 4];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 5];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 6];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 7];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 8];
+      # 3B001.k to n, p.2, p.4, r
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 11];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 12];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 13];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 14];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 2];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 4];
+      footnote5_3b of 1, [T.ParagraphStep.Letter content 18];
+      # 3B002.c
+      footnote5_3b of 2, [T.ParagraphStep.Letter content 3];
+      # 3B991.b.2.a and b.2.b
+      footnote5_3b of 991, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 2; T.ParagraphStep.Letter content 1];
+      footnote5_3b of 991, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 2; T.ParagraphStep.Letter content 2] ]
+
+declaration is_footnote5_item content boolean
+  depends on c content T.Classification
+  equals
+    T.matches_any of c, footnote5_items and
+    not (T.matches_any of c, footnote5_excepted_items)
+```
+
+```catala
+scope RuleEntityListFootnote5:
+  definition product_scope.item equals item
+  definition product_scope.item_qualifies_for_direct_product equals
+    is_footnote5_item of item.classification
+  definition product_scope.item_qualifies_for_plant equals
+    is_footnote5_item of item.classification
+  definition product_scope.item_qualifies_for_contains equals
+    is_footnote5_item of item.classification
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(e)(3)(i)(A)
+
+(A) “Direct product” of “technology” or “software.” A foreign-produced item meets the product scope of this paragraph if the foreign-produced commodity is a “direct product” of “technology” or “software” subject to the EAR and specified in ECCN 3D001 (for 3B commodities), 3D901(for 3B903), 3D991 (for 3B991 and 3B992), 3D993, 3D994, 3E001 (for 3B commodities), 3E901 (for 3B903), 3E991 (for 3B991 and 3B992), 3E993, or 3E994 of the Commerce Control List (CCL) in supplement no. 1 to part 774 of the EAR; or
+
+As in (k), "(for 3B commodities)" and the other qualifiers are tested against
+the `for_items` of the "technology" or "software", and "3D991 (for 3B991 and
+3B992)" is read as "for 3B991 or 3B992". Unlike (B), this list leaves out
+3D992 and 3E992, and limits 3D901 to 3B903 (README question 147). U.S. origin
+is not required.
+
+```catala-metadata
+declaration footnote5_direct_product_input_qualifies content boolean
+  depends on t content T.TechnologyOrSoftware
+  equals
+    t.subject_to_ear and
+    (T.matches_any of t.classification,
+       [T.entry of 3, T.ProductGroup.D, 993;
+        T.entry of 3, T.ProductGroup.D, 994;
+        T.entry of 3, T.ProductGroup.E, 993;
+        T.entry of 3, T.ProductGroup.E, 994] or
+     (T.matches_any of t.classification,
+        [T.entry of 3, T.ProductGroup.D, 1; T.entry of 3, T.ProductGroup.E, 1] and
+      (exists f among t.for_items such that is_3b of f)) or
+     (T.matches_any of t.classification,
+        [T.entry of 3, T.ProductGroup.D, 901; T.entry of 3, T.ProductGroup.E, 901] and
+      is_for of t, [T.entry of 3, T.ProductGroup.B, 903]) or
+     (T.matches_any of t.classification,
+        [T.entry of 3, T.ProductGroup.D, 991; T.entry of 3, T.ProductGroup.E, 991] and
+      is_for of t,
+        [T.entry of 3, T.ProductGroup.B, 991; T.entry of 3, T.ProductGroup.B, 992]))
+```
+
+```catala
+scope RuleEntityListFootnote5:
+  definition product_scope.direct_product_input_qualifies of t equals
+    footnote5_direct_product_input_qualifies of t
+```
+
+#### § 734.9(e)(3)(i)(B)
+
+(B) Product of a complete plant or 'major component' of a plant that is a “direct product,” or a commodity that contains a product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced commodity meets the product scope of this paragraph if the foreign-produced commodity meets at least one of the following conditions:
+
+#### § 734.9(e)(3)(i)(B)(1)
+
+(1) Is produced by any complete plant or 'major component' of a plant that is located outside the United States, when the complete plant or 'major component' of a plant, whether made in the United States or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in ECCN 3D001 (for 3B commodities), 3D901, 3D991 (for 3B991 and 3B992), 3D992, 3D993, 3D994, 3E001 (for 3B commodities), 3E901 (for 3B903), 3E991 (for 3B991 and 3B992), 3E992, 3E993, or 3E994 of the CCL; or
+
+The list and its qualifiers are those of (k)(1)(ii)(A), so the code uses the
+same test, `sme_plant_input_qualifies`. It requires U.S. origin.
+
+```catala
+scope RuleEntityListFootnote5:
+  definition product_scope.plant_input_qualifies of t equals
+    sme_plant_input_qualifies of t
+```
+
+#### § 734.9(e)(3)(i)(B)(2)
+
+(2) Contains a commodity produced by any complete plant or 'major component' of a plant that is located outside the United States, when the complete plant or 'major component' of a plant, whether made in the United States or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in ECCN 3D001 (for 3B commodities), 3D901, 3D991 (for 3B991 and 3B992), 3D992, 3D993, 3D994, 3E001 (for 3B commodities), 3E901 (for 3B903), 3E991 (for 3B991 and 3B992)), 3E992, 3E993, or 3E994 of the CCL.
+
+This is the third, "contains", prong of `FdpProductScope`, as in
+(k)(1)(ii)(B): `contains_produced_by_foreign_plant_from` lists only plants
+located outside the United States. The ECCN list is the same as in (1).
+
+```catala
+scope RuleEntityListFootnote5:
+  definition product_scope.contains_input_qualifies of t equals
+    sme_plant_input_qualifies of t
+```
+
+#### § 734.9(e)(3)(i)(B)(2) Note 3
+
+The product scope of paragraph (e)(3)(i) is met if a foreign-produced commodity contains an integrated circuit that is produced by a complete plant or 'major component' of a plant that itself is a “direct product” of U.S.-origin “technology” or “software” specified in the ECCNs described in paragraph (e)(3)(i)(B)(2). See Red Flag 26 in supplement no. 3 to part 732 for additional guidance on the scope of paragraph (e)(3)(i). Production of an integrated circuit includes fabrication of the integrated circuit in a wafer, as well as assembly, testing, and packaging of the integrated circuit.
+
+As with Note 7 to (k)(1)(ii)(B): an integrated circuit is a commodity, so the
+model already covers it. Red Flag 26 is guidance and is not modelled.
+
+#### § 734.9(e)(3)(ii)
+
+(ii) End-user scope of the Entity List FDP rule: Footnote 5 and for entities located at “facilities” where “advanced-node integrated circuit” “production” occurs. A foreign-produced commodity meets the end-user scope of this paragraph (e)(3)(ii) if there is “knowledge” that:
+
+#### § 734.9(e)(3)(ii)(A)
+
+(A) Activities involving Footnote 5 designated entities and for entities located at “facilities” where the “production” of “advanced-node integrated circuits” occurs. The foreign-produced commodity will be incorporated into any “part,” “component,” or “equipment” produced, purchased, or ordered by any entity with a Footnote 5 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR or by an entity located at a “facility” in Macau or a destination specified in Country Group D:5 where the “production” of logic or DRAM “advanced-node integrated circuits” occurs; or
+
+Read literally, as decided with the user on 2026-12-23: only an item that "will
+be incorporated into" a "part", "component" or "equipment" counts. (e)(1)(ii)(A)
+and (e)(2)(ii)(A) also name items "used in the 'production' or 'development'
+of" one. So a tool that is only used to make a footnote 5 entity's products is
+not caught here. It may be caught by (B) (README question 146).
+
+Whether the "production" of logic or DRAM "advanced-node integrated circuits"
+occurs at a "facility" is a judgment. The user lists the countries of such
+facilities, and the code tests for Macau and Country Group D:5.
+
+```catala
+scope RuleEntityListFootnote5:
+  rule end_user_scope_met under condition
+    transaction.known_footnote5_incorporation or
+    (exists c among transaction.known_advanced_node_facility_incorporation_locations
+       such that macau_or_d5 of c)
+  consequence fulfilled
+```
+
+#### § 734.9(e)(3)(ii)(B)
+
+(B) Footnote 5 designated entities and for “advanced-node integrated circuits” “production” “facilities” as transaction parties. Any entity with a Footnote 5 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR or an entity located at a “facility” located in Macau or a destination specified in Country Group D:5 of supplement no. 1 to part 740 where the “production” of logic or DRAM “advanced-node integrated circuits” occurs is a party to any transaction involving the foreign-produced commodity (e.g., as a “purchaser,” “intermediate consignee,” “ultimate consignee,” or “end-user”).
+
+```catala
+scope RuleEntityListFootnote5:
+  rule end_user_scope_met under condition
+    transaction.known_footnote5_party or
+    (exists c among transaction.known_advanced_node_facility_party_locations
+       such that macau_or_d5 of c)
+  consequence fulfilled
+```

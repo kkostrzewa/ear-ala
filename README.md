@@ -8,7 +8,7 @@ paragraph, with the code directly underneath. A sync manifest records which
 quoted paragraphs still match the current eCFR text, and which code has been
 reviewed against the current quote.
 
-**Status (2026-12-22):** The top-level scope, `S736_2.GeneralProhibitions`
+**Status (2026-12-23):** The top-level scope, `S736_2.GeneralProhibitions`
 (§ 736.2), returns for each of the ten general prohibitions *applies*, *does
 not apply* or *not modelled*. General Prohibitions One to Three are modelled;
 Four to Ten are *not modelled*, so the model never says "no license
@@ -17,14 +17,15 @@ minimis U.S. content) are modelled, with § 734.9 called from § 734.3(a)(4)
 and (a)(5). §§ 738.3 and 738.4 and the Commerce Country Chart (supplement
 no. 1 to part 738) are modelled: given an item's Country Chart column
 identifiers, the model says whether the chart requires a license to the
-destination. It is not yet connected to § 734.4. Eight of the eleven Foreign-Direct Product (FDP)
-rules in § 734.9 are modelled: paragraph (b), the National Security rule; (c),
-the 9x515 rule; (d), the "600 series" rule; (f), the Russia/Belarus/Crimea
-rule; (h), the advanced computing rule; (i), the "supercomputer" rule; (j), the
-Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
+destination. It is not yet connected to § 734.4. Ten of the eleven paragraphs
+of § 734.9 are modelled. Its Foreign-Direct Product (FDP) rules are:
+paragraph (b), the National Security rule; (c), the 9x515 rule; (d), the "600 series" rule; (e), the Entity List rules for
+footnotes 1, 4 and 5 (without the 50 percent ownership sentences, which are
+stayed until January 10, 2027); (f), the Russia/Belarus/Crimea rule; (h), the
+advanced computing rule; (i), the "supercomputer" rule; (j), the Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
 § 734.9(a) is quoted: its is-informed authority ((a)(3)) is a further ground,
-on the user's input that BIS has informed them. Paragraphs (e) and (g) of
-§ 734.9 are not modelled yet. §§ 740.1 and
+on the user's input that BIS has informed them. Paragraph (g) of
+§ 734.9 is not modelled yet. §§ 740.1 and
 740.2, the restrictions on all License Exceptions, are modelled (all but
 § 740.2(a)(2), which is circular, and the pointers in (b) and (d)): the model
 can say that a restriction bars a License Exception, but never yet that one
@@ -47,7 +48,7 @@ scope of its own too, used in the same way; the rest of § 742.6 is not modelled
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-951 tests pass.
+1011 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -85,6 +86,7 @@ ear/part_734/s734_9_a.catala_en     § 734.9(a), included by s734_9.catala_en
 ear/part_734/s734_9_b.catala_en     § 734.9(b), included by s734_9.catala_en
 ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
 ear/part_734/s734_9_d.catala_en     § 734.9(d), included by s734_9.catala_en
+ear/part_734/s734_9_e.catala_en     § 734.9(e), included by s734_9.catala_en
 ear/part_734/s734_9_f.catala_en     § 734.9(f), included by s734_9.catala_en
 ear/part_734/s734_9_h.catala_en     § 734.9(h), included by s734_9.catala_en
 ear/part_734/s734_9_i.catala_en     § 734.9(i), included by s734_9.catala_en
@@ -200,7 +202,7 @@ names the transaction, such as a transfer (in-country) of a U.S.-origin item:
 Underneath, the model answers one question: is an item "subject to the EAR" under § 734.3, and
 on which grounds? Those are: being in the United States, U.S. origin, U.S.
 content with no de minimis level or above the de minimis levels of § 734.4,
-the FDP rules of § 734.9 ((b), (c), (d), (f), (h), (i), (j) and (k)), a BIS
+the FDP rules of § 734.9 ((b) to (f) and (h) to (k)), a BIS
 notice that the item is subject to the EAR under § 734.9 ((a)(3)), and the
 note on items made from encryption items exported under License Exception
 ENC; less the exclusions in § 734.3(b). It stops there. Whether a license is
@@ -327,10 +329,10 @@ only as good as they are:
 | Whether that technology or software is of U.S. origin | all | a fact |
 | Whether it "requires a written assurance" (Supp. 2 to Part 748 (o)(3)(i); § 740.6) | (b) | depends on how it was exported, not only on its ECCN |
 | Whether the item's ECCN carries national security controls | (b) | stands in for the Commerce Control List (Part 774), not modelled yet |
-| Paragraph-level ECCN, e.g. 3B001.c.1 or 3A001.z | (h), (k) | classification |
-| What a "technology", "software" or item is "for", e.g. "3E001 (for 3B commodities)" | (h), (k) | a judgment about its use |
+| Paragraph-level ECCN, e.g. 3B001.c.1 or 3A001.z | (e)(3), (h), (k) | classification |
+| What a "technology", "software" or item is "for", e.g. "3E001 (for 3B commodities)" | (e)(3), (h), (k) | a judgment about its use |
 | Whether the item is an integrated circuit, "computer", "electronic assembly" or "component" | (h) | a judgment under the § 772.1 definitions |
-| For each commodity the item contains: the technology behind the plant outside the United States that made it | (k) | a judgment about lineage |
+| For each commodity the item contains: the technology behind the plant outside the United States that made it | (e)(3), (k) | a judgment about lineage |
 | The destination | (b), (c), (d) | these rules test the destination itself, with no "knowledge" standard |
 | The destinations there is "knowledge" of | (f), (h), (j), (k) | "knowledge" (§ 772.1) is a judgment |
 | Knowledge of incorporation into a non-EAR99 "part", "component", "computer" or "equipment" | (h) | as above |
@@ -340,6 +342,9 @@ only as good as they are:
 | Where a Category 3–9 or supplement no. 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is located or destined | (j) | "knowledge" |
 | The countries whose government is known to be a party to the transaction | (j) | "knowledge" |
 | Where a CCL or supplement no. 6 or 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is produced or destined | (f) | "knowledge" |
+| Knowledge that the item will be incorporated into, or used to develop or produce, a "part", "component" or "equipment" produced, purchased or ordered by an entity with a footnote 1 or footnote 4 designation; for footnote 5, incorporation only | (e)(1), (e)(2), (e)(3) | "knowledge"; the Entity List is a lookup, not modelled. Only entities that carry the footnote themselves, while the ownership sentences are stayed (until January 10, 2027) |
+| Knowledge that an entity with a footnote 1, 4 or 5 designation is a party to any transaction involving the item | (e)(1), (e)(2), (e)(3) | as above |
+| Where a "facility" at which logic or DRAM "advanced-node integrated circuits" are produced is located, if an entity located there is known to be a party, or to produce, purchase or order something the item will be incorporated into | (e)(3) | "knowledge", and what a facility makes, are judgments; the model tests for Macau and Country Group D:5 |
 | Headquarters countries of every party to the transaction, and of their ultimate parents | (h) | a fact about the parties; Note 6 sets no knowledge standard |
 | Whether the item is of U.S. origin | § 734.3(a)(2) | a fact |
 | Which exclusions in § 734.3(b) apply, other than (b)(3)(i), (ii) and (iv) (exclusive control by another agency, printed matter, catalog courses, and the rest) | § 734.3(b) | each is a judgment; exclusive ITAR control is the jurisdiction question |
@@ -401,7 +406,7 @@ only as good as they are:
 | Whether the ultimate consignee and all end users are approved in supplement no. 8 to part 740 (`consignee_and_all_end_users_approved_in_uae`) | § 742.6(a)(6)(iii)(A)(2) | a list of entities, not modelled; some approvals expire |
 | Whether a .y item is for use in, with, or for the International Space Station | § 742.6(a)(7) | a fact about the use |
 | Whether the ECCN's RS entry references § 742.6(a)(10) or (a)(15) for the item; for a deemed export or reexport, the facts about the person listed for § 742.4(a)(5)(ii)(A) | § 742.6(a)(10), (a)(15) | Part 774 and Part 744 are not modelled; facts about the person |
-| Whether the item goes to an entity with a Footnote 5 designation; whether the item is subject to the EAR under § 734.4(a)(9) or § 734.9(e)(3) | § 742.6(a)(11) | Entity List; § 734.9(e) is not modelled |
+| Whether the item goes to an entity with a Footnote 5 designation; whether the item is subject to the EAR under § 734.4(a)(9) or § 734.9(e)(3) | § 742.6(a)(11) | Entity List; the grounds are modelled but not connected here yet (issue #180) |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
 | Whether supplement no. 5 to part 774 identifies the exception relied on for the item's 0Y521 entry (`item_specific_0y521_exception`) | § 740.2(a)(14) | Part 774 is not modelled |
@@ -1179,9 +1184,38 @@ concerns.
     § 742.4(a) or § 742.6(a) requires a license that the chart does not show, GP 2
     is *not modelled* (question 50). Should GP 2 read the two sections as GP 1 does?
 
-
-Other apparent inconsistencies in § 734.9, recorded before their paragraphs
-are modelled, are listed in `PLAN.md`.
+§ 734.9(e), Entity List FDP rules
+144. The last three sentences of the (e) introductory text extend the end-user
+    scope to foreign entities owned 50 percent or more by listed entities. They
+    are stayed until January 10, 2027 (90 FR 50857; 91 FR 70789), as the eCFR's
+    effective date note says. The model quotes them and does not code them: only
+    an entity that carries the footnote itself counts. **From that date the model
+    can miss affiliates**, unless the stay is extended. Decided with the
+    maintainer.
+145. (e)(2) points to § 744.11(a)(2)(ii) for the requirements for footnote 4
+    entities, which is "[Reserved]". They are in § 744.11(a)(2)(iv), which
+    footnote 4 of the Entity List cites. Read as a stale cross-reference; it does
+    not affect the answer.
+146. (e)(3)(ii)(A) covers only a commodity that "will be incorporated into" a
+    "part", "component" or "equipment". (e)(1)(ii)(A) and (e)(2)(ii)(A) add "or
+    will be used in the 'production' or 'development' of" one. Encoded literally,
+    so a tool known only to be used to make a footnote 5 entity's products is
+    caught by (e)(3) only if (B), on parties, is met. Is that intended? Decided
+    with the maintainer, for legal review.
+147. (e)(3)(i)(A) leaves out 3D992 and 3E992, which (e)(3)(i)(B) lists, and limits
+    3D901 to "for 3B903", which (B) does not. Encoded literally.
+148. The items in (e)(3)(i) do not match two related lists. It excepts 3B001.g and
+    .h, which § 734.4(a)(9) does not except. And § 744.11(a)(2)(v) requires a
+    license for 3B611 items subject to the EAR under § 734.4(a)(9) or (e)(3), but
+    (e)(3)(i) does not list 3B611. Encoded literally.
+149. (e)(3)(i) lists 3B001, 3B002 and 3B991 with exceptions. A classification that
+    stops above an excepted paragraph, such as a bare "3B001", is caught (the
+    opposite of question 11). The user must classify to the paragraph.
+150. Note 2, that an item includes a wafer "whether finished or unfinished", is
+    attached to (e)(1)(i) only. The model takes a wafer as an item under every
+    rule. Both limbs of each end-user scope need "knowledge", so a footnote entity
+    that is a party without the user's "knowledge" does not count, unlike under
+    Note 6 to (h)(2)(ii) (question 12).
 
 ## Contributing
 

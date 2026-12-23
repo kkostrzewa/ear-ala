@@ -139,8 +139,8 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:8de958f191e137fa"
-code_hash = "sha256:8e721d20ed4d2fbc"
-reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
+code_hash = "sha256:27cf7fceaae22bab"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["734.9(a)(1)(i)"]
 drafting_notes = ""
 guidance = []
@@ -592,6 +592,371 @@ reviewed_by = "Claude, 2026-12-20. Not yet reviewed by a person."
 depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Leaves out D:2, but every D:2 country in the 2026-12-15 table is also in D:1, D:3, D:4 or D:5, so the omission has no effect today."
 guidance = []
+
+[[paragraph]]
+cite = "734.9(e)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:0f67d014799280a5"
+status = "implemented"
+in_force = "partly; last three sentences stayed until 2027-01-10"
+in_force_source = "eCFR effective date note to § 734.9: 90 FR 50857, Nov. 12, 2025; 91 FR 70789, Nov. 9, 2026"
+code_reviewed_against = "sha256:0f67d014799280a5"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(1)", "734.9(e)(2)", "734.9(e)(3)", "code:s734_9.catala_en"]
+drafting_notes = "The last three sentences (50 percent ownership) are stayed and not coded: only an entity that carries the footnote itself counts. Decided with the maintainer, 2026-12-23. Check again on 2027-01-10: the text may not change if the stay lapses (README question 144)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:ef4941c935936d73"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ef4941c935936d73"
+code_hash = "sha256:3721a79ce971ca39"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)(i)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:56fdce63f6436086"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:56fdce63f6436086"
+code_hash = "sha256:78fe22b7a2f3535f"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(a)(1)(i)", "code:s734_9.catala_en"]
+drafting_notes = "No test on the item, so EAR99 items can be caught."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)(i)(A)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:cc6a2101e3e6e6b0"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cc6a2101e3e6e6b0"
+code_hash = "sha256:38266ef9352e717b"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Omits 5D002 and 5E002, which (e)(2) includes. Requires only 'subject to the EAR', not U.S. origin."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)(i)(B)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:2ea596fc92d96310"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2ea596fc92d96310"
+code_hash = "sha256:7c81c227abdd6fbc"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(a)(1)(i)", "734.9(e)(1)(i)(A)"]
+drafting_notes = "Same 24 ECCNs as (A). Requires U.S. origin, and does not say 'subject to the EAR'."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)(i) Note 2"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:cdf8682cc4ea06eb"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cdf8682cc4ea06eb"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(1)(i)"]
+drafting_notes = "Attached to (e)(1)(i) only; (e)(2) and (e)(3) have no such note. A wafer is taken as an item under every rule (README question 150)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)(ii)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:d4679c771b5fc5f5"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d4679c771b5fc5f5"
+code_hash = "sha256:e8e0dc65580c8b41"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "'Knowledge' governs both limbs, so a footnote entity that is a party without it does not count, unlike Note 6 to (h)(2)(ii) (README question 150)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)(ii)(A)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:4b76c0ffd5669673"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4b76c0ffd5669673"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(1)(ii)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(1)(ii)(B)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:2a5453cfcfb04df1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:2a5453cfcfb04df1"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(1)(ii)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(2)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:50a87bcd0ba42781"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:50a87bcd0ba42781"
+code_hash = "sha256:ae45c48d7092fc8d"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Cross-reference to § 744.11(a)(2)(ii), which is [Reserved]; the footnote 4 requirements are in (a)(2)(iv) (README question 145)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(2)(i)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:fa76ed7b9f490ec4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:fa76ed7b9f490ec4"
+code_hash = "sha256:99927e86dc90a384"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(a)(1)(i)", "code:s734_9.catala_en"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(2)(i)(A)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:ed0940ad3ebab7fa"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ed0940ad3ebab7fa"
+code_hash = "sha256:c922ade8d897b0f6"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(1)(i)(A)"]
+drafting_notes = "Missing comma: '3D901 3D991'. Read as two entries, as in (B)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(2)(i)(B)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:a5de1d2a3beb6ec4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a5de1d2a3beb6ec4"
+code_hash = "sha256:2333219f0b01314a"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(a)(1)(i)", "734.9(e)(2)(i)(A)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(2)(ii)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:cca27fd0523da6c2"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cca27fd0523da6c2"
+code_hash = "sha256:3589b31266cdb8a3"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(2)(ii)(A)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:f4727f49f75b680e"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f4727f49f75b680e"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(2)(ii)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(2)(ii)(B)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:fd0fc91339b70434"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:fd0fc91339b70434"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(2)(ii)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:81a8f5e71d972362"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:81a8f5e71d972362"
+code_hash = "sha256:ebf336d2d30251db"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "Speaks of a 'commodity'; every listed ECCN is in product group B, so no separate test. Requirements in § 744.11(a)(2)(v) not modelled."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(i)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:b65830b3b39d2244"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b65830b3b39d2244"
+code_hash = "sha256:73b349a23f80ad56"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s734_9.catala_en"]
+drafting_notes = "Excepts 3B001.g and .h, which § 734.4(a)(9) does not; does not list 3B611, which § 744.11(a)(2)(v) does (README question 148). A bare 3B001 is caught (README question 149)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(i)(A)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:ed0f083b475cff19"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ed0f083b475cff19"
+code_hash = "sha256:d457643a5f780967"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(k)(1)(ii)(A)"]
+drafting_notes = "Omits 3D992 and 3E992, and limits 3D901 to 3B903, unlike (B) (README question 147). 'For 3B991 and 3B992' read as 'or'."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(i)(B)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:ba48af720bd63e85"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:ba48af720bd63e85"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(3)(i)(B)(1)", "734.9(e)(3)(i)(B)(2)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(i)(B)(1)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:c93a6958a871cc2f"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:c93a6958a871cc2f"
+code_hash = "sha256:c82e489df87d2c78"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(a)(1)(i)", "734.9(k)(1)(ii)(A)"]
+drafting_notes = "Same ECCNs and qualifiers as (k)(1)(ii)(A), whose code it uses."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(i)(B)(2)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:b5c965ad362b4eb7"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b5c965ad362b4eb7"
+code_hash = "sha256:705f2b33c91a7a44"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(a)(1)(i)", "734.9(k)(1)(ii)(A)"]
+drafting_notes = "Same ECCNs as (1). Stray second parenthesis after '3B992'. The plant's location outside the United States is carried by the input."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(i)(B)(2) Note 3"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:7168f4477876d627"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:7168f4477876d627"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(3)(i)(B)(2)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(ii)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:a5a8bcc5d633a155"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a5a8bcc5d633a155"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["734.9(e)(3)(ii)(A)", "734.9(e)(3)(ii)(B)"]
+drafting_notes = ""
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(ii)(A)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:8348237111599080"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:8348237111599080"
+code_hash = "sha256:117853a1118b1c2e"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s734_9.catala_en"]
+drafting_notes = "Incorporation only; (e)(1)(ii)(A) and (e)(2)(ii)(A) add use in 'production' or 'development'. Read literally, decided with the maintainer, 2026-12-23 (README question 146)."
+guidance = []
+
+[[paragraph]]
+cite = "734.9(e)(3)(ii)(B)"
+file = "s734_9_e.catala_en"
+text_hash = "sha256:f229b9c04c8964a7"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:f229b9c04c8964a7"
+code_hash = "sha256:8173cbaf7aa60b00"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["supp1_740_groups_D_E", "code:s734_9.catala_en"]
+drafting_notes = ""
+guidance = []
+
 [[paragraph]]
 cite = "734.9(f)"
 file = "s734_9_f.catala_en"
@@ -1334,8 +1699,8 @@ depends_on = ["supp1_740_groups_D_E"]
 drafting_notes = "Knowledge standard: tested against the user-supplied destinations_known, not the destination field. Macau named separately because it is not in D:5."
 guidance = []
 
-# Paragraphs of § 734.9 not yet quoted or implemented: (a), (e), (f), (g).
-# They get entries here when their slice is written.
+# Paragraph (g) of § 734.9 is not yet quoted or implemented. It gets entries
+# here when its slice is written.
 
 [[paragraph]]
 cite = "734.3(a)"
@@ -1979,7 +2344,7 @@ code_reviewed_against = "sha256:58e4da3e630c20f4"
 code_hash = "sha256:e3fcaaa8b479f829"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = []
-drafting_notes = "\"For items related to the Footnote 5 FDP rule\" is read as a label, as in (a)(8); § 734.9(e)(3) is not modelled. The paragraph switches from \"an item\" to \"the commodity\"; read as the same thing. The end-user \"facility\" is taken to be at the item's destination."
+drafting_notes = "\"For items related to the Footnote 5 FDP rule\" is read as a label, as in (a)(8), not as a test under § 734.9(e)(3). The paragraph switches from \"an item\" to \"the commodity\"; read as the same thing. The end-user \"facility\" is taken to be at the item's destination."
 guidance = []
 
 [[paragraph]]
@@ -4157,8 +4522,8 @@ reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 
 [[code]]
 file = "s734_9.catala_en"
-code_hash = "sha256:d5aca0bfc74b696f"
-reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
+code_hash = "sha256:126a8daae87f76a6"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 
 [[code]]
 file = "s734_13.catala_en"

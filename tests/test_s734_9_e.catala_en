@@ -1,0 +1,1245 @@
+# Tests: § 734.9(e), the Entity List FDP rules
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_e.catala_en` before the tests were run. They are not
+taken from BIS guidance. Unless a test says otherwise the destination is
+Germany, because (e) does not test the destination.
+
+## (e)(1): footnote 1
+
+An EAR99 item, the direct product of 5E991 technology; a footnote 1 entity is
+known to be a party. The destination does not matter.
+
+```catala
+#[test] declaration scope E_Fn1Party:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1Party:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote1]
+  assertion fdp.subject_to_ear
+```
+
+The same item, known to be used to make a footnote 1 entity's equipment
+((e)(1)(ii)(A)).
+
+```catala
+#[test] declaration scope E_Fn1IncorporationOrUse:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1IncorporationOrUse:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_incorporation_or_use: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote1]
+  assertion fdp.subject_to_ear
+```
+
+The product scope is met, but nothing is known about a footnote 1 entity.
+
+```catala
+#[test] declaration scope E_Fn1NothingKnown:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1NothingKnown:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+5E992 is in no list of (e): an EAR99 item with that lineage is not caught,
+whichever footnote entities are parties.
+
+```catala
+#[test] declaration scope E_UnlistedTechnology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_UnlistedTechnology:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+      -- known_footnote4_party: true
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+An item in the United States is outside § 734.9 (introductory text).
+
+```catala
+#[test] declaration scope E_Fn1InUnitedStates:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1InUnitedStates:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+      -- located_outside_us: false
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Prong (A) does not ask for U.S. origin, only that the technology be subject to
+the EAR.
+
+```catala
+#[test] declaration scope E_Fn1ForeignOriginProngI:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1ForeignOriginProngI:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [(H.foreign_origin of (H.eccn of 4, T.ProductGroup.E, 993)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote1]
+  assertion fdp.subject_to_ear
+```
+
+Prong (A): U.S.-origin technology that is not subject to the EAR does not
+count.
+
+```catala
+#[test] declaration scope E_Fn1NotSubjectProngI:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1NotSubjectProngI:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 4, T.ProductGroup.E, 993)) but replace { -- subject_to_ear: false }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Prong (B): made by a plant that is a direct product of U.S.-origin 3D991
+software. The software need not be for any given item.
+
+```catala
+#[test] declaration scope E_Fn1PlantUsOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1PlantUsOrigin:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 991)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote1]
+  assertion fdp.subject_to_ear
+```
+
+Prong (B) asks for U.S. origin.
+
+```catala
+#[test] declaration scope E_Fn1PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1PlantForeignOrigin:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.D, 991)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+(e)(1) has no 'contains' prong.
+
+```catala
+#[test] declaration scope E_Fn1NoContainsProng:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1NoContainsProng:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- contains_produced_by_foreign_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+5E002 is not in the footnote 1 list.
+
+```catala
+#[test] declaration scope E_Fn1Not5E002:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1Not5E002:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 2)]
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 5, T.ProductGroup.D, 2)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+4D090, which (h) lists, is not in (e)(1) or (e)(2).
+
+```catala
+#[test] declaration scope E_Fn1Not4D090:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1Not4D090:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 4, T.ProductGroup.D, 90)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+      -- known_footnote4_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Entities with footnotes 4 and 5 do not meet the footnote 1 end-user scope. The
+footnote 4 rule applies instead.
+
+```catala
+#[test] declaration scope E_Fn1OtherFootnotes:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1OtherFootnotes:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote4_party: true
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote4]
+  assertion fdp.subject_to_ear
+```
+
+## (e)(2): footnote 4
+
+5E002 is in the footnote 4 list.
+
+```catala
+#[test] declaration scope E_Fn4Technology5E002:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn4Technology5E002:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 2)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote4_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote4]
+  assertion fdp.subject_to_ear
+```
+
+5D002 is too, for the plant prong.
+
+```catala
+#[test] declaration scope E_Fn4Plant5D002:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn4Plant5D002:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 5, T.ProductGroup.D, 2)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote4_incorporation_or_use: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote4]
+  assertion fdp.subject_to_ear
+```
+
+The plant prong asks for U.S. origin.
+
+```catala
+#[test] declaration scope E_Fn4PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn4PlantForeignOrigin:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 5, T.ProductGroup.D, 2)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote4_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3D901, which (e)(2)(i)(A) lists without a comma after it, counts.
+
+```catala
+#[test] declaration scope E_Fn4SharedList:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn4SharedList:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 901)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote4_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote4]
+  assertion fdp.subject_to_ear
+```
+
+The same item and a footnote 1 entity: only the footnote 1 rule applies.
+
+```catala
+#[test] declaration scope E_Fn4NotFootnote1:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn4NotFootnote1:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 901)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote1]
+  assertion fdp.subject_to_ear
+```
+
+Entities with footnotes 1 and 4 are both known to be parties: both rules apply.
+
+```catala
+#[test] declaration scope E_Fn1AndFn4:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn1AndFn4:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 901)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+      -- known_footnote4_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote1; S734_9.FdpRule.EntityListFootnote4]
+  assertion fdp.subject_to_ear
+```
+
+## (e)(3): footnote 5 and advanced-node facilities
+
+A 3B001.e tool, the direct product of 3E001 technology for a 3B commodity, with
+a footnote 5 entity as a party.
+
+```catala
+#[test] declaration scope E_Fn5Party:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5Party:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+The same tool, known to be going into a footnote 5 entity's equipment.
+
+```catala
+#[test] declaration scope E_Fn5Incorporation:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5Incorporation:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_incorporation: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+Nothing known: a known destination in China is not enough by itself.
+
+```catala
+#[test] declaration scope E_Fn5NothingKnown:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5NothingKnown:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.China
+  definition fdp.transaction equals
+    H.known_destination of G.Country.China
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+An item outside the 3B list is not caught by (e)(3), whatever its lineage.
+
+```catala
+#[test] declaration scope E_Fn5OtherItem:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5OtherItem:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B611, which § 744.11(a)(2)(v) lists, is not in the (e)(3)(i) list.
+
+```catala
+#[test] declaration scope E_Fn5Not3B611:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5Not3B611:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 611)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.a.4 is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedA4:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedA4:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 4])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.c.1 is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedC1:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedC1:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3; T.ParagraphStep.Numeral content 1])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.f.6 is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedF6:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedF6:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 6])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.g is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedG:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedG:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 7])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.h is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedH:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedH:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 8])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.m is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedM:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedM:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 13])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.p.2 is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedP2:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedP2:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 2])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.r is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedR:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedR:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 18])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B002.c is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedB2C:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedB2C:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 3])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B991.b.2.a is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedB991A:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedB991A:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 991, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 2; T.ParagraphStep.Letter content 1])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B991.b.2.b is excepted.
+
+```catala
+#[test] declaration scope E_Fn5ExceptedB991B:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ExceptedB991B:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 991, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 2; T.ParagraphStep.Letter content 2])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+3B001.a.3 is not excepted.
+
+```catala
+#[test] declaration scope E_Fn5NotExceptedA3:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5NotExceptedA3:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 3])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+3B001.f.2 is not excepted.
+
+```catala
+#[test] declaration scope E_Fn5NotExceptedF2:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5NotExceptedF2:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 2])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+3B001.p.1 is not excepted.
+
+```catala
+#[test] declaration scope E_Fn5NotExceptedP1:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5NotExceptedP1:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 16; T.ParagraphStep.Numeral content 1])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+3B002.a is not excepted.
+
+```catala
+#[test] declaration scope E_Fn5NotExceptedB2A:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5NotExceptedB2A:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 2, [T.ParagraphStep.Letter content 1])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+3B991.b.2.c is not excepted.
+
+```catala
+#[test] declaration scope E_Fn5NotExceptedB991C:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5NotExceptedB991C:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 991, [T.ParagraphStep.Letter content 2; T.ParagraphStep.Numeral content 2; T.ParagraphStep.Letter content 3])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+A bare 3B001 stops above the excepted paragraphs, so it is caught.
+
+```catala
+#[test] declaration scope E_Fn5BareEntry:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5BareEntry:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 1)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+3E001 counts only if it is for a 3B commodity.
+
+```catala
+#[test] declaration scope E_Fn5NoForQualifier:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5NoForQualifier:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Prong (A) leaves out 3D992 and 3E992.
+
+```catala
+#[test] declaration scope E_Fn5DirectProduct3D992:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5DirectProduct3D992:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 992); H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+The plant prong lists 3D992.
+
+```catala
+#[test] declaration scope E_Fn5Plant3D992:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5Plant3D992:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 992)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+Prong (A) limits 3D901 to 3B903: without that, it does not count.
+
+```catala
+#[test] declaration scope E_Fn5DirectProduct3D901:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5DirectProduct3D901:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 903)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 901)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+With it, it does.
+
+```catala
+#[test] declaration scope E_Fn5DirectProduct3D901For3B903:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5DirectProduct3D901For3B903:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 903)) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.D, 901)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 903)] }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+The plant prong has no such limit on 3D901.
+
+```catala
+#[test] declaration scope E_Fn5Plant3D901:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5Plant3D901:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 903)) but replace {
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.D, 901)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+3E991 for 3B992 only: 'for 3B991 and 3B992' is read as 'or'.
+
+```catala
+#[test] declaration scope E_Fn5For3B992:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5For3B992:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 992)) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 991)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 992)] }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+Prong (A) does not ask for U.S. origin.
+
+```catala
+#[test] declaration scope E_Fn5ForeignOriginProngI:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ForeignOriginProngI:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.D, 994)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+The plant prong does.
+
+```catala
+#[test] declaration scope E_Fn5PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5PlantForeignOrigin:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.D, 994)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+A tool that contains an integrated circuit made abroad by a plant that is a
+direct product of U.S.-origin 3E992 technology ((B)(2), Note 3).
+
+```catala
+#[test] declaration scope E_Fn5Contains:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5Contains:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- contains_produced_by_foreign_plant_from: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+The 'contains' prong asks for U.S. origin too.
+
+```catala
+#[test] declaration scope E_Fn5ContainsForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_Fn5ContainsForeignOrigin:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- contains_produced_by_foreign_plant_from: [(H.foreign_origin of (H.eccn of 3, T.ProductGroup.E, 992)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+No footnote 5 entity, but a party is located at an advanced-node facility in
+Macau.
+
+```catala
+#[test] declaration scope E_FacilityPartyInMacau:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_FacilityPartyInMacau:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_advanced_node_facility_party_locations: [G.Country.Macau]
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+The same in China (D:5).
+
+```catala
+#[test] declaration scope E_FacilityPartyInChina:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_FacilityPartyInChina:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_advanced_node_facility_party_locations: [G.Country.Germany; G.Country.China]
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+An advanced-node facility in Taiwan (not in D:5) does not count.
+
+```catala
+#[test] declaration scope E_FacilityPartyInTaiwan:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_FacilityPartyInTaiwan:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.Taiwan
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_advanced_node_facility_party_locations: [G.Country.Taiwan]
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+The tool goes into equipment ordered by an entity at such a facility in China.
+
+```catala
+#[test] declaration scope E_FacilityIncorporationInChina:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_FacilityIncorporationInChina:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_advanced_node_facility_incorporation_locations: [G.Country.China]
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
+
+The same in Taiwan does not count.
+
+```catala
+#[test] declaration scope E_FacilityIncorporationInTaiwan:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_FacilityIncorporationInTaiwan:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 3, T.ProductGroup.E, 1)) but replace { -- for_items: [(H.eccn of 3, T.ProductGroup.B, 1)] }]
+    }
+  definition fdp.destination equals G.Country.Taiwan
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_advanced_node_facility_incorporation_locations: [G.Country.Taiwan]
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Facilities matter to (e)(3) only: an EAR99 item within the (e)(1) and (e)(2)
+product scopes is not caught.
+
+```catala
+#[test] declaration scope E_FacilityNotForFn1:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_FacilityNotForFn1:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_advanced_node_facility_party_locations: [G.Country.China]
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+A 3B993 tool whose lineage meets all three product scopes, with all three kinds
+of entity as parties.
+
+```catala
+#[test] declaration scope E_AllThreeFootnotes:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope E_AllThreeFootnotes:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 993)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+      -- known_footnote4_party: true
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules =
+    [S734_9.FdpRule.EntityListFootnote1; S734_9.FdpRule.EntityListFootnote4; S734_9.FdpRule.EntityListFootnote5]
+  assertion fdp.subject_to_ear
+```
