@@ -105,6 +105,42 @@ scope ChartRangesAndDepth:
   assertion b001 of [ l of 3; n of 1 ] = R.Answer.DeeperParagraphNeeded
   assertion b001 of [] = R.Answer.DeeperParagraphNeeded
 
+## Entries with a note on reporting that the maintainer approved (APPROVED_NOTES).
+#[test] declaration scope ChartApprovedNotes:
+  output o content integer
+
+scope ChartApprovedNotes:
+  definition o equals 0
+  assertion R.requirements of (H.eccn of 6, b, 8)
+    = only of [ C.Column.NS2; C.Column.MT1; C.Column.AT1 ]
+  # 3E901: "Worldwide control" for NS and RS, §§ 742.4(a)(5) and 742.6(a)(10) only.
+  assertion R.requirements of (H.eccn of 3, T.ProductGroup.E, 901)
+    = outside of [ C.Column.AT1 ], false, true
+  # 4A005: only .z has RS, in words.
+  assertion R.requirements of (H.eccn_paragraph of 4, a, 5, [ l of 26; n of 1 ])
+    = outside of [ C.Column.NS1; C.Column.AT1 ], false, true
+  assertion R.requirements of (H.eccn of 4, a, 5) = R.Answer.DeeperParagraphNeeded
+  # 6A004: NS covers all but .a.5, and § 742.6(a)(15) covers .a.5.
+  assertion R.requirements of (H.eccn_paragraph of 6, a, 4, [ l of 1; n of 4 ])
+    = only of [ C.Column.NS2; C.Column.AT1 ]
+  assertion R.requirements of (H.eccn_paragraph of 6, a, 4, [ l of 1; n of 5; l of 1 ])
+    = outside of [ C.Column.AT1 ], false, true
+  assertion R.requirements of (H.eccn_paragraph of 6, a, 4, [ l of 1 ])
+    = R.Answer.DeeperParagraphNeeded
+  # 6D003: RS applies to .c only.
+  assertion R.requirements of (H.eccn_paragraph of 6, T.ProductGroup.D, 3, [ l of 3 ])
+    = only of [ C.Column.NS1; C.Column.RS1; C.Column.AT1 ]
+  assertion R.requirements of (H.eccn_paragraph of 6, T.ProductGroup.D, 3, [ l of 4 ])
+    = only of [ C.Column.NS1; C.Column.AT1 ]
+  # 8A002: "Related Controls" says that § 744.9 imposes a requirement.
+  assertion R.requirements of (H.eccn of 8, a, 2)
+    = outside of [ C.Column.NS2; C.Column.AT1 ], true, false
+  # 9E003: SI (§ 742.14) applies to a.1 to a.8, .h, .i and .l, not a.9.
+  assertion R.requirements of (H.eccn_paragraph of 9, T.ProductGroup.E, 3, [ l of 1; n of 8 ])
+    = outside of [ C.Column.NS1; C.Column.AT1 ], true, false
+  assertion R.requirements of (H.eccn_paragraph of 9, T.ProductGroup.E, 3, [ l of 1; n of 9 ])
+    = only of [ C.Column.NS1; C.Column.AT1 ]
+
 ## None of these gives a suggestion.
 #[test] declaration scope ChartNoSuggestion:
   output o content integer
