@@ -47,6 +47,8 @@ information and software keys) has two scopes of its own. § 734.20
 Prohibitions One and Three. Supplement no. 4 to part 742 is generated, and no. 7 is
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
+The text of every entry of the Commerce Control List (supplement no. 1 to part 774)
+is generated for lookup by ECCN (see "CCL entry text"); no control is read from it yet.
 § 746.8(a)(1) to (a)(3) (license requirements for Russia and Belarus, and for items
 that § 734.9(f) and (g) catch) have a scope, with the exclusions of (a)(12) that bear
 on them, used by General Prohibitions Three and Six; (a)(4) to (a)(8) are not
@@ -122,6 +124,7 @@ ear/part_742/supp4_742_countries.catala_en        GENERATED Supp. 4 to Part 742 
 ear/part_746/s746_8.catala_en       § 746.8(a)(1) to (a)(3), (a)(12): Russia and Belarus license requirements
 ear/part_746/supp3_746_countries.catala_en        GENERATED Supp. 3 to Part 746 country list
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
+ear/part_774/supp1_774_entries.json  GENERATED text of the Commerce Control List, by ECCN
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
 tests/                              Catala test scopes (assertions) and shared helpers
@@ -129,6 +132,7 @@ tools/gen_country_groups.py         regenerates the Country Group module
 tools/gen_country_chart.py          regenerates the Commerce Country Chart module
 tools/gen_supp4_742.py              regenerates the Supp. 4 to Part 742 module
 tools/gen_supp3_746.py              regenerates the Supp. 3 to Part 746 module
+tools/gen_ccl_entries.py            regenerates the text of the CCL entries
 tools/sync_check.py                 checks quotes against the snapshot and eCFR
 tools/sync_status.py                writes the sync status file (see below)
 tools/setup_catala.sh               installs Catala 1.3.2
@@ -187,6 +191,32 @@ code reads that text correctly.** This project is not legal advice.
 
 A new section, or a change in a section the model does not quote, is not
 detected. The weekly `ecfr-drift` workflow is separate, and opens an issue.
+
+## CCL entry text
+
+`ear/part_774/supp1_774_entries.json` holds the text of the 641 entries of the
+Commerce Control List (supplement no. 1 to part 774) as of the pinned date, to be
+looked up by ECCN. **It is text only.** The model reads no license requirement,
+License Exception or other control from it, and an ECCN's presence or absence there
+says nothing about whether a license is required. Choosing the ECCN stays the user's
+input. This project is not legal advice.
+
+| Field | Meaning |
+|---|---|
+| `disclaimer`, `source`, `ecfr_date`, `title` | the disclaimer, where the text comes from, the eCFR date, and the supplement's heading |
+| `entries` | ECCN to its `heading` and its `blocks`, in the order of the text. `blocks` is empty where the heading is the whole entry (as for most items "subject to the ITAR") |
+| `editorial_notes` (in an entry) | only where an editorial note of the eCFR names the entry: show it with the entry. Today only 9A005, whose text may be out of date |
+| `other_text` | the text that belongs to no one entry, with the ECCN it stands `before` (`null` at the end): category headings, the EAR99 lines, and **notes that apply to several entries**, such as the notes to Category 5, Part 2, before 5A002 |
+| `editorial_notes` (at the top) | all the editorial notes at the end of the supplement |
+
+A block is one of `{"text"}`, `{"heading"}`, `{"note", "paragraphs"}` (`note` is the
+note's own heading, which can be empty), `{"table"}` (with `head`, `body` and
+sometimes `caption` and `foot`, each a list; all but `caption` hold rows of cells) and
+`{"image"}` (a path on www.ecfr.gov: the formulas in 3B001 and 3B993, which are
+pictures, so a page that does not show them must say that a formula is missing).
+Where text has superscripts or subscripts it is a list instead of a string, such as
+`["2 × 10", {"sup": "−4"}, " ohm cm"]`. **Show them as such**: joined up, this would
+read "2 × 10−4". Bold and italics are left out.
 
 ## What the model does and does not decide
 
@@ -1046,7 +1076,7 @@ concerns.
 117. § 742.6(a)(5) lists eight ECCNs "controlled for RS reasons on the CCL". The
     model reads these words as describing the whole of each entry, not as a
     further condition. The CCL's own wording ("RS applies to entire entry")
-    supports this, but Part 774 is not pinned here.
+    supports this.
 118. § 742.6(a)(6), (a)(10) and (a)(15) turn on Macau or Country Groups D:1, D:4
     and D:5, (a)(7) names China, and none names Hong Kong. The model answers as in question 108: as written, with
     `hong_kong_not_determined` listing what would also require a license if Hong
@@ -1091,7 +1121,7 @@ concerns.
     Arab Emirates" is applied only when the destination is the United Arab
     Emirates.
 126. The CCL and § 742.6(a) disagree in places, and the model follows § 742.6(a).
-    The CCL (as of 2026-12-15, not pinned here) controls 3A069 and 3E069 for RS
+    The CCL (as of 2026-12-15) controls 3A069 and 3E069 for RS
     to Macau and Country Group D:5, citing § 742.6(a)(12) and (a)(13), but (a)(12)
     is about Pakistan and (a)(13) is reserved. It controls 3A999 for RS to Iraq,
     but (a)(5) does not list 3A999. For these the model returns no requirement
@@ -1181,8 +1211,8 @@ concerns.
     (questions 126 and 127), GP 1 is *not modelled* instead of *does not apply*:
     3A069 and 3E069 to Macau and Country Group D:5, 3A999 to Iraq, and 9A004.y to
     China, Russia and Venezuela, with Hong Kong as China. The list is written by
-    hand from the CCL as of 2026-12-15. Part 774 is not pinned, so no check will
-    notice a change to it, and there may be other such items. Decided with the
+    hand from the CCL as of 2026-12-15. The online check says when the CCL has been
+    amended, but not whether these entries changed, and there may be other such items. Decided with the
     maintainer.
 140. GP 1 does not name transfers (in-country), and GP 2 and GP 3 do not reach a
     U.S.-origin item. So a transfer within China of a U.S.-origin 3A090.a item,
@@ -1354,6 +1384,13 @@ concerns.
     under § 734.9(a)(3) alone does not bring an item under them. Encoded literally.
 163. (a)(12)(i) ends with "notwithstanding the exclusion in this paragraph (b)". Read as
     paragraph (i), an out-of-date cross-reference.
+
+Supplement no. 1 to part 774, the Commerce Control List (text only)
+
+164. An editorial note of the eCFR says that 88 FR 71936 (October 18, 2023) amended
+    9A005, but that "the amendment could not be incorporated due to missing text". So
+    the eCFR's text of 9A005 may not be the text in force. The file gives the eCFR's
+    text and attaches the note to the entry. What does 9A005 say now?
 
 ## Contributing
 

@@ -40,6 +40,7 @@ is what `tools/sync_check.py` compares the quotes against.
 | 15 CFR 746.8 | 2024-11-01 | 89 FR 87282 |
 | Supplement No. 3 to Part 746 | 2024-06-18 | 89 FR 51665 |
 | 15 CFR 772.1 | 2026-12-15 | not recorded yet |
+| Supplement No. 1 to Part 774 | 2026-12-15 | not recorded yet |
 
 To move to a newer snapshot: fetch the new XML into a new dated folder, run
 `python3 tools/sync_check.py check --online`, update each quote whose state is

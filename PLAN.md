@@ -91,7 +91,7 @@ change in, say, a Country Group to every paragraph that uses it.
 in CI (`.github/workflows/`):
 
 * `checks.yml`, on every push and pull request to `main`: the offline check
-  and `tools/test_sync_check.py` in one job, and `clerk test` and
+  and the Python tests in one job, and `clerk test` and
   `tools/test_facts_that_matter.sh` in another.
   The Catala job installs Catala 1.3.2 with `tools/setup_catala.sh` (about
   3 minutes on GitHub's network) and caches `~/.opam`, keyed on the runner
@@ -490,6 +490,22 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      now accepts the text of an `<EXAMPLE>` (`<PSPACE>`) as a quote. The CCL
      facts (LVS value, "GBS-Yes", EI reasons) are inputs. README questions
      80 to 84.
+15. **The Commerce Control List** (supplement no. 1 to part 774).
+    * **Decided with the user on 2026-12-23 (issue #192; the CCL part of #12, whose
+      other lists stay open):** a table is generated from the pinned XML, like the
+      Country Chart. It refuses an entry it cannot read cleanly and never guesses.
+      Its values are editable suggestions beside the entry's own text, and "not
+      readable" or "not modelled" never reads as "no license required". Choosing the
+      ECCN and the paragraph stays the user's input.
+    * **Done (issue #192): the text of the entries.** `tools/gen_ccl_entries.py`
+      writes `ear/part_774/supp1_774_entries.json`: 641 entries by ECCN, and the text
+      between them (`README.md`, "CCL entry text"). Text only: nothing is read from it.
+      It fails unless the text written is the whole text of the supplement, in order.
+      `sync_status.py` compares it with today's text, so a change to any entry makes the
+      state `drifted`; the supplement had about 12 substantive amendment dates a year
+      from 2022 to 2026. README question 164.
+    * **Open:** the section references (issue #193), the Country Chart columns (#194),
+      and LVS and GBS (#195), each with questions to decide first; ear-ala-web (#196).
 
 ## Known issues in § 734.9 found so far
 

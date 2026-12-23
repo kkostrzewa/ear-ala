@@ -39,8 +39,9 @@ import sync_check as sc  # noqa: E402
 SCHEMA_VERSION = 1
 PARTS = range(730, 775)
 SCOPE_NOTE = (
-    "Covers only the text the model quotes, not the Commerce Control List "
-    "(Part 774). A new section or paragraph that the model does not quote is "
+    "Covers only the text the model quotes and the tables generated from the "
+    "eCFR. One of these is the text of the Commerce Control List (Supplement "
+    "No. 1 to Part 774), which the model does not use in its answers. A new section or paragraph that the model does not quote is "
     "not detected as drift. No person has reviewed the code against the "
     "regulation. " + sc.DISCLAIMER)
 
@@ -115,14 +116,15 @@ def latest_version(src, today):
 
 def appendix_text(xml_bytes, appendix):
     """The text of one supplement, without its source note (<CITA>), which
-    changes with every amendment."""
+    changes with every amendment, and without the links to later amendments
+    (<XREF>) that eCFR adds before they take effect."""
     root = ET.fromstring(xml_bytes)
     div = next((d for d in root.iter("DIV9") if d.get("N") == appendix), None)
     if div is None:
         raise ValueError(f"no {appendix} in the XML")
     for parent in list(div.iter()):
         for child in list(parent):
-            if child.tag == "CITA":
+            if child.tag in ("CITA", "XREF"):
                 parent.remove(child)
     return sc.normalize(" ".join(div.itertext()))
 
