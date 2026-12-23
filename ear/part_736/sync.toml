@@ -398,5 +398,5 @@ guidance = []
 
 [[code]]
 file = "s736_2.catala_en"
-code_hash = "sha256:164e6eb74d31e93f"
+code_hash = "sha256:66e2c92150349cac"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."

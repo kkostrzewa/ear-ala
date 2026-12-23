@@ -29,7 +29,6 @@ declaration no_facts content S742_6.RsFacts
     -- authorized_under_a_2_iii: false
     -- authorized_under_a_2_v: false
     -- military_deployment: S742_6.Deployment.NotADeployment
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -283,6 +282,7 @@ scope RsColumn1Germany:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
 ```
@@ -300,6 +300,7 @@ scope RsColumn1Uk:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.UnitedKingdom
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -317,6 +318,7 @@ scope RsColumn1Cuba:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Cuba
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
 ```
@@ -334,6 +336,7 @@ scope RsColumn1Transfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -351,6 +354,7 @@ scope RsNoColumn:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -370,6 +374,7 @@ scope CameraFast:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
   }
@@ -389,6 +394,7 @@ scope CameraFastCanada:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Canada
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
   }
@@ -408,6 +414,7 @@ scope CameraManyElements:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Japan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
   }
@@ -427,6 +434,7 @@ scope CameraEmbedded:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Japan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- to_be_embedded_in_civil_product: true
   }
@@ -446,6 +454,7 @@ scope CameraAuthorizedIii:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Japan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
     -- authorized_under_a_2_iii: true
@@ -466,6 +475,7 @@ scope CameraAuthorizedIiiNotA1:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Singapore
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
     -- authorized_under_a_2_iii: true
@@ -486,6 +496,7 @@ scope CameraAuthorizedIiiLiechtenstein:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Liechtenstein
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
     -- authorized_under_a_2_iii: true
@@ -506,6 +517,7 @@ scope CameraAuthorizedIiiFast:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Japan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
     -- authorized_under_a_2_iii: true
@@ -526,6 +538,7 @@ scope CameraAuthorizedV:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Singapore
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- to_be_embedded_in_civil_product: true
     -- authorized_under_a_2_v: true
@@ -546,6 +559,7 @@ scope CameraAuthorizedVManyElements:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Singapore
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- over_111000_elements: true
     -- to_be_embedded_in_civil_product: true
@@ -567,6 +581,7 @@ scope CameraOtherParagraph:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- frame_rate_over_60_hz: true
   }
@@ -588,6 +603,7 @@ scope MilitaryReexport:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Jordan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsMilitaryCommodities]
 ```
@@ -605,6 +621,7 @@ scope MilitaryReexportAustralia:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Australia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -622,6 +639,7 @@ scope MilitaryGermanDeployment:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Jordan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content (S734_13.Place.Abroad content G.Country.Germany)
   }
@@ -641,6 +659,7 @@ scope MilitaryUsDeployment:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Jordan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content S734_13.Place.UnitedStates
   }
@@ -660,6 +679,7 @@ scope MilitaryOtherDeployment:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Jordan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content (S734_13.Place.Abroad content G.Country.Brazil)
   }
@@ -679,6 +699,7 @@ scope MilitaryExport:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Jordan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content S734_13.Place.UnitedStates
   }
@@ -700,6 +721,7 @@ scope RsColumn2Brazil:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Brazil
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn2]
 ```
@@ -717,6 +739,7 @@ scope RsColumn2Germany:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -734,6 +757,7 @@ scope RsColumn2Liechtenstein:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Liechtenstein
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -751,6 +775,7 @@ scope RsColumn2India:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -768,6 +793,7 @@ scope RsColumn2IndiaSpacecraft:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn2]
 ```
@@ -785,6 +811,7 @@ scope RsColumn2IndiaNoColumn:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -802,6 +829,7 @@ scope ConsumerCameraBrazil:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Brazil
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
   }
@@ -821,6 +849,7 @@ scope ConsumerCameraGermany:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
   }
@@ -840,6 +869,7 @@ scope ConsumerCameraLiechtenstein:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Liechtenstein
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
   }
@@ -859,6 +889,7 @@ scope ConsumerCameraIndia:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- fully_packaged_consumer_product: true
   }
@@ -878,6 +909,7 @@ scope OtherCameraBrazil:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Brazil
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn2]
 ```
@@ -897,6 +929,7 @@ scope IraqExport:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Iraq
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsIraq]
 ```
@@ -914,6 +947,7 @@ scope IraqTransfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Iraq
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsIraq]
 ```
@@ -931,6 +965,7 @@ scope IraqOtherDestination:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Jordan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -948,6 +983,7 @@ scope IraqOtherEccn:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Iraq
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -965,6 +1001,7 @@ scope IraqNoActivity:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Iraq
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -984,6 +1021,7 @@ scope SpacecraftChina:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
 ```
@@ -1001,6 +1039,7 @@ scope SpacecraftChinaColumn:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
 ```
@@ -1018,6 +1057,7 @@ scope SpacecraftCanada:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Canada
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
 ```
@@ -1035,6 +1075,7 @@ scope SpacecraftTechnology:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSpacecraft]
 ```
@@ -1052,6 +1093,7 @@ scope SpacecraftOther:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsColumn1]
 ```
@@ -1071,6 +1113,7 @@ scope SmeChina:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
   assertion r.hong_kong_not_determined = []
@@ -1089,6 +1132,7 @@ scope SmeBelowParagraph:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
   assertion r.hong_kong_not_determined = []
@@ -1107,6 +1151,7 @@ scope SmeMacauTransfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Macau
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
   assertion r.hong_kong_not_determined = []
@@ -1125,6 +1170,7 @@ scope SmeNoActivity:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -1143,6 +1189,7 @@ scope SmeVietnam:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -1161,6 +1208,7 @@ scope SmeOtherParagraph:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -1179,6 +1227,7 @@ scope SmeHongKong:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = [S742_6.Requirement.RsSemiconductorEquipment]
@@ -1197,6 +1246,7 @@ scope SmeDeemed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -1215,8 +1265,8 @@ scope SmeSupplement4:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
   }
@@ -1237,8 +1287,8 @@ scope SmeSupplement4ChineseParent:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.China]
   }
@@ -1259,8 +1309,8 @@ scope SmeSupplement4HongKongParent:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.HongKong]
   }
@@ -1281,8 +1331,8 @@ scope SmeSupplement4NoHeadquarters:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
   }
   assertion r.requirements = [S742_6.Requirement.RsSemiconductorEquipment]
@@ -1302,6 +1352,7 @@ scope SmeSupplement4OtherGround:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1323,8 +1374,8 @@ scope SmeSupplement4Transfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
   }
@@ -1345,8 +1396,8 @@ scope SmeLiechtensteinEntity:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Liechtenstein
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Liechtenstein]
   }
@@ -1367,8 +1418,8 @@ scope SmeEquivalentControls:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Vietnam
     -- entity_in_equivalent_controls_country: true
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Vietnam]
@@ -1390,8 +1441,8 @@ scope SmeNotListedCountry:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals no_facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Vietnam
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Vietnam]
   }
@@ -1414,6 +1465,7 @@ scope HbmChina:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsHighBandwidthMemory]
   assertion r.hong_kong_not_determined = []
@@ -1432,6 +1484,7 @@ scope HbmVietnam:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -1450,6 +1503,7 @@ scope HbmTechnology:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Macau
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) ]
   }
@@ -1470,6 +1524,7 @@ scope HbmSoftwareOtherItem:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 1; T.ParagraphStep.Numeral content 1]) ]
   }
@@ -1490,6 +1545,7 @@ scope HbmDeemed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) ]
   }
@@ -1510,6 +1566,7 @@ scope HbmHongKong:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = [S742_6.Requirement.RsHighBandwidthMemory]
@@ -1528,6 +1585,7 @@ scope MixedUseTechnology:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]);
                     (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
@@ -1551,6 +1609,7 @@ scope FromChinaToKenya:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1575,6 +1634,7 @@ scope FromChinaToVietnam:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1599,6 +1659,7 @@ scope FromChinaToGermany:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1623,6 +1684,7 @@ scope FromChinaToTaiwan:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Taiwan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1647,6 +1709,7 @@ scope FromChinaToLiechtenstein:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Liechtenstein
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1671,6 +1734,7 @@ scope FromVietnamToKenya:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.Vietnam
@@ -1695,6 +1759,7 @@ scope FromHongKongToKenya:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.HongKong
@@ -1719,6 +1784,7 @@ scope FromChinaGermanDeveloper:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1743,6 +1809,7 @@ scope FromChinaParentInMacau:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1767,6 +1834,7 @@ scope FromChinaOtherSoftware:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1791,6 +1859,7 @@ scope FromChinaNotProduction:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1815,6 +1884,7 @@ scope FromChinaOtherTechnology:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1839,6 +1909,7 @@ scope FromChinaHbm:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1863,6 +1934,7 @@ scope FromChinaDeemed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Kenya
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
     -- exported_from: S734_13.Place.Abroad content G.Country.China
@@ -1889,6 +1961,7 @@ scope AcMalaysia:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Malaysia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -1907,6 +1980,7 @@ scope AcSingapore:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Singapore
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -1925,6 +1999,7 @@ scope AcVietnam:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -1943,6 +2018,7 @@ scope AcPakistan:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -1961,6 +2037,7 @@ scope AcZimbabwe:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Zimbabwe
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -1979,6 +2056,7 @@ scope AcIsrael:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Israel
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -1997,6 +2075,7 @@ scope AcUnitedArabEmirates:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2015,6 +2094,7 @@ scope AcIndia:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2033,6 +2113,7 @@ scope AcGermany:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2051,6 +2132,7 @@ scope AcHongKong:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = [S742_6.Requirement.RsAdvancedComputing]
@@ -2069,6 +2151,7 @@ scope AcTransferBrazil:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Brazil
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2087,6 +2170,7 @@ scope AcDeemed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 1]) ]
   }
@@ -2107,6 +2191,7 @@ scope AcNoActivity:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2125,6 +2210,7 @@ scope AcWholeEntry:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Thailand
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2143,6 +2229,7 @@ scope Item3A001Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2161,6 +2248,7 @@ scope Item3A001B:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2179,6 +2267,7 @@ scope Item4A003Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2197,6 +2286,7 @@ scope Item4A003B:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2215,6 +2305,7 @@ scope Item4A004Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2233,6 +2324,7 @@ scope Item4A005Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2251,6 +2343,7 @@ scope Item5A002Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2269,6 +2362,7 @@ scope Item5A004Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2287,6 +2381,7 @@ scope Item5A992Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2305,6 +2400,7 @@ scope Item5D002Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2323,6 +2419,7 @@ scope Item5D992Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2341,6 +2438,7 @@ scope Item5D002C:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2359,6 +2457,7 @@ scope Item3D001For3A001Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 26]) ]
   }
@@ -2379,6 +2478,7 @@ scope Item3D001:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2397,6 +2497,7 @@ scope Item4D001For4A004Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 26]) ]
   }
@@ -2417,6 +2518,7 @@ scope Item4D001For4A090:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 90, []) ]
   }
@@ -2437,6 +2539,7 @@ scope Item4D090:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion r.hong_kong_not_determined = []
@@ -2455,6 +2558,7 @@ scope Item4E001For4A090:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 90, []) ]
   }
@@ -2475,6 +2579,7 @@ scope Item4E001For4D090:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.D, 90, []) ]
   }
@@ -2495,6 +2600,7 @@ scope Item4E001For4A003B:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 4, T.ProductGroup.A, 3, [T.ParagraphStep.Letter content 2]) ]
   }
@@ -2515,6 +2621,7 @@ scope Item5E002For5A004Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.A, 4, [T.ParagraphStep.Letter content 26]) ]
   }
@@ -2535,6 +2642,7 @@ scope Item5E002For5A002A:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.A, 2, [T.ParagraphStep.Letter content 1]) ]
   }
@@ -2555,6 +2663,7 @@ scope Item5E992For5D992Z:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.D, 992, [T.ParagraphStep.Letter content 26]) ]
   }
@@ -2575,6 +2684,7 @@ scope Item5E992For5A992C:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_items: [ (H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 3]) ]
   }
@@ -2595,6 +2705,7 @@ scope NoteConsignee:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Malaysia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- follows_743_10_reporting: true
     -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Malaysia; S734_13.Place.UnitedStates]
@@ -2617,6 +2728,7 @@ scope NoteEndUser:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Malaysia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- follows_743_10_reporting: true
     -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Malaysia]
@@ -2639,6 +2751,7 @@ scope NoteNeither:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Malaysia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- follows_743_10_reporting: true
     -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Malaysia]
@@ -2661,6 +2774,7 @@ scope NoteNoReporting:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Malaysia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.UnitedStates]
     -- end_users_and_parents_headquarters: [S734_13.Place.UnitedStates]
@@ -2682,6 +2796,7 @@ scope NoteOnlyForOne:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- follows_743_10_reporting: true
     -- ultimate_consignee_and_parent_headquarters: [S734_13.Place.UnitedStates]
@@ -2704,6 +2819,7 @@ scope UaeApproved:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- consignee_and_all_end_users_approved_in_uae: true
   }
@@ -2724,6 +2840,7 @@ scope UaeApprovedElsewhere:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- consignee_and_all_end_users_approved_in_uae: true
   }
@@ -2746,6 +2863,7 @@ scope DotYChina:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsDotYItems]
   assertion r.hong_kong_not_determined = []
@@ -2765,6 +2883,7 @@ scope DotYBelow:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Venezuela
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsDotYItems]
   assertion r.hong_kong_not_determined = []
@@ -2784,6 +2903,7 @@ scope DotYRussia:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Russia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsDotYItems]
   assertion r.hong_kong_not_determined = []
@@ -2803,6 +2923,7 @@ scope DotYRussiaIss:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Russia
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_international_space_station: true
   }
@@ -2824,6 +2945,7 @@ scope DotYChinaIss:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- for_international_space_station: true
   }
@@ -2845,6 +2967,7 @@ scope DotYBelarus:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Belarus
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2864,6 +2987,7 @@ scope DotYTransfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2883,6 +3007,7 @@ scope DotYDeemed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsDotYItems]
   assertion r.hong_kong_not_determined = []
@@ -2902,6 +3027,7 @@ scope DotYHongKong:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = [S742_6.Requirement.RsDotYItems]
@@ -2921,6 +3047,7 @@ scope DotXChina:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2940,6 +3067,7 @@ scope Dot9A004Y:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2959,6 +3087,7 @@ scope Dot0A501Y:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -2980,6 +3109,7 @@ scope WorldwideCanada:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Canada
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3001,6 +3131,7 @@ scope WorldwideNoReference:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3020,6 +3151,7 @@ scope WorldwideTransfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Japan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3041,6 +3173,7 @@ scope WorldwideDeemedEmployed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- employed_as_of_2024_09_06: true
@@ -3063,6 +3196,7 @@ scope WorldwideDeemedProhibited:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- employed_as_of_2024_09_06: true
@@ -3086,6 +3220,7 @@ scope GaafetEmployedChina:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- employed_as_of_2024_09_06: true
@@ -3108,6 +3243,7 @@ scope GaafetEmployedHongKong:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- employed_as_of_2024_09_06: true
@@ -3130,6 +3266,7 @@ scope GaafetIndia:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3151,6 +3288,7 @@ scope GaafetVietnam:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Vietnam
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3172,6 +3310,7 @@ scope GaafetExportIndia:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3193,6 +3332,7 @@ scope Limited2D910:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3214,6 +3354,7 @@ scope Limited3D907:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3235,6 +3376,7 @@ scope Limited4E906:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3256,6 +3398,7 @@ scope Limited4D906:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3277,6 +3420,7 @@ scope Limited3D001:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 17]) ]
@@ -3299,6 +3443,7 @@ scope Limited3E001Mixed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 17]);
@@ -3322,6 +3467,7 @@ scope Limited3E001Empty:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3343,6 +3489,7 @@ scope Limited3D901:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 901, [T.ParagraphStep.Letter content 2]);
@@ -3367,6 +3514,7 @@ scope Limited3D901A:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.A, 901, [T.ParagraphStep.Letter content 1]) ]
@@ -3389,6 +3537,7 @@ scope Limited3E901:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.C, 907, []);
@@ -3415,6 +3564,7 @@ scope Limited2E903:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
   }
@@ -3436,6 +3586,7 @@ scope Full3D002China:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3; T.ParagraphStep.Numeral content 1; T.ParagraphStep.Letter content 1]) ]
@@ -3458,6 +3609,7 @@ scope Full3E001Both:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3; T.ParagraphStep.Numeral content 1; T.ParagraphStep.Letter content 1]);
@@ -3481,6 +3633,7 @@ scope Full3E001Mixed:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3; T.ParagraphStep.Numeral content 1; T.ParagraphStep.Letter content 1]);
@@ -3504,6 +3657,7 @@ scope Full3E992:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_10: true
     -- for_items: [ (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3; T.ParagraphStep.Numeral content 1; T.ParagraphStep.Letter content 1]) ]
@@ -3528,6 +3682,7 @@ scope Footnote5:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -3549,6 +3704,7 @@ scope Footnote5Transfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -3570,6 +3726,7 @@ scope Footnote5Other:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3589,6 +3746,7 @@ scope Footnote5OtherGround:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals true
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -3610,6 +3768,7 @@ scope Footnote5OtherItem:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -3633,6 +3792,7 @@ scope Pakistan1B999:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3652,6 +3812,7 @@ scope Pakistan2A992:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3671,6 +3832,7 @@ scope Pakistan2B999:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3690,6 +3852,7 @@ scope Pakistan3A992:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3709,6 +3872,7 @@ scope Pakistan3A999:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3728,6 +3892,7 @@ scope Pakistan6A996:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3747,6 +3912,7 @@ scope Pakistan2B999H2:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3766,6 +3932,7 @@ scope Pakistan2B999H1:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3785,6 +3952,7 @@ scope PakistanTransfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Pakistan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsPakistan]
   assertion r.hong_kong_not_determined = []
@@ -3804,6 +3972,7 @@ scope PakistanIndia:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3823,6 +3992,7 @@ scope Iraq3A999:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Iraq
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3842,6 +4012,7 @@ scope IraqAndPakistan1B999:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Iraq
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsIraq]
   assertion r.hong_kong_not_determined = []
@@ -3863,6 +4034,7 @@ scope SilencersGermany:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3882,6 +4054,7 @@ scope SilencersFinland:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Finland
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsShotgunSilencers]
   assertion r.hong_kong_not_determined = []
@@ -3901,6 +4074,7 @@ scope SilencersSweden:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Sweden
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsShotgunSilencers]
   assertion r.hong_kong_not_determined = []
@@ -3920,6 +4094,7 @@ scope SilencersLiechtenstein:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Liechtenstein
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3939,6 +4114,7 @@ scope SilencersSouthKorea:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.SouthKorea
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3958,6 +4134,7 @@ scope SilencersBrazil:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Brazil
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = [S742_6.Requirement.RsShotgunSilencers]
   assertion r.hong_kong_not_determined = []
@@ -3977,6 +4154,7 @@ scope SilencersTransfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Brazil
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -3996,6 +4174,7 @@ scope ShotgunBrazil:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Brazil
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []
@@ -4017,6 +4196,7 @@ scope A15Canada:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Canada
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_15: true
   }
@@ -4038,6 +4218,7 @@ scope A15Transfer:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Japan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_15: true
   }
@@ -4059,6 +4240,7 @@ scope A15NoActivity:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.Japan
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_15: true
   }
@@ -4080,6 +4262,7 @@ scope A15DeemedIndia:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_15: true
   }
@@ -4101,6 +4284,7 @@ scope A15DeemedChina:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_15: true
   }
@@ -4122,6 +4306,7 @@ scope A15DeemedHongKong:
   definition r.deemed equals true
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts but replace {
     -- rs_entry_references_a_15: true
   }
@@ -4143,6 +4328,7 @@ scope Quoted0Y521:
   definition r.deemed equals false
   definition r.subject_under_734_4_a_9_or_734_9_e_3 equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals no_facts
   assertion r.requirements = []
   assertion r.hong_kong_not_determined = []

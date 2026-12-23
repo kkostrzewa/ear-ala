@@ -251,10 +251,10 @@ scope Ns1Germany:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -280,10 +280,10 @@ scope Ns1Canada:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Canada
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -309,10 +309,10 @@ scope Ns1Reexport:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -338,10 +338,10 @@ scope Ns1Transfer:
   definition r.activity equals S734_13.Activity.TransferInCountry
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -367,10 +367,10 @@ scope Ns1NoActivity:
   definition r.activity equals S734_13.Activity.NoActivity
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -396,10 +396,10 @@ scope Ns1Cuba:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Cuba
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -425,10 +425,10 @@ scope Ns2China:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -454,10 +454,10 @@ scope Ns2Germany:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -483,10 +483,10 @@ scope Ns2Liechtenstein:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Liechtenstein
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -512,10 +512,10 @@ scope NoNsColumn:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -541,10 +541,10 @@ scope CameraLowerSpecification:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: true
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -570,10 +570,10 @@ scope CameraLowerSpecificationA1:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: true
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -599,10 +599,10 @@ scope CameraHigherSpecification:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -628,10 +628,10 @@ scope CameraUnderSection742Authorization:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: true
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -657,10 +657,10 @@ scope OtherItemLowerSpecification:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: true
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -688,10 +688,10 @@ scope SmeChina:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -717,10 +717,10 @@ scope SmeMacau:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Macau
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -746,10 +746,10 @@ scope SmeGermany:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Germany
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -775,10 +775,10 @@ scope SmeTransfer:
   definition r.activity equals S734_13.Activity.TransferInCountry
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -804,10 +804,10 @@ scope Sme3B001B:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -833,10 +833,10 @@ scope Sme3B002C:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -862,10 +862,10 @@ scope Sme3D992:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -891,10 +891,10 @@ scope Sme3E992Deemed:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -920,10 +920,10 @@ scope SmeAndWorldwide:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -949,10 +949,10 @@ scope SmeSupplement4:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -979,10 +979,10 @@ scope SmeLiechtensteinEntity:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Liechtenstein
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1008,10 +1008,10 @@ scope SmeSouthKoreaEntity:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.SouthKorea
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1038,10 +1038,10 @@ scope SmeUnitedStatesEntity:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1127,10 +1127,10 @@ scope SmeEquivalentControls:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Singapore
     -- entity_in_equivalent_controls_country: true
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1156,10 +1156,10 @@ scope SmeNeitherCountry:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Singapore
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1185,10 +1185,10 @@ scope SmeSupplement4UsParent:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.UnitedStates]
@@ -1214,10 +1214,10 @@ scope SmeSupplement4ChineseParent:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.China]
@@ -1243,10 +1243,10 @@ scope SmeSupplement4NoHeadquarters:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1272,10 +1272,10 @@ scope SmeSupplement4OtherJurisdiction:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1301,10 +1301,10 @@ scope SmeSupplement4Transfer:
   definition r.activity equals S734_13.Activity.TransferInCountry
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1330,10 +1330,10 @@ scope SmeSupplement4Export:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands]
@@ -1359,10 +1359,10 @@ scope SmeHongKong:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1388,10 +1388,10 @@ scope SmeHongKongParent:
   definition r.activity equals S734_13.Activity.Reexport
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals true
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: true
     -- entity_location: S734_13.Place.Abroad content G.Country.Netherlands
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Netherlands; S734_13.Place.Abroad content G.Country.HongKong]
@@ -1419,10 +1419,10 @@ scope WorldwideCanada:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.Canada
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1448,10 +1448,10 @@ scope WorldwideTransfer:
   definition r.activity equals S734_13.Activity.TransferInCountry
   definition r.deemed equals false
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1477,10 +1477,10 @@ scope WorldwideDeemed:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1506,10 +1506,10 @@ scope GrandfatherIndia:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1535,10 +1535,10 @@ scope GrandfatherChina:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1564,10 +1564,10 @@ scope GrandfatherProhibited:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1593,10 +1593,10 @@ scope GrandfatherNotDeemed:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1622,10 +1622,10 @@ scope GaafetChina:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1651,10 +1651,10 @@ scope GaafetIndia:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1680,10 +1680,10 @@ scope LimitedExclusion2D910:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1709,10 +1709,10 @@ scope LimitedExclusionD1:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.China
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1738,10 +1738,10 @@ scope LimitedExclusionNotDeemed:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals false
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1767,10 +1767,10 @@ scope LimitedExclusionNamed:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1796,10 +1796,10 @@ scope LimitedExclusionNotNamed:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.India
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1825,10 +1825,10 @@ scope LimitedExclusionHongKong:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -1854,10 +1854,10 @@ scope GaafetHongKong:
   definition r.activity equals S734_13.Activity.Export
   definition r.deemed equals true
   definition r.destination equals G.Country.HongKong
+  definition r.subject_under_734_4_a_8_or_734_9_k equals false
   definition r.facts equals S742_4.NsFacts {
     -- camera_111000_elements_60_hz_or_less: false
     -- camera_under_742_6_a_2_authorization: false
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []

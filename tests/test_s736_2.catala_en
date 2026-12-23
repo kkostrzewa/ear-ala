@@ -65,7 +65,6 @@ declaration no_rs_facts content S742_6.RsFacts
     -- authorized_under_a_2_iii: false
     -- authorized_under_a_2_v: false
     -- military_deployment: S742_6.Deployment.NotADeployment
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -2281,5 +2280,248 @@ scope A11UsOrigin:
   assertion gp.subject_to_ear
   assertion not gp.subject_under_734_4_a_9_or_734_9_e_3
   assertion gp.rs_requirements = [S742_6.Requirement.RsFootnote5Entity]
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+## The ground of jurisdiction in §§ 742.4(a)(4)(ii) and 742.6(a)(6)(i)(A)(2) (issue #183)
+
+A 3B001.c tool reexported to China by an entity located and headquartered in Japan,
+which is in supplement no. 4 to part 742. Both sections exclude it only if it is
+subject to the EAR under § 734.4(a)(8) or § 734.9(k).
+
+```catala
+declaration sme_3b001_c content T.Classification
+  equals H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3]
+
+declaration sme_us_circuit content S734_4.DeMinimisFacts
+  depends on value content money, excluded content boolean
+  equals H.no_us_content but replace {
+    -- total_value: $100
+    -- excluded_by_742_4a4_or_742_6a6: excluded
+    -- us_content: [(H.us_content of S734_4.Form.Commodity,
+         (H.eccn of 3, T.ProductGroup.A, 1), value)
+         but replace { -- integrated_circuit: true }]
+  }
+
+declaration japanese_entity content S742_6.RsFacts
+  equals no_rs_facts but replace {
+    -- entity_location: S734_13.Place.Abroad content G.Country.Japan
+    -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
+  }
+```
+
+The "direct product" of 3E992 "technology", known to be destined to China: § 734.9(k)
+catches it, so both sections exclude it. GP 3 is not modelled.
+
+```catala
+#[test] declaration scope SmeGround7349K:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeGround7349K:
+  definition gp.item equals
+    (H.foreign_item of sme_3b001_c) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- destinations_known: [G.Country.China]
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+The same with a BIS notice as well: § 734.9(k) is enough (README question 151).
+
+```catala
+#[test] declaration scope SmeBothGrounds:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeBothGrounds:
+  definition gp.item equals
+    (H.foreign_item of sme_3b001_c) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- destinations_known: [G.Country.China]
+      -- informed_by_bis_subject_to_ear: true
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+Subject to the EAR only because BIS has said so (§ 734.9(a)(3)): not excluded.
+
+```catala
+#[test] declaration scope SmeOtherGround:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeOtherGround:
+  definition gp.item equals
+    H.foreign_item of sme_3b001_c
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- informed_by_bis_subject_to_ear: true
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.ns_requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.Applies
+```
+
+It contains a U.S.-origin integrated circuit worth 1 percent of its value: § 734.4(a)(8)
+sets no de minimis level, and both sections exclude it. GP 2 is not modelled.
+
+```catala
+#[test] declaration scope SmeGround7344A8:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeGround7344A8:
+  definition gp.item equals
+    H.foreign_item of sme_3b001_c
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals sme_us_circuit of $1, false
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.NotModelled
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+The same, where the user says that it is excluded for § 734.4(a)(8): it is not subject to
+the EAR.
+
+```catala
+#[test] declaration scope SmeExcludedBelowDeMinimis:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeExcludedBelowDeMinimis:
+  definition gp.item equals
+    H.foreign_item of sme_3b001_c
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals sme_us_circuit of $1, true
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion not gp.subject_to_ear
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+The same with a circuit worth 40 percent: it is subject to the EAR under § 734.4(d), not
+(a)(8), so the requirements stand (README question 151).
+
+```catala
+#[test] declaration scope SmeExcludedAboveDeMinimis:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeExcludedAboveDeMinimis:
+  definition gp.item equals
+    H.foreign_item of sme_3b001_c
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals sme_us_circuit of $40, true
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.ns_requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.NotModelled
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+Of U.S. origin: subject to the EAR for its origin, whatever else is entered, so not
+excluded. GP 1 applies.
+
+```catala
+#[test] declaration scope SmeUsOrigin:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeUsOrigin:
+  definition gp.item equals
+    (H.foreign_item of sme_3b001_c) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- destinations_known: [G.Country.China]
+    }
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals sme_us_circuit of $1, false
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.ns_requirements = [S742_4.Requirement.NsSemiconductorEquipment]
+  assertion gp.rs_requirements = [S742_6.Requirement.RsSemiconductorEquipment]
+  assertion gp.gp1 = S736_2.Outcome.Applies
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
 ```

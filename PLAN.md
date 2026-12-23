@@ -379,6 +379,15 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      are modelled. An "X" on the chart, § 738.3(a)(1) and a requirement that
      depends on Hong Kong being treated as China are not enough. README questions
      142 and 143; GP 2 is unchanged.
+   * **Done (issue #183): the ground of jurisdiction for §§ 742.4(a)(4)(ii) and
+     742.6(a)(6)(i)(A)(2).** `S736_2` computes whether the item is subject to the
+     EAR under § 734.4(a)(8) or § 734.9(k), instead of asking the user. Decided
+     with the user on 2026-12-23: (1) another ground as well does not matter;
+     (2) where the user says the item is excluded for § 734.4(a)(8), that ground is
+     not met, so the requirement stands if the item is subject to the EAR in another
+     way. `FactsThatMatter` lists the facts about the entity for the commodities
+     only, as neither ground reaches 3D992 or 3E992. Computing the exclusion in
+     § 734.4(a)(8) itself is issue #184. README question 151.
    * **Done (issue #176): which facts can matter.** `S736_2.FactsThatMatter`
      lists the members of `ns_facts` and `rs_facts` that can change an answer.
      Each paragraph of §§ 742.4(a) and 742.6(a) that uses a fact has a

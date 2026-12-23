@@ -31,7 +31,6 @@ declaration no_facts content S742_6.RsFacts
     -- authorized_under_a_2_iii: false
     -- authorized_under_a_2_v: false
     -- military_deployment: S742_6.Deployment.NotADeployment
-    -- subject_under_734_4_a_8_or_734_9_k: false
     -- entity_location: S734_13.Place.UnitedStates
     -- entity_in_equivalent_controls_country: false
     -- entity_and_parent_headquarters: []
@@ -83,6 +82,7 @@ scope Change:
       -- destination: c.destination
       -- facts: rs_before
       -- subject_under_734_4_a_9_or_734_9_e_3: false
+      -- subject_under_734_4_a_8_or_734_9_k: true
     }).requirements
   definition rs_required_after equals
     (output of S742_6.RegionalStabilityRequirement with {
@@ -93,6 +93,7 @@ scope Change:
       -- destination: c.destination
       -- facts: rs_after
       -- subject_under_734_4_a_9_or_734_9_e_3: false
+      -- subject_under_734_4_a_8_or_734_9_k: true
     }).requirements
   definition ns_required_before equals
     (output of S742_4.NationalSecurityRequirement with {
@@ -102,6 +103,7 @@ scope Change:
       -- deemed: c.deemed
       -- destination: c.destination
       -- facts: S736_2.ns_facts_of of ns_before, rs_before
+      -- subject_under_734_4_a_8_or_734_9_k: true
     }).requirements
   definition ns_required_after equals
     (output of S742_4.NationalSecurityRequirement with {
@@ -111,6 +113,7 @@ scope Change:
       -- deemed: c.deemed
       -- destination: c.destination
       -- facts: S736_2.ns_facts_of of ns_after, rs_after
+      -- subject_under_734_4_a_8_or_734_9_k: true
     }).requirements
   definition listed equals output of S736_2.FactsThatMatter with {
     -- classification: c.item
@@ -339,38 +342,6 @@ scope MattersMilitaryDeployment:
     f = S742_6.Fact.MilitaryDeployment
 ```
 
-§ 742.6(a)(6)(i)(A)(2)(ii):
-
-```catala
-#[test] declaration scope MattersSubjectUnder7344A8Or7349K:
-  internal facts content S742_6.RsFacts
-  change scope Change
-
-scope MattersSubjectUnder7344A8Or7349K:
-  definition change.c equals Case {
-    -- item: H.eccn_paragraph of 3, T.ProductGroup.B, 1,
-      [ T.ParagraphStep.Letter content 1;
-        T.ParagraphStep.Numeral content 4 ]
-    -- destination: G.Country.China
-    -- activity: S736_2.Activity.Reexport
-    -- deemed: false
-  }
-  definition change.ns_before equals no_ns_facts
-  definition change.ns_after equals no_ns_facts
-  definition facts equals no_facts but replace {
-      -- entity_location: S734_13.Place.Abroad content G.Country.Japan
-      -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
-    }
-  definition change.rs_before equals facts
-  definition change.rs_after equals facts but replace {
-    -- subject_under_734_4_a_8_or_734_9_k: true
-  }
-  assertion change.rs_required_before = [S742_6.Requirement.RsSemiconductorEquipment]
-  assertion change.rs_required_after = []
-  assertion exists f among change.listed.rs_facts such that
-    f = S742_6.Fact.SubjectUnder7344A8Or7349K
-```
-
 § 742.6(a)(6)(i)(A)(2)(ii); Japan is in supplement no. 4 to part 742, South Korea is not:
 
 ```catala
@@ -390,7 +361,6 @@ scope MattersEntityLocation:
   definition change.ns_before equals no_ns_facts
   definition change.ns_after equals no_ns_facts
   definition facts equals no_facts but replace {
-      -- subject_under_734_4_a_8_or_734_9_k: true
       -- entity_location: S734_13.Place.Abroad content G.Country.SouthKorea
       -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
     }
@@ -423,7 +393,6 @@ scope MattersEntityInEquivalentControlsCountry:
   definition change.ns_before equals no_ns_facts
   definition change.ns_after equals no_ns_facts
   definition facts equals no_facts but replace {
-      -- subject_under_734_4_a_8_or_734_9_k: true
       -- entity_location: S734_13.Place.Abroad content G.Country.SouthKorea
       -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
     }
@@ -456,7 +425,6 @@ scope MattersEntityAndParentHeadquarters:
   definition change.ns_before equals no_ns_facts
   definition change.ns_after equals no_ns_facts
   definition facts equals no_facts but replace {
-      -- subject_under_734_4_a_8_or_734_9_k: true
       -- entity_location: S734_13.Place.Abroad content G.Country.Japan
       -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.Japan]
     }
@@ -1052,8 +1020,7 @@ scope ListedEtcher:
   definition l.activity equals S736_2.Activity.Reexport
   definition l.deemed equals S736_2.Deemed.No
   assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
-  assertion l.rs_facts = [ S742_6.Fact.SubjectUnder7344A8Or7349K;
-    S742_6.Fact.EntityLocation;
+  assertion l.rs_facts = [ S742_6.Fact.EntityLocation;
     S742_6.Fact.EntityInEquivalentControlsCountry;
     S742_6.Fact.EntityAndParentHeadquarters;
     S742_6.Fact.RsEntryReferencesA10;
@@ -1078,7 +1045,6 @@ scope ListedEtcherHongKong:
   assertion l.ns_facts = [S736_2.NsOnlyFact.NsEntryReferencesA5]
   assertion l.rs_facts = [ S742_6.Fact.RsEntryReferencesA10;
     S742_6.Fact.RsEntryReferencesA15;
-    S742_6.Fact.SubjectUnder7344A8Or7349K;
     S742_6.Fact.EntityLocation;
     S742_6.Fact.EntityInEquivalentControlsCountry;
     S742_6.Fact.EntityAndParentHeadquarters;
@@ -1191,4 +1157,23 @@ scope ListedDeemedChina:
     S742_6.Fact.RsEntryReferencesA15;
     S742_6.Fact.AuthorizedUnderA2Iii;
     S742_6.Fact.AuthorizedUnderA2V ]
+```
+
+3E992 "technology" reexported to China: §§ 734.4(a)(8) and 734.9(k) reach commodities
+only, so the exclusions of § 742.4(a)(4)(ii)(B) and (C) cannot apply to it, and the
+facts about the entity are not listed (issue #183).
+
+```catala
+#[test] declaration scope ListedSmeTechnology:
+  l scope S736_2.FactsThatMatter
+
+scope ListedSmeTechnology:
+  definition l.classification equals H.eccn of 3, T.ProductGroup.E, 992
+  definition l.destination equals G.Country.China
+  definition l.activity equals S736_2.Activity.Reexport
+  definition l.deemed equals S736_2.Deemed.No
+  assertion not (exists f among l.rs_facts such that
+    f = S742_6.Fact.EntityLocation or
+    f = S742_6.Fact.EntityInEquivalentControlsCountry or
+    f = S742_6.Fact.EntityAndParentHeadquarters)
 ```

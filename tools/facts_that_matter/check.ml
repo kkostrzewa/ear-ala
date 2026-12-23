@@ -79,7 +79,7 @@ let blank_rs =
     fully_packaged_consumer_product = false; authorized_under_a_2_iii = false;
     authorized_under_a_2_v = false;
     military_deployment = S742_6.Deployment.NotADeployment;
-    subject_under_734_4_a_8_or_734_9_k = false; entity_location = P.UnitedStates;
+    entity_location = P.UnitedStates;
     entity_in_equivalent_controls_country = false;
     entity_and_parent_headquarters = [||]; for_items = [||];
     exported_from = P.UnitedStates; developer_and_parent_headquarters = [||];
@@ -104,7 +104,7 @@ let random_rs () =
     military_deployment =
       (if coin () then S742_6.Deployment.NotADeployment
        else S742_6.Deployment.DeploymentByUnitOf (place ()));
-    subject_under_734_4_a_8_or_734_9_k = coin (); entity_location = place ();
+    entity_location = place ();
     entity_in_equivalent_controls_country = coin ();
     entity_and_parent_headquarters = places (); for_items = for_items ();
     exported_from = place (); developer_and_parent_headquarters = places ();
@@ -130,7 +130,6 @@ let set_rs (r : F.t) (x : F.t) : RF.t -> F.t = function
   | AuthorizedUnderA2Iii -> { x with authorized_under_a_2_iii = r.authorized_under_a_2_iii }
   | AuthorizedUnderA2V -> { x with authorized_under_a_2_v = r.authorized_under_a_2_v }
   | MilitaryDeployment -> { x with military_deployment = r.military_deployment }
-  | SubjectUnder7344A8Or7349K -> { x with subject_under_734_4_a_8_or_734_9_k = r.subject_under_734_4_a_8_or_734_9_k }
   | EntityLocation -> { x with entity_location = r.entity_location }
   | EntityInEquivalentControlsCountry -> { x with entity_in_equivalent_controls_country = r.entity_in_equivalent_controls_country }
   | EntityAndParentHeadquarters -> { x with entity_and_parent_headquarters = r.entity_and_parent_headquarters }
@@ -169,11 +168,26 @@ let random_columns () =
 
 (* Subject to the EAR, so that §§ 742.4(a) and 742.6(a) are read. *)
 let transaction =
-  { Test_helpers.nothing_known with informed_by_bis_subject_to_ear = true }
+  { Test_helpers.nothing_known with informed_by_bis_subject_to_ear = true;
+    destinations_known = [| G.China |] }
+
+(* A direct product of U.S. 3E992 "technology": § 734.9(k) then catches every
+   item it lists, without which the exclusions of §§ 742.4(a)(4)(ii) and
+   742.6(a)(6)(i)(A)(2) could not apply and their facts would never matter. *)
+let item c =
+  { (Test_helpers.foreign_item c.item) with
+    direct_product_of =
+      [| Test_helpers.us_origin (eccn (3, T.ProductGroup.E, 992, [])) |] }
+
+(* Whether §§ 734.4(a)(8) and 734.9(k) can reach the item: commodities only. *)
+let can_be_sme c =
+  match c.item with
+  | T.Classification.Ear99 -> false
+  | Ccl _ -> T.matches_any c.item S734_4.sme_list
 
 let run c columns (ns_facts_in, rs_facts_in) =
   S736_2.general_prohibitions
-    { GP.item_in = Test_helpers.foreign_item c.item; destination_in = c.destination;
+    { GP.item_in = item c; destination_in = c.destination;
       activity_in = c.activity; deemed_in = c.deemed; transaction_in = transaction;
       scope_facts_in = Test_helpers.foreign_made;
       de_minimis_facts_in = Test_helpers.no_us_content;
@@ -250,7 +264,6 @@ module Q = S742_4.NsFacts
 let set_q (r : Q.t) (x : Q.t) : S742_4.Fact.t -> Q.t = function
   | Camera111000Elements60HzOrLess -> { x with camera_111000_elements_60_hz_or_less = r.camera_111000_elements_60_hz_or_less }
   | CameraUnder7426A2Authorization -> { x with camera_under_742_6_a_2_authorization = r.camera_under_742_6_a_2_authorization }
-  | SubjectUnder7344A8Or7349K -> { x with subject_under_734_4_a_8_or_734_9_k = r.subject_under_734_4_a_8_or_734_9_k }
   | EntityLocation -> { x with entity_location = r.entity_location }
   | EntityInEquivalentControlsCountry -> { x with entity_in_equivalent_controls_country = r.entity_in_equivalent_controls_country }
   | EntityAndParentHeadquarters -> { x with entity_and_parent_headquarters = r.entity_and_parent_headquarters }
@@ -279,9 +292,12 @@ let run_742_6 c activity hong_kong_as_china_in columns facts =
     { S742_6.RsParagraphs_in.hong_kong_as_china_in; classification_in = c.item;
       columns_in = columns; activity_in = activity; deemed_in = c.deemed;
       destination_in = c.destination; facts_in = facts;
-      (* Not a fact of the user's: S736_2 computes it. If it is true,
-         § 742.6(a)(11) requires nothing, whatever the facts. *)
-      subject_under_734_4_a_9_or_734_9_e_3_in = false }
+      (* Not facts of the user's: S736_2 computes them. With the first true,
+         § 742.6(a)(11) requires nothing, whatever the facts; with the second
+         false, the exclusions of (a)(6)(i)(A)(2)(ii) and (iii) never apply. It is
+         true only for an item that S736_2 could find it true for. *)
+      subject_under_734_4_a_9_or_734_9_e_3_in = false;
+      subject_under_734_4_a_8_or_734_9_k_in = can_be_sme c }
 
 let check_sections ~find_extra c =
   let hong_kong_as_china = coin () in
@@ -297,7 +313,9 @@ let check_sections ~find_extra c =
         { S742_4.NsParagraphs_in.hong_kong_as_china_in = hong_kong_as_china;
           classification_in = c.item; columns_in = columns;
           activity_in = activity; deemed_in = c.deemed;
-          destination_in = c.destination; facts_in = facts });
+          destination_in = c.destination; facts_in = facts;
+          (* As for § 742.6(a), above. *)
+          subject_under_734_4_a_8_or_734_9_k_in = can_be_sme c });
   (* What the item is for is the same in both runs, as it is never listed. *)
   let for_items = for_items () in
   check_section ~find_extra "S742_6" c ~list:(S742_6.facts_that_matter k)
