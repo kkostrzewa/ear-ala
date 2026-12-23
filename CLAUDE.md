@@ -66,7 +66,7 @@ eval "$(opam env --switch=catala)"   # Catala 1.3.2; install with tools/setup_ca
 clerk test
 tools/test_facts_that_matter.sh   # under a minute; S736_2 and S740_2.FactsThatMatter
 python3 tools/sync_check.py check
-python3 -m unittest tools/test_sync_check.py tools/test_sync_status.py tools/test_gen_ccl_entries.py
+python3 -m unittest tools/test_sync_check.py tools/test_sync_status.py tools/test_gen_ccl_entries.py tools/test_gen_ccl_section_references.py
 ```
 
 All four must pass. Update the test count and status in `README.md` when they
