@@ -145,7 +145,7 @@ outside the United States,
 the "technology" or "software" of which the complete plant or 'major
 component' of a plant that produced that commodity is a "direct product".
 Catala has no recursive types, so the contained commodities are flattened into
-this one list. § 734.9(k)(1)(ii)(B) uses it.
+this one list. § 734.9(e)(3)(i)(B)(2) and (k)(1)(ii)(B) use it.
 
 `for_items` plays the same role as on technology: some lists name an item by
 what it is for, as in "3E001 (for 3A090)" in § 734.9(h). It is empty when no

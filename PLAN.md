@@ -258,8 +258,22 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    accepts an `<EXTRACT>` block and a table body as one quote each. README
    questions 69 and 70.
 11. **§ 734.9(e) and (g).** Entity List footnote rules, with the 50 % ownership
-   aggregation as its own scope. Check first whether the September 2025
-   affiliates rule (90 FR 47211) is in force: it may have been suspended.
+   aggregation as its own scope (issue #55). The September 2025 affiliates rule
+   (90 FR 47211) is stayed until January 10, 2027 (90 FR 50857, 91 FR 70789):
+   the ownership sentences of § 734.9(e) and (g), § 744.11(a)(1), the
+   introductory text of supplement no. 4 to part 744 and all of supplement no. 8.
+   **Check the stay again on that date**: if it lapses, the eCFR text may not
+   change, and `check --online` would not notice.
+   **Done (issue #105): § 734.9(e)**, in `ear/part_734/s734_9_e.catala_en`, one
+   scope per footnote (1, 4 and 5). Decided with the user on 2026-12-23: (1) the
+   stayed sentences are quoted, marked in `in_force` and not coded, so the inputs
+   ask about entities that carry the footnote themselves, and issue #55 is not
+   needed first; (2) (e)(3)(ii)(A) is read literally, as incorporation only;
+   (3) `S736_2` is to compute whether the item is subject to the EAR under
+   § 734.4(a)(9) or § 734.9(e)(3), for § 742.6(a)(11), in a change of its own
+   (issue #180). The plant and "contains" prongs of (e)(3) share
+   `sme_plant_input_qualifies` with (k). § 744.11(a)(2), the license
+   requirements, is issue #52. README questions 144 to 150.
 12. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
    **Done (issue #24): § 742.1**, in `ear/part_742/s742_1.catala_en`
@@ -432,12 +446,8 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
 
 ## Known issues in § 734.9 found so far
 
-Recorded here until their paragraphs are implemented and the notes move into
-`sync.toml`:
-
-* (e)(3)(i)(A) and (e)(3)(i)(B) list different ECCNs: (B) adds 3D992 and
-  3E992 and drops the "(for 3B903)" qualifier on 3D901.
-* (e)(1) omits 5D002 and 5E002; (e)(2) includes them. Probably deliberate.
+Found while building (e), and recorded in `sync.toml`: README questions 144 to
+150. (e)(1) omits 5D002 and 5E002, which (e)(2) includes; probably deliberate.
 
 Found while building (i), and recorded in `sync.toml`:
 
