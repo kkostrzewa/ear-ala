@@ -64,7 +64,7 @@ guesses. When in doubt, encode the text literally and record the doubt.
 ```bash
 eval "$(opam env --switch=catala)"   # Catala 1.3.2; install with tools/setup_catala.sh
 clerk test
-tools/test_facts_that_matter.sh   # seconds; see S736_2.FactsThatMatter
+tools/test_facts_that_matter.sh   # under a minute; S736_2 and S740_2.FactsThatMatter
 python3 tools/sync_check.py check
 python3 -m unittest tools/test_sync_check.py tools/test_sync_status.py
 ```

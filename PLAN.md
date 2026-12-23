@@ -374,6 +374,13 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      every item § 742.4(a)(3) can reach (README question 104); (3) if it is not
      known whether the export is deemed, the facts of both cases are listed.
      `tools/test_facts_that_matter.sh` checks it in CI. No reading changed.
+   * **Done (issue #178): the same for § 740.2.** `S740_2.FactsThatMatter` lists
+     pairs of a restriction and a fact that can change whether it applies, so that
+     ear-ala-web can name the blanks that could bar an exception and the bars that
+     rest on a blank. Decided with the user on 2026-12-23. The list does not depend
+     on any answer, the Country Chart columns included. `facts_...` stands under
+     each paragraph; `tools/facts_that_matter/check_740_2.ml` checks it. No reading
+     changed.
    * **Done (issue #166): § 738.3(a) and (a)(1).** GP 1 applies to the ECCNs that
      (a)(1) lists, to every destination. Other ECCNs that state a requirement in
      full are not modelled. README question 141.

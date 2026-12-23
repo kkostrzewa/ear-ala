@@ -45,8 +45,9 @@ Prohibitions One and Three. Supplement no. 4 to part 742 is generated, and no. 7
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
-can change an answer for an item, a destination and an activity.
-913 tests pass.
+can change an answer for an item, a destination and an activity, and
+`S740_2.FactsThatMatter` does the same for § 740.2.
+951 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -139,7 +140,7 @@ tools/test_facts_that_matter.sh
 python3 tools/sync_check.py check --online
 ```
 
-The Catala tests, the check of `S736_2.FactsThatMatter` on random answers, the
+The Catala tests, the check of the two `FactsThatMatter` scopes on random answers, the
 offline check and the checker's tests run on every
 push and pull request to `main`; the online check runs weekly and opens an `ecfr-drift` issue when
 the eCFR text has moved on. See `PLAN.md`, "Sync tracking".
@@ -293,6 +294,16 @@ come from Parts 742 and 746 (whether § 742.7 or § 742.11 reaches the item,
 whether Part 746 lists the exception), from Parts 744 and 748 (the Unverified List, the parties to
 the transaction) and from Part 774 (supplement no. 5's item-specific
 exceptions) are inputs until those Parts are modelled.
+
+`S740_2.FactsThatMatter` lists the facts of § 740.2 (`RestrictionFacts`) that can
+matter for a provision, an item's classification, a destination and an activity,
+each with the restriction it can matter to. It is meant for telling a user which
+blank answers could bar the exception, and which bars rest on a blank answer. As
+with `S736_2.FactsThatMatter`, a fact is listed if it can matter for some answers
+to the others (the Country Chart columns included), so the list does not depend on
+any answer, and `tools/test_facts_that_matter.sh` compares it with the results on
+random answers. A fact that is not listed changes nothing **in this model**; an
+empty list would not mean that the exception is available.
 
 `S740_3.LicenseExceptionLvs` and `S740_4.LicenseExceptionGbs` check License
 Exceptions LVS and GBS: their own terms (`unmet_terms` lists those not met)

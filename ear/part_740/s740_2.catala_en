@@ -290,6 +290,127 @@ declaration scope RestrictionsOnLicenseExceptions:
   output availability content Availability
 ```
 
+## Which facts can matter
+
+`FactsThatMatter` lists, for a transaction, the facts of `RestrictionFacts` that
+can matter, each with the restriction it can matter to: for **some** answers to
+the others, it changes whether that restriction applies. It exists so that a
+user can be told which blank answers could bar the exception, and which bars
+rest on a blank answer (issue #178). As for `S736_2.FactsThatMatter`:
+
+* The list does not depend on any answer, and the scope takes none. The Country
+  Chart columns are not in it either: the list is the same whatever columns are
+  entered.
+* It rests on the provision and the classification exactly as entered.
+
+Each `facts_...` below belongs to the paragraph it stands under and uses that
+paragraph's own tests of the provision, the item, the destination and the
+activity. **If a paragraph's code comes to use another fact, its `facts_...`
+must name it.** `tools/test_facts_that_matter.sh` checks the list against
+`RestrictionsOnLicenseExceptions` on random answers. A fact that is not listed
+changes nothing in § 740.2 as modelled. That does not mean that the License
+Exception is available.
+
+```catala-metadata
+## The members of RestrictionFacts, by name.
+declaration enumeration Fact:
+  -- AuthorizationSuspendedOrRevoked
+  -- InterceptionItem
+  -- InterceptionTechnology
+  -- ConsignedToUsgOfficialUse
+  -- SubjectTo7427
+  -- MtPartOfVehicleOrReplacementQuantities
+  -- MtOneForOneReplacement
+  -- LicenseRequiredByLimitedSanction
+  -- ListedInPart746
+  -- InfraredOrImageIntensifierTechnology
+  -- Associated3d3eSoftwareOrTechnology
+  -- A9IiOtherListedItem
+  -- RecipientHeadquarters
+  -- SubjectTo74211
+  -- ShippedFrom
+  -- ManufacturedIn
+  -- ItemSpecific0y521Exception
+  -- Contract600SeriesMdeValue
+  -- UsgEndUser
+  -- PartyOnUnverifiedList
+  -- HkImportLicenseOrStatement
+  -- HkExportLicenseOrStatement
+  -- UsmlIH2DefenseArticle
+  -- EligibleFor74024
+  -- FirearmsValue
+  -- ToUsgPersonnelOrAgencies
+  -- NatoAgencyOfficialUse
+  -- UaePartiesApprovedForSta
+  -- A27TechnologyForListedCommodities
+  -- ExclusiveJurisdictionOfOtherAgency
+  -- BisNoticeRequiredNotSubmitted
+
+declaration structure FactForRestriction:
+  data restriction content Restriction
+  data fact content Fact
+
+## What is known about a transaction without any of those facts.
+declaration structure Circumstances:
+  data provision content Provision
+  data classification content T.Classification
+  data destination content G.Country
+  data activity content S736_2.Activity
+
+declaration is_export_or_reexport content boolean
+  depends on a content S736_2.Activity
+  equals a = S736_2.Activity.Export or a = S736_2.Activity.Reexport
+
+declaration scope FactsThatMatter:
+  input provision content Provision
+  input classification content T.Classification
+  input destination content G.Country
+  input activity content S736_2.Activity
+  internal k content Circumstances
+  output facts content list of FactForRestriction
+
+declaration for_restriction content list of FactForRestriction
+  depends on r content Restriction, facts content list of Fact
+  equals
+    map each f among facts to
+      FactForRestriction { -- restriction: r -- fact: f }
+```
+
+```catala
+scope FactsThatMatter:
+  definition k equals Circumstances {
+    -- provision: provision
+    -- classification: classification
+    -- destination: destination
+    -- activity: activity
+  }
+  definition facts equals
+    (for_restriction of Restriction.A1, (facts_a1 of k)) ++
+    (for_restriction of Restriction.A3, (facts_a3 of k)) ++
+    (for_restriction of Restriction.A4, (facts_a4 of k)) ++
+    (for_restriction of Restriction.A5ii, (facts_a5_ii of k)) ++
+    (for_restriction of Restriction.A6, (facts_a6 of k)) ++
+    (for_restriction of Restriction.A7, (facts_a7 of k)) ++
+    (for_restriction of Restriction.A9i, (facts_a9_i of k)) ++
+    (for_restriction of Restriction.A9ii, (facts_a9_ii of k)) ++
+    (for_restriction of Restriction.A9iiNote1, (facts_a9_ii_note_1 of k)) ++
+    (for_restriction of Restriction.A10, (facts_a10 of k)) ++
+    (for_restriction of Restriction.A12, (facts_a12 of k)) ++
+    (for_restriction of Restriction.A14, (facts_a14 of k)) ++
+    (for_restriction of Restriction.A15, (facts_a15 of k)) ++
+    (for_restriction of Restriction.A16, (facts_a16 of k)) ++
+    (for_restriction of Restriction.A17, (facts_a17 of k)) ++
+    (for_restriction of Restriction.A19, (facts_a19 of k)) ++
+    (for_restriction of Restriction.A20, (facts_a20 of k)) ++
+    (for_restriction of Restriction.A21, (facts_a21 of k)) ++
+    (for_restriction of Restriction.A22, (facts_a22 of k)) ++
+    (for_restriction of Restriction.A23, (facts_a23 of k)) ++
+    (for_restriction of Restriction.A26, (facts_a26 of k)) ++
+    (for_restriction of Restriction.A27, (facts_a27 of k)) ++
+    (for_restriction of Restriction.NoteToA, (facts_note_to_a of k)) ++
+    (for_restriction of Restriction.ParagraphC, (facts_para_c of k))
+```
+
 #### § 740.2(a)
 
 (a) You may not use any License Exception if any one or more of the following apply:
@@ -354,6 +475,13 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+declaration facts_a1 content list of Fact
+  depends on k content Circumstances
+  equals
+    [Fact.AuthorizationSuspendedOrRevoked]
+```
+
 #### § 740.2(a)(2)
 
 (2) The export or reexport is subject to one of the ten General Prohibitions, is not eligible for a License Exception, and has not been authorized by BIS.
@@ -383,6 +511,13 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+declaration facts_a3 content list of Fact
+  depends on k content Circumstances
+  equals
+    [Fact.InterceptionItem; Fact.InterceptionTechnology; Fact.ConsignedToUsgOfficialUse]
+```
+
 #### § 740.2(a)(4)
 
 (4) The item being exported or reexported is subject to the license requirements described in § 742.7 of the EAR and the export or reexport is not:
@@ -398,6 +533,17 @@ scope RestrictionsOnLicenseExceptions:
     not (a4_i_destination of destination) and
     not (within_any of provision, a4_ii_to_iv_allowed)
   consequence fulfilled
+```
+
+```catala-metadata
+declaration facts_a4 content list of Fact
+  depends on k content Circumstances
+  equals
+    if is_export_or_reexport of k.activity and
+       not (a4_i_destination of k.destination) and
+       not (within_any of k.provision, a4_ii_to_iv_allowed)
+    then [Fact.SubjectTo7427]
+    else []
 ```
 
 #### § 740.2(a)(4)(i)
@@ -588,6 +734,23 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+declaration facts_a5_ii content list of Fact
+  depends on k content Circumstances
+  equals
+    if G.in_d4 of k.destination or G.in_d5 of k.destination
+    then
+      (if T.matches_any of k.classification, a5_ii_a_items and
+          within_any of k.provision, a5_ii_a_allowed
+       then [Fact.MtPartOfVehicleOrReplacementQuantities]
+       else []) ++
+      (if T.matches_any of k.classification, a5_ii_b_items and
+          within_any of k.provision, a5_ii_b_allowed
+       then [Fact.MtOneForOneReplacement]
+       else [])
+    else []
+```
+
 #### § 740.2(a)(5)(ii)(A)
 
 (A) MT-controlled items described in ECCNs 6A008, 7A001, 7A002, 7A004, 7A101, 7A102, 7A103, 7A104, 7A105, 7B001, 7D001, 7D002, 7D003, 7D101, 7D102, 7E003, 7E101 or 9A515, may be exported, reexported, or transferred (in-country) as part of a spacecraft, manned aircraft, land vehicle or marine vehicle or in quantities appropriate for replacement parts for such applications under § 740.9(a)(4) (License Exception TMP for kits consisting of replacement parts), § 740.10 (License Exception RPL), § 740.13 (License Exception TSU), or § 740.15(b) (License Exception AVS for equipment and spare parts for permanent use on a vessel, aircraft or spacecraft, excluding paragraph (b)(2)(ii)), and
@@ -654,15 +817,28 @@ Whether Part 746 lists the exception is the input `listed_in_part_746`.
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a6 under condition
-    (((activity = S736_2.Activity.Export or activity = S736_2.Activity.Reexport) and
-      (destination = G.Country.Cuba or destination = G.Country.Iran or
-       destination = G.Country.NorthKorea or
-       destination = G.Country.CrimeaRegionOfUkraine or
-       destination = G.Country.DnrRegionOfUkraine or
-       destination = G.Country.LnrRegionOfUkraine)) or
+    (a6_sanctioned_destination of destination, activity or
      facts.license_required_by_limited_sanction) and
     not facts.listed_in_part_746
   consequence fulfilled
+```
+
+```catala-metadata
+declaration a6_sanctioned_destination content boolean
+  depends on d content G.Country, a content S736_2.Activity
+  equals
+    is_export_or_reexport of a and
+    (d = G.Country.Cuba or d = G.Country.Iran or d = G.Country.NorthKorea or
+     d = G.Country.CrimeaRegionOfUkraine or d = G.Country.DnrRegionOfUkraine or
+     d = G.Country.LnrRegionOfUkraine)
+
+declaration facts_a6 content list of Fact
+  depends on k content Circumstances
+  equals
+    [Fact.ListedInPart746] ++
+    (if a6_sanctioned_destination of k.destination, k.activity
+     then []
+     else [Fact.LicenseRequiredByLimitedSanction])
 ```
 
 #### § 740.2(a)(7)
@@ -675,11 +851,26 @@ is "technology" that (i) or (ii) describes. Only § 740.11(b)(2) may be used.
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a7 under condition
-    T.matches_any of classification,
-      [T.entry of 6, T.ProductGroup.E, 1; T.entry of 6, T.ProductGroup.E, 2] and
+    T.matches_any of classification, a7_items and
     facts.infrared_or_image_intensifier_technology and
-    not (within_any of provision, [ (at of 11, [Lo content 2; Ar content 2]) ])
+    not (within of provision, a7_allowed)
   consequence fulfilled
+```
+
+```catala-metadata
+declaration a7_items content list of T.Eccn
+  equals [T.entry of 6, T.ProductGroup.E, 1; T.entry of 6, T.ProductGroup.E, 2]
+
+declaration a7_allowed content Allowed
+  equals (at of 11, [Lo content 2; Ar content 2])
+
+declaration facts_a7 content list of Fact
+  depends on k content Circumstances
+  equals
+    if T.matches_any of k.classification, a7_items and
+       not (within of k.provision, a7_allowed)
+    then [Fact.InfraredOrImageIntensifierTechnology]
+    else []
 ```
 
 #### § 740.2(a)(7)(i)
@@ -803,6 +994,17 @@ declaration a9_i_software_technology_entries content list of T.Eccn
     T.entry of 3, T.ProductGroup.E, 994 ]
 ```
 
+```catala-metadata
+declaration facts_a9_i content list of Fact
+  depends on k content Circumstances
+  equals
+    if T.matches_any of k.classification, a9_i_software_technology_entries and
+       S734_9.macau_or_d5 of k.destination and
+       not (within of k.provision, (at of 11, [Lo content 2]))
+    then [Fact.Associated3d3eSoftwareOrTechnology]
+    else []
+```
+
 #### § 740.2(a)(9)(ii)
 
 (ii) The item is identified in paragraph (a)(9)(ii)(A) or (B) of this section, is being exported, reexported, or transferred (in-country) to or within a destination specified in § 742.6(a)(6)(iii)(A), excluding the United Arab Emirates, or to an entity headquartered in or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5, wherever located, and the license exception is other than: TMP, restricted to eligibility under the provisions of § 740.9(a)(6); NAC/ACA, under the provisions of § 740.8; RPL, under the provisions of § 740.10; GOV, restricted to eligibility under the provisions of § 740.11(b); TSU under the provisions of § 740.13(a) and (c); HBM under the provisions of § 740.25; or ACM under the provisions of § 740.28. Items restricted to eligibility only for the foregoing license exceptions are:
@@ -821,9 +1023,7 @@ not a specified destination here (README question 135).
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a9_ii_place under condition
-    ((S742_6.a_6_iii_A_1_destination of destination or
-      S742_6.a_6_iii_A_2_destination of destination, false) and
-     destination != G.Country.UnitedArabEmirates) or
+    a9_ii_specified_destination of destination or
     (exists hq among facts.recipient_headquarters such that
        S734_9.macau_or_d5 of hq)
   consequence fulfilled
@@ -846,6 +1046,33 @@ declaration a9_ii_allowed content list of Allowed
     (at of 28, []) ]                           # ACM
 ```
 
+```catala-metadata
+declaration a9_ii_specified_destination content boolean
+  depends on d content G.Country
+  equals
+    (S742_6.a_6_iii_A_1_destination of d or
+     S742_6.a_6_iii_A_2_destination of d, false) and
+    d != G.Country.UnitedArabEmirates
+
+declaration facts_a9_ii_place content list of Fact
+  depends on k content Circumstances
+  equals
+    if a9_ii_specified_destination of k.destination
+    then []
+    else [Fact.RecipientHeadquarters]
+
+declaration facts_a9_ii content list of Fact
+  depends on k content Circumstances
+  equals
+    if within_any of k.provision, a9_ii_allowed
+    then []
+    else
+      facts_a9_ii_place of k ++
+      (if T.matches_any of k.classification, a9_ii_a_items
+       then []
+       else [Fact.A9IiOtherListedItem])
+```
+
 #### § 740.2(a)(9)(ii)(A)
 
 (A) Controlled under ECCNs 3A090, 4A090, or associated software and technology in 3D001, 3E001, 4D090, and 4E001;
@@ -856,10 +1083,14 @@ and technology" is the user's input `a9_ii_other_listed_item`.
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a9_ii_item under condition
-    T.matches_any of classification,
-      [T.entry of 3, T.ProductGroup.A, 90; T.entry of 4, T.ProductGroup.A, 90] or
+    T.matches_any of classification, a9_ii_a_items or
     facts.a9_ii_other_listed_item
   consequence fulfilled
+```
+
+```catala-metadata
+declaration a9_ii_a_items content list of T.Eccn
+  equals [T.entry of 3, T.ProductGroup.A, 90; T.entry of 4, T.ProductGroup.A, 90]
 ```
 
 #### § 740.2(a)(9)(ii)(B)
@@ -881,11 +1112,24 @@ license requirement, not License Exceptions; not modelled here.
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a9_ii_note_1 under condition
-    a9_ii_place and
-    T.matches of classification,
-      (eccn_para of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) and
-    provision.section = 8
+    a9_ii_place and a9_ii_note_1_case of classification, provision
   consequence fulfilled
+```
+
+```catala-metadata
+declaration a9_ii_note_1_case content boolean
+  depends on c content T.Classification, p content Provision
+  equals
+    T.matches of c,
+      (eccn_para of 3, T.ProductGroup.A, 90, [T.ParagraphStep.Letter content 3]) and
+    p.section = 8
+
+declaration facts_a9_ii_note_1 content list of Fact
+  depends on k content Circumstances
+  equals
+    if a9_ii_note_1_case of k.classification, k.provision
+    then facts_a9_ii_place of k
+    else []
 ```
 
 #### § 740.2(a)(10)
@@ -901,6 +1145,15 @@ scope RestrictionsOnLicenseExceptions:
     facts.subject_to_742_11 and
     (activity = S736_2.Activity.Export or activity = S736_2.Activity.Reexport)
   consequence fulfilled
+```
+
+```catala-metadata
+declaration facts_a10 content list of Fact
+  depends on k content Circumstances
+  equals
+    if is_export_or_reexport of k.activity
+    then [Fact.SubjectTo74211]
+    else []
 ```
 
 #### § 740.2(a)(11)
@@ -936,7 +1189,7 @@ elsewhere, and any item to Hong Kong, gets neither exception.
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a12 under condition
-    (S734_9.is_9x515 of classification or S772_1.is_600_series of classification) and
+    is_9x515_or_600_series of classification and
     (d5_or_hong_kong of destination or
      (exists x among facts.shipped_from such that d5_or_hong_kong of x) or
      (exists x among facts.manufactured_in such that d5_or_hong_kong of x)) and
@@ -951,6 +1204,21 @@ scope RestrictionsOnLicenseExceptions:
 declaration d5_or_hong_kong content boolean
   depends on c content G.Country
   equals G.in_d5 of c or c = G.Country.HongKong
+```
+
+```catala-metadata
+declaration is_9x515_or_600_series content boolean
+  depends on c content T.Classification
+  equals S734_9.is_9x515 of c or S772_1.is_600_series of c
+
+## To Country Group D:5 or Hong Kong, the destination is enough.
+declaration facts_a12 content list of Fact
+  depends on k content Circumstances
+  equals
+    if is_9x515_or_600_series of k.classification and
+       not (d5_or_hong_kong of k.destination)
+    then [Fact.ShippedFrom; Fact.ManufacturedIn]
+    else []
 ```
 
 #### § 740.2(a)(12)(i)
@@ -1097,6 +1365,16 @@ declaration is_0y521 content boolean
       (e.category = 0 and e.entry_number = 521)
 ```
 
+```catala-metadata
+declaration facts_a14 content list of Fact
+  depends on k content Circumstances
+  equals
+    if is_0y521 of k.classification and
+       not (within of k.provision, (at of 11, [Lo content 2; Ar content 2; Ro content 2]))
+    then [Fact.ItemSpecific0y521Exception]
+    else []
+```
+
 #### § 740.2(a)(14) Note
 
 Item-specific license exception availability is specific to each ECCN 0Y521 entry in supplement no. 5 to part 774 and may not be used for any other ECCN 0Y521 entries in the supplement. The U.S. Government makes a determination at the time items are classified under ECCNs 0A521, 0B521, 0C521, 0D521 and 0E521 regarding whether any license exceptions will be available, in addition to License Exception GOV (§ 740.11(b)(2)(ii)).
@@ -1126,6 +1404,26 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+## Also for (a)(16): the value, and the end user where § 740.11(b) is relied on.
+declaration facts_600_series_mde content list of Fact
+  depends on k content Circumstances
+  equals
+    if S772_1.is_600_series of k.classification and
+       k.activity = S736_2.Activity.Export
+    then
+      [Fact.Contract600SeriesMdeValue] ++
+      (if within of k.provision, (at of 11, [Lo content 2])
+       then [Fact.UsgEndUser]
+       else [])
+    else []
+
+declaration facts_a15 content list of Fact
+  depends on k content Circumstances
+  equals
+    if G.in_a5 of k.destination then [] else facts_600_series_mde of k
+```
+
 #### § 740.2(a)(16)
 
 (16) If they are sold under a contract that includes $25,000,000 or more of “600 Series Major Defense Equipment” (as defined in § 772.1), exports of “600 series” items to a country listed in Country Group A:5 (see supplement no. 1 to part 740 of the EAR), are not eligible for any license exception except to U.S. Government end users under License Exception GOV (§ 740.11(b) of the EAR).
@@ -1143,6 +1441,13 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+declaration facts_a16 content list of Fact
+  depends on k content Circumstances
+  equals
+    if G.in_a5 of k.destination then facts_600_series_mde of k else []
+```
+
 #### § 740.2(a)(17)
 
 (17) A party to the transaction, as described in § 748.5 of the EAR, is listed on the Unverified List in supplement no. 6 to part 744, see § 744.15 of the EAR.
@@ -1154,6 +1459,13 @@ input `party_on_unverified_list`.
 scope RestrictionsOnLicenseExceptions:
   rule a17 under condition facts.party_on_unverified_list
   consequence fulfilled
+```
+
+```catala-metadata
+declaration facts_a17 content list of Fact
+  depends on k content Circumstances
+  equals
+    [Fact.PartyOnUnverifiedList]
 ```
 
 #### § 740.2(a)(18)
@@ -1196,6 +1508,16 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+declaration facts_a19 content list of Fact
+  depends on k content Circumstances
+  equals
+    if is_export_or_reexport of k.activity and
+       k.destination = G.Country.HongKong
+    then [Fact.HkImportLicenseOrStatement]
+    else []
+```
+
 #### § 740.2(a)(19)(i)
 
 (i) A copy of an import license issued to the Hong Kong importer by the Government of the Hong Kong Special Administrative Region, pursuant to the Hong Kong Import and Export (Strategic Commodities) Regulations, that covers all items to be exported or reexported pursuant to that license exception for which a Hong Kong import license is required and that is valid on the date of the export or reexport that is subject to the EAR; or
@@ -1224,6 +1546,15 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+declaration facts_a20 content list of Fact
+  depends on k content Circumstances
+  equals
+    if k.activity = S736_2.Activity.Reexport
+    then [Fact.ShippedFrom; Fact.HkExportLicenseOrStatement]
+    else []
+```
+
 #### § 740.2(a)(20)(i)
 
 (i) An export license issued by the Government of the Hong Kong Special Administrative Region, pursuant to the Hong Kong Import and Export (Strategic Commodities) Regulations, that covers all items to be reexported pursuant to that license exception for which a Hong Kong export license is required and that is valid on the date of the reexport that is subject to the EAR; or
@@ -1248,13 +1579,30 @@ jurisdiction and "knowledge"). Only § 740.11(b)(2)(ii) may be used.
 scope RestrictionsOnLicenseExceptions:
   rule a21 under condition
     (activity = S736_2.Activity.Reexport or activity = S736_2.Activity.TransferInCountry) and
-    T.matches_any of classification, [
-      T.entry of 0, T.ProductGroup.A, 501; T.entry of 0, T.ProductGroup.A, 502;
-      T.entry of 0, T.ProductGroup.A, 506; T.entry of 0, T.ProductGroup.A, 507;
-      T.entry of 0, T.ProductGroup.A, 508] and
+    T.matches_any of classification, a21_items and
     facts.usml_i_h_2_defense_article and
     not (within of provision, (at of 11, [Lo content 2; Ar content 2; Ro content 2]))
   consequence fulfilled
+```
+
+```catala-metadata
+declaration a21_items content list of T.Eccn
+  equals [
+    T.entry of 0, T.ProductGroup.A, 501;
+    T.entry of 0, T.ProductGroup.A, 502;
+    T.entry of 0, T.ProductGroup.A, 506;
+    T.entry of 0, T.ProductGroup.A, 507;
+    T.entry of 0, T.ProductGroup.A, 508 ]
+
+declaration facts_a21 content list of Fact
+  depends on k content Circumstances
+  equals
+    if (k.activity = S736_2.Activity.Reexport or
+        k.activity = S736_2.Activity.TransferInCountry) and
+       T.matches_any of k.classification, a21_items and
+       not (within of k.provision, (at of 11, [Lo content 2; Ar content 2; Ro content 2]))
+    then [Fact.UsmlIH2DefenseArticle]
+    else []
 ```
 
 #### § 740.2(a)(22)
@@ -1285,6 +1633,15 @@ declaration a22_allowed content list of Allowed
     (at of 13, [Lo content 3]) ]
 ```
 
+```catala-metadata
+declaration facts_a22 content list of Fact
+  depends on k content Circumstances
+  equals
+    if not (within_any of k.provision, a22_allowed)
+    then [Fact.EligibleFor74024]
+    else []
+```
+
 #### § 740.2(a)(23)
 
 (23) Exports, reexports, or transfers (in-country) of semi-automatic firearms or shotguns controlled under ECCNs 0A506, 0A507, or 0A508 sold under a contract or otherwise part of an export that includes $4,000,000 or more of such items are not eligible for any license exceptions except to personnel and agencies of the U.S. Government under License Exception GOV (§ 740.11(b) of the EAR), for official use by an agency of NATO, or where a license exception would otherwise be available for the export, reexport, or transfer (in-country) of such items to a destination specified in Country Groups A:5 or A:6 (see supplement no. 1 to part 740 of the EAR) except Mexico, South Africa, or Turkey.
@@ -1303,18 +1660,41 @@ terms, not modelled.
 ```catala
 scope RestrictionsOnLicenseExceptions:
   rule a23 under condition
-    T.matches_any of classification, [
-      T.entry of 0, T.ProductGroup.A, 506; T.entry of 0, T.ProductGroup.A, 507;
-      T.entry of 0, T.ProductGroup.A, 508] and
+    T.matches_any of classification, a23_items and
     facts.firearms_value >= $4,000,000 and
     not ((facts.to_usg_personnel_or_agencies and
           within of provision, (at of 11, [Lo content 2])) or
          facts.nato_agency_official_use or
-         ((G.in_a5 of destination or G.in_a6 of destination) and
-          destination != G.Country.Mexico and
-          destination != G.Country.SouthAfrica and
-          destination != G.Country.Turkiye))
+         a23_excepted_destination of destination)
   consequence fulfilled
+```
+
+```catala-metadata
+declaration a23_items content list of T.Eccn
+  equals [
+    T.entry of 0, T.ProductGroup.A, 506;
+    T.entry of 0, T.ProductGroup.A, 507;
+    T.entry of 0, T.ProductGroup.A, 508 ]
+
+declaration a23_excepted_destination content boolean
+  depends on d content G.Country
+  equals
+    (G.in_a5 of d or G.in_a6 of d) and
+    d != G.Country.Mexico and
+    d != G.Country.SouthAfrica and
+    d != G.Country.Turkiye
+
+declaration facts_a23 content list of Fact
+  depends on k content Circumstances
+  equals
+    if T.matches_any of k.classification, a23_items and
+       not (a23_excepted_destination of k.destination)
+    then
+      [Fact.FirearmsValue; Fact.NatoAgencyOfficialUse] ++
+      (if within of k.provision, (at of 11, [Lo content 2])
+       then [Fact.ToUsgPersonnelOrAgencies]
+       else [])
+    else []
 ```
 
 #### § 740.2(a)(25)
@@ -1379,6 +1759,16 @@ scope RestrictionsOnLicenseExceptions:
   consequence fulfilled
 ```
 
+```catala-metadata
+declaration facts_a26 content list of Fact
+  depends on k content Circumstances
+  equals
+    if k.provision.section = 20 and
+       k.destination = G.Country.UnitedArabEmirates
+    then [Fact.UaePartiesApprovedForSta]
+    else []
+```
+
 #### § 740.2(a)(27)
 
 (27) The item is controlled under ECCNs 3A004, 3D006, 3D007, 3D008, 3E001 (for commodities controlled by 3A004), 3E005, 6A004.a.5, 6A005.d.7 and .e.4, 6C004.g, or 6E001 (for commodities controlled by 6A004.a.5, 6A005.d.7 and .e.4, and 6C004.g) and the license exception is other than License Exception GOV, restricted to eligibility under the provisions of § 740.11(b), or License Exception STA under the provisions of § 740.20(c)(1).
@@ -1392,12 +1782,9 @@ The listed entries and paragraphs are matched from the classification.
 scope RestrictionsOnLicenseExceptions:
   rule a27 under condition
     (T.matches_any of classification, a27_items or
-     (T.matches_any of classification,
-        [T.entry of 3, T.ProductGroup.E, 1; T.entry of 6, T.ProductGroup.E, 1] and
+     (T.matches_any of classification, a27_technology_entries and
       facts.a27_technology_for_listed_commodities)) and
-    not (within_any of provision, [
-      (at of 11, [Lo content 2]);
-      (at of 20, [Lo content 3; Ar content 1]) ])
+    not (within_any of provision, a27_allowed)
   consequence fulfilled
 ```
 
@@ -1415,6 +1802,24 @@ declaration a27_items content list of T.Eccn
     eccn_para of 6, T.ProductGroup.C, 4, [T.ParagraphStep.Letter content 7] ]
 ```
 
+```catala-metadata
+declaration a27_technology_entries content list of T.Eccn
+  equals [T.entry of 3, T.ProductGroup.E, 1; T.entry of 6, T.ProductGroup.E, 1]
+
+declaration a27_allowed content list of Allowed
+  equals [
+    (at of 11, [Lo content 2]);
+    (at of 20, [Lo content 3; Ar content 1]) ]
+
+declaration facts_a27 content list of Fact
+  depends on k content Circumstances
+  equals
+    if T.matches_any of k.classification, a27_technology_entries and
+       not (within_any of k.provision, a27_allowed)
+    then [Fact.A27TechnologyForListedCommodities]
+    else []
+```
+
 #### § 740.2(a) Note
 
 Items subject to the exclusive export control jurisdiction of another agency of the U.S. Government may not be authorized by a license exception or any other authorization under the EAR. If your item is subject to the exclusive jurisdiction of another agency of the U.S. Government, you must determine your export licensing requirements pursuant to the other agency's regulations. See § 734.3(b) and supplement no. 3 to part 730 of the EAR for other U.S. Government departments and agencies with export control responsibilities.
@@ -1428,6 +1833,13 @@ agency is not subject to the EAR at all); this scope is not connected to
 scope RestrictionsOnLicenseExceptions:
   rule note_to_a under condition facts.exclusive_jurisdiction_of_other_agency
   consequence fulfilled
+```
+
+```catala-metadata
+declaration facts_note_to_a content list of Fact
+  depends on k content Circumstances
+  equals
+    [Fact.ExclusiveJurisdictionOfOtherAgency]
 ```
 
 #### § 740.2(b)
@@ -1451,6 +1863,13 @@ none may be used until it is (the input `bis_notice_required_not_submitted`).
 scope RestrictionsOnLicenseExceptions:
   rule para_c under condition facts.bis_notice_required_not_submitted
   consequence fulfilled
+```
+
+```catala-metadata
+declaration facts_para_c content list of Fact
+  depends on k content Circumstances
+  equals
+    [Fact.BisNoticeRequiredNotSubmitted]
 ```
 
 #### § 740.2(d)

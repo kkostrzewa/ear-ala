@@ -1,0 +1,995 @@
+# Tests: which facts can matter (§ 740.2)
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp1_738_country_chart as C
+
+> Using S736_2
+
+> Using S740_2
+
+> Using Test_helpers as H
+
+`S740_2.FactsThatMatter` against the text (issue #178). For each fact, one case
+worked out by hand from the text of the paragraph named, in which the fact alone
+changes whether the restriction applies: it must be listed there. Then whole
+lists for a few transactions. `tools/test_facts_that_matter.sh` does the same
+with many random answers, and also checks that a fact that is not listed changes
+nothing.
+
+```catala
+declaration no_facts content S740_2.RestrictionFacts
+  equals S740_2.RestrictionFacts {
+    -- authorization_suspended_or_revoked: false
+    -- interception_item: false
+    -- interception_technology: false
+    -- consigned_to_usg_official_use: false
+    -- subject_to_742_7: false
+    -- mt_part_of_vehicle_or_replacement_quantities: false
+    -- mt_one_for_one_replacement: false
+    -- license_required_by_limited_sanction: false
+    -- listed_in_part_746: false
+    -- infrared_or_image_intensifier_technology: false
+    -- associated_3d_3e_software_or_technology: false
+    -- a9_ii_other_listed_item: false
+    -- recipient_headquarters: []
+    -- subject_to_742_11: false
+    -- shipped_from: []
+    -- manufactured_in: []
+    -- item_specific_0y521_exception: false
+    -- contract_600_series_mde_value: $0
+    -- usg_end_user: false
+    -- party_on_unverified_list: false
+    -- hk_import_license_or_statement: false
+    -- hk_export_license_or_statement: false
+    -- usml_i_h_2_defense_article: false
+    -- eligible_for_740_24: false
+    -- firearms_value: $0
+    -- to_usg_personnel_or_agencies: false
+    -- nato_agency_official_use: false
+    -- uae_parties_approved_for_sta: false
+    -- a27_technology_for_listed_commodities: false
+    -- exclusive_jurisdiction_of_other_agency: false
+    -- bis_notice_required_not_submitted: false
+  }
+
+declaration prov content S740_2.Provision
+  depends on s content integer, path content list of S740_2.CfrStep
+  equals S740_2.Provision { -- section: s -- paragraph: path }
+
+declaration structure Case:
+  data provision content S740_2.Provision
+  data item content T.Classification
+  data columns content list of C.Column
+  data destination content G.Country
+  data activity content S736_2.Activity
+
+declaration has content boolean
+  depends on rs content list of S740_2.Restriction, r content S740_2.Restriction
+  equals exists x among rs such that x = r
+
+## Whether [r] applies before and after a change of the facts, and which facts are
+## listed.
+declaration scope Change:
+  input c content Case
+  input before content S740_2.RestrictionFacts
+  input after content S740_2.RestrictionFacts
+  input r content S740_2.Restriction
+  input f content S740_2.Fact
+  output applied_before content boolean
+  output applied_after content boolean
+  output changes_and_listed content boolean
+
+scope Change:
+  definition applied_before equals
+    has of (output of S740_2.RestrictionsOnLicenseExceptions with {
+      -- provision: c.provision
+      -- classification: c.item
+      -- columns: c.columns
+      -- destination: c.destination
+      -- activity: c.activity
+      -- facts: before
+    }).restrictions, r
+  definition applied_after equals
+    has of (output of S740_2.RestrictionsOnLicenseExceptions with {
+      -- provision: c.provision
+      -- classification: c.item
+      -- columns: c.columns
+      -- destination: c.destination
+      -- activity: c.activity
+      -- facts: after
+    }).restrictions, r
+  definition changes_and_listed equals
+    applied_before != applied_after and
+    (exists x among (output of S740_2.FactsThatMatter with {
+       -- provision: c.provision
+       -- classification: c.item
+       -- destination: c.destination
+       -- activity: c.activity
+     }).facts such that x.restriction = r and x.fact = f)
+```
+
+(a)(1): a suspended authorization bars any exception.
+
+```catala
+#[test] declaration scope FactAuthorizationSuspendedOrRevoked:
+  t scope Change
+
+scope FactAuthorizationSuspendedOrRevoked:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- authorization_suspended_or_revoked: true
+  }
+  definition t.r equals S740_2.Restriction.A1
+  definition t.f equals S740_2.Fact.AuthorizationSuspendedOrRevoked
+  assertion t.changes_and_listed
+```
+
+(a)(3), first sentence.
+
+```catala
+#[test] declaration scope FactInterceptionItem:
+  t scope Change
+
+scope FactInterceptionItem:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 5, T.ProductGroup.A, 980)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- interception_item: true
+  }
+  definition t.r equals S740_2.Restriction.A3
+  definition t.f equals S740_2.Fact.InterceptionItem
+  assertion t.changes_and_listed
+```
+
+(a)(3), second sentence.
+
+```catala
+#[test] declaration scope FactInterceptionTechnology:
+  t scope Change
+
+scope FactInterceptionTechnology:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 5, T.ProductGroup.E, 980)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- interception_technology: true
+  }
+  definition t.r equals S740_2.Restriction.A3
+  definition t.f equals S740_2.Fact.InterceptionTechnology
+  assertion t.changes_and_listed
+```
+
+(a)(3): the proviso lifts the first sentence.
+
+```catala
+#[test] declaration scope FactConsignedToUsgOfficialUse:
+  t scope Change
+
+scope FactConsignedToUsgOfficialUse:
+  definition t.c equals Case {
+    -- provision: (prov of 11, [S740_2.CfrStep.Lo content 2; S740_2.CfrStep.Ar content 2; S740_2.CfrStep.Ro content 1])
+    -- item: (H.eccn of 5, T.ProductGroup.A, 980)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts but replace { -- interception_item: true }
+  definition t.after equals no_facts but replace {
+    -- interception_item: true
+    -- consigned_to_usg_official_use: true
+  }
+  definition t.r equals S740_2.Restriction.A3
+  definition t.f equals S740_2.Fact.ConsignedToUsgOfficialUse
+  assertion t.changes_and_listed
+```
+
+(a)(4): China is not in (a)(4)(i), and LVS is not in (ii) to (iv).
+
+```catala
+#[test] declaration scope FactSubjectTo7427:
+  t scope Change
+
+scope FactSubjectTo7427:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 0, T.ProductGroup.A, 982)
+    -- columns: []
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- subject_to_742_7: true
+  }
+  definition t.r equals S740_2.Restriction.A4
+  definition t.f equals S740_2.Fact.SubjectTo7427
+  assertion t.changes_and_listed
+```
+
+(a)(5)(ii)(A): 7A001 to China (D:4) under RPL.
+
+```catala
+#[test] declaration scope FactMtPartOfVehicleOrReplacementQuantities:
+  t scope Change
+
+scope FactMtPartOfVehicleOrReplacementQuantities:
+  definition t.c equals Case {
+    -- provision: (prov of 10, [])
+    -- item: (H.eccn of 7, T.ProductGroup.A, 1)
+    -- columns: [C.Column.MT1]
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- mt_part_of_vehicle_or_replacement_quantities: true
+  }
+  definition t.r equals S740_2.Restriction.A5ii
+  definition t.f equals S740_2.Fact.MtPartOfVehicleOrReplacementQuantities
+  assertion t.changes_and_listed
+```
+
+(a)(5)(ii)(B): 2A001 to China under RPL.
+
+```catala
+#[test] declaration scope FactMtOneForOneReplacement:
+  t scope Change
+
+scope FactMtOneForOneReplacement:
+  definition t.c equals Case {
+    -- provision: (prov of 10, [])
+    -- item: (H.eccn of 2, T.ProductGroup.A, 1)
+    -- columns: [C.Column.MT1]
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- mt_one_for_one_replacement: true
+  }
+  definition t.r equals S740_2.Restriction.A5ii
+  definition t.f equals S740_2.Fact.MtOneForOneReplacement
+  assertion t.changes_and_listed
+```
+
+(a)(6), second limb: Russia is not among the sanctioned destinations named.
+
+```catala
+#[test] declaration scope FactLicenseRequiredByLimitedSanction:
+  t scope Change
+
+scope FactLicenseRequiredByLimitedSanction:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.Russia
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- license_required_by_limited_sanction: true
+  }
+  definition t.r equals S740_2.Restriction.A6
+  definition t.f equals S740_2.Fact.LicenseRequiredByLimitedSanction
+  assertion t.changes_and_listed
+```
+
+(a)(6): Cuba, unless Part 746 lists the exception.
+
+```catala
+#[test] declaration scope FactListedInPart746:
+  t scope Change
+
+scope FactListedInPart746:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.Cuba
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- listed_in_part_746: true
+  }
+  definition t.r equals S740_2.Restriction.A6
+  definition t.f equals S740_2.Fact.ListedInPart746
+  assertion t.changes_and_listed
+```
+
+(a)(7): 6E001 under TMP.
+
+```catala
+#[test] declaration scope FactInfraredOrImageIntensifierTechnology:
+  t scope Change
+
+scope FactInfraredOrImageIntensifierTechnology:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 6, T.ProductGroup.E, 1)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- infrared_or_image_intensifier_technology: true
+  }
+  definition t.r equals S740_2.Restriction.A7
+  definition t.f equals S740_2.Fact.InfraredOrImageIntensifierTechnology
+  assertion t.changes_and_listed
+```
+
+(a)(9)(i): 3E001 to China under TMP.
+
+```catala
+#[test] declaration scope FactAssociated3d3eSoftwareOrTechnology:
+  t scope Change
+
+scope FactAssociated3d3eSoftwareOrTechnology:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 3, T.ProductGroup.E, 1)
+    -- columns: []
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- associated_3d_3e_software_or_technology: true
+  }
+  definition t.r equals S740_2.Restriction.A9i
+  definition t.f equals S740_2.Fact.Associated3d3eSoftwareOrTechnology
+  assertion t.changes_and_listed
+```
+
+(a)(9)(ii)(B): China is specified in § 742.6(a)(6)(iii)(A).
+
+```catala
+#[test] declaration scope FactA9IiOtherListedItem:
+  t scope Change
+
+scope FactA9IiOtherListedItem:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 5, T.ProductGroup.A, 2)
+    -- columns: []
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- a9_ii_other_listed_item: true
+  }
+  definition t.r equals S740_2.Restriction.A9ii
+  definition t.f equals S740_2.Fact.A9IiOtherListedItem
+  assertion t.changes_and_listed
+```
+
+(a)(9)(ii): 3A090 in Germany, to an entity headquartered in China.
+
+```catala
+#[test] declaration scope FactRecipientHeadquarters:
+  t scope Change
+
+scope FactRecipientHeadquarters:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 90)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- recipient_headquarters: [G.Country.China]
+  }
+  definition t.r equals S740_2.Restriction.A9ii
+  definition t.f equals S740_2.Fact.RecipientHeadquarters
+  assertion t.changes_and_listed
+```
+
+(a)(10).
+
+```catala
+#[test] declaration scope FactSubjectTo74211:
+  t scope Change
+
+scope FactSubjectTo74211:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 0, T.ProductGroup.A, 983)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- subject_to_742_11: true
+  }
+  definition t.r equals S740_2.Restriction.A10
+  definition t.f equals S740_2.Fact.SubjectTo74211
+  assertion t.changes_and_listed
+```
+
+(a)(12): 9A610 shipped from China to Germany.
+
+```catala
+#[test] declaration scope FactShippedFrom:
+  t scope Change
+
+scope FactShippedFrom:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 9, T.ProductGroup.A, 610)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Reexport
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- shipped_from: [G.Country.China]
+  }
+  definition t.r equals S740_2.Restriction.A12
+  definition t.f equals S740_2.Fact.ShippedFrom
+  assertion t.changes_and_listed
+```
+
+(a)(12): 9A610 made in China.
+
+```catala
+#[test] declaration scope FactManufacturedIn:
+  t scope Change
+
+scope FactManufacturedIn:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 9, T.ProductGroup.A, 610)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- manufactured_in: [G.Country.China]
+  }
+  definition t.r equals S740_2.Restriction.A12
+  definition t.f equals S740_2.Fact.ManufacturedIn
+  assertion t.changes_and_listed
+```
+
+(a)(14): 0A521.
+
+```catala
+#[test] declaration scope FactItemSpecific0y521Exception:
+  t scope Change
+
+scope FactItemSpecific0y521Exception:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 0, T.ProductGroup.A, 521)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- item_specific_0y521_exception: true
+  }
+  definition t.r equals S740_2.Restriction.A14
+  definition t.f equals S740_2.Fact.ItemSpecific0y521Exception
+  assertion t.changes_and_listed
+```
+
+(a)(15): Israel is not in A:5.
+
+```catala
+#[test] declaration scope FactContract600SeriesMdeValue:
+  t scope Change
+
+scope FactContract600SeriesMdeValue:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 9, T.ProductGroup.A, 610)
+    -- columns: []
+    -- destination: G.Country.Israel
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- contract_600_series_mde_value: $14,000,000
+  }
+  definition t.r equals S740_2.Restriction.A15
+  definition t.f equals S740_2.Fact.Contract600SeriesMdeValue
+  assertion t.changes_and_listed
+```
+
+(a)(16): Germany is in A:5.
+
+```catala
+#[test] declaration scope FactContract600SeriesMdeValueA16:
+  t scope Change
+
+scope FactContract600SeriesMdeValueA16:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 9, T.ProductGroup.A, 610)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- contract_600_series_mde_value: $25,000,000
+  }
+  definition t.r equals S740_2.Restriction.A16
+  definition t.f equals S740_2.Fact.Contract600SeriesMdeValue
+  assertion t.changes_and_listed
+```
+
+(a)(16): the exception for U.S. Government end users needs § 740.11(b).
+
+```catala
+#[test] declaration scope FactUsgEndUser:
+  t scope Change
+
+scope FactUsgEndUser:
+  definition t.c equals Case {
+    -- provision: (prov of 11, [S740_2.CfrStep.Lo content 2; S740_2.CfrStep.Ar content 2; S740_2.CfrStep.Ro content 1])
+    -- item: (H.eccn of 9, T.ProductGroup.A, 610)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts but replace { -- contract_600_series_mde_value: $25,000,000 }
+  definition t.after equals no_facts but replace {
+    -- contract_600_series_mde_value: $25,000,000
+    -- usg_end_user: true
+  }
+  definition t.r equals S740_2.Restriction.A16
+  definition t.f equals S740_2.Fact.UsgEndUser
+  assertion t.changes_and_listed
+```
+
+(a)(17).
+
+```catala
+#[test] declaration scope FactPartyOnUnverifiedList:
+  t scope Change
+
+scope FactPartyOnUnverifiedList:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- party_on_unverified_list: true
+  }
+  definition t.r equals S740_2.Restriction.A17
+  definition t.f equals S740_2.Fact.PartyOnUnverifiedList
+  assertion t.changes_and_listed
+```
+
+(a)(19): an NS item to Hong Kong.
+
+```catala
+#[test] declaration scope FactHkImportLicenseOrStatement:
+  t scope Change
+
+scope FactHkImportLicenseOrStatement:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: [C.Column.NS2]
+    -- destination: G.Country.HongKong
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- hk_import_license_or_statement: true
+  }
+  definition t.r equals S740_2.Restriction.A19
+  definition t.f equals S740_2.Fact.HkImportLicenseOrStatement
+  assertion t.changes_and_listed
+```
+
+(a)(20): an NS item reexported from Hong Kong.
+
+```catala
+#[test] declaration scope FactHkExportLicenseOrStatement:
+  t scope Change
+
+scope FactHkExportLicenseOrStatement:
+  definition t.c equals Case {
+    -- provision: (prov of 4, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: [C.Column.NS2]
+    -- destination: G.Country.Vietnam
+    -- activity: S736_2.Activity.Reexport
+  }
+  definition t.before equals no_facts but replace { -- shipped_from: [G.Country.HongKong] }
+  definition t.after equals no_facts but replace {
+    -- shipped_from: [G.Country.HongKong]
+    -- hk_export_license_or_statement: true
+  }
+  definition t.r equals S740_2.Restriction.A20
+  definition t.f equals S740_2.Fact.HkExportLicenseOrStatement
+  assertion t.changes_and_listed
+```
+
+(a)(20): the same, shipped from Hong Kong or not.
+
+```catala
+#[test] declaration scope FactShippedFromA20:
+  t scope Change
+
+scope FactShippedFromA20:
+  definition t.c equals Case {
+    -- provision: (prov of 4, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: [C.Column.NS2]
+    -- destination: G.Country.Vietnam
+    -- activity: S736_2.Activity.Reexport
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- shipped_from: [G.Country.HongKong]
+  }
+  definition t.r equals S740_2.Restriction.A20
+  definition t.f equals S740_2.Fact.ShippedFrom
+  assertion t.changes_and_listed
+```
+
+(a)(21): a reexport of a 0A501 firearm.
+
+```catala
+#[test] declaration scope FactUsmlIH2DefenseArticle:
+  t scope Change
+
+scope FactUsmlIH2DefenseArticle:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 0, T.ProductGroup.A, 501)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Reexport
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- usml_i_h_2_defense_article: true
+  }
+  definition t.r equals S740_2.Restriction.A21
+  definition t.f equals S740_2.Fact.UsmlIH2DefenseArticle
+  assertion t.changes_and_listed
+```
+
+(a)(22): LVS is not among the exceptions it names.
+
+```catala
+#[test] declaration scope FactEligibleFor74024:
+  t scope Change
+
+scope FactEligibleFor74024:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- eligible_for_740_24: true
+  }
+  definition t.r equals S740_2.Restriction.A22
+  definition t.f equals S740_2.Fact.EligibleFor74024
+  assertion t.changes_and_listed
+```
+
+(a)(23): China is in neither A:5 nor A:6.
+
+```catala
+#[test] declaration scope FactFirearmsValue:
+  t scope Change
+
+scope FactFirearmsValue:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 0, T.ProductGroup.A, 506)
+    -- columns: []
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- firearms_value: $4,000,000
+  }
+  definition t.r equals S740_2.Restriction.A23
+  definition t.f equals S740_2.Fact.FirearmsValue
+  assertion t.changes_and_listed
+```
+
+(a)(23): for official use by an agency of NATO.
+
+```catala
+#[test] declaration scope FactNatoAgencyOfficialUse:
+  t scope Change
+
+scope FactNatoAgencyOfficialUse:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 0, T.ProductGroup.A, 506)
+    -- columns: []
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts but replace { -- firearms_value: $4,000,000 }
+  definition t.after equals no_facts but replace {
+    -- firearms_value: $4,000,000
+    -- nato_agency_official_use: true
+  }
+  definition t.r equals S740_2.Restriction.A23
+  definition t.f equals S740_2.Fact.NatoAgencyOfficialUse
+  assertion t.changes_and_listed
+```
+
+(a)(23): under § 740.11(b).
+
+```catala
+#[test] declaration scope FactToUsgPersonnelOrAgencies:
+  t scope Change
+
+scope FactToUsgPersonnelOrAgencies:
+  definition t.c equals Case {
+    -- provision: (prov of 11, [S740_2.CfrStep.Lo content 2; S740_2.CfrStep.Ar content 2; S740_2.CfrStep.Ro content 1])
+    -- item: (H.eccn of 0, T.ProductGroup.A, 506)
+    -- columns: []
+    -- destination: G.Country.China
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts but replace { -- firearms_value: $4,000,000 }
+  definition t.after equals no_facts but replace {
+    -- firearms_value: $4,000,000
+    -- to_usg_personnel_or_agencies: true
+  }
+  definition t.r equals S740_2.Restriction.A23
+  definition t.f equals S740_2.Fact.ToUsgPersonnelOrAgencies
+  assertion t.changes_and_listed
+```
+
+(a)(26): STA to the United Arab Emirates.
+
+```catala
+#[test] declaration scope FactUaePartiesApprovedForSta:
+  t scope Change
+
+scope FactUaePartiesApprovedForSta:
+  definition t.c equals Case {
+    -- provision: (prov of 20, [S740_2.CfrStep.Lo content 3; S740_2.CfrStep.Ar content 1])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.UnitedArabEmirates
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- uae_parties_approved_for_sta: true
+  }
+  definition t.r equals S740_2.Restriction.A26
+  definition t.f equals S740_2.Fact.UaePartiesApprovedForSta
+  assertion t.changes_and_listed
+```
+
+(a)(27): 3E001 under TMP.
+
+```catala
+#[test] declaration scope FactA27TechnologyForListedCommodities:
+  t scope Change
+
+scope FactA27TechnologyForListedCommodities:
+  definition t.c equals Case {
+    -- provision: (prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4])
+    -- item: (H.eccn of 3, T.ProductGroup.E, 1)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- a27_technology_for_listed_commodities: true
+  }
+  definition t.r equals S740_2.Restriction.A27
+  definition t.f equals S740_2.Fact.A27TechnologyForListedCommodities
+  assertion t.changes_and_listed
+```
+
+Note to (a).
+
+```catala
+#[test] declaration scope FactExclusiveJurisdictionOfOtherAgency:
+  t scope Change
+
+scope FactExclusiveJurisdictionOfOtherAgency:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- exclusive_jurisdiction_of_other_agency: true
+  }
+  definition t.r equals S740_2.Restriction.NoteToA
+  definition t.f equals S740_2.Fact.ExclusiveJurisdictionOfOtherAgency
+  assertion t.changes_and_listed
+```
+
+(c), second sentence.
+
+```catala
+#[test] declaration scope FactBisNoticeRequiredNotSubmitted:
+  t scope Change
+
+scope FactBisNoticeRequiredNotSubmitted:
+  definition t.c equals Case {
+    -- provision: (prov of 3, [])
+    -- item: (H.eccn of 3, T.ProductGroup.A, 1)
+    -- columns: []
+    -- destination: G.Country.Germany
+    -- activity: S736_2.Activity.Export
+  }
+  definition t.before equals no_facts
+  definition t.after equals no_facts but replace {
+    -- bis_notice_required_not_submitted: true
+  }
+  definition t.r equals S740_2.Restriction.ParagraphC
+  definition t.f equals S740_2.Fact.BisNoticeRequiredNotSubmitted
+  assertion t.changes_and_listed
+```
+
+Whole lists. The facts of (a)(1), (a)(3), (a)(6), (a)(17), the note to (a) and
+(c) are about any item, and are always listed.
+
+A "600 series" item exported to Germany (A:5, NATO) under LVS: (a)(4)(i) names
+Germany; (a)(12) turns on where the item was made or is shipped from; (a)(16),
+not (a)(15), on the contract. LVS is not § 740.11(b), so who the end user is
+does not matter.
+
+```catala
+#[test] declaration scope LvsGermany9A610:
+  t scope S740_2.FactsThatMatter
+
+scope LvsGermany9A610:
+  definition t.provision equals prov of 3, []
+  definition t.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition t.destination equals G.Country.Germany
+  definition t.activity equals S736_2.Activity.Export
+  assertion t.facts = [
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A1 -- fact: S740_2.Fact.AuthorizationSuspendedOrRevoked };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionItem };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionTechnology };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.ConsignedToUsgOfficialUse };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A6 -- fact: S740_2.Fact.ListedInPart746 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A6 -- fact: S740_2.Fact.LicenseRequiredByLimitedSanction };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A9ii -- fact: S740_2.Fact.RecipientHeadquarters };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A9ii -- fact: S740_2.Fact.A9IiOtherListedItem };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A10 -- fact: S740_2.Fact.SubjectTo74211 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A12 -- fact: S740_2.Fact.ShippedFrom };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A12 -- fact: S740_2.Fact.ManufacturedIn };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A16 -- fact: S740_2.Fact.Contract600SeriesMdeValue };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A17 -- fact: S740_2.Fact.PartyOnUnverifiedList };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A22 -- fact: S740_2.Fact.EligibleFor74024 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.NoteToA -- fact: S740_2.Fact.ExclusiveJurisdictionOfOtherAgency };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.ParagraphC -- fact: S740_2.Fact.BisNoticeRequiredNotSubmitted } ]
+```
+
+A 3A001 item reexported to Vietnam under GBS. Vietnam is not a NATO member, and it
+is in D:1, so it is specified in § 742.6(a)(6)(iii)(A): the headquarters do not
+matter to (a)(9)(ii). (a)(20) is about reexports.
+
+```catala
+#[test] declaration scope GbsVietnamReexport3A001:
+  t scope S740_2.FactsThatMatter
+
+scope GbsVietnamReexport3A001:
+  definition t.provision equals prov of 4, []
+  definition t.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition t.destination equals G.Country.Vietnam
+  definition t.activity equals S736_2.Activity.Reexport
+  assertion t.facts = [
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A1 -- fact: S740_2.Fact.AuthorizationSuspendedOrRevoked };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionItem };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionTechnology };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.ConsignedToUsgOfficialUse };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A4 -- fact: S740_2.Fact.SubjectTo7427 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A6 -- fact: S740_2.Fact.ListedInPart746 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A6 -- fact: S740_2.Fact.LicenseRequiredByLimitedSanction };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A9ii -- fact: S740_2.Fact.A9IiOtherListedItem };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A10 -- fact: S740_2.Fact.SubjectTo74211 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A17 -- fact: S740_2.Fact.PartyOnUnverifiedList };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A20 -- fact: S740_2.Fact.ShippedFrom };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A20 -- fact: S740_2.Fact.HkExportLicenseOrStatement };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A22 -- fact: S740_2.Fact.EligibleFor74024 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.NoteToA -- fact: S740_2.Fact.ExclusiveJurisdictionOfOtherAgency };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.ParagraphC -- fact: S740_2.Fact.BisNoticeRequiredNotSubmitted } ]
+```
+
+An EAR99 item transferred within Germany under § 740.11(b): (a)(4) and (a)(10) do
+not name transfers, and (a)(9)(ii) and (a)(22) permit § 740.11(b).
+
+```catala
+#[test] declaration scope GovTransferGermanyEar99:
+  t scope S740_2.FactsThatMatter
+
+scope GovTransferGermanyEar99:
+  definition t.provision equals prov of 11, [S740_2.CfrStep.Lo content 2; S740_2.CfrStep.Ar content 2; S740_2.CfrStep.Ro content 1]
+  definition t.classification equals T.Classification.Ear99
+  definition t.destination equals G.Country.Germany
+  definition t.activity equals S736_2.Activity.TransferInCountry
+  assertion t.facts = [
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A1 -- fact: S740_2.Fact.AuthorizationSuspendedOrRevoked };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionItem };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionTechnology };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.ConsignedToUsgOfficialUse };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A6 -- fact: S740_2.Fact.ListedInPart746 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A6 -- fact: S740_2.Fact.LicenseRequiredByLimitedSanction };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A17 -- fact: S740_2.Fact.PartyOnUnverifiedList };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.NoteToA -- fact: S740_2.Fact.ExclusiveJurisdictionOfOtherAgency };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.ParagraphC -- fact: S740_2.Fact.BisNoticeRequiredNotSubmitted } ]
+```
+
+To Cuba, (a)(6) turns only on Part 746: whether a limited sanction requires a
+license changes nothing. Cuba is in D:5, so it is specified in
+§ 742.6(a)(6)(iii)(A).
+
+```catala
+#[test] declaration scope TmpCubaExport:
+  t scope S740_2.FactsThatMatter
+
+scope TmpCubaExport:
+  definition t.provision equals prov of 9, [S740_2.CfrStep.Lo content 1; S740_2.CfrStep.Ar content 4]
+  definition t.classification equals T.Classification.Ear99
+  definition t.destination equals G.Country.Cuba
+  definition t.activity equals S736_2.Activity.Export
+  assertion t.facts = [
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A1 -- fact: S740_2.Fact.AuthorizationSuspendedOrRevoked };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionItem };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.InterceptionTechnology };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A3 -- fact: S740_2.Fact.ConsignedToUsgOfficialUse };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A4 -- fact: S740_2.Fact.SubjectTo7427 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A6 -- fact: S740_2.Fact.ListedInPart746 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A9ii -- fact: S740_2.Fact.A9IiOtherListedItem };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A10 -- fact: S740_2.Fact.SubjectTo74211 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A17 -- fact: S740_2.Fact.PartyOnUnverifiedList };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.A22 -- fact: S740_2.Fact.EligibleFor74024 };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.NoteToA -- fact: S740_2.Fact.ExclusiveJurisdictionOfOtherAgency };
+    S740_2.FactForRestriction { -- restriction: S740_2.Restriction.ParagraphC -- fact: S740_2.Fact.BisNoticeRequiredNotSubmitted } ]
+```
