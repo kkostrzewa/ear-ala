@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
  "state": "in_sync",
- "implemented_percent": 6.8,
- "quoted_percent": 9.7,
+ "implemented_percent": 7.6,
+ "quoted_percent": 10.4,
  "pinned_date": "2026-12-15",
  "ecfr_date_checked": "2026-12-21",
  "last_successful_check": "2026-12-23",
@@ -15,7 +15,7 @@
   "772.1"
  ],
  "last_successful_result": null,
- "model_commit": "899548d3435b56f46605026a15625771199f9d23",
+ "model_commit": "9af2281a4d8d806dd212b34f8d0ef3e6d505108c",
  "model_commit_date": "2026-12-23",
  "scope_note": "Covers only the text the model quotes, not the Commerce Control List (Part 774). A new section or paragraph that the model does not quote is not detected as drift. No person has reviewed the code against the regulation. This project is not legal advice."
 }
