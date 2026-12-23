@@ -1,0 +1,372 @@
+# Tests: § 734.9(g), the Russia/Belarus-Military End User and Procurement FDP rule
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using S734_9
+
+> Using Test_helpers as H
+
+The expected answers were worked out from the quoted text in
+`ear/part_734/s734_9_g.catala_en` before the tests were run. They are not taken
+from BIS guidance. Unless a test says otherwise the destination is Germany,
+because (g) does not test the destination. Most tests use 2E001 "technology",
+which is in none of the lists of (e), so that only (g) can apply.
+
+## The end-user scope, (g)(2)
+
+An EAR99 item, the direct product of 2E001 technology; a footnote 3 entity is
+known to be a party ((g)(2)(ii)).
+
+```catala
+#[test] declaration scope G_Party:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_Party:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+The same item, known to be used to make a footnote 3 entity's equipment
+((g)(2)(i)).
+
+```catala
+#[test] declaration scope G_IncorporationOrUse:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_IncorporationOrUse:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_incorporation_or_use: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+The product scope is met, but nothing is known about a footnote 3 entity.
+
+```catala
+#[test] declaration scope G_NothingKnown:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_NothingKnown:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Entities with footnotes 1, 4 and 5 do not meet the end-user scope of (g).
+
+```catala
+#[test] declaration scope G_OtherFootnotes:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_OtherFootnotes:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote1_party: true
+      -- known_footnote4_party: true
+      -- known_footnote5_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Russia as the known destination is not enough for (g) without a footnote 3
+entity. An EAR99 item in neither supplement is not caught by (f) either.
+
+```catala
+#[test] declaration scope G_RussiaDestinationAlone:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_RussiaDestinationAlone:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- destinations_known: [G.Country.Russia]
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+An item on the CCL known to be going to a footnote 3 entity in Russia meets both
+(f) and (g).
+
+```catala
+#[test] declaration scope G_FAndG:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_FAndG:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 2, T.ProductGroup.B, 1)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- destinations_known: [G.Country.Russia]
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusCrimea; S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+Footnote 3 does not meet the end-user scopes of (e): with 5E991 technology, which
+(e)(1) and (e)(2) list, only (g) applies.
+
+```catala
+#[test] declaration scope G_Footnote3NotE:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_Footnote3NotE:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 5, T.ProductGroup.E, 991)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+An item in the United States is outside § 734.9 (introductory text).
+
+```catala
+#[test] declaration scope G_InUnitedStates:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_InUnitedStates:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+      -- located_outside_us: false
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+## The product scope, (g)(1)
+
+Any Category counts, Category 0 included, and "software" as well as "technology".
+
+```catala
+#[test] declaration scope G_Category0Software:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_Category0Software:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 0, T.ProductGroup.D, 606)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+An input outside product groups D and E does not count, in either prong.
+
+```catala
+#[test] declaration scope G_NotProductGroupDOrE:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_NotProductGroupDOrE:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 2, T.ProductGroup.B, 1)]
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 2, T.ProductGroup.B, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+EAR99 "technology" is not specified in any ECCN.
+
+```catala
+#[test] declaration scope G_Ear99Technology:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_Ear99Technology:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [H.us_origin of T.Classification.Ear99]
+      -- produced_by_plant_from: [H.us_origin of T.Classification.Ear99]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Prong (i) does not ask for U.S. origin, only that the technology be subject to
+the EAR. (f) does ask for it, so (f) does not apply here although the item is
+known to be going to Russia.
+
+```catala
+#[test] declaration scope G_ForeignOriginProngI:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_ForeignOriginProngI:
+  definition fdp.item equals
+    (H.foreign_item of (H.eccn of 2, T.ProductGroup.B, 1)) but replace {
+      -- direct_product_of: [(H.foreign_origin of (H.eccn of 2, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Russia
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- destinations_known: [G.Country.Russia]
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+Prong (i): U.S.-origin technology that is not subject to the EAR does not count.
+
+```catala
+#[test] declaration scope G_NotSubjectProngI:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_NotSubjectProngI:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- direct_product_of: [(H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: false }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+Prong (ii): made by a plant that is a direct product of U.S.-origin 2D001
+software.
+
+```catala
+#[test] declaration scope G_PlantUsOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_PlantUsOrigin:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- produced_by_plant_from: [H.us_origin of (H.eccn of 2, T.ProductGroup.D, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+Prong (ii) does not ask that the technology be subject to the EAR.
+
+```catala
+#[test] declaration scope G_PlantNotSubject:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_PlantNotSubject:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- produced_by_plant_from: [(H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: false }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
+  assertion fdp.subject_to_ear
+```
+
+Prong (ii) asks for U.S. origin.
+
+```catala
+#[test] declaration scope G_PlantForeignOrigin:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_PlantForeignOrigin:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- produced_by_plant_from: [(H.foreign_origin of (H.eccn of 2, T.ProductGroup.E, 1)) but replace { -- subject_to_ear: true }]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```
+
+(g) has no 'contains' prong.
+
+```catala
+#[test] declaration scope G_NoContainsProng:
+  fdp scope S734_9.ForeignDirectProductRules
+
+scope G_NoContainsProng:
+  definition fdp.item equals
+    (H.foreign_item of T.Classification.Ear99) but replace {
+      -- contains_produced_by_foreign_plant_from: [H.us_origin of (H.eccn of 2, T.ProductGroup.E, 1)]
+    }
+  definition fdp.destination equals G.Country.Germany
+  definition fdp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote3_party: true
+    }
+  assertion fdp.applicable_rules = []
+  assertion not fdp.subject_to_ear
+```

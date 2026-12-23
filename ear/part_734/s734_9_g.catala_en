@@ -1,0 +1,120 @@
+## § 734.9(g) Russia/Belarus-Military End User and Procurement FDP rule
+
+Included by `s734_9.catala_en`.
+
+#### § 734.9(g)
+
+(g) Russia/Belarus-Military End User and Procurement FDP rule. A foreign-produced item is subject to the EAR if it meets both the product scope in paragraph (g)(1) of this section and the end-user scope in paragraph (g)(2) of this section. See § 746.8 of the EAR for license requirements, license review policy, and license exceptions applicable to foreign-produced items that are subject to the EAR pursuant to this paragraph (g). Consistent with the introductory text to the Entity List in supplement no. 4 to part 744, the end-user scope of the Russia/Belarus-Military End User and Procurement FDP rule also includes any foreign entity that is owned 50 percent or more, directly or indirectly, individually or in aggregate, by one or more listed entities or unlisted entities that are subject to Entity List license requirements or other Entity List restrictions based upon their ownership, including at least one entity that meets the end-user scope of this provision. If the foreign entity is owned 50 percent or more by one or more listed entities or unlisted entities that are subject to Entity List license requirements or other Entity List restrictions based upon their ownership, including at least one entity within the end-user scope defined by paragraph (g)(2) of this section, these Russia/Belarus-Military End User and Procurement FDP requirements are applicable, even when only one of the owners meets the end-user criteria under paragraph (g)(2) of this section.
+
+**The last two sentences are stayed until January 10, 2027**, and are not
+coded, as with the last three of (e). They extend the end-user scope to foreign
+entities owned 50 percent or more by listed entities. The eCFR's effective date
+note to § 734.9 records the stay (90 FR 50857, November 12, 2025, extended at 91
+FR 70789, November 9, 2026). The inputs below ask about entities that carry the
+footnote 3 designation themselves. If the stay ends, this must change, even if
+the text above does not (README question 154).
+
+Which entities are on the Entity List with footnote 3 is a lookup in supplement
+no. 4 to part 744. It stays an input, as does "knowledge". The rule tests no
+destination: despite its name, Russia and Belarus are not in its two scopes, and
+an item going anywhere can be caught. The destination rule is (f), and an item
+can meet both. The license requirements of § 746.8 are not modelled yet.
+
+```catala-metadata
+declaration scope RuleRussiaBelarusMilitary:
+  input item content T.ForeignProducedItem
+  input transaction content Transaction
+  product_scope scope FdpProductScope
+  output product_scope_met condition
+  output end_user_scope_met condition
+  output applies condition
+```
+
+```catala
+scope RuleRussiaBelarusMilitary:
+  rule applies under condition product_scope_met and end_user_scope_met
+  consequence fulfilled
+```
+
+#### § 734.9(g)(1)
+
+(1) Product Scope of Russia/Belarus-Military End User and Procurement FDP rule. The product scope applies if a foreign-produced item meets the conditions of either paragraph (g)(1)(i) or (ii) of this section.
+
+There is no test on the item itself, so an EAR99 item can be caught. (f)(1)
+does have one (README question 155).
+
+```catala
+scope RuleRussiaBelarusMilitary:
+  definition product_scope.item equals item
+  definition product_scope.item_qualifies_for_direct_product equals true
+  definition product_scope.item_qualifies_for_plant equals true
+  rule product_scope_met under condition product_scope.met
+  consequence fulfilled
+```
+
+#### § 734.9(g)(1)(i)
+
+(i) “Direct product” of “technology” or “software.” A foreign-produced item meets the product scope of this paragraph (g)(1)(i) if the foreign-produced item is a “direct product” of “technology” or “software” subject to the EAR and specified in any ECCN in product groups D or E in any categories of the CCL; or
+
+"Any ECCN in product groups D or E in any categories" is the same test as in
+(f), `in_product_group_d_or_e`. Unlike (f)(1)(i)(A), this prong asks only that
+the "technology" or "software" be subject to the EAR, not that it be of U.S.
+origin.
+
+```catala
+scope RuleRussiaBelarusMilitary:
+  definition product_scope.direct_product_input_qualifies of t equals
+    t.subject_to_ear and in_product_group_d_or_e of t
+```
+
+#### § 734.9(g)(1)(ii)
+
+(ii) Product of a complete plant or 'major component' of a plant that is a “direct product.” A foreign-produced item meets the product scope of this paragraph if the foreign-produced item is produced by any complete plant or 'major component' of a plant that is located outside the United States, when the complete plant or 'major component' of a plant, whether made in the United States or a foreign country, itself is a “direct product” of U.S.-origin “technology” or “software” that is specified in any ECCN in product groups D or E in any categories of the CCL.
+
+Unlike (i), this prong requires U.S. origin, and does not say "subject to the
+EAR". Encoded literally, as in the plant prong of (f). The plant "located
+outside the United States" is implied for a foreign-produced item.
+
+```catala
+scope RuleRussiaBelarusMilitary:
+  definition product_scope.plant_input_qualifies of t equals
+    t.us_origin and in_product_group_d_or_e of t
+```
+
+#### § 734.9(g)(2)
+
+(2) End-user scope of the Russia/Belarus-Military End User and Procurement FDP rule. A foreign-produced item meets the end-user scope of this paragraph (g)(2) if there is “knowledge” that:
+
+"Knowledge" is a judgment, so the user supplies what is known (see
+`Transaction`). It governs both (i) and (ii).
+
+```catala
+scope RuleRussiaBelarusMilitary:
+  rule end_user_scope_met under condition
+    transaction.known_footnote3_incorporation_or_use or
+    transaction.known_footnote3_party
+  consequence fulfilled
+```
+
+#### § 734.9(g)(2)(i)
+
+(i) Activities involving footnote 3 designated entities. The foreign-produced item will be incorporated into, or used in the “production” or “development” of any “part,” “component,” or “equipment” produced, purchased, or ordered by any entity with a footnote 3 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR; or
+
+This is the input `known_footnote3_incorporation_or_use`. Its code is under
+(g)(2).
+
+#### § 734.9(g)(2)(ii)
+
+(ii) Footnote 3 designated entities as transaction parties. Any entity with a footnote 3 designation in the license requirement column of the Entity List in supplement no. 4 to part 744 of the EAR is a party to any transaction involving the foreign-produced item, e.g., as a “purchaser,” “intermediate consignee,” “ultimate consignee,” or “end-user.”
+
+This is the input `known_footnote3_party`. Its code is under (g)(2). The four
+roles named are examples ("e.g.").
+
+#### § 734.9(g) Note 4
+
+Footnote 3 may be added to an entity that the End User Review Committee has determined to be either a Russian or Belarusian 'military end user' as defined in § 744.21 of the EAR, or a Russian or Belarusian Procurement Entity that poses a significant risk of involvement in the supply or diversion of items subject to the EAR to procurement networks for Russia's or Belarus's defense industry or intelligence services.
+
+No code: the note says when BIS may add footnote 3. The rule turns on the
+designation, not on whether an entity is in fact a 'military end user'. So one
+that is not on the Entity List with footnote 3 does not count (README question
+156).
