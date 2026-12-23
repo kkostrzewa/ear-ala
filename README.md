@@ -50,7 +50,9 @@ scope of its own too, used in the same way; the rest of § 742.6 is not modelled
 The text of every entry of the Commerce Control List (supplement no. 1 to part 774)
 is generated for lookup by ECCN (see "CCL entry text"). From it the model reads which
 entries reference § 742.4(a)(5), § 742.6(a)(10) or (a)(15), as a suggestion for those
-inputs; no other control is read from it yet.
+inputs. `Supp1_774_chart_columns` suggests the Country Chart columns of 404 of the 641
+entries, by paragraph, and whether the entry refers to another provision; it refuses
+the others.
 § 746.8(a)(1) to (a)(3) (license requirements for Russia and Belarus, and for items
 that § 734.9(f) and (g) catch) have a scope, with the exclusions of (a)(12) that bear
 on them, used by General Prohibitions Three and Six; (a)(4) to (a)(8) are not
@@ -58,7 +60,7 @@ modelled. Supplement no. 3 to part 746 is generated.
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1098 tests pass.
+1103 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -129,6 +131,8 @@ ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far
 ear/part_774/supp1_774_entries.json  GENERATED text of the Commerce Control List, by ECCN
 ear/part_774/supp1_774_section_references.catala_en  GENERATED CCL entries that reference
                                     §§ 742.4(a)(5), 742.6(a)(10) and (a)(15)
+ear/part_774/supp1_774_chart_columns.catala_en  GENERATED Country Chart columns of the CCL
+                                    entries, and the entries refused, with the reasons
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
 tests/                              Catala test scopes (assertions) and shared helpers
@@ -138,6 +142,7 @@ tools/gen_supp4_742.py              regenerates the Supp. 4 to Part 742 module
 tools/gen_supp3_746.py              regenerates the Supp. 3 to Part 746 module
 tools/gen_ccl_entries.py            regenerates the text of the CCL entries
 tools/gen_ccl_section_references.py regenerates the CCL section references module
+tools/gen_ccl_chart_columns.py      regenerates the CCL Country Chart columns module
 tools/sync_check.py                 checks quotes against the snapshot and eCFR
 tools/sync_status.py                writes the sync status file (see below)
 tools/setup_catala.sh               installs Catala 1.3.2
@@ -242,6 +247,41 @@ belongs beside the entry's text.
 **A "no" is about this one reference, never "no license required".** Where
 `named_by_742_4_a_5_and_742_6_a_10_but_not_citing` is true (3E001), the "no" needs a
 warning: see question 165.
+
+## CCL Country Chart columns
+
+`Supp1_774_chart_columns.requirements` takes a classification and suggests the item's
+Country Chart columns and the input `refers_to_other_provision`. No scope uses it: the
+user's input decides, and the suggestion belongs beside the entry's text. This project
+is not legal advice.
+
+| Answer | Suggestion |
+|---|---|
+| `Read` | the fields below |
+| `NoRow` | none: the entry's table has no row for this paragraph (1B233.a). Say so |
+| `DeeperParagraphNeeded` | none: the rows differ within this paragraph (3B001.c, or 0A617 without a paragraph). Ask for a deeper one |
+| `ParagraphNotListed` | none: the rows differ by paragraph, and the entry lists no such paragraph. Where every row covers the entire entry, whether the paragraph exists is not checked |
+| `NotReadable` | none: the entry was refused. The generated file lists each refused entry with the reasons. The user must read the entry |
+| `NoEntry` | none: EAR99, or no entry with that number |
+
+| Field of `Read` | Meaning |
+|---|---|
+| `columns` | the columns the entry names for the paragraph |
+| `refers_to_other_provision` | for `S738_4` and `S740_4`: the entry refers to any other provision of the EAR for a requirement. A UN row counts |
+| `refers_beyond_742_4_a_and_742_6_a` | for `chart_facts.refers_to_other_provision` of `S736_2`, which reads those two sections itself: the entry refers to one other than them |
+| `states_requirement_in_words` | a row states a requirement in words, such as "To or within the United Arab Emirates or ...". No column shows it and it may cite no provision, so **show the row's text** |
+| `literal_reading_of_9a604_y` | the answer rests on question 167 and needs a warning |
+
+**No answer means "no license required"**, and neither does an empty list of columns:
+0B999 names none, and requires a license to Iraq and North Korea.
+
+A note in an entry's "License Requirements" section refuses the entry until the
+maintainer approves that note, by its hash, as changing no requirement
+(`APPROVED_NOTES` in the generator; none is approved yet). To list them with their text:
+
+```bash
+python3 tools/gen_ccl_chart_columns.py notes source/ecfr/2026-12-15/part774_supp1.xml 2026-12-15
+```
 
 ## What the model does and does not decide
 
@@ -456,8 +496,8 @@ only as good as they are:
 | A Footnote 5 entity; "knowledge" of advanced-node logic or DRAM production | § 734.4(a)(9) | Entity List; "knowledge" |
 | Whether the one-time report for commingled technology was filed | § 734.4(c)(3), (d)(3) | a fact |
 | The destination as a row of the Commerce Country Chart: a territory, possession, dependency or department not on the chart is entered as its country | § 738.3(b) | whether a place is such a territory is a fact outside the chart |
-| The item's Country Chart column identifiers (e.g. NS Column 2, AT Column 1), for its own ECCN paragraph | § 738.4(a)(2)(i) | read from the ECCN's "License Requirements" section; part 774 is not modelled |
-| Whether the ECCN's "License Requirements" section refers to another provision of the EAR; at the top level, to one other than § 742.4(a) or § 742.6(a) | § 738.4(a)(1), (a)(2)(ii)(B) | a CCL lookup |
+| The item's Country Chart column identifiers (e.g. NS Column 2, AT Column 1), for its own ECCN paragraph | § 738.4(a)(2)(i) | read from the ECCN's "License Requirements" section; `Supp1_774_chart_columns` suggests an answer |
+| Whether the ECCN's "License Requirements" section refers to another provision of the EAR; at the top level, to one other than § 742.4(a) or § 742.6(a) | § 738.4(a)(1), (a)(2)(ii)(B) | a CCL lookup; `Supp1_774_chart_columns` suggests an answer for each of the two |
 | Whether the export or reexport is a deemed one (`deemed`) | §§ 742.4(a), 742.6(a) | computed by `S734_13.ActivityDefinitions`, not connected yet |
 | Whether the item is in the list of ECCNs in footnote 10 to the chart (firearms to Australia and the United Kingdom) | supp. no. 1 to part 738, footnote 10 | some entries turn on facts the classification does not carry |
 | The License Exception provision relied on: its section of Part 740 and paragraph path (e.g. § 740.9(a)(4)) | § 740.2(a) | which exception and paragraph to use is the user's choice; their terms are not modelled |
@@ -1428,6 +1468,28 @@ Supplement no. 1 to part 774, the Commerce Control List (text only)
     § 742.6(a)(10) apply to "'software' for equipment controlled by 3B001.c.1.a or
     c.1.c", as do those of 3D992. Read literally, they cover nothing in 3E992. The
     model gives no suggestion for it. Is "technology" meant?
+167. 9A604 applies NS Column 1 and RS Column 1 to the "entire entry", and also applies
+    § 742.6(a)(7) (China, Russia or Venezuela) to 9A604.y. The other "600 series"
+    entries that are read and have a .y paragraph exclude it from the first two. Read
+    literally: .y has NS1, RS1 and the § 742.6(a)(7) requirement, and the answer is
+    flagged. The rule at 91 FR 84322 (December 21, 2026) excludes .y from June 1, 2027;
+    the generator fails for a snapshot of that date or later until this is read again.
+    Decided with the maintainer. Against: the preamble (91 FR 84339) says that the rule
+    "corrects an inadvertent omission", so BIS did not intend NS1 and RS1 for .y. Until
+    then the literal reading **may overstate** the requirements for .y.
+168. 0A617's UN row says "See § 764.1(b) for UN controls"; every other one says
+    § 746.1. Probably a typo. It counts as a reference to another provision either way.
+169. A UN row ("See § 746.1(b) for UN controls") counts as referring to another
+    provision. So GP 1 is *not modelled*, not *does not apply*, for a "600 series" item
+    with no other requirement. Decided with the maintainer.
+170. Some entries point to Part 744 outside their table: a note on § 744.17
+    (microprocessors), or "Related Controls" that say § 744.9 imposes a requirement or
+    that additional controls apply under §§ 744.11 and 744.23 (3B993, for example).
+    This counts as a reference to another provision, for every paragraph, although
+    § 738.4(a)(2)(ii)(B) speaks only of the "License Requirement section" and the text
+    may be about some items only. The cautious reading.
+171. 3A232's "Reason for Control" line names RS, and its table has an NP row and no RS
+    row. The model refuses the entry. Which is right?
 
 ## Contributing
 
