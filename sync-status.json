@@ -17,7 +17,7 @@
   "Supplement No. 1 to Part 774"
  ],
  "last_successful_result": null,
- "model_commit": "6df6740979d518e30a373a72ccf69bcfeb4c30bd",
+ "model_commit": "bc36f1382bc2906a55e32f079aa75fdaae223a6e",
  "model_commit_date": "2026-12-23",
  "scope_note": "Covers only the text the model quotes and the tables generated from the eCFR. One of these is the text of the Commerce Control List (Supplement No. 1 to Part 774), which the model does not use in its answers. A new section or paragraph that the model does not quote is not detected as drift. No person has reviewed the code against the regulation. This project is not legal advice."
 }
