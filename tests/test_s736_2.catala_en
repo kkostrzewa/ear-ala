@@ -20,6 +20,8 @@
 
 > Using S742_6
 
+> Using S746_8
+
 > Using S736_2
 
 > Using Test_helpers as H
@@ -127,6 +129,7 @@ scope Gp1ExportToChad:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -160,6 +163,7 @@ scope Gp1ExportToCanada:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -183,6 +187,7 @@ scope Gp1ReexportUsOrigin:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.gp1 = S736_2.Outcome.Applies
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
@@ -204,6 +209,7 @@ scope Gp1TransferNotNamed:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
 ```
@@ -225,6 +231,7 @@ scope Gp1Ear99:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.controlled_for_a_reason
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -251,6 +258,7 @@ scope Gp1NotSubjectToEar:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.subject_to_ear
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -278,6 +286,7 @@ scope Gp1OtherProvision:
   definition gp.chart_facts equals
     ns2_at1 but replace { -- refers_to_other_provision: true }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.gp1 = S736_2.Outcome.NotModelled
 ```
@@ -300,6 +309,7 @@ scope Gp1Cuba:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_outcome = S738_4.Outcome.CrossReference content C.NoCells.SeePart746
   assertion gp.ns_requirements = [S742_4.Requirement.NsColumn2]
@@ -325,6 +335,7 @@ scope Gp1Footnote3:
   definition gp.chart_facts equals
     ns2_at1 but replace { -- columns: [C.Column.AT1] }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
   assertion gp.uncoded_chart_footnotes = []
@@ -350,6 +361,7 @@ scope Gp1CodedFootnote:
   definition gp.chart_facts equals
     ns2_at1 but replace { -- columns: [C.Column.AT1] }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.uncoded_chart_footnotes = []
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -379,6 +391,7 @@ scope Gp1OffChart:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
   assertion gp.rs_requirements = [S742_6.Requirement.RsAdvancedComputing]
@@ -406,6 +419,7 @@ scope Gp1SmeToChina:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
   assertion gp.ns_requirements = [S742_4.Requirement.NsSemiconductorEquipment]
@@ -434,6 +448,7 @@ scope Gp1SmeDeemed:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
@@ -461,6 +476,7 @@ scope Gp1SmeToHongKong:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
@@ -491,6 +507,7 @@ scope Gp1TransferWithinChina:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.rs_requirements = [S742_6.Requirement.RsAdvancedComputing]
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -519,6 +536,7 @@ scope Gp1RequirementsNeedSubjectToEar:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.subject_to_ear
   assertion gp.ns_requirements = []
@@ -550,6 +568,7 @@ scope Gp1TextExemptsChartX:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
          (S734_13.Place.Abroad content G.Country.France)
@@ -577,6 +596,7 @@ scope Gp1NoDeployment:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.RS1]
   assertion gp.rs_requirements = [S742_6.Requirement.RsMilitaryCommodities]
@@ -605,6 +625,7 @@ scope Gp1OtherColumnStillCounts:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
          (S734_13.Place.Abroad content G.Country.France)
@@ -631,6 +652,7 @@ scope Gp1ExemptButRefersElsewhere:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
          (S734_13.Place.Abroad content G.Country.France)
@@ -662,6 +684,7 @@ scope Gp1AuthorizedCameraGermany:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- over_111000_elements: true
     -- authorized_under_a_2_iii: true
@@ -693,6 +716,7 @@ scope Gp1SharedCameraFacts:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = [S742_4.Requirement.NsCameras]
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -716,6 +740,7 @@ scope Gp1SharedCameraFactsLarge:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- over_111000_elements: true
   }
@@ -744,6 +769,7 @@ scope Gp1Footnote7:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_grounds = [S738_4.Ground.ChartFootnote content 7]
   assertion gp.rs_requirements = [S742_6.Requirement.RsColumn2]
@@ -770,6 +796,7 @@ scope Gp1Footnote10:
     -- listed_in_footnote_10: true
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
@@ -799,6 +826,7 @@ scope Gp1CubaAtOnly:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
@@ -823,6 +851,7 @@ scope Gp1IranAtOnly:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
@@ -847,6 +876,7 @@ scope Gp1NorthKoreaRs1:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.rs_requirements = [S742_6.Requirement.RsColumn1]
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -873,6 +903,7 @@ scope Gp1LebanonFootnote1:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.uncoded_chart_footnotes = [1]
   assertion gp.gp1 = S736_2.Outcome.NotModelled
@@ -896,9 +927,12 @@ scope Gp1RussiaFootnote6:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.uncoded_chart_footnotes = [6]
   assertion gp.gp1 = S736_2.Outcome.NotModelled
+  assertion gp.russia_requirements = [S746_8.Requirement.AnyEccn]
+  assertion gp.gp6 = S736_2.Outcome.Applies
 ```
 
 ### Requirements only the CCL states
@@ -925,6 +959,7 @@ scope Gp1Ccl3A069Macau:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -949,6 +984,7 @@ scope Gp1Ccl3E069China:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -973,6 +1009,7 @@ scope Gp1Ccl9A004yChina:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -997,6 +1034,7 @@ scope Gp1Ccl9A004yHongKong:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -1021,6 +1059,7 @@ scope Gp1Ccl9A004yVenezuela:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -1045,6 +1084,7 @@ scope Gp1Ccl3A999Iraq:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -1069,6 +1109,7 @@ scope Gp1Ccl3A069Chad:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -1093,6 +1134,7 @@ scope Gp1Ccl9A004xChina:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.ccl_requirement_not_in_742_6
   assertion gp.rs_requirements = []
@@ -1123,6 +1165,7 @@ scope Gp1GeneralOrder6:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts but replace { -- ns_entry_references_a_5: true }
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = [S742_4.Requirement.NsWorldwide]
   assertion gp.general_order_6_to_check
@@ -1147,6 +1190,7 @@ scope Gp1GeneralOrder6NotDeemed:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts but replace { -- ns_entry_references_a_5: true }
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = [S742_4.Requirement.NsWorldwide]
   assertion not gp.general_order_6_to_check
@@ -1173,6 +1217,7 @@ scope All5A980Canada:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1192,6 +1237,7 @@ scope All5A980Cuba:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1211,6 +1257,7 @@ scope All5A980Crimea:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1230,6 +1277,7 @@ scope All0A983:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1249,6 +1297,7 @@ scope All5A001f1:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1268,6 +1317,7 @@ scope All5D980:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1287,6 +1337,7 @@ scope All5E980:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1308,6 +1359,7 @@ scope All5A001f2:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -1327,6 +1379,7 @@ scope All5A001b:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -1349,6 +1402,7 @@ scope All5D001ForF1:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
   }
@@ -1370,6 +1424,7 @@ scope All5D001ForBoth:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2]; H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
   }
@@ -1391,6 +1446,7 @@ scope All5D001ForOther:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2]]
   }
@@ -1412,6 +1468,7 @@ scope All5D001ForNothing:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -1431,6 +1488,7 @@ scope All5E001aForF1:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
   }
@@ -1452,6 +1510,7 @@ scope All5E001aForOther:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 2]]
   }
@@ -1473,6 +1532,7 @@ scope All5E001bForF1:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- for_items: [H.eccn_paragraph of 5, T.ProductGroup.A, 1, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1]]
   }
@@ -1498,6 +1558,7 @@ scope All5A980Reexport:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.Applies
@@ -1517,6 +1578,7 @@ scope All5A980Transfer:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -1536,6 +1598,7 @@ scope All5A980NotSubject:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.license_to_all_destinations
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -1565,6 +1628,7 @@ scope Gp2AboveDeMinimis:
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.gp2_a_above_de_minimis
@@ -1591,6 +1655,7 @@ scope Gp2BelowDeMinimis:
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $100
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.gp2_a_above_de_minimis
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
@@ -1615,6 +1680,7 @@ scope Gp2Ear99AboveDeMinimis:
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.gp2_a_above_de_minimis
   assertion gp.gp2 = S736_2.Outcome.NotModelled
@@ -1638,6 +1704,7 @@ scope Gp2TransferNotNamed:
     H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $500
   definition gp.chart_facts equals ns2_at1
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
 ```
@@ -1665,6 +1732,7 @@ scope Gp2TextExemptsChartX:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
          (S734_13.Place.Abroad content G.Country.France)
@@ -1695,6 +1763,7 @@ scope Gp3ForeignDirectProduct:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.gp3_in_scope
@@ -1725,6 +1794,7 @@ scope Gp3IsInformed:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.fdp_rules = [S734_9.FdpRule.IsInformed]
@@ -1755,6 +1825,7 @@ scope Gp3EntityListFootnote1:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.fdp_rules = [S734_9.FdpRule.EntityListFootnote1]
@@ -1762,8 +1833,8 @@ scope Gp3EntityListFootnote1:
 ```
 
 An EAR99 part that § 734.9(g) catches, for a footnote 3 entity. Its license
-requirement is in § 746.8(a)(3), which is not modelled: GP 3 is not modelled, and
-does not read "does not apply".
+requirement is § 746.8(a)(3), so GP 3 applies (issue #68). GP 6 speaks of an item
+sent to a country under controls, and Germany is not one: it is not modelled.
 
 ```catala
 #[test] declaration scope Gp3RussiaBelarusMilitary:
@@ -1784,10 +1855,13 @@ scope Gp3RussiaBelarusMilitary:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.fdp_rules = [S734_9.FdpRule.RussiaBelarusMilitary]
-  assertion gp.gp3 = S736_2.Outcome.NotModelled
+  assertion gp.russia_requirements = [S746_8.Requirement.MilitaryEndUserFdp]
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.gp6 = S736_2.Outcome.NotModelled
 ```
 
 A transfer (in-country) of the same part is named in GP 3.
@@ -1806,6 +1880,7 @@ scope Gp3Transfer:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.gp3 = S736_2.Outcome.NotModelled
 ```
@@ -1828,6 +1903,7 @@ scope Gp3NotCaught:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.subject_to_ear
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
@@ -1856,6 +1932,7 @@ scope Gp3Applies:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.fdp_rules = [S734_9.FdpRule.NineX515]
   assertion gp.ns_requirements = [S742_4.Requirement.NsColumn1]
@@ -1884,6 +1961,7 @@ scope Gp3ExportNotNamed:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion not gp.gp3_in_scope
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
@@ -1914,6 +1992,7 @@ scope Gp3TransferOffChart:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.fdp_rules = [S734_9.FdpRule.SemiconductorManufacturingEquipment]
   assertion gp.chart_outcome = S738_4.Outcome.NoChartRequirement
@@ -1943,6 +2022,7 @@ scope Gp3TransferNs1:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
@@ -1973,6 +2053,7 @@ scope Gp3HongKong:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
@@ -2004,6 +2085,7 @@ scope Gp3Cuba:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.ns_requirements = [S742_4.Requirement.NsColumn1]
   assertion gp.rs_requirements = [S742_6.Requirement.RsColumn1]
@@ -2033,6 +2115,7 @@ scope Gp3OtherColumnOnly:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.chart_grounds = [S738_4.Ground.ChartColumn content C.Column.NP1]
   assertion gp.ns_requirements = []
@@ -2063,6 +2146,7 @@ scope Gp3AllDestinations:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.license_to_all_destinations
   assertion gp.ns_requirements = []
@@ -2094,6 +2178,7 @@ scope Gp3TextExemptsChartX:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- military_deployment: S742_6.Deployment.DeploymentByUnitOf content
          (S734_13.Place.Abroad content G.Country.France)
@@ -2126,6 +2211,7 @@ scope Gp3NoDeployment:
     -- listed_in_footnote_10: false
   }
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.rs_requirements = [S742_6.Requirement.RsMilitaryCommodities]
   assertion gp.gp3 = S736_2.Outcome.Applies
@@ -2156,6 +2242,7 @@ scope A11OtherGround:
     H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -2191,6 +2278,7 @@ scope A11Ground7349E3:
     H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -2226,6 +2314,7 @@ scope A11BothGrounds:
     H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -2263,6 +2352,7 @@ scope A11Ground7344A9:
     }
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -2303,6 +2393,7 @@ scope A11UsOrigin:
     }
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- to_footnote_5_entity: true
   }
@@ -2372,6 +2463,7 @@ scope SmeGround7349K:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.subject_under_734_4_a_8_or_734_9_k
@@ -2405,6 +2497,7 @@ scope SmeBothGrounds:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.subject_under_734_4_a_8_or_734_9_k
@@ -2435,6 +2528,7 @@ scope SmeOtherGround:
   definition gp.de_minimis_facts equals H.no_us_content
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion not gp.subject_under_734_4_a_8_or_734_9_k
@@ -2465,6 +2559,7 @@ scope SmeExcludedBelowDeMinimis:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion not gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
@@ -2500,6 +2595,7 @@ scope SmeExcludedBelowDeMinimisWithNotice:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
@@ -2533,6 +2629,7 @@ scope SmeExcludedAboveDeMinimis:
   definition gp.de_minimis_facts equals sme_us_circuit of $40
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
@@ -2566,6 +2663,7 @@ scope SmeChineseHeadquarters:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals entity_headquartered_in of G.Country.China
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.Applies
@@ -2599,6 +2697,7 @@ scope SmeHongKongHeadquarters:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals entity_headquartered_in of G.Country.HongKong
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.AppliesIfHongKongIsChina
@@ -2633,6 +2732,7 @@ scope SmeHongKongHeadquartersWithNotice:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals entity_headquartered_in of G.Country.HongKong
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.AppliesIfHongKongIsChina
@@ -2666,6 +2766,7 @@ scope SmeHongKongHeadquartersAboveDeMinimis:
   definition gp.de_minimis_facts equals sme_us_circuit of $40
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals entity_headquartered_in of G.Country.HongKong
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.AppliesIfHongKongIsChina
@@ -2699,6 +2800,7 @@ scope SmeEntityNotStated:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.AppliesExclusionNotStated
@@ -2732,6 +2834,7 @@ scope SmeEquivalentControls:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- entity_location: S734_13.Place.Abroad content G.Country.India
     -- entity_in_equivalent_controls_country: true
@@ -2768,6 +2871,7 @@ scope SmeNoEquivalentControls:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals no_rs_facts but replace {
     -- entity_location: S734_13.Place.Abroad content G.Country.India
     -- entity_and_parent_headquarters: [S734_13.Place.Abroad content G.Country.India]
@@ -2803,6 +2907,7 @@ scope SmeTransfer:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.Applies
@@ -2836,6 +2941,7 @@ scope SmeDeemed:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.Applies
@@ -2873,6 +2979,7 @@ scope SmeExcludedAnd7349K:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
@@ -2910,6 +3017,7 @@ scope SmeExcludedAnd7349KAboveDeMinimis:
   definition gp.de_minimis_facts equals sme_us_circuit of $40
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
@@ -2981,6 +3089,7 @@ scope SmeUsOrigin:
   definition gp.de_minimis_facts equals sme_us_circuit of $1
   definition gp.chart_facts equals no_columns
   definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion not gp.subject_under_734_4_a_8_or_734_9_k
@@ -2989,4 +3098,319 @@ scope SmeUsOrigin:
   assertion gp.gp1 = S736_2.Outcome.Applies
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+```
+
+## § 746.8(a) under General Prohibitions Three and Six
+
+A foreign-made item, a "direct product" of U.S.-origin 3E991 "technology".
+§ 734.9(f) catches it if it has an ECCN and is known to be destined to Russia.
+
+```catala-metadata
+declaration russia_fdp_item content T.ForeignProducedItem
+  depends on c content T.Classification
+  equals
+    (H.foreign_item of c) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 991)]
+    }
+```
+
+From China to Russia: GP 3 and GP 6 apply.
+
+```catala
+#[test] declaration scope RussiaFdp:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaFdp:
+  definition gp.item equals russia_fdp_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.known_destination of G.Country.Russia
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.subject_to_ear
+  assertion gp.fdp_rules = [S734_9.FdpRule.RussiaBelarusCrimea]
+  assertion gp.russia_requirements = [S746_8.Requirement.AnyEccn; S746_8.Requirement.RussiaBelarusCrimeaFdp]
+  assertion gp.russia_excluded = []
+  assertion not gp.russia_a_1_despite_coalition_exclusion
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.gp6 = S736_2.Outcome.Applies
+```
+
+From Germany: (a)(2) is lifted, but (a)(1) stands, and the answer is marked.
+
+```catala
+#[test] declaration scope RussiaFdpFromCoalition:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaFdpFromCoalition:
+  definition gp.item equals russia_fdp_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.known_destination of G.Country.Russia
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Germany
+  }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.russia_requirements = [S746_8.Requirement.AnyEccn]
+  assertion gp.russia_excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion gp.russia_a_1_despite_coalition_exclusion
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.gp6 = S736_2.Outcome.Applies
+```
+
+The same item with 30 percent controlled U.S. content is subject to the EAR in another way too, so nothing is marked.
+
+```catala
+#[test] declaration scope RussiaFdpFromCoalitionAboveDeMinimis:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaFdpFromCoalitionAboveDeMinimis:
+  definition gp.item equals russia_fdp_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.known_destination of G.Country.Russia
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.commodity_with of (H.eccn of 3, T.ProductGroup.A, 1), $300
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Germany
+  }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.russia_requirements = [S746_8.Requirement.AnyEccn]
+  assertion gp.russia_excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion not gp.russia_a_1_despite_coalition_exclusion
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.gp6 = S736_2.Outcome.Applies
+```
+
+From Germany to Turkey, to be built into equipment for Russia: (a)(2) is lifted and nothing modelled is left. GP 3 is not modelled, and does not read "does not apply".
+
+```catala
+#[test] declaration scope RussiaFdpExcludedElsewhere:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaFdpExcludedElsewhere:
+  definition gp.item equals russia_fdp_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Turkiye
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- known_ccl_or_supp6_7_incorporation_locations: [G.Country.Russia]
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Germany
+  }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.subject_to_ear
+  assertion gp.russia_requirements = []
+  assertion gp.russia_excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+  assertion gp.gp6 = S736_2.Outcome.NotModelled
+```
+
+The same without the country shipped from: GP 3 applies, GP 6 is not modelled for Turkey.
+
+```catala
+#[test] declaration scope RussiaFdpNotStated:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaFdpNotStated:
+  definition gp.item equals russia_fdp_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Turkiye
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- known_ccl_or_supp6_7_incorporation_locations: [G.Country.Russia]
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.russia_requirements = [S746_8.Requirement.RussiaBelarusCrimeaFdp]
+  assertion gp.russia_coalition_exclusion_not_determined
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.gp6 = S736_2.Outcome.NotModelled
+```
+
+To Crimea: (a)(2), under GP 3 and GP 6.
+
+```catala
+#[test] declaration scope RussiaFdpCrimea:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaFdpCrimea:
+  definition gp.item equals russia_fdp_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.CrimeaRegionOfUkraine
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.known_destination of G.Country.CrimeaRegionOfUkraine
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.russia_requirements = [S746_8.Requirement.RussiaBelarusCrimeaFdp]
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.gp6 = S736_2.Outcome.Applies
+```
+
+A U.S.-origin EAR99 item exported to Russia: (a)(5) to (a)(8) may require a license, so GP 6 is not modelled.
+
+```catala
+#[test] declaration scope RussiaEar99Export:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaEar99Export:
+  definition gp.item equals us_item of T.Classification.Ear99
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.subject_to_ear
+  assertion gp.russia_requirements = []
+  assertion gp.gp6 = S736_2.Outcome.NotModelled
+```
+
+A transfer within Russia of a U.S.-origin item is under none of GP 1 to 3, but under GP 6.
+
+```catala
+#[test] declaration scope RussiaTransferUsOrigin:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaTransferUsOrigin:
+  definition gp.item equals us_item_abroad of (H.eccn of 3, T.ProductGroup.A, 991)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.TransferInCountry
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.russia_requirements = [S746_8.Requirement.AnyEccn]
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp6 = S736_2.Outcome.Applies
+```
+
+A deemed export to a Russian national: § 746.8 is lifted, and GP 6 is not modelled.
+
+```catala
+#[test] declaration scope RussiaDeemedExport:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaDeemedExport:
+  definition gp.item equals us_item of (H.eccn of 3, T.ProductGroup.E, 1)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Export
+  definition gp.deemed equals true
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.russia_requirements = []
+  assertion gp.russia_excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.AnyEccn
+      -- exclusion: S746_8.Exclusion.DeemedExportOrReexport } ]
+  assertion gp.gp6 = S736_2.Outcome.NotModelled
+```
+
+An item that BIS has said is subject to the EAR under § 734.9(a)(3), and no rule catches: (a)(1) by its ECCN, not (a)(2).
+
+```catala
+#[test] declaration scope RussiaNotice:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaNotice:
+  definition gp.item equals H.foreign_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known but replace {
+    -- informed_by_bis_subject_to_ear: true
+  }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  definition gp.rs_facts equals no_rs_facts
+  assertion gp.fdp_rules = [S734_9.FdpRule.IsInformed]
+  assertion gp.russia_requirements = [S746_8.Requirement.AnyEccn]
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.gp6 = S736_2.Outcome.Applies
+```
+
+An item not subject to the EAR: no requirement is returned.
+
+```catala
+#[test] declaration scope RussiaNotSubjectToEar:
+  gp scope S736_2.GeneralProhibitions
+
+scope RussiaNotSubjectToEar:
+  definition gp.item equals H.foreign_item of (H.eccn of 3, T.ProductGroup.A, 1)
+  definition gp.destination equals G.Country.Russia
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.russia_facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  definition gp.rs_facts equals no_rs_facts
+  assertion not gp.subject_to_ear
+  assertion gp.russia_requirements = []
+  assertion gp.russia_excluded = []
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp6 = S736_2.Outcome.NotModelled
 ```

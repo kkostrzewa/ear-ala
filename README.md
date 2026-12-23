@@ -10,9 +10,10 @@ reviewed against the current quote.
 
 **Status (2026-12-23):** The top-level scope, `S736_2.GeneralProhibitions`
 (§ 736.2), returns for each of the ten general prohibitions *applies*, *does
-not apply* or *not modelled*. General Prohibitions One to Three are modelled;
-Four to Ten are *not modelled*, so the model never says "no license
-required". § 734.3 (items subject to the EAR) and § 734.4 (de
+not apply* or *not modelled*. General Prohibitions One to Three are modelled,
+and Six only for part of § 746.8(a) (Russia and Belarus), where it can apply but
+never reads *does not apply*; the others are *not modelled*, so the model never says
+"no license required". § 734.3 (items subject to the EAR) and § 734.4 (de
 minimis U.S. content) are modelled, with § 734.9 called from § 734.3(a)(4)
 and (a)(5). §§ 738.3 and 738.4 and the Commerce Country Chart (supplement
 no. 1 to part 738) are modelled: given an item's Country Chart column
@@ -46,10 +47,14 @@ information and software keys) has two scopes of its own. § 734.20
 Prohibitions One and Three. Supplement no. 4 to part 742 is generated, and no. 7 is
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
+§ 746.8(a)(1) to (a)(3) (license requirements for Russia and Belarus, and for items
+that § 734.9(f) and (g) catch) have a scope, with the exclusions of (a)(12) that bear
+on them, used by General Prohibitions Three and Six; (a)(4) to (a)(8) are not
+modelled. Supplement no. 3 to part 746 is generated.
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1052 tests pass.
+1094 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -114,6 +119,8 @@ ear/part_742/s742_4.catala_en       § 742.4(a): national security license requi
 ear/part_742/s742_6.catala_en       § 742.6(a): regional stability license requirements
 ear/part_742/supp7_742.catala_en    Supp. 7 to Part 742, included by s742_4.catala_en (no code)
 ear/part_742/supp4_742_countries.catala_en        GENERATED Supp. 4 to Part 742 country list
+ear/part_746/s746_8.catala_en       § 746.8(a)(1) to (a)(3), (a)(12): Russia and Belarus license requirements
+ear/part_746/supp3_746_countries.catala_en        GENERATED Supp. 3 to Part 746 country list
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
@@ -121,6 +128,7 @@ tests/                              Catala test scopes (assertions) and shared h
 tools/gen_country_groups.py         regenerates the Country Group module
 tools/gen_country_chart.py          regenerates the Commerce Country Chart module
 tools/gen_supp4_742.py              regenerates the Supp. 4 to Part 742 module
+tools/gen_supp3_746.py              regenerates the Supp. 3 to Part 746 module
 tools/sync_check.py                 checks quotes against the snapshot and eCFR
 tools/sync_status.py                writes the sync status file (see below)
 tools/setup_catala.sh               installs Catala 1.3.2
@@ -192,14 +200,18 @@ it; whether a License Exception is available is not modelled yet (see
 license required". GP 1 is read through the Commerce Country Chart and the
 license requirements of §§ 738.3(a)(1), 742.4(a) and 742.6(a), GP 2
 through de minimis, and GP 3 through the FDP rules, as described below. GP 3
-*applies* when § 734.9 catches the item and § 742.4(a) or § 742.6(a) requires a
+*applies* when § 734.9 catches the item and § 742.4(a), § 742.6(a) or
+§ 746.8(a)(1) to (a)(3) requires a
 license. Otherwise it is *not modelled* for such an item, because the other
-license requirements it points to (the rest of Part 742, Parts 744, 746 and 764)
-are not modelled. GP 4 to 10
+license requirements it points to (the rest of Parts 742 and 746, Parts 744 and 764)
+are not modelled. GP 6 *applies* when § 746.8(a)(1) to (a)(3) requires a license to
+Russia, Belarus or the temporarily occupied Crimea region of Ukraine, and is
+otherwise *not modelled*. GP 4, 5 and 7 to 10
 are always *not modelled*. `ns_requirements` and `rs_requirements` list what
 §§ 742.4(a) and 742.6(a) require even when no general prohibition modelled here
 names the transaction, such as a transfer (in-country) of a U.S.-origin item:
-**read them together with the ten answers**.
+**read them together with the ten answers**. `russia_requirements` does the same
+for § 746.8(a)(1) to (a)(3).
 
 Underneath, the model answers one question: is an item "subject to the EAR" under § 734.3, and
 on which grounds? Those are: being in the United States, U.S. origin, U.S.
@@ -273,6 +285,16 @@ outside it, and the CCL states some regional stability requirements that
 `hong_kong_not_determined`, as for § 742.4(a) (question 118). For a deemed
 export or reexport, `general_order_6_to_check` says when General Order No. 6,
 which is not modelled, may authorize it. `S736_2.GeneralProhibitions` calls it.
+
+`S746_8.RussiaBelarusRequirements` says which of § 746.8(a)(1) to (a)(3) require a
+license, after the exclusions of (a)(12)(i), (ii) and (iii)(A). **An empty list does
+not mean that no license is required**: (a)(4) to (a)(8) (oil and gas, the items in
+supplements no. 2, 4, 5 and 6, and EAR99 software) are not modelled, and an exclusion
+lifts requirements of § 746.8 only. `excluded` names each requirement an exclusion
+lifted. `coalition_exclusion_not_determined` says that a requirement might be lifted
+if the country the item is shipped from were stated, and
+`a_1_despite_coalition_exclusion` marks an answer that rests on question 157.
+`S736_2.GeneralProhibitions` calls it, and returns these in its `russia_...` outputs.
 
 `S736_2.FactsThatMatter` lists the facts in `ns_facts` and `rs_facts` that can
 change a result of `S736_2.GeneralProhibitions` for an item's classification, a
@@ -429,9 +451,12 @@ only as good as they are:
 | Total value of exports this calendar year of commodities under the ECCN to the same ultimate or intermediate consignee, this shipment included (`annual_value_to_consignee`) | § 740.3(d)(2) | facts about past exports |
 | Whether a 5A002 item is a component or spare part controlled for "EI" reasons (`ei_component_or_spare_part`), and whether it is destined to support a commodity previously authorized (`supports_previously_authorized_commodity`) | § 740.3(d)(5) | a CCL lookup and a fact |
 | Whether the ECCN entry is identified by "GBS-Yes" on the CCL (`gbs_yes`) | § 740.4 | a CCL lookup; Part 774 is not modelled |
+| The country the item is reexported or exported from abroad from (`shipped_from`), or that it is not stated | § 746.8(a)(12)(iii) | a fact: where the shipment leaves from, not where the item was made |
+| Which civil end user of (A) to (F), if any, the item is for (`civil_end_user`) | § 746.8(a)(12)(ii) | who owns or is headquartered where, and what is a "civil" end user, are judgments |
+| Whether a 5A992.c or 5D992.c item has been 'classified in accordance with § 740.17' (`classified_in_accordance_with_740_17`) | § 746.8(a)(12)(ii) | a fact; § 740.17 is not modelled |
 
 The Country Groups (Supp. 1 to Part 740), the Commerce Country Chart
-(Supp. 1 to Part 738) and the list in Supp. 4 to Part 742 are not inputs. They are generated
+(Supp. 1 to Part 738) and the lists in Supp. 4 to Part 742 and Supp. 3 to Part 746 are not inputs. They are generated
 from the pinned eCFR text. The Country Group generator also adds destinations that a
 modelled rule names but the tables do not: the temporarily occupied Crimea
 region of Ukraine, for § 734.9(f); the so-called Donetsk People's Republic
@@ -539,9 +564,9 @@ concerns.
     Russia (produced elsewhere, not destined there) does not count under
     (f). Encoded literally. The text also has a typo: `or” development”`.
 27. (f) has no end-user test. The military end-user rule for Russia and
-    Belarus is (g); an item can meet both. Exclusions
-    (e.g. for food and medicine) and license exceptions are in § 746.8, which
-    the model does not reach.
+    Belarus is (g); an item can meet both. The license requirement and its
+    exclusions are in § 746.8(a)(2) and (a)(12) (questions 157 to 163); the
+    license exceptions, in § 746.8(c), are not modelled.
 
 § 734.3, items subject to the EAR
 28. (a)(4) and (a)(5) name the "direct product" and plant prongs of § 734.9,
@@ -1284,6 +1309,51 @@ concerns.
     § 744.21(a)(2) reaches such an entity in Russia or Belarus without a listing,
     but only for items already subject to the EAR (text as of 2026-12-15, not pinned
     here). Encoded literally.
+
+§ 746.8(a), Russia and Belarus license requirements
+157. The coalition exclusion, (a)(12)(iii)(A), lifts "paragraphs (a)(2) and (3)" and
+    not (a)(1), which covers "any item subject to the EAR" in any ECCN to Russia or
+    Belarus. So an item with an ECCN that is subject to the EAR *only* through
+    § 734.9(f) or (g), shipped from Germany to Russia, still needs a license under
+    (a)(1). For this: the words; and § 746.7(a)(1)(ii), on Iran, carves out items
+    subject to the EAR only through its own FDP rule, which (a)(1) does not. Against:
+    for direct shipments to Russia or Belarus it leaves the exclusion of (a)(2) little
+    to do (EAR99 items of supplements no. 6 and 7, of which (a)(6) covers no. 6
+    anyway); BIS says the listed countries are "excluded from the requirements of the
+    Russia and Russia-MEU FDP rules" (87 FR 12226); and the (a) introductory text
+    speaks of an "order of review" in which some requirements "take precedence". We
+    found no BIS statement on the overlap. Decided with the maintainer;
+    `russia_a_1_despite_coalition_exclusion` marks the answers that rest on it. **It
+    decides most coalition cases to Russia and Belarus.**
+158. (a)(12)(iii) excludes "exports or reexports from the countries listed". Read as
+    the country the shipment leaves from, whatever the item's country of production or
+    the company's headquarters. Decided with the maintainer. If the country is not
+    stated, the requirement stands and the answer says so.
+159. (a)(12)(ii) says that the listed encryption items "do not require a license" to or
+    within Russia or Belarus for the listed civil end users. Read as lifting (a)(1),
+    (a)(2) and (a)(3). **This reading is permissive** for (a)(3): it holds even where a
+    footnote 3 entity is a party to the transaction. § 744.11 is not modelled and may
+    still require a license. "That have been 'classified in accordance with § 740.17'"
+    is read with 5A992.c and 5D992.c and not with 5A991. Decided with the maintainer.
+160. (a)(12)(ii) also excludes software designated EAR99 and identified in (a)(8)(ii).
+    § 734.9(g) can catch EAR99 software, so the exclusion can bear on (a)(3) too. It is
+    not coded, so **the model can overstate (a)(3)** for such software. Decided with
+    the maintainer.
+161. A requirement of § 746.8(a)(1) to (a)(3) counts under GP 3 for an item § 734.9
+    catches, and under GP 6 if the destination is Russia, Belarus or the temporarily
+    occupied Crimea region of Ukraine. GP 6 covers a country "embargoed by the United
+    States or otherwise made subject to controls". Against: its title is "Embargo", and
+    § 746.1(a) lists only Cuba, Iran and North Korea under comprehensive controls. It
+    matters for License Exceptions: GP 6 allows only those part 746 authorizes, as does
+    § 746.8(c). When an exclusion lifts the requirement, GP 3 is *not modelled* unless
+    another requirement stands. GP 1 and GP 2 do not read § 746.8. Decided with the
+    maintainer.
+162. (a)(2) and (a)(3) say "reexport, export from abroad, or transfer (in-country)", so
+    an export from the United States of an item those rules catch needs no license under
+    them. And they name items subject to the EAR under § 734.9(f) or (g), so a BIS notice
+    under § 734.9(a)(3) alone does not bring an item under them. Encoded literally.
+163. (a)(12)(i) ends with "notwithstanding the exclusion in this paragraph (b)". Read as
+    paragraph (i), an out-of-date cross-reference.
 
 ## Contributing
 

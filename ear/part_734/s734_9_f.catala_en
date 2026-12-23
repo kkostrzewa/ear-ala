@@ -6,8 +6,8 @@
 
 (f) has one second test, the destination scope in (f)(2). It has no end-user
 test; the Russia/Belarus military end-user rule is (g), and an item can meet
-both. The exclusions and license exceptions are in § 746.8, which this model
-does not reach yet.
+both. The license requirement is § 746.8(a)(2), with the exclusions of (a)(12)
+(`S746_8`); its license exceptions are not modelled yet.
 
 ```catala-metadata
 declaration scope RuleRussiaBelarusCrimea:

@@ -1,0 +1,278 @@
+# Sync manifest for Part 746. Fields are described in PLAN.md ("Sync tracking").
+# Checked by: python3 tools/sync_check.py check [--online]
+
+[[source]]
+id = "746.8"
+part = "746"
+section = "746.8"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part746_s746.8.xml"
+ecfr_amended = "2024-11-01"
+ecfr_amended_cite = "89 FR 87282"
+
+[[source]]
+id = "supp3_746_text"
+part = "746"
+appendix = "Supplement No. 3 to Part 746"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part746_supp3.xml"
+ecfr_amended = "2024-06-18"
+ecfr_amended_cite = "89 FR 51665"
+
+[[generated]]
+id = "supp3_746"
+file = "supp3_746_countries.catala_en"
+generator = "tools/gen_supp3_746.py"
+part = "746"
+appendix = "Supplement No. 3 to Part 746"
+source_file = "source/ecfr/2026-12-15/part746_supp3.xml"
+source_hash = "sha256:9b177b10d0b6633b"
+output_hash = "sha256:c6947c972c8fa04f"
+ecfr_amended = "2024-06-18"
+in_force = "yes"
+drafting_notes = "38 countries. Scope is 'Full' for every one; the generator fails on any other value, because a partial exclusion names items that the list cannot express. The Federal Register citation column is not used."
+
+[[paragraph]]
+cite = "746.8(a)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:a3ea091395940e14"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:a3ea091395940e14"
+code_hash = "sha256:d2c5bc0f751fa28c"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en", "746.8(a)(1)", "746.8(a)(2)", "746.8(a)(3)", "746.8(a)(12)"]
+drafting_notes = "First part of issue #68: only (a)(1) to (a)(3). The sentences on (a)(4) to (a)(7) are not coded, because those paragraphs are not modelled. The 'order of review' is not read as making (a)(2) displace (a)(1): README question 157."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(1)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:412321573a3d45e4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:412321573a3d45e4"
+code_hash = "sha256:b94167f17eec645d"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en"]
+drafting_notes = "'Any item subject to the EAR' read literally, so an item subject to the EAR only through § 734.9(f) or (g) counts, even where (a)(12)(iii)(A) lifts (a)(2) and (3). Decided with the user on 2026-12-23: README question 157. Crimea is not named."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(2)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:4d744ba81925b9f4"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4d744ba81925b9f4"
+code_hash = "sha256:47e7318f60a9e635"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en"]
+drafting_notes = "Whether § 734.9(f) catches the item is an input here, computed by S736_2. Any destination. An export from the United States is not named. A BIS notice under § 734.9(a)(3) alone is not enough: README question 162."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(3)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:826c39cddec114c1"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:826c39cddec114c1"
+code_hash = "sha256:16238313f2f041c2"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en"]
+drafting_notes = "As (a)(2), for § 734.9(g). 'To or within any destination or to any end user or party' sets no further test. README question 162."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:1b3d5bd736cbc4b0"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:1b3d5bd736cbc4b0"
+code_hash = "sha256:7d232b4709f7f5b8"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en", "746.8(a)(12)(i)", "746.8(a)(12)(ii)", "746.8(a)(12)(iii)", "746.8(a)(12)(iii)(A)"]
+drafting_notes = "Lifts requirements of § 746.8 only. (iii)(B) (de minimis) and (iv) (EAR99 software) are not modelled: issue #68."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(i)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:366feb6de2457b20"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:366feb6de2457b20"
+code_hash = "sha256:36b10c01013b00a8"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en"]
+drafting_notes = "Lifts all of (a). The last words, 'this paragraph (b)', look like a leftover cross-reference; read as this paragraph (i): README question 163."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(ii)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:0f9287caf7697f23"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:0f9287caf7697f23"
+code_hash = "sha256:c3a6ae3fa016e1a6"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en", "746.8(a)(12)(ii)(A)", "746.8(a)(12)(ii)(B)", "746.8(a)(12)(ii)(C)", "746.8(a)(12)(ii)(D)", "746.8(a)(12)(ii)(E)", "746.8(a)(12)(ii)(F)"]
+drafting_notes = "Lifts (a)(1), (2) and (3), to or within Russia or Belarus only; permissive for (a)(3). 'Classified in accordance with § 740.17' applied to 5A992.c and 5D992.c, not 5A991. Decided with the user on 2026-12-23: README question 159. The EAR99 software of (a)(8)(ii) is not coded: README question 160."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(ii)(A)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:de16a6fb5e840195"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:de16a6fb5e840195"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A value of the input civil_end_user. Who owns or is headquartered where is the user's judgment."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(ii)(B)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:9ddf07ce3268e7f9"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9ddf07ce3268e7f9"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A value of the input civil_end_user. Who owns or is headquartered where is the user's judgment."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(ii)(C)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:9d168ed82f4c3163"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:9d168ed82f4c3163"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A value of the input civil_end_user. Who owns or is headquartered where is the user's judgment."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(ii)(D)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:4c70ee89facba89b"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:4c70ee89facba89b"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A value of the input civil_end_user. Who owns or is headquartered where is the user's judgment."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(ii)(E)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:72f526acf2d709ac"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:72f526acf2d709ac"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A value of the input civil_end_user. Who owns or is headquartered where is the user's judgment."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(ii)(F)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:cfe39bd5d4a6b00e"
+status = "input"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:cfe39bd5d4a6b00e"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "A value of the input civil_end_user. Who owns or is headquartered where is the user's judgment."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(iii)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:91aaefb01519e8af"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:91aaefb01519e8af"
+code_hash = "sha256:7c4e6087ad87515b"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["code:s746_8.catala_en", "supp3_746", "Supplement No. 3 to Part 746 introductory text"]
+drafting_notes = "'From the countries listed' read as the country the shipment leaves from, an input. For a transfer (in-country), the destination. Not stated: not excluded, and marked. Decided with the user on 2026-12-23: README question 158."
+guidance = []
+
+[[paragraph]]
+cite = "746.8(a)(12)(iii)(A)"
+source = "746.8"
+file = "s746_8.catala_en"
+text_hash = "sha256:d823daa0097441cf"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:d823daa0097441cf"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["746.8(a)(12)"]
+drafting_notes = "Names only (a)(2) and (3). Code is under (a)(12). README question 157."
+guidance = []
+
+[[paragraph]]
+cite = "Supplement No. 3 to Part 746 introductory text"
+source = "supp3_746_text"
+file = "s746_8.catala_en"
+text_hash = "sha256:b5c7500d69bd1044"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:b5c7500d69bd1044"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["supp3_746"]
+drafting_notes = "Says that the Scope column gives a full or partial exclusion. Every row is Full. The generator holds the test."
+guidance = []
+
+[[code]]
+file = "s746_8.catala_en"
+code_hash = "sha256:8bed4b54ff5e74f9"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."

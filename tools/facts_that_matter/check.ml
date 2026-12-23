@@ -216,7 +216,9 @@ let run ground c columns (ns_facts_in, rs_facts_in) =
       chart_facts_in =
         { S736_2.ChartFacts.columns; refers_to_other_provision = false;
           listed_in_footnote_10 = false };
-      ns_facts_in; rs_facts_in }
+      ns_facts_in; rs_facts_in;
+      (* § 746.8(a)'s own facts are not covered by FactsThatMatter. *)
+      russia_facts_in = Test_helpers.no_russia_facts }
 
 let listed_for c deemed =
   S736_2.facts_that_matter

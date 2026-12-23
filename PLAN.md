@@ -278,7 +278,7 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    footnote 3. Built like (e)(1): the stayed ownership sentences are quoted and
    not coded, following (1) above, and the designation and "knowledge" are inputs.
    The rule is encoded literally: no test on the item or the destination. The
-   license requirements, § 746.8(a)(3), are issue #68. README questions 154 to 156.
+   license requirements, § 746.8(a)(3), are in slice 12. README questions 154 to 156.
 12. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
    **Done (issue #24): § 742.1**, in `ear/part_742/s742_1.catala_en`
@@ -332,6 +332,20 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    127 to 134. `S740_2` now computes the § 742.6(a)(6)(iii)(A) destinations of
    § 740.2(a)(9)(ii) from `S742_6` (decided the same day), which replaces the
    input `destination_in_742_6_a6_iii_a`. README question 135.
+   **First part done (issue #68): § 746.8(a)(1) to (a)(3)**, with (a)(12)(i), (ii) and
+   (iii)(A), in `ear/part_746/s746_8.catala_en` (module `S746_8`,
+   `RussiaBelarusRequirements`), and supplement no. 3 to part 746, generated
+   (`tools/gen_supp3_746.py`; taken from issue #70). Decided with the user on
+   2026-12-23: (1) (a)(1) is read literally, so it still applies where the coalition
+   exclusion lifts (a)(2) and (a)(3), and `a_1_despite_coalition_exclusion` marks an
+   answer that rests on this; (2) "from" a listed country is where the shipment leaves
+   from, an input that may be left not stated; (3) (a)(12)(ii) lifts all three, only to
+   or within Russia or Belarus, and its EAR99 software is not coded; (4) the
+   requirements count under GP 3 for an item § 734.9 catches, and under GP 6 to Russia,
+   Belarus or the Crimea region of Ukraine, which is otherwise not modelled; (5) where an
+   exclusion lifts the requirement, GP 3 is not modelled unless another requirement
+   stands. README questions 157 to 163. Left in issue #68: (a)(4) to (a)(8),
+   (a)(12)(iii)(B) and (iv). § 746.8(b) to (d) are issue #69.
 13. **Supplement no. 2 to part 734** (de minimis calculation), which would
    replace the "controlled" content input with a computation, using the
    Commerce Country Chart (slice 10).
