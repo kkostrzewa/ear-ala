@@ -484,7 +484,8 @@ out from the activity and the facts about the entity:
 * An entity headquartered in Hong Kong is treated here as headquartered in China,
   so (a)(8) applies. `a8_status` then says `AppliesIfHongKongIsChina`, and
   `hong_kong_not_determined` in `S742_4` and `S742_6` lists the requirement (README
-  question 108).
+  question 108), unless the item is subject to the EAR in another way: the requirement
+  then applies (README question 151).
 * A deemed export or reexport is never excluded here: it is a release of
   "technology" or source code (§§ 734.13(b), 734.14(b)), and (a)(8) covers
   commodities only (README question 153).

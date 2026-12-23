@@ -48,7 +48,7 @@ scope of its own too, used in the same way; the rest of § 742.6 is not modelled
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1031 tests pass.
+1034 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -970,7 +970,8 @@ concerns.
     require a license if so. In § 734.4(a)(8), which asks about the same exclusion,
     an entity headquartered in Hong Kong is treated as headquartered in China.
     Otherwise an item could leave the EAR without a word on Hong Kong. The item then
-    stays subject to the EAR, and the list shows the requirement. Decided with the
+    stays subject to the EAR, and the list shows the requirement. If the item is
+    subject to the EAR in another way, see question 151(b). Decided with the
     maintainer.
 109. § 742.4(a)(4)(ii)(B) turns on where the reexporting entity is "located",
     which is not defined. For a branch in one country of a company in another,
@@ -1232,15 +1233,22 @@ concerns.
     takes over; here nothing does. Does the exclusion cover such an item? (b) An
     item that is excluded for § 734.4(a)(8) may still be subject to the EAR in
     another way, for example because its U.S. content exceeds 25 percent. The model
-    counts it as on the ground of § 734.4(a)(8), so the two license requirements do
-    not apply to it. **This reading is permissive.** For it: on the other view,
-    § 734.4(a)(8) would treat the item as excluded from a requirement that then
-    applies to it, and naming § 734.4(a)(8) in these exclusions would have no effect.
-    Against it: the exclusion may be meant only to undo the reach of § 734.4(a)(8),
-    and not to free an item that is subject to the EAR anyway. `S736_2` returns
-    `a_8_ground_but_for_exclusion` when an answer rests on this reading. The preamble
-    of the rule (89 FR 96790) has not been checked. Decided with the maintainer, for
-    legal review (issue #184, which reversed an earlier choice).
+    does not count it as on the ground of § 734.4(a)(8), which by its own terms does
+    not reach it, so the two license requirements apply, unless § 734.9(k) also
+    catches the item. The preamble of the rule (89 FR 96790, December 5, 2024) does
+    not address such an item. For this reading: it says that in § 742.4(a)(4)(i) "the
+    current license requirement remains" (page 96795), and before the rule that
+    requirement excluded only deemed exports and deemed reexports, so the item needed
+    a license; the preamble announces no relief. On the other reading, a U.S.-origin
+    integrated circuit would free an item that needs a license without one. Against
+    it: the preamble says without qualification that commodities subject to the EAR
+    under § 734.4(a)(8) "do not require a license" if the entity qualifies (page
+    96795), and that § 734.4(a)(8) is to control items "to the same extent" as the SME
+    FDP rule does (page 96796), while under (a) an item that § 734.9(k) catches is
+    excluded even above 25 percent. "The current license requirement remains" also
+    counts against the reading in (a). `S736_2` returns
+    `a_8_exclusion_undone_by_other_ground` when an answer rests on (b). Decided with
+    the maintainer, for legal review (issue #187, which reversed issue #184).
 
 § 734.4(a)(8), the exclusion
 152. § 734.4(a)(8) applies "unless excluded" from the requirement in § 742.4(a)(4) or
@@ -1249,8 +1257,9 @@ concerns.
     § 734.9(k) does not apply: if the item is excluded, it is not subject under (a)(8),
     and so it is not excluded. The model reads "excluded" in (a)(8) as: would be
     excluded if (a)(8) applied. An item the exclusion covers is then not subject to the
-    EAR on that ground. If the facts about the entity are not given, the model takes
-    the item as not excluded. Decided with the maintainer.
+    EAR on that ground. If it is subject to the EAR on another, question 151(b) arises.
+    If the facts about the entity are not given, the model takes the item as not
+    excluded. Decided with the maintainer.
 153. The exclusions also name deemed exports and reexports. Those are releases of
     "technology" or source code, and § 734.4(a)(8) covers commodities only, so the two
     cannot meet. If a commodity is entered with a deemed reexport all the same, the

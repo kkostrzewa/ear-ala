@@ -2440,7 +2440,7 @@ scope SmeExcludedBelowDeMinimis:
   assertion not gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
   assertion not gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
   assertion gp.ns_hong_kong_not_determined = []
@@ -2450,8 +2450,43 @@ scope SmeExcludedBelowDeMinimis:
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
 ```
 
+The same with a BIS notice (§ 734.9(a)(3)): subject to the EAR in another way, so both
+requirements apply, under GP 3.
+
+```catala
+#[test] declaration scope SmeExcludedBelowDeMinimisWithNotice:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeExcludedBelowDeMinimisWithNotice:
+  definition gp.item equals
+    H.foreign_item of sme_3b001_c
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- informed_by_bis_subject_to_ear: true
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals sme_us_circuit of $1
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.a_8_exclusion_undone_by_other_ground
+  assertion gp.ns_requirements = ns_sme
+  assertion gp.rs_requirements = rs_sme
+  assertion gp.ns_hong_kong_not_determined = []
+  assertion gp.rs_hong_kong_not_determined = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.Applies
+```
+
 The same with a circuit worth 40 percent: it is subject to the EAR under § 734.4(d). It
-counts as on the ground of (a)(8), so both sections exclude it (README question 151).
+is not on the ground of (a)(8), so both requirements apply (README question 151).
 
 ```catala
 #[test] declaration scope SmeExcludedAboveDeMinimis:
@@ -2472,10 +2507,10 @@ scope SmeExcludedAboveDeMinimis:
   definition gp.rs_facts equals japanese_entity
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
-  assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion gp.a_8_ground_but_for_exclusion
-  assertion gp.ns_requirements = []
-  assertion gp.rs_requirements = []
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.a_8_exclusion_undone_by_other_ground
+  assertion gp.ns_requirements = ns_sme
+  assertion gp.rs_requirements = rs_sme
   assertion gp.ns_hong_kong_not_determined = []
   assertion gp.rs_hong_kong_not_determined = []
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
@@ -2506,7 +2541,7 @@ scope SmeChineseHeadquarters:
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.Applies
   assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = ns_sme
   assertion gp.rs_requirements = rs_sme
   assertion gp.ns_hong_kong_not_determined = []
@@ -2539,7 +2574,7 @@ scope SmeHongKongHeadquarters:
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.AppliesIfHongKongIsChina
   assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
   assertion gp.ns_hong_kong_not_determined = ns_sme
@@ -2549,7 +2584,42 @@ scope SmeHongKongHeadquarters:
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
 ```
 
-The same with a circuit worth 40 percent.
+The same with a BIS notice: subject to the EAR in either case, so the requirements apply.
+
+```catala
+#[test] declaration scope SmeHongKongHeadquartersWithNotice:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeHongKongHeadquartersWithNotice:
+  definition gp.item equals
+    H.foreign_item of sme_3b001_c
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- informed_by_bis_subject_to_ear: true
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals sme_us_circuit of $1
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals entity_headquartered_in of G.Country.HongKong
+  assertion gp.subject_to_ear
+  assertion gp.a8_status = S734_4.A8Status.AppliesIfHongKongIsChina
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.a_8_exclusion_undone_by_other_ground
+  assertion gp.ns_requirements = ns_sme
+  assertion gp.rs_requirements = rs_sme
+  assertion gp.ns_hong_kong_not_determined = []
+  assertion gp.rs_hong_kong_not_determined = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.NotModelled
+  assertion gp.gp3 = S736_2.Outcome.Applies
+```
+
+The same with a circuit worth 40 percent: subject to the EAR whether or not Hong Kong is
+treated as China, and excluded in neither case (README question 151).
 
 ```catala
 #[test] declaration scope SmeHongKongHeadquartersAboveDeMinimis:
@@ -2570,12 +2640,12 @@ scope SmeHongKongHeadquartersAboveDeMinimis:
   definition gp.rs_facts equals entity_headquartered_in of G.Country.HongKong
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.AppliesIfHongKongIsChina
-  assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion gp.a_8_ground_but_for_exclusion
-  assertion gp.ns_requirements = []
-  assertion gp.rs_requirements = []
-  assertion gp.ns_hong_kong_not_determined = ns_sme
-  assertion gp.rs_hong_kong_not_determined = rs_sme
+  assertion not gp.subject_under_734_4_a_8_or_734_9_k
+  assertion gp.a_8_exclusion_undone_by_other_ground
+  assertion gp.ns_requirements = ns_sme
+  assertion gp.rs_requirements = rs_sme
+  assertion gp.ns_hong_kong_not_determined = []
+  assertion gp.rs_hong_kong_not_determined = []
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
   assertion gp.gp2 = S736_2.Outcome.NotModelled
   assertion gp.gp3 = S736_2.Outcome.DoesNotApply
@@ -2604,7 +2674,7 @@ scope SmeEntityNotStated:
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.AppliesExclusionNotStated
   assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = ns_sme
   assertion gp.rs_requirements = rs_sme
   assertion gp.ns_hong_kong_not_determined = []
@@ -2641,7 +2711,7 @@ scope SmeEquivalentControls:
   assertion not gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
   assertion not gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
   assertion gp.ns_hong_kong_not_determined = []
@@ -2676,7 +2746,7 @@ scope SmeNoEquivalentControls:
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.Applies
   assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = ns_sme
   assertion gp.rs_requirements = rs_sme
   assertion gp.ns_hong_kong_not_determined = []
@@ -2708,7 +2778,7 @@ scope SmeTransfer:
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.Applies
   assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = ns_sme
   assertion gp.rs_requirements = rs_sme
   assertion gp.ns_hong_kong_not_determined = []
@@ -2741,7 +2811,7 @@ scope SmeDeemed:
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.Applies
   assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
   assertion gp.ns_hong_kong_not_determined = []
@@ -2752,7 +2822,7 @@ scope SmeDeemed:
 ```
 
 Also caught by § 734.9(k): excluded for (a)(8), but subject to the EAR on the other ground
-that the exclusions name, so the ground does not rest on question 151(b).
+that the exclusions name, so both sections exclude it (README question 151(a)).
 
 ```catala
 #[test] declaration scope SmeExcludedAnd7349K:
@@ -2778,13 +2848,50 @@ scope SmeExcludedAnd7349K:
   assertion gp.subject_to_ear
   assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
   assertion gp.subject_under_734_4_a_8_or_734_9_k
-  assertion not gp.a_8_ground_but_for_exclusion
+  assertion not gp.a_8_exclusion_undone_by_other_ground
   assertion gp.ns_requirements = []
   assertion gp.rs_requirements = []
   assertion gp.ns_hong_kong_not_determined = []
   assertion gp.rs_hong_kong_not_determined = []
   assertion gp.gp1 = S736_2.Outcome.DoesNotApply
   assertion gp.gp2 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+```
+
+The same with a circuit worth 40 percent: § 734.9(k) is enough, whatever other ground there
+is (README question 151(a)).
+
+```catala
+#[test] declaration scope SmeExcludedAnd7349KAboveDeMinimis:
+  gp scope S736_2.GeneralProhibitions
+
+scope SmeExcludedAnd7349KAboveDeMinimis:
+  definition gp.item equals
+    (H.foreign_item of sme_3b001_c) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 992)]
+    }
+  definition gp.destination equals G.Country.China
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- destinations_known: [G.Country.China]
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals sme_us_circuit of $40
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals japanese_entity
+  assertion gp.subject_to_ear
+  assertion gp.a8_status = S734_4.A8Status.NotAppliedExcluded
+  assertion gp.subject_under_734_4_a_8_or_734_9_k
+  assertion not gp.a_8_exclusion_undone_by_other_ground
+  assertion gp.ns_requirements = []
+  assertion gp.rs_requirements = []
+  assertion gp.ns_hong_kong_not_determined = []
+  assertion gp.rs_hong_kong_not_determined = []
+  assertion gp.gp1 = S736_2.Outcome.DoesNotApply
+  assertion gp.gp2 = S736_2.Outcome.NotModelled
   assertion gp.gp3 = S736_2.Outcome.NotModelled
 ```
 
