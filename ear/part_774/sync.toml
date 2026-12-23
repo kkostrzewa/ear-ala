@@ -1,0 +1,24 @@
+# Sync manifest for Part 774. Fields are described in PLAN.md ("Sync tracking").
+# Checked by: python3 tools/sync_check.py check [--online]
+
+[[source]]
+id = "supp1_774_text"
+part = "774"
+appendix = "Supplement No. 1 to Part 774"
+snapshot_date = "2026-12-15"
+snapshot_file = "source/ecfr/2026-12-15/part774_supp1.xml"
+ecfr_amended = "2026-12-15"
+
+[[generated]]
+id = "supp1_774"
+file = "supp1_774_entries.json"
+generator = "tools/gen_ccl_entries.py"
+part = "774"
+appendix = "Supplement No. 1 to Part 774"
+source_file = "source/ecfr/2026-12-15/part774_supp1.xml"
+source_hash = "sha256:bc881614da085d4b"
+output_hash = "sha256:7b5116b95ed9e015"
+ecfr_amended = "2026-12-15"
+in_force = "yes"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+drafting_notes = "The text of 641 entries, and of what stands between them. Text only: no license requirement is read from it, and no scope uses it. Three irregularities in the eCFR's markup are allowed for by name in the generator: 8D001's heading is set as <FP-1>, 2B910's 'Reason for Control' line is set as a heading, and 6D201's table has an empty third column. An editorial note says that the amendment of 9A005 at 88 FR 71936 could not be incorporated, so the text of 9A005 may not be the law in force (README question 164)."

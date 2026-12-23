@@ -137,7 +137,8 @@ class StatusTest(unittest.TestCase):
 
     def test_scope_note(self):
         note = self.run_status()[0]["scope_note"]
-        for words in ("only the text the model quotes", "(Part 774)",
+        for words in ("only the text the model quotes", "Supplement No. 1 to Part 774",
+                      "does not use in its answers",
                       "No person has reviewed", "This project is not legal advice."):
             self.assertIn(words, note)
 
@@ -160,6 +161,15 @@ class StatusTest(unittest.TestCase):
         self.assertEqual(d["state"], "in_sync")
         self.assertEqual(d["amended_without_quote_change"],
                          ["734.1", "Supplement No. 2 to Part 734"])
+
+    def test_link_to_a_later_amendment_is_not_a_change(self):
+        name = "Supplement No. 2 to Part 734"
+        self.text[name] = TABLE.replace(
+            "<TABLE>", '<XREF ID="1">Link to an amendment published.</XREF><TABLE>')
+        self.versions[name].append(("2026-03-01", False))
+        d, _ = self.run_status()
+        self.assertEqual((d["state"], d["amended_without_quote_change"]),
+                         ("in_sync", [name]))
 
     def test_future_amendment_is_ignored(self):
         self.versions["734.1"].append(("2026-04-15", False))
