@@ -177,8 +177,28 @@ class RepositoryTest(unittest.TestCase):
             self.assertRegex("; ".join(self.result[e]["refused"]), why, e)
 
     def test_only_the_maintainer_approves_notes(self):
-        """No note is approved yet. Change this list only with the maintainer's decision."""
-        self.assertEqual(sorted(r.APPROVED_NOTES), [])
+        """Change this list only with the maintainer's decision."""
+        self.assertEqual(sorted(r.APPROVED_NOTES), [
+            "sha256:17f53958d24f6d1f", "sha256:331e56c3848559d4", "sha256:818027cb896620d1",
+            "sha256:d5cb1f02bb88c5b5", "sha256:e9cfa6a76d022b76", "sha256:fe8fa435e064d749"])
+
+    def test_what_the_approved_notes_unlock(self):
+        with mock.patch.dict(r.APPROVED_NOTES, clear=True):
+            before, _ = r.generate(self.xml, "2026-12-15")
+        self.assertEqual([e for e, x in self.result.items()
+                          if "rows" in x and "rows" not in before[e]],
+                         ["1D002", "2B003", "3D901", "3E901", "4A005", "4D906", "4E906",
+                          "5B001", "6A001", "6A004", "6A006", "6B008", "6D003", "7D002",
+                          "8A001", "8A002", "8D001", "8D002", "8E001", "8E002", "9E003"])
+        # Each approved note is in the text, and is of the kind offered for approval.
+        found = {r.note_hash(n): n for x in before.values() for n in x.get("notes", [])}
+        for h in r.APPROVED_NOTES:
+            self.assertIn(h, found)
+            self.assertRegex(found[h], r"reporting requirements .*§ 743\.8|§ 743\.1 of the EAR "
+                                       r"for reporting requirements")
+        # An entry with a note that is not approved is still refused (7A994, for example).
+        self.assertEqual(self.result["7A994"]["refused"], [])
+        self.assertEqual(len(self.result["7A994"]["notes"]), 1)
 
     def test_9a604_y_expires(self):
         with self.assertRaisesRegex(ValueError, "91 FR 84322"):

@@ -50,7 +50,7 @@ scope of its own too, used in the same way; the rest of § 742.6 is not modelled
 The text of every entry of the Commerce Control List (supplement no. 1 to part 774)
 is generated for lookup by ECCN (see "CCL entry text"). From it the model reads which
 entries reference § 742.4(a)(5), § 742.6(a)(10) or (a)(15), as a suggestion for those
-inputs. `Supp1_774_chart_columns` suggests the Country Chart columns of 404 of the 641
+inputs. `Supp1_774_chart_columns` suggests the Country Chart columns of 425 of the 641
 entries, by paragraph, and whether the entry refers to another provision; it refuses
 the others.
 § 746.8(a)(1) to (a)(3) (license requirements for Russia and Belarus, and for items
@@ -60,7 +60,7 @@ modelled. Supplement no. 3 to part 746 is generated.
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1103 tests pass.
+1104 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -259,7 +259,7 @@ is not legal advice.
 |---|---|
 | `Read` | the fields below |
 | `NoRow` | none: the entry's table has no row for this paragraph (1B233.a). Say so |
-| `DeeperParagraphNeeded` | none: the rows differ within this paragraph (3B001.c, or 0A617 without a paragraph). Ask for a deeper one |
+| `DeeperParagraphNeeded` | none: the rows differ within this paragraph (3B001.c, or 0A617 without a paragraph). Ask for a deeper one. An item under 4A005 but not 4A005.z has none, because the entry describes it only in its heading: the user must read the entry |
 | `ParagraphNotListed` | none: the rows differ by paragraph, and the entry lists no such paragraph. Where every row covers the entire entry, whether the paragraph exists is not checked |
 | `NotReadable` | none: the entry was refused. The generated file lists each refused entry with the reasons. The user must read the entry |
 | `NoEntry` | none: EAR99, or no entry with that number |
@@ -277,7 +277,9 @@ is not legal advice.
 
 A note in an entry's "License Requirements" section refuses the entry until the
 maintainer approves that note, by its hash, as changing no requirement
-(`APPROVED_NOTES` in the generator; none is approved yet). To list them with their text:
+(`APPROVED_NOTES` in the generator). Six are approved, all on reporting under §§ 743.1 or
+743.8; 9 entries wait only for another note. To list the notes not yet approved, with
+their text:
 
 ```bash
 python3 tools/gen_ccl_chart_columns.py notes source/ecfr/2026-12-15/part774_supp1.xml 2026-12-15

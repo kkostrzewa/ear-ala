@@ -31,7 +31,16 @@ OUT = "ear/part_774/supp1_774_chart_columns.catala_en"
 # Notes that the maintainer approved as changing no license requirement: hash of
 # the note -> who approved it, and when. Only the maintainer's own decision goes
 # here. A note whose text changes has a new hash, so its entries are refused again.
-APPROVED_NOTES = {}
+APPROVED_NOTES = {
+    # Reporting under § 743.1 (Wassenaar), in three wordings
+    "sha256:d5cb1f02bb88c5b5": "Kevin, 2026-12-23",
+    "sha256:fe8fa435e064d749": "Kevin, 2026-12-23",
+    "sha256:e9cfa6a76d022b76": "Kevin, 2026-12-23",
+    # Reporting of deemed exports and reexports under § 743.8, in three wordings
+    "sha256:17f53958d24f6d1f": "Kevin, 2026-12-23",
+    "sha256:331e56c3848559d4": "Kevin, 2026-12-23",
+    "sha256:818027cb896620d1": "Kevin, 2026-12-23",
+}
 
 COLUMNS = {"CB1", "CB2", "CB3", "NP1", "NP2", "NS1", "NS2", "MT1", "RS1", "RS2",
            "FC1", "CC1", "CC2", "CC3", "AT1", "AT2"}

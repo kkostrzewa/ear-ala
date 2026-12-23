@@ -513,12 +513,14 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
       cites neither. The inputs stay inputs. README questions 165 and 166.
     * **Done (issue #194): the Country Chart columns, by paragraph, and whether the entry
       refers to another provision.** `tools/gen_ccl_chart_columns.py` writes the module
-      `Supp1_774_chart_columns`: 404 entries read, 237 refused, each listed with its
+      `Supp1_774_chart_columns`: 425 entries read, 216 refused, each listed with its
       reasons. Decided with the user on 2026-12-23: (1) a UN row counts as referring to
       another provision; (2) 9A604.y is read literally until June 1, 2027, with a flag,
       and the generator fails for a later snapshot; (3) a note that changes no
       requirement may be approved one by one, by its hash (`APPROVED_NOTES`). Until then
-      its entry is refused: 30 of the 237 wait only for that. There are two flags for
+      its entry is refused. The user approved six notes on 2026-12-23, all on reporting
+      under §§ 743.1 or 743.8, which unlocked 21 entries; 9 of the 216 wait only for
+      another note. There are two flags for
       references, because `S736_2` asks about provisions other than §§ 742.4(a) and
       742.6(a), and `S738_4` about any. The inputs stay inputs. README questions 167 to
       171.
