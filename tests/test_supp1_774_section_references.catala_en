@@ -1,0 +1,102 @@
+# Tests: CCL entries that reference §§ 742.4(a)(5), 742.6(a)(10) and 742.6(a)(15)
+
+> Using Ear_types as T
+
+> Using Supp1_774_section_references as R
+
+> Using Test_helpers as H
+
+Expected answers were read from the license requirements tables of the entries,
+in `ear/part_774/supp1_774_entries.json`. The full lists are compared in
+`tools/test_gen_ccl_section_references.py`.
+
+```catala
+#[test] declaration scope WholeEntries:
+  output o content integer
+
+scope WholeEntries:
+  definition o equals 0
+  # 2B910: "NS applies to entire entry", "RS applies to entire entry"
+  assertion R.cites_742_4_a_5 of (H.eccn of 2, T.ProductGroup.B, 910) = R.Answer.Cited
+  assertion R.cites_742_6_a_10 of (H.eccn of 2, T.ProductGroup.B, 910) = R.Answer.Cited
+  assertion R.cites_742_6_a_15 of (H.eccn of 2, T.ProductGroup.B, 910) = R.Answer.NotCited
+  # 3A904.a is part of an entry covered as a whole.
+  assertion R.cites_742_6_a_10 of
+      (H.eccn_paragraph of 3, T.ProductGroup.A, 904, [T.ParagraphStep.Letter content 1])
+    = R.Answer.Cited
+  # 3A004: RS only, by (a)(15)
+  assertion R.cites_742_6_a_15 of (H.eccn of 3, T.ProductGroup.A, 4) = R.Answer.Cited
+  assertion R.cites_742_4_a_5 of (H.eccn of 3, T.ProductGroup.A, 4) = R.Answer.NotCited
+  assertion R.cites_742_6_a_10 of (H.eccn of 3, T.ProductGroup.A, 4) = R.Answer.NotCited
+
+## 3B001: "NS applies to 3B001.c.1.a, 3B001.c.1.c, and 3B001.q", and RS alike
+#[test] declaration scope Paragraphs:
+  internal b001 content R.Answer
+    depends on p content list of T.ParagraphStep
+  internal a005 content R.Answer
+    depends on p content list of T.ParagraphStep
+  internal c content T.ParagraphStep
+  internal n1 content T.ParagraphStep
+  output o content integer
+
+scope Paragraphs:
+  definition o equals 0
+  definition c equals T.ParagraphStep.Letter content 3
+  definition n1 equals T.ParagraphStep.Numeral content 1
+  definition b001 of p equals
+    R.cites_742_4_a_5 of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, p)
+  definition a005 of p equals
+    R.cites_742_6_a_15 of (H.eccn_paragraph of 6, T.ProductGroup.A, 5, p)
+  assertion b001 of [ c; n1; T.ParagraphStep.Letter content 1 ] = R.Answer.Cited
+  assertion b001 of [ c; n1; c ] = R.Answer.Cited
+  assertion b001 of [ T.ParagraphStep.Letter content 17 ] = R.Answer.Cited
+  assertion b001 of [ T.ParagraphStep.Letter content 17; n1 ] = R.Answer.Cited
+  # c.1.b, and .a
+  assertion b001 of [ c; n1; T.ParagraphStep.Letter content 2 ]
+    = R.Answer.NotCitedForParagraph
+  assertion b001 of [ T.ParagraphStep.Letter content 1 ]
+    = R.Answer.NotCitedForParagraph
+  # c.1, c and the entry itself hold covered paragraphs and others.
+  assertion b001 of [ c; n1 ] = R.Answer.DeeperParagraphNeeded
+  assertion b001 of [ c ] = R.Answer.DeeperParagraphNeeded
+  assertion b001 of [] = R.Answer.DeeperParagraphNeeded
+  assertion R.cites_742_6_a_15 of (H.eccn of 3, T.ProductGroup.B, 1) = R.Answer.NotCited
+  # 6A005: "RS applies to 6A005.d.7 and .e.4"
+  assertion a005 of [ T.ParagraphStep.Letter content 4; T.ParagraphStep.Numeral content 7 ]
+    = R.Answer.Cited
+  assertion a005 of [ T.ParagraphStep.Letter content 5; T.ParagraphStep.Numeral content 4 ]
+    = R.Answer.Cited
+  assertion a005 of [ T.ParagraphStep.Letter content 5; T.ParagraphStep.Numeral content 7 ]
+    = R.Answer.NotCitedForParagraph
+  assertion a005 of [ T.ParagraphStep.Letter content 4 ] = R.Answer.DeeperParagraphNeeded
+
+#[test] declaration scope NotReadableAndNoEntry:
+  output o content integer
+
+scope NotReadableAndNoEntry:
+  definition o equals 0
+  assertion R.cites_742_4_a_5 of (H.eccn of 3, T.ProductGroup.D, 1) = R.Answer.NotReadable
+  assertion R.cites_742_6_a_10 of (H.eccn_paragraph of 3, T.ProductGroup.D, 992,
+      [T.ParagraphStep.Letter content 1]) = R.Answer.NotReadable
+  assertion R.cites_742_6_a_15 of (H.eccn of 6, T.ProductGroup.E, 1) = R.Answer.NotReadable
+  # A mistyped number must not read as "not cited".
+  assertion R.cites_742_4_a_5 of (H.eccn of 3, T.ProductGroup.B, 911) = R.Answer.NoEntry
+  assertion R.cites_742_4_a_5 of (H.eccn of 11, T.ProductGroup.A, 1) = R.Answer.NoEntry
+  assertion R.cites_742_4_a_5 of T.Classification.Ear99 = R.Answer.NoEntry
+
+## 3E001 cites § 742.6(a)(15) only, but §§ 742.4(a)(5)(ii)(B)(1) and
+## 742.6(a)(10)(ii)(B)(1) name it, "for 'EUV' masks and reticles in ECCN 3B001.q".
+#[test] declaration scope NamedButNotCiting:
+  internal e001 content T.Classification
+  output o content integer
+
+scope NamedButNotCiting:
+  definition o equals 0
+  definition e001 equals H.eccn of 3, T.ProductGroup.E, 1
+  assertion R.cites_742_4_a_5 of e001 = R.Answer.NotCited
+  assertion R.cites_742_6_a_10 of e001 = R.Answer.NotCited
+  assertion R.cites_742_6_a_15 of e001 = R.Answer.NotReadable
+  assertion R.named_by_742_4_a_5_and_742_6_a_10_but_not_citing of e001
+  assertion not (R.named_by_742_4_a_5_and_742_6_a_10_but_not_citing of
+    (H.eccn of 3, T.ProductGroup.E, 901))
+```

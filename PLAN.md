@@ -499,13 +499,20 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
       ECCN and the paragraph stays the user's input.
     * **Done (issue #192): the text of the entries.** `tools/gen_ccl_entries.py`
       writes `ear/part_774/supp1_774_entries.json`: 641 entries by ECCN, and the text
-      between them (`README.md`, "CCL entry text"). Text only: nothing is read from it.
+      between them (`README.md`, "CCL entry text"). Text only.
       It fails unless the text written is the whole text of the supplement, in order.
       `sync_status.py` compares it with today's text, so a change to any entry makes the
       state `drifted`; the supplement had about 12 substantive amendment dates a year
       from 2022 to 2026. README question 164.
-    * **Open:** the section references (issue #193), the Country Chart columns (#194),
-      and LVS and GBS (#195), each with questions to decide first; ear-ala-web (#196).
+    * **Done (issue #193): the references to §§ 742.4(a)(5), 742.6(a)(10) and (a)(15).**
+      `tools/gen_ccl_section_references.py` writes the module
+      `Supp1_774_section_references`: 32 entries cite at least one of them. Decided with
+      the user on 2026-12-23: an entry that never cites a section is a "no", shown as
+      such, not a blank. An unknown ECCN is `NoEntry`, not a "no". Six entries are
+      refused. 3E001 is a "no" with a flag, because both sections name it although it
+      cites neither. The inputs stay inputs. README questions 165 and 166.
+    * **Open:** the Country Chart columns (#194), and LVS and GBS (#195), each with
+      questions to decide first; ear-ala-web (#196).
 
 ## Known issues in § 734.9 found so far
 

@@ -48,7 +48,9 @@ Prohibitions One and Three. Supplement no. 4 to part 742 is generated, and no. 7
 quoted without code. § 742.6(a) (regional stability license requirements) has a
 scope of its own too, used in the same way; the rest of § 742.6 is not modelled.
 The text of every entry of the Commerce Control List (supplement no. 1 to part 774)
-is generated for lookup by ECCN (see "CCL entry text"); no control is read from it yet.
+is generated for lookup by ECCN (see "CCL entry text"). From it the model reads which
+entries reference § 742.4(a)(5), § 742.6(a)(10) or (a)(15), as a suggestion for those
+inputs; no other control is read from it yet.
 § 746.8(a)(1) to (a)(3) (license requirements for Russia and Belarus, and for items
 that § 734.9(f) and (g) catch) have a scope, with the exclusions of (a)(12) that bear
 on them, used by General Prohibitions Three and Six; (a)(4) to (a)(8) are not
@@ -56,7 +58,7 @@ modelled. Supplement no. 3 to part 746 is generated.
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1094 tests pass.
+1098 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -125,6 +127,8 @@ ear/part_746/s746_8.catala_en       § 746.8(a)(1) to (a)(3), (a)(12): Russia an
 ear/part_746/supp3_746_countries.catala_en        GENERATED Supp. 3 to Part 746 country list
 ear/part_772/s772_1.catala_en       § 772.1 definitions (only those used so far)
 ear/part_774/supp1_774_entries.json  GENERATED text of the Commerce Control List, by ECCN
+ear/part_774/supp1_774_section_references.catala_en  GENERATED CCL entries that reference
+                                    §§ 742.4(a)(5), 742.6(a)(10) and (a)(15)
 ear/part_*/sync.toml                sync manifest for each Part
 source/ecfr/<date>/                 pinned eCFR XML the quotes come from
 tests/                              Catala test scopes (assertions) and shared helpers
@@ -133,6 +137,7 @@ tools/gen_country_chart.py          regenerates the Commerce Country Chart modul
 tools/gen_supp4_742.py              regenerates the Supp. 4 to Part 742 module
 tools/gen_supp3_746.py              regenerates the Supp. 3 to Part 746 module
 tools/gen_ccl_entries.py            regenerates the text of the CCL entries
+tools/gen_ccl_section_references.py regenerates the CCL section references module
 tools/sync_check.py                 checks quotes against the snapshot and eCFR
 tools/sync_status.py                writes the sync status file (see below)
 tools/setup_catala.sh               installs Catala 1.3.2
@@ -196,8 +201,7 @@ detected. The weekly `ecfr-drift` workflow is separate, and opens an issue.
 
 `ear/part_774/supp1_774_entries.json` holds the text of the 641 entries of the
 Commerce Control List (supplement no. 1 to part 774) as of the pinned date, to be
-looked up by ECCN. **It is text only.** The model reads no license requirement,
-License Exception or other control from it, and an ECCN's presence or absence there
+looked up by ECCN. **It is text only**, and an ECCN's presence or absence there
 says nothing about whether a license is required. Choosing the ECCN stays the user's
 input. This project is not legal advice.
 
@@ -217,6 +221,27 @@ pictures, so a page that does not show them must say that a formula is missing).
 Where text has superscripts or subscripts it is a list instead of a string, such as
 `["2 × 10", {"sup": "−4"}, " ohm cm"]`. **Show them as such**: joined up, this would
 read "2 × 10−4". Bold and italics are left out.
+
+## CCL section references
+
+`Supp1_774_section_references` suggests answers for three inputs: whether the ECCN's
+entry has a license requirement that references § 742.4(a)(5) (`cites_742_4_a_5`),
+§ 742.6(a)(10) (`cites_742_6_a_10`) or § 742.6(a)(15) (`cites_742_6_a_15`). Each takes
+a classification. No scope uses them: the user's input decides, and the suggestion
+belongs beside the entry's text.
+
+| Answer | Suggestion |
+|---|---|
+| `Cited` | yes |
+| `NotCited` | no: nothing in the entry's text references the section |
+| `NotCitedForParagraph` | no: the entry references it, for other paragraphs only |
+| `DeeperParagraphNeeded` | none: it holds for part of this paragraph (3B001.c.1, for example). Ask for a deeper one |
+| `NotReadable` | none: the entry references the section for a scope that is not read, such as "software" for another entry's items (3D001, 3D002, 3D992, 3E992; for (a)(15), 3E001 and 6E001). The user must read the entry |
+| `NoEntry` | none: EAR99, or no entry with that number. Whether the paragraph exists is not checked |
+
+**A "no" is about this one reference, never "no license required".** Where
+`named_by_742_4_a_5_and_742_6_a_10_but_not_citing` is true (3E001), the "no" needs a
+warning: see question 165.
 
 ## What the model does and does not decide
 
@@ -447,7 +472,7 @@ only as good as they are:
 | Whether 3D or 3E software or technology is "associated" with the listed 3B items (`associated_3d_3e_software_or_technology`) | § 740.2(a)(9)(i) | a judgment |
 | Whether the item is (a)(9)(ii)(A)'s associated software and technology, or is listed in (B) (`a9_ii_other_listed_item`) | § 740.2(a)(9)(ii) | classification and "for" qualifiers |
 | Headquarters countries of the entity the item goes to and of its ultimate parent (`recipient_headquarters`) | § 740.2(a)(9)(ii) | a fact about the parties |
-| For § 742.4(a): the item's Country Chart columns; whether its NS entry references § 742.4(a)(5); whether a 6A003.b.4.b camera has 111,000 or fewer elements and a frame rate of 60 Hz or less; whether a camera goes under a § 742.6(a)(2)(iii) or (v) authorization | § 742.4(a)(1) to (a)(3), (a)(5)(i) | Part 774 and § 742.6 are not modelled |
+| For § 742.4(a): the item's Country Chart columns; whether its NS entry references § 742.4(a)(5); whether a 6A003.b.4.b camera has 111,000 or fewer elements and a frame rate of 60 Hz or less; whether a camera goes under a § 742.6(a)(2)(iii) or (v) authorization | § 742.4(a)(1) to (a)(3), (a)(5)(i) | Part 774 and § 742.6 are not modelled; `Supp1_774_section_references` suggests an answer for the references |
 | Where the reexporting entity is located (`entity_location`; looked up in supplement no. 4 to part 742); whether that country has equivalent controls; where the entity and its ultimate parent are headquartered | § 742.4(a)(4)(ii); through it, § 734.4(a)(8) | facts about the entity, and "located" is not defined; equivalence is a judgment |
 | For a deemed export or reexport: whether the person was already employed as of September 6, 2024; whether they are a prohibited person under Part 744; whether the "software" or "technology" is for the items (B)(1) names | § 742.4(a)(5)(ii) | facts about the person; Part 744 is not modelled; classification |
 | For § 742.6(a): the item's Country Chart columns; for a 6A003.b.4.b camera, whether its frame rate is over 60 Hz, whether it has over 111,000 elements, whether it is to be embedded in a civil product, and whether it is fully packaged as a consumer-ready civil product | § 742.6(a)(1), (a)(2), (a)(4) | Part 774 is not modelled; facts about the item and its use |
@@ -459,7 +484,7 @@ only as good as they are:
 | Where the ultimate consignee, the end users and their ultimate parents are headquartered; whether the § 743.10 reporting requirements are followed | § 742.6(a)(6)(iii)(A)(1), Note 1 | facts about the parties; the reports are due after the transaction |
 | Whether the ultimate consignee and all end users are approved in supplement no. 8 to part 740 (`consignee_and_all_end_users_approved_in_uae`) | § 742.6(a)(6)(iii)(A)(2) | a list of entities, not modelled; some approvals expire |
 | Whether a .y item is for use in, with, or for the International Space Station | § 742.6(a)(7) | a fact about the use |
-| Whether the ECCN's RS entry references § 742.6(a)(10) or (a)(15) for the item; for a deemed export or reexport, the facts about the person listed for § 742.4(a)(5)(ii)(A) | § 742.6(a)(10), (a)(15) | Part 774 and Part 744 are not modelled; facts about the person |
+| Whether the ECCN's RS entry references § 742.6(a)(10) or (a)(15) for the item; for a deemed export or reexport, the facts about the person listed for § 742.4(a)(5)(ii)(A) | § 742.6(a)(10), (a)(15) | Part 774 and Part 744 are not modelled; facts about the person; `Supp1_774_section_references` suggests an answer for the references |
 | Whether the item goes to an entity with a Footnote 5 designation | § 742.6(a)(11) | Entity List |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
@@ -1391,6 +1416,18 @@ Supplement no. 1 to part 774, the Commerce Control List (text only)
     9A005, but that "the amendment could not be incorporated due to missing text". So
     the eCFR's text of 9A005 may not be the text in force. The file gives the eCFR's
     text and attaches the note to the entry. What does 9A005 say now?
+165. The deemed export exclusions of §§ 742.4(a)(5)(ii)(B)(1) and
+    742.6(a)(10)(ii)(B)(1) name 3E001, "for 'EUV' masks and reticles in ECCN 3B001.q",
+    and § 742.6(a)(10)(ii)(B)(2) names it for 3B001.c.1.a and c.1.c. That assumes that
+    the two sections require a license for this "technology". But they do so only
+    "when the ECCN includes" a requirement that references them, and 3E001 has none.
+    The suggestion for 3E001 is therefore "no" for both, with a flag. **This can hide a
+    worldwide license requirement** if a row is missing from 3E001. Is one missing, or
+    are the exclusions wider than the control?
+166. 3E992 covers "technology", but its two rows that reference § 742.4(a)(5) and
+    § 742.6(a)(10) apply to "'software' for equipment controlled by 3B001.c.1.a or
+    c.1.c", as do those of 3D992. Read literally, they cover nothing in 3E992. The
+    model gives no suggestion for it. Is "technology" meant?
 
 ## Contributing
 
