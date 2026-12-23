@@ -15,7 +15,7 @@
   "772.1"
  ],
  "last_successful_result": null,
- "model_commit": "e3ebab8f4702ca8b06e0dbc8f1327aebcac8ae74",
+ "model_commit": "bb192ec0cfaa03e9afa50771d6aa91caf2b43f50",
  "model_commit_date": "2026-12-23",
  "scope_note": "Covers only the text the model quotes, not the Commerce Control List (Part 774). A new section or paragraph that the model does not quote is not detected as drift. No person has reviewed the code against the regulation. This project is not legal advice."
 }
