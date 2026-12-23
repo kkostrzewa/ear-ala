@@ -811,7 +811,8 @@ them to the `Country` enumeration, like the Crimea region. The first limb
 names "the export or reexport", so a transfer (in-country) is not caught by
 it. The second limb (a license required by the limited sanctions on Russia or
 Belarus) names no activity, and is the input
-`license_required_by_limited_sanction` because § 746.8 is not modelled.
+`license_required_by_limited_sanction` because only § 746.8(a)(1) to (a)(3) are
+modelled (`S746_8`), and this scope is not connected to them.
 Whether Part 746 lists the exception is the input `listed_in_part_746`.
 
 ```catala

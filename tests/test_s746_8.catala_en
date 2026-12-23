@@ -1,0 +1,767 @@
+# Tests: § 746.8(a)(1) to (a)(3), Russia and Belarus license requirements
+
+> Using Ear_types as T
+
+> Using Supp1_740_country_groups as G
+
+> Using Supp3_746_countries as Supp3
+
+> Using S734_13
+
+> Using S746_8
+
+> Using Test_helpers as H
+
+Expected answers were worked out from the text quoted in
+`ear/part_746/s746_8.catala_en` before the tests were run. An empty list of
+requirements means only that (a)(1) to (a)(3) require no license.
+
+## (a)(1): any ECCN
+
+A U.S.-origin 3A991 item, controlled for AT reasons only, exported to Russia.
+
+```catala
+#[test] declaration scope EccnExportToRussia:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope EccnExportToRussia:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 991
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+Belarus, by reexport from a coalition country: the exclusion does not reach (a)(1), and the item is subject to the EAR in another way, so nothing is marked.
+
+```catala
+#[test] declaration scope EccnReexportToBelarus:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope EccnReexportToBelarus:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 991
+  definition r.destination equals G.Country.Belarus
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Germany
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+"To or within": a transfer in Russia.
+
+```catala
+#[test] declaration scope EccnTransferWithinRussia:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope EccnTransferWithinRussia:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 991
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+EAR99 has no ECCN. (a)(4) to (a)(8) may still apply; they are not modelled.
+
+```catala
+#[test] declaration scope Ear99ExportToRussia:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope Ear99ExportToRussia:
+  definition r.classification equals T.Classification.Ear99
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = []
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+(a)(1) does not name Crimea (§ 746.6 is not modelled).
+
+```catala
+#[test] declaration scope EccnExportToCrimea:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope EccnExportToCrimea:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.CrimeaRegionOfUkraine
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = []
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+Nor any other destination.
+
+```catala
+#[test] declaration scope EccnExportToKazakhstan:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope EccnExportToKazakhstan:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Kazakhstan
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = []
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+## (a)(2) and (a)(3): the FDP rules
+
+An item with an ECCN that § 734.9(f) catches, reexported to Russia: (a)(1) and (a)(2). Where it is shipped from is not stated, which could matter to (a)(2).
+
+```catala
+#[test] declaration scope FdpFReexportToRussia:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope FdpFReexportToRussia:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = [S746_8.Requirement.AnyEccn; S746_8.Requirement.RussiaBelarusCrimeaFdp]
+  assertion r.excluded = []
+  assertion r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+"To any destination": the item goes to Turkey, to be built into something for Russia. China, not a coalition country, is where it leaves from.
+
+```catala
+#[test] declaration scope FdpFToTurkey:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope FdpFToTurkey:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Turkiye
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  assertion r.requirements = [S746_8.Requirement.RussiaBelarusCrimeaFdp]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+To Crimea: (a)(2), not (a)(1).
+
+```catala
+#[test] declaration scope FdpFToCrimea:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope FdpFToCrimea:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.CrimeaRegionOfUkraine
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  assertion r.requirements = [S746_8.Requirement.RussiaBelarusCrimeaFdp]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+§ 734.9(g) sets no test on the item, so an EAR99 item needs a license under (a)(3).
+
+```catala
+#[test] declaration scope FdpGEar99:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope FdpGEar99:
+  definition r.classification equals T.Classification.Ear99
+  definition r.destination equals G.Country.UnitedArabEmirates
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  assertion r.requirements = [S746_8.Requirement.MilitaryEndUserFdp]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+Both rules catch the item.
+
+```catala
+#[test] declaration scope FdpBoth:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope FdpBoth:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn; S746_8.Requirement.RussiaBelarusCrimeaFdp; S746_8.Requirement.MilitaryEndUserFdp]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+An export from the United States is not named in (a)(2) or (a)(3).
+
+```catala
+#[test] declaration scope FdpNotAnExport:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope FdpNotAnExport:
+  definition r.classification equals T.Classification.Ear99
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = []
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+What § 734.18 or § 734.20 says is no export, reexport or transfer needs no license here.
+
+```catala
+#[test] declaration scope FdpNoActivity:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope FdpNoActivity:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.NoActivity
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+  }
+  assertion r.requirements = []
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+## (a)(12)(i): deemed exports and reexports
+
+(a)(1) does not apply to a deemed export.
+
+```catala
+#[test] declaration scope DeemedExport:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope DeemedExport:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.E, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals true
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.AnyEccn
+      -- exclusion: S746_8.Exclusion.DeemedExportOrReexport } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+Nor do (a)(1) to (a)(3) to a deemed reexport.
+
+```catala
+#[test] declaration scope DeemedReexport:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope DeemedReexport:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.E, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals true
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.AnyEccn
+      -- exclusion: S746_8.Exclusion.DeemedExportOrReexport };
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.DeemedExportOrReexport };
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.MilitaryEndUserFdp
+      -- exclusion: S746_8.Exclusion.DeemedExportOrReexport } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+## (a)(12)(ii): mass market encryption
+
+A 5A992.c item classified in accordance with § 740.17, for a wholly owned U.S. subsidiary in Russia.
+
+```catala
+#[test] declaration scope MassMarket5A992c:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarket5A992c:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 3]
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts but replace {
+    -- civil_end_user: S746_8.CivilEndUser.WhollyOwnedUs
+    -- classified_in_accordance_with_740_17: true
+  }
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.AnyEccn
+      -- exclusion: S746_8.Exclusion.MassMarketEncryption } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+The same for 5D992.c software, but not so classified: the license requirement stands.
+
+```catala
+#[test] declaration scope MassMarket5D992cNotClassified:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarket5D992cNotClassified:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.D, 992, [T.ParagraphStep.Letter content 3]
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts but replace {
+    -- civil_end_user: S746_8.CivilEndUser.WhollyOwnedUs
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+5A991 needs no such classification.
+
+```catala
+#[test] declaration scope MassMarket5A991:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarket5A991:
+  definition r.classification equals H.eccn of 5, T.ProductGroup.A, 991
+  definition r.destination equals G.Country.Belarus
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts but replace {
+    -- civil_end_user: S746_8.CivilEndUser.DiplomaticOrConsularA5OrA6
+  }
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.AnyEccn
+      -- exclusion: S746_8.Exclusion.MassMarketEncryption } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+No listed end user.
+
+```catala
+#[test] declaration scope MassMarketNoEndUser:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarketNoEndUser:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 3]
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts but replace {
+    -- classified_in_accordance_with_740_17: true
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+5A992.a is not listed.
+
+```catala
+#[test] declaration scope MassMarketOtherParagraph:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarketOtherParagraph:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 1]
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Export
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts but replace {
+    -- civil_end_user: S746_8.CivilEndUser.WhollyOwnedUs
+    -- classified_in_accordance_with_740_17: true
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+The exclusion lifts (a)(2) and (a)(3) too (README question 159).
+
+```catala
+#[test] declaration scope MassMarketLiftsFdp:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarketLiftsFdp:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 3]
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+    -- civil_end_user: S746_8.CivilEndUser.WhollyOwnedA5OrA6
+    -- classified_in_accordance_with_740_17: true
+  }
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.AnyEccn
+      -- exclusion: S746_8.Exclusion.MassMarketEncryption };
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.MassMarketEncryption };
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.MilitaryEndUserFdp
+      -- exclusion: S746_8.Exclusion.MassMarketEncryption } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+To another destination it lifts nothing.
+
+```catala
+#[test] declaration scope MassMarketOtherDestination:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarketOtherDestination:
+  definition r.classification equals H.eccn_paragraph of 5, T.ProductGroup.A, 992, [T.ParagraphStep.Letter content 3]
+  definition r.destination equals G.Country.Turkiye
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+    -- civil_end_user: S746_8.CivilEndUser.WhollyOwnedA5OrA6
+    -- classified_in_accordance_with_740_17: true
+  }
+  assertion r.requirements = [S746_8.Requirement.RussiaBelarusCrimeaFdp; S746_8.Requirement.MilitaryEndUserFdp]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+EAR99 software is not coded: (a)(3) stands (README question 160).
+
+```catala
+#[test] declaration scope MassMarketEar99Software:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope MassMarketEar99Software:
+  definition r.classification equals T.Classification.Ear99
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.China
+    -- civil_end_user: S746_8.CivilEndUser.WhollyOwnedUs
+    -- classified_in_accordance_with_740_17: true
+  }
+  assertion r.requirements = [S746_8.Requirement.MilitaryEndUserFdp]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+## (a)(12)(iii): coalition countries
+
+An item subject to the EAR only through § 734.9(f), from Germany to Russia. (a)(2) is lifted and (a)(1) stands, on the literal reading (README question 157).
+
+```catala
+#[test] declaration scope CoalitionEccnToRussia:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope CoalitionEccnToRussia:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Germany
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion r.a_1_despite_coalition_exclusion
+```
+
+The same, also subject to the EAR in another way, for example above the *de minimis* level. (a)(1) then does not rest on that reading.
+
+```catala
+#[test] declaration scope CoalitionEccnToRussiaOtherGround:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope CoalitionEccnToRussiaOtherGround:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals true
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Germany
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn]
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+An EAR99 item of supplement no. 7: nothing is left of (a)(1) to (a)(3).
+
+```catala
+#[test] declaration scope CoalitionEar99ToRussia:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope CoalitionEar99ToRussia:
+  definition r.classification equals T.Classification.Ear99
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.SouthKorea
+  }
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+From Taiwan to Turkey: both FDP requirements are lifted.
+
+```catala
+#[test] declaration scope CoalitionToTurkey:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope CoalitionToTurkey:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Turkiye
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Taiwan
+  }
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.RussiaBelarusCrimeaFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry };
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.MilitaryEndUserFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+The country is not stated: the requirements stand, and the answer says so.
+
+```catala
+#[test] declaration scope CoalitionNotStated:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope CoalitionNotStated:
+  definition r.classification equals T.Classification.Ear99
+  definition r.destination equals G.Country.Turkiye
+  definition r.activity equals S734_13.Activity.Reexport
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = [S746_8.Requirement.RussiaBelarusCrimeaFdp; S746_8.Requirement.MilitaryEndUserFdp]
+  assertion r.excluded = []
+  assertion r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+A transfer within a coalition country. The country shipped from plays no part.
+
+```catala
+#[test] declaration scope CoalitionTransferWithinGermany:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope CoalitionTransferWithinGermany:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals false
+  definition r.subject_under_734_9_g equals true
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts
+  assertion r.requirements = []
+  assertion r.excluded = [
+    S746_8.ExcludedRequirement {
+      -- requirement: S746_8.Requirement.MilitaryEndUserFdp
+      -- exclusion: S746_8.Exclusion.CoalitionCountry } ]
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+A transfer within Russia is not one within a coalition country, wherever the item came from.
+
+```catala
+#[test] declaration scope CoalitionTransferWithinRussia:
+  r scope S746_8.RussiaBelarusRequirements
+
+scope CoalitionTransferWithinRussia:
+  definition r.classification equals H.eccn of 3, T.ProductGroup.A, 1
+  definition r.destination equals G.Country.Russia
+  definition r.activity equals S734_13.Activity.TransferInCountry
+  definition r.deemed equals false
+  definition r.subject_under_734_9_f equals true
+  definition r.subject_under_734_9_g equals false
+  definition r.subject_on_other_ground equals false
+  definition r.facts equals H.no_russia_facts but replace {
+    -- shipped_from: S746_8.ShippedFrom.Country content G.Country.Germany
+  }
+  assertion r.requirements = [S746_8.Requirement.AnyEccn; S746_8.Requirement.RussiaBelarusCrimeaFdp]
+  assertion r.excluded = []
+  assertion not r.coalition_exclusion_not_determined
+  assertion not r.a_1_despite_coalition_exclusion
+```
+
+## Supplement no. 3
+
+Israel and Turkey are not on the list; Liechtenstein, Cyprus and Malta are.
+
+```catala
+#[test] declaration scope Supplement3:
+  output listed content list of boolean
+
+scope Supplement3:
+  definition listed equals [
+    Supp3.in_supplement_3 of G.Country.Liechtenstein;
+    Supp3.in_supplement_3 of G.Country.Cyprus;
+    Supp3.in_supplement_3 of G.Country.Malta;
+    Supp3.in_supplement_3 of G.Country.UnitedKingdom;
+    Supp3.in_supplement_3 of G.Country.Israel;
+    Supp3.in_supplement_3 of G.Country.Turkiye ]
+  assertion listed = [true; true; true; true; false; false]
+```

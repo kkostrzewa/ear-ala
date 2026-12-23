@@ -375,10 +375,10 @@ status = "implemented"
 in_force = "yes"
 in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
 code_reviewed_against = "sha256:74386e1ed56691dc"
-code_hash = "sha256:955513ce2f25047a"
-reviewed_by = "Claude, 2026-12-22. Not yet reviewed by a person."
-depends_on = ["736.2(b)", "734.3(a)(4)", "734.3(a)(5)", "742.4(a)", "742.6(a)", "code:s742_4.catala_en", "code:s742_6.catala_en", "code:s736_2.catala_en"]
-drafting_notes = "Reexport (including export from abroad) or transfer (in-country) of an item subject to the EAR under § 734.9. Decided with the maintainer (issue #171): of 'a license requirement in part 736, 742, 744, 746, or 764', §§ 742.4(a) and 742.6(a) are read, and GP 3 applies when either requires a license. Otherwise it is not modelled when § 734.9 catches the item, and does not apply when out of scope. The list names Part 736 itself and not Part 738, so an 'X' on the Country Chart and § 738.3(a)(1) are not enough by themselves. README questions 51 and 142."
+code_hash = "sha256:2bed3e58485f5366"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["746.8(a)", "736.2(b)", "734.3(a)(4)", "734.3(a)(5)", "742.4(a)", "742.6(a)", "code:s742_4.catala_en", "code:s742_6.catala_en", "code:s736_2.catala_en"]
+drafting_notes = "Reexport (including export from abroad) or transfer (in-country) of an item subject to the EAR under § 734.9. Decided with the maintainer (issue #171): of 'a license requirement in part 736, 742, 744, 746, or 764', §§ 742.4(a) and 742.6(a) are read, and GP 3 applies when either requires a license. Otherwise it is not modelled when § 734.9 catches the item, and does not apply when out of scope. The list names Part 736 itself and not Part 738, so an 'X' on the Country Chart and § 738.3(a)(1) are not enough by themselves. README questions 51 and 142. A requirement of § 746.8(a)(1) to (a)(3) counts too; where (a)(12) lifts it and nothing else stands, not modelled. Decided with the user on 2026-12-23: README question 161."
 guidance = []
 
 [[paragraph]]
@@ -396,7 +396,37 @@ depends_on = []
 drafting_notes = "License Exceptions (Part 740), and the restrictions of § 740.2 and § 744.11(a), not modelled yet."
 guidance = []
 
+[[paragraph]]
+cite = "736.2(b)(6)(i)"
+source = "736.2"
+file = "s736_2.catala_en"
+text_hash = "sha256:34940cc599c35501"
+status = "implemented"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:34940cc599c35501"
+code_hash = "sha256:e1aefd896c17c12f"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = ["746.8(a)", "code:s736_2.catala_en"]
+drafting_notes = "Partly modelled: applies where § 746.8(a)(1) to (a)(3) require a license to Russia, Belarus or the Crimea region of Ukraine, and is otherwise not modelled, never 'does not apply'. Decided with the user on 2026-12-23: README question 161. The text says 'subject to controls under part 734 as both are described at part 746'; read as controls described in part 746."
+guidance = []
+
+[[paragraph]]
+cite = "736.2(b)(6)(ii)"
+source = "736.2"
+file = "s736_2.catala_en"
+text_hash = "sha256:58d211d2609b194a"
+status = "out_of_scope"
+in_force = "yes"
+in_force_source = "eCFR text as of 2026-12-15; no suspension of this paragraph known"
+code_reviewed_against = "sha256:58d211d2609b194a"
+code_hash = "sha256:e3b0c44298fc1c14"
+reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
+depends_on = []
+drafting_notes = "License Exceptions that part 746 authorizes are not modelled (§ 746.8(c): issue #69)."
+guidance = []
+
 [[code]]
 file = "s736_2.catala_en"
-code_hash = "sha256:5d1642f9d8df81ad"
+code_hash = "sha256:886205f2e7d17c27"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."

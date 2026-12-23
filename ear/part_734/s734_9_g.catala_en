@@ -18,7 +18,7 @@ Which entities are on the Entity List with footnote 3 is a lookup in supplement
 no. 4 to part 744. It stays an input, as does "knowledge". The rule tests no
 destination: despite its name, Russia and Belarus are not in its two scopes, and
 an item going anywhere can be caught. The destination rule is (f), and an item
-can meet both. The license requirements of § 746.8 are not modelled yet.
+can meet both. The license requirement is § 746.8(a)(3) (`S746_8`).
 
 ```catala-metadata
 declaration scope RuleRussiaBelarusMilitary:

@@ -22,6 +22,8 @@
 
 > Using S742_6
 
+> Using S746_8
+
 > Include: s736_1.catala_en
 
 Source: eCFR, 15 CFR 736.2, as of 2026-12-15. See `VERSION.md`.
@@ -45,9 +47,13 @@ points to: GP 1 through the Commerce Country Chart (§ 738.4) and the national
 security and regional stability requirements of §§ 742.4(a) and 742.6(a)
 (decided in issue #164), GP 2 through
 de minimis (§ 734.4, via § 734.3), GP 3 through the Foreign-Direct Product
-rules (§ 734.9, via § 734.3) and §§ 742.4(a) and 742.6(a) (issue #171). General Prohibitions Four to Ten are
-`NotModelled` until Parts 744 and 746 and the denial orders are (issues #108
-and #109). Their paragraphs are not quoted yet.
+rules (§ 734.9, via § 734.3), §§ 742.4(a) and 742.6(a) (issue #171) and
+§ 746.8(a)(1) to (a)(3) (issue #68). GP 6 (embargoes) `Applies` where
+§ 746.8(a)(1) to (a)(3) require a license to Russia, Belarus or the temporarily
+occupied Crimea region of Ukraine, and is otherwise `NotModelled`. The rest of
+General Prohibitions Four to Ten are `NotModelled` until Parts 744 and 746 and
+the denial orders are (issues #108 and #109), and their paragraphs are not quoted
+yet.
 
 ## The facts the top-level scope needs
 
@@ -67,6 +73,9 @@ top-level scope needs:
 * `rs_facts`: the facts § 742.6(a) takes (`S742_6.RsFacts`). § 742.4(a) takes
   those they share from here too, so they are entered once.
 * `ns_facts`: the two facts only § 742.4(a) takes.
+* `russia_facts`: the facts § 746.8(a) takes (`S746_8.Facts`). Its `shipped_from`
+  is asked separately from `rs_facts.exported_from`, because a blank answer has to
+  be told apart from a stated one.
 
 `subject_under_734_4_a_9_or_734_9_e_3` is not an input. § 742.6(a)(11) asks
 for it, and the model works it out from what §§ 734.3(a)(3)(i) and 734.3(a)(4)
@@ -144,12 +153,14 @@ declaration scope GeneralProhibitions:
   input chart_facts content ChartFacts
   input ns_facts content NsOnlyFacts
   input rs_facts content S742_6.RsFacts
+  input russia_facts content S746_8.Facts
   items_subject scope S734_3.ItemsSubjectToEar
   ## § 734.4 as if (a)(8) did not reach the item.
   de_minimis_without_a_8 scope S734_4.DeMinimis
   chart scope S738_4.CountryChart
   ns scope S742_4.NationalSecurityRequirement
   rs scope S742_6.RegionalStabilityRequirement
+  russia scope S746_8.RussiaBelarusRequirements
   output subject_to_ear condition
   output controlled_for_a_reason condition
   output chart_outcome content S738_4.Outcome
@@ -164,6 +175,14 @@ declaration scope GeneralProhibitions:
   output ns_hong_kong_not_determined content list of S742_4.Requirement
   output rs_hong_kong_not_determined content list of S742_6.Requirement
   output general_order_6_to_check content boolean
+  ## What § 746.8(a)(1) to (a)(3) require, whichever general prohibition (if any)
+  ## reaches the transaction, and what (a)(12) lifted. Empty for an item not subject
+  ## to the EAR. **Empty never means that no license is required**: (a)(4) to (a)(8)
+  ## are not modelled. The two booleans are explained in S746_8.
+  output russia_requirements content list of S746_8.Requirement
+  output russia_excluded content list of S746_8.ExcludedRequirement
+  output russia_coalition_exclusion_not_determined content boolean
+  output russia_a_1_despite_coalition_exclusion content boolean
   ## For § 742.6(a)(11): § 734.4(a)(9) or § 734.9(e)(3) makes the item subject
   ## to the EAR, whatever else does.
   output subject_under_734_4_a_9_or_734_9_e_3 content boolean
@@ -221,7 +240,8 @@ U.S.-origin item within China: GP 1 to 3 are then `DoesNotApply`, but the
 requirement is in `ns_requirements` or `rs_requirements` (decided with the user
 on 2026-12-22, issue #164; README question 140).
 
-General Prohibitions Four to Ten are not modelled.
+General Prohibitions Four, Five and Seven to Ten are not modelled. GP 6 is under
+§ 736.2(b)(6), below.
 
 ```catala-metadata
 declaration activity_734_13 content S734_13.Activity
@@ -361,13 +381,42 @@ scope GeneralProhibitions:
     subject_to_ear and
     (ns.general_order_6_to_check or rs.general_order_6_to_check)
 
+  definition russia.classification equals item.classification
+  definition russia.destination equals destination
+  definition russia.activity equals activity_734_13 of activity
+  definition russia.deemed equals deemed
+  definition russia.facts equals russia_facts
+  definition russia.subject_under_734_9_f equals
+    items_subject.a4_a5_foreign_direct_product and
+    (exists f among items_subject.fdp_rules such that
+       f = S734_9.FdpRule.RussiaBelarusCrimea)
+  definition russia.subject_under_734_9_g equals
+    items_subject.a4_a5_foreign_direct_product and
+    (exists f among items_subject.fdp_rules such that
+       f = S734_9.FdpRule.RussiaBelarusMilitary)
+  definition russia.subject_on_other_ground equals
+    (exists g among items_subject.grounds such that
+       not (g = S734_3.Ground.ForeignDirectProduct)) or
+    (items_subject.a4_a5_foreign_direct_product and
+     (exists f among items_subject.fdp_rules such that
+        not (f = S734_9.FdpRule.RussiaBelarusCrimea or
+             f = S734_9.FdpRule.RussiaBelarusMilitary)))
+
+  definition russia_requirements equals
+    if subject_to_ear then russia.requirements else []
+  definition russia_excluded equals
+    if subject_to_ear then russia.excluded else []
+  definition russia_coalition_exclusion_not_determined equals
+    subject_to_ear and russia.coalition_exclusion_not_determined
+  definition russia_a_1_despite_coalition_exclusion equals
+    subject_to_ear and russia.a_1_despite_coalition_exclusion
+
   definition license_to_all_destinations equals
     subject_to_ear and
     S738_4.license_to_all_destinations of item.classification, rs_facts.for_items
 
   definition gp4 equals Outcome.NotModelled
   definition gp5 equals Outcome.NotModelled
-  definition gp6 equals Outcome.NotModelled
   definition gp7 equals Outcome.NotModelled
   definition gp8 equals Outcome.NotModelled
   definition gp9 equals Outcome.NotModelled
@@ -537,8 +586,8 @@ The input `destination`, a row of the Country Chart (§ 738.3(b)).
 
 (5) Conduct. Conduct such as contracting, financing, and freight forwarding in support of a proliferation project or a 'military-intelligence end use' or a 'military-intelligence end user,' as described in part 744 of the EAR.
 
-End user, end use and conduct matter for General Prohibitions Four to Ten,
-which are not modelled. § 734.9's own end-use and party facts are inputs
+End user, end use and conduct matter for General Prohibitions Four to Ten, of
+which only part of GP 6 is modelled. § 734.9's own end-use and party facts are inputs
 there (`transaction`).
 
 ## § 736.2(b) The general prohibitions
@@ -798,15 +847,20 @@ transfer (in-country) of an item subject to the EAR under § 734.9
 (§ 734.3(a)(4) and (a)(5)). An export from the United States is not named.
 
 The second condition is "subject to a license requirement in part 736, 742,
-744, 746, or 764". Of those Parts, only §§ 742.4(a) and 742.6(a) are read here.
-Decided with the user on 2026-12-22 (issue #171):
+744, 746, or 764". Of those Parts, only §§ 742.4(a), 742.6(a) and 746.8(a)(1) to
+(a)(3) are read here. Decided with the user on 2026-12-22 (issue #171), and on
+2026-12-23 for § 746.8 (issue #68):
 
-* GP 3 applies when either section requires a license, whichever FDP rule
+* GP 3 applies when any of them requires a license, whichever FDP rule
   caught the item, on the Country Chart or not. For Cuba, Iran and North Korea
   too, as in GP 1 (README question 138).
 * Otherwise GP 3 is `NotModelled` for an item in scope, never `DoesNotApply`:
-  each FDP rule points to a license requirement of its own (for example § 744.11
-  or § 746.8), and the rest of those Parts is not modelled.
+  each FDP rule points to a license requirement of its own (for example
+  § 744.11), and the rest of those Parts is not modelled.
+* So too when an exclusion of § 746.8(a)(12) lifts the requirement: GP 3 is
+  `NotModelled`, unless another requirement stands, because § 746.8(a)(4) to
+  (a)(8) and Part 744 may still require a license. `russia_excluded` names the
+  exclusion.
 * The list does not name Part 738. So an "X" on the chart and the ECCNs of
   § 738.3(a)(1) are not enough by themselves (README questions 51 and 142). Nor
   is a requirement that depends on whether Hong Kong is treated as China.
@@ -823,7 +877,8 @@ scope GeneralProhibitions:
 
   definition gp3 equals
     if not gp3_in_scope then Outcome.DoesNotApply
-    else if number of ns_requirements > 0 or number of rs_requirements > 0
+    else if number of ns_requirements > 0 or number of rs_requirements > 0 or
+            number of russia_requirements > 0
     then Outcome.Applies
     else Outcome.NotModelled
 ```
@@ -834,3 +889,42 @@ scope GeneralProhibitions:
 
 License Exceptions (Part 740) and the restrictions of § 740.2 and
 § 744.11(a) are not modelled yet.
+
+### General Prohibition Six
+
+General Prohibitions Four and Five are not quoted yet (issue #108).
+
+#### § 736.2(b)(6)(i)
+
+(6) General Prohibition Six—Export, reexport, and transfer (in-country) to embargoed destinations (Embargo). (i) You may not, without a license or license exception or portion thereof that is specifically listed in the license exceptions paragraph pertaining to a particular sanctioned country or region in part 746 of the EAR, export, reexport, or transfer (in-country) any item subject to the EAR to a country or region (e.g., the Crimea region of Ukraine and covered regions of Ukraine) that is embargoed by the United States or otherwise made subject to controls under part 734 as both are described at part 746 of the EAR. Each section in part 746 specifies whether the license requirements extend to exports, reexports, and transfers (in-country).
+
+Decided with the user on 2026-12-23 (issue #68; README question 161): GP 6
+`Applies` when § 746.8(a)(1), (a)(2) or (a)(3) requires a license and the
+destination is Russia, Belarus or the temporarily occupied Crimea region of
+Ukraine. Those are countries or regions "otherwise made subject to controls"
+described in part 746, though § 746.1(a) lists only Cuba, Iran and North Korea as
+under comprehensive controls. The same requirement can count under GP 3 too.
+
+(a)(2) and (a)(3) also reach items on their way to other destinations, for example
+a part to be built into equipment for Russia. GP 6 speaks of an item sent "to" such
+a country or region, so there they count under GP 3 only.
+
+In every other case GP 6 is `NotModelled`, never `DoesNotApply`: the rest of
+§ 746.8(a) and §§ 746.2 to 746.7 are not modelled.
+
+```catala
+scope GeneralProhibitions:
+  definition gp6 equals
+    if number of russia_requirements > 0 and
+       (destination = G.Country.Russia or destination = G.Country.Belarus or
+        destination = G.Country.CrimeaRegionOfUkraine)
+    then Outcome.Applies
+    else Outcome.NotModelled
+```
+
+#### § 736.2(b)(6)(ii)
+
+(ii) License exceptions to General Prohibition Six are described in part 746 of the EAR, on Embargoes and Other Special Controls. Unless a license exception or other authorization is authorized in part 746 of the EAR, the license exceptions described in part 740 of the EAR are not available to overcome this general prohibition.
+
+Which License Exceptions part 746 authorizes is not modelled (for § 746.8, its
+paragraph (c), issue #69). Where GP 3 and GP 6 both apply, each has to be overcome.

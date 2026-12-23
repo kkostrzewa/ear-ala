@@ -968,7 +968,7 @@ code_reviewed_against = "sha256:a6cded8c8e3ba925"
 code_hash = "sha256:3b6b0619fcc2f137"
 reviewed_by = "Claude, 2026-12-21. Not yet reviewed by a person."
 depends_on = []
-drafting_notes = "No end-user test. The Russia/Belarus military end-user rule is (g); an item can meet both. Exclusions and license exceptions are in 746.8, not modelled."
+drafting_notes = "No end-user test. The Russia/Belarus military end-user rule is (g); an item can meet both. The license requirement and exclusions are in 746.8(a)(2) and (a)(12); the license exceptions, in 746.8(c), are not modelled."
 guidance = []
 
 [[paragraph]]
@@ -1094,7 +1094,7 @@ code_reviewed_against = "sha256:f0836496b9030203"
 code_hash = "sha256:6f9f51057506784d"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["734.9(g)(1)", "734.9(g)(2)", "code:s734_9.catala_en"]
-drafting_notes = "The last two sentences (50 percent ownership) are stayed and not coded: only an entity that carries footnote 3 itself counts, as for (e). Check again on 2027-01-10: the text may not change if the stay lapses (README question 154). The scopes name no destination, although the title names Russia and Belarus. License requirements are in 746.8(a)(3), not modelled."
+drafting_notes = "The last two sentences (50 percent ownership) are stayed and not coded: only an entity that carries footnote 3 itself counts, as for (e). Check again on 2027-01-10: the text may not change if the stay lapses (README question 154). The scopes name no destination, although the title names Russia and Belarus. The license requirement is in 746.8(a)(3)."
 guidance = []
 
 [[paragraph]]

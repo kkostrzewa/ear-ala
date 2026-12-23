@@ -12,6 +12,8 @@
 
 > Using S734_3
 
+> Using S746_8
+
 ```catala-metadata
 declaration eccn content T.Classification
   depends on cat content integer, grp content T.ProductGroup, num content integer
@@ -165,5 +167,17 @@ declaration foreign_made content S734_3.ScopeFacts
     -- fundamental_research: S734_3.no_fundamental_research
     -- patents: S734_3.no_patent
     -- standards: S734_3.no_standards_activity
+  }
+```
+
+## Facts for § 746.8(a)
+
+```catala-metadata
+## Nothing stated: no exclusion of § 746.8(a)(12)(ii) or (iii) applies to a reexport.
+declaration no_russia_facts content S746_8.Facts
+  equals S746_8.Facts {
+    -- shipped_from: S746_8.ShippedFrom.NotStated
+    -- civil_end_user: S746_8.CivilEndUser.NoneOfThese
+    -- classified_in_accordance_with_740_17: false
   }
 ```
