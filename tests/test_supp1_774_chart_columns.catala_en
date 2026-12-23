@@ -1,0 +1,157 @@
+# Tests: Country Chart columns of the CCL entries
+
+> Using Ear_types as T
+
+> Using Supp1_738_country_chart as C
+
+> Using Supp1_774_chart_columns as R
+
+> Using Test_helpers as H
+
+Expected answers were read from the entries' own tables, in
+`ear/part_774/supp1_774_entries.json`. The generator, and what it refuses, is tested in
+`tools/test_gen_ccl_chart_columns.py`.
+
+```catala
+declaration l content T.ParagraphStep
+  depends on i content integer
+  equals T.ParagraphStep.Letter content i
+
+declaration n content T.ParagraphStep
+  depends on i content integer
+  equals T.ParagraphStep.Numeral content i
+
+declaration a content T.ProductGroup equals T.ProductGroup.A
+declaration b content T.ProductGroup equals T.ProductGroup.B
+
+## Columns only: nothing outside the chart.
+declaration only content R.Answer
+  depends on columns content list of C.Column
+  equals R.Answer.Read content R.Requirements {
+    -- columns: columns
+    -- refers_to_other_provision: false
+    -- refers_beyond_742_4_a_and_742_6_a: false
+    -- states_requirement_in_words: false
+    -- literal_reading_of_9a604_y: false }
+
+declaration outside content R.Answer
+  depends on columns content list of C.Column, beyond content boolean,
+    in_words content boolean
+  equals R.Answer.Read content R.Requirements {
+    -- columns: columns
+    -- refers_to_other_provision: true
+    -- refers_beyond_742_4_a_and_742_6_a: beyond
+    -- states_requirement_in_words: in_words
+    -- literal_reading_of_9a604_y: false }
+
+#[test] declaration scope ChartWholeEntries:
+  output o content integer
+
+scope ChartWholeEntries:
+  definition o equals 0
+  assertion R.requirements of (H.eccn of 2, b, 993) = only of [ C.Column.AT1 ]
+  assertion R.requirements of (H.eccn of 2, T.ProductGroup.D, 2)
+    = only of [ C.Column.NS1; C.Column.NP1; C.Column.AT1 ]
+  # Every row covers the entire entry, so a paragraph has the same answer.
+  assertion R.requirements of (H.eccn_paragraph of 2, T.ProductGroup.D, 2, [ l of 1 ])
+    = only of [ C.Column.NS1; C.Column.NP1; C.Column.AT1 ]
+  # 0C617: a UN row counts as a reference to another provision.
+  assertion R.requirements of (H.eccn of 0, T.ProductGroup.C, 617)
+    = outside of [ C.Column.NS1; C.Column.RS1; C.Column.AT1 ], true, false
+  # 0B999: no column at all. The requirements are in words.
+  assertion R.requirements of (H.eccn of 0, b, 999) = outside of [], true, true
+  # 3C909: §§ 742.4(a)(5) and 742.6(a)(10) only, which S736_2 reads itself.
+  assertion R.requirements of (H.eccn of 3, T.ProductGroup.C, 909)
+    = outside of [ C.Column.AT1 ], false, true
+  # 3B993: its table cites § 742.6(a)(11) only, but "Related Controls" says that
+  # additional controls apply under §§ 744.11 and 744.23.
+  assertion R.requirements of (H.eccn of 3, b, 993)
+    = outside of [ C.Column.AT1 ], true, false
+
+## 0A617.y: only .y falls under § 742.6(a)(7), and it is outside the NS, RS and UN rows.
+#[test] declaration scope ChartExceptParagraph:
+  output o content integer
+
+scope ChartExceptParagraph:
+  definition o equals 0
+  assertion R.requirements of (H.eccn_paragraph of 0, a, 617, [ l of 1 ])
+    = outside of [ C.Column.NS1; C.Column.RS1; C.Column.AT1 ], true, false
+  assertion R.requirements of (H.eccn_paragraph of 0, a, 617, [ l of 25 ])
+    = outside of [ C.Column.AT1 ], false, true
+  assertion R.requirements of (H.eccn_paragraph of 0, a, 617, [ l of 25; n of 1 ])
+    = outside of [ C.Column.AT1 ], false, true
+  assertion R.requirements of (H.eccn of 0, a, 617) = R.Answer.DeeperParagraphNeeded
+  # The entry lists no paragraph .z: a mistyped paragraph must not read as .a does.
+  assertion R.requirements of (H.eccn_paragraph of 0, a, 617, [ l of 26 ])
+    = R.Answer.ParagraphNotListed
+
+## 3B001: "NS applies to 3B001.a.1 to a.3, b, e, f.2 to f.4, g to j", and so on.
+#[test] declaration scope ChartRangesAndDepth:
+  internal b001 content R.Answer
+    depends on p content list of T.ParagraphStep
+  output o content integer
+
+scope ChartRangesAndDepth:
+  definition o equals 0
+  definition b001 of p equals R.requirements of (H.eccn_paragraph of 3, b, 1, p)
+  assertion b001 of [ l of 1; n of 2 ] = only of [ C.Column.NS2; C.Column.AT1 ]
+  assertion b001 of [ l of 8 ] = only of [ C.Column.NS2; C.Column.AT1 ]
+  assertion b001 of [ l of 1; n of 4 ] = outside of [ C.Column.AT1 ], false, true
+  assertion b001 of [ l of 12 ] = outside of [ C.Column.AT1 ], false, true
+  assertion b001 of [ l of 3; n of 1; l of 1 ] = outside of [ C.Column.AT1 ], false, true
+  assertion b001 of [ l of 1 ] = R.Answer.DeeperParagraphNeeded
+  # c.1.a has controls of its own, so c and c.1 are not specific enough.
+  assertion b001 of [ l of 3 ] = R.Answer.DeeperParagraphNeeded
+  assertion b001 of [ l of 3; n of 1 ] = R.Answer.DeeperParagraphNeeded
+  assertion b001 of [] = R.Answer.DeeperParagraphNeeded
+
+## None of these gives a suggestion.
+#[test] declaration scope ChartNoSuggestion:
+  output o content integer
+
+scope ChartNoSuggestion:
+  definition o equals 0
+  # 1B233: both rows apply to 1B233.b only.
+  assertion R.requirements of (H.eccn_paragraph of 1, b, 233, [ l of 1 ]) = R.Answer.NoRow
+  assertion R.requirements of (H.eccn_paragraph of 1, b, 233, [ l of 2; n of 1 ])
+    = only of [ C.Column.NP1; C.Column.AT1 ]
+  # The traps of issue #194: a requirement in a note, a "Reason for Control" line that
+  # disagrees with the table, a scope set by another ECCN or by a threshold.
+  assertion R.requirements of (H.eccn of 0, a, 501) = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn_paragraph of 0, a, 501, [ l of 25; n of 7 ])
+    = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn of 6, a, 992) = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn of 1, T.ProductGroup.C, 351) = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn of 9, a, 515) = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn of 3, a, 232) = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn of 1, T.ProductGroup.E, 1) = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn of 7, a, 1) = R.Answer.NotReadable
+  assertion R.requirements of (H.eccn of 9, T.ProductGroup.D, 515) = R.Answer.NotReadable
+  # "Subject to the ITAR", with no table.
+  assertion R.requirements of (H.eccn of 9, a, 7) = R.Answer.NotReadable
+  # No such entry
+  assertion R.requirements of (H.eccn of 3, b, 911) = R.Answer.NoEntry
+  assertion R.requirements of (H.eccn of 11, a, 1) = R.Answer.NoEntry
+  assertion R.requirements of T.Classification.Ear99 = R.Answer.NoEntry
+
+## 9A604.y is read literally: NS and RS Column 1 apply to the "entire entry".
+#[test] declaration scope Chart9A604y:
+  internal y content R.Requirements
+  output o content integer
+
+scope Chart9A604y:
+  definition o equals 0
+  definition y equals R.Requirements {
+    -- columns: [ C.Column.NS1; C.Column.RS1; C.Column.AT1 ]
+    -- refers_to_other_provision: true
+    -- refers_beyond_742_4_a_and_742_6_a: true
+    -- states_requirement_in_words: true
+    -- literal_reading_of_9a604_y: true }
+  assertion R.requirements of (H.eccn_paragraph of 9, a, 604, [ l of 25 ])
+    = R.Answer.Read content y
+  assertion R.requirements of (H.eccn_paragraph of 9, a, 604, [ l of 25; n of 1 ])
+    = R.Answer.Read content y
+  # .c is not flagged: every row that reaches it says so.
+  assertion R.requirements of (H.eccn_paragraph of 9, a, 604, [ l of 3 ])
+    = outside of [ C.Column.NS1; C.Column.RS1; C.Column.MT1; C.Column.AT1 ], true, false
+```
