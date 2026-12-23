@@ -48,7 +48,7 @@ scope of its own too, used in the same way; the rest of § 742.6 is not modelled
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1011 tests pass.
+1015 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -406,7 +406,7 @@ only as good as they are:
 | Whether the ultimate consignee and all end users are approved in supplement no. 8 to part 740 (`consignee_and_all_end_users_approved_in_uae`) | § 742.6(a)(6)(iii)(A)(2) | a list of entities, not modelled; some approvals expire |
 | Whether a .y item is for use in, with, or for the International Space Station | § 742.6(a)(7) | a fact about the use |
 | Whether the ECCN's RS entry references § 742.6(a)(10) or (a)(15) for the item; for a deemed export or reexport, the facts about the person listed for § 742.4(a)(5)(ii)(A) | § 742.6(a)(10), (a)(15) | Part 774 and Part 744 are not modelled; facts about the person |
-| Whether the item goes to an entity with a Footnote 5 designation; whether the item is subject to the EAR under § 734.4(a)(9) or § 734.9(e)(3) | § 742.6(a)(11) | Entity List; the grounds are modelled but not connected here yet (issue #180) |
+| Whether the item goes to an entity with a Footnote 5 designation | § 742.6(a)(11) | Entity List |
 | Whether the commodity is subject to the license requirements of § 742.11 (`subject_to_742_11`) | § 740.2(a)(10) | § 742.11 is not modelled |
 | The countries the item is shipped from (`shipped_from`; none for an export from the United States) and manufactured in (`manufactured_in`) | § 740.2(a)(12), (a)(20) | facts about the transaction and the item's history |
 | Whether supplement no. 5 to part 774 identifies the exception relied on for the item's 0Y521 entry (`item_specific_0y521_exception`) | § 740.2(a)(14) | Part 774 is not modelled |
@@ -1095,7 +1095,9 @@ concerns.
 133. § 742.6(a)(11) applies "when the item is not subject to the EAR pursuant to
     § 734.4(a)(9) or § 734.9(e)(3)". The model reads an item that is subject to the
     EAR on one of those grounds and on another as outside (a)(11) and left to
-    § 744.11, which is not modelled.
+    § 744.11, which is not modelled. `S736_2` works out the ground itself, from
+    §§ 734.3, 734.4 and 734.9. An item of U.S. origin is subject to the EAR for
+    that reason and not on either ground.
 134. § 742.6(a)(14) excepts "North Atlantic Treaty Organization (NATO) member
     states" without pointing to § 772.1. The model uses the § 772.1 listing, as in
     question 56, so 0A502.f items need a license to Finland, Sweden, Montenegro

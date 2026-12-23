@@ -269,9 +269,9 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    stayed sentences are quoted, marked in `in_force` and not coded, so the inputs
    ask about entities that carry the footnote themselves, and issue #55 is not
    needed first; (2) (e)(3)(ii)(A) is read literally, as incorporation only;
-   (3) `S736_2` is to compute whether the item is subject to the EAR under
-   § 734.4(a)(9) or § 734.9(e)(3), for § 742.6(a)(11), in a change of its own
-   (issue #180). The plant and "contains" prongs of (e)(3) share
+   (3) `S736_2` computes whether the item is subject to the EAR under
+   § 734.4(a)(9) or § 734.9(e)(3), for § 742.6(a)(11), instead of asking the user
+   (**done**, issue #180). The plant and "contains" prongs of (e)(3) share
    `sme_plant_input_qualifies` with (k). § 744.11(a)(2), the license
    requirements, is issue #52. README questions 144 to 150.
 12. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,

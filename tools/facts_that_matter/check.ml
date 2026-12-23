@@ -90,8 +90,7 @@ let blank_rs =
     consignee_and_all_end_users_approved_in_uae = false;
     for_international_space_station = false; rs_entry_references_a_10 = false;
     rs_entry_references_a_15 = false; employed_as_of_2024_09_06 = false;
-    prohibited_person_under_part_744 = false; to_footnote_5_entity = false;
-    subject_under_734_4_a_9_or_734_9_e_3 = false }
+    prohibited_person_under_part_744 = false; to_footnote_5_entity = false }
 let blank_ns =
   { N.ns_entry_references_a_5 = false; for_items_named_in_a_5_ii_B = false }
 
@@ -117,8 +116,7 @@ let random_rs () =
     consignee_and_all_end_users_approved_in_uae = coin ();
     for_international_space_station = coin (); rs_entry_references_a_10 = coin ();
     rs_entry_references_a_15 = coin (); employed_as_of_2024_09_06 = coin ();
-    prohibited_person_under_part_744 = coin (); to_footnote_5_entity = coin ();
-    subject_under_734_4_a_9_or_734_9_e_3 = coin () }
+    prohibited_person_under_part_744 = coin (); to_footnote_5_entity = coin () }
 let random_ns () =
   { N.ns_entry_references_a_5 = coin (); for_items_named_in_a_5_ii_B = coin () }
 
@@ -150,7 +148,6 @@ let set_rs (r : F.t) (x : F.t) : RF.t -> F.t = function
   | EmployedAsOf20240906 -> { x with employed_as_of_2024_09_06 = r.employed_as_of_2024_09_06 }
   | ProhibitedPersonUnderPart744 -> { x with prohibited_person_under_part_744 = r.prohibited_person_under_part_744 }
   | ToFootnote5Entity -> { x with to_footnote_5_entity = r.to_footnote_5_entity }
-  | SubjectUnder7344A9Or7349E3 -> { x with subject_under_734_4_a_9_or_734_9_e_3 = r.subject_under_734_4_a_9_or_734_9_e_3 }
 let set_ns (r : N.t) (x : N.t) : NF.t -> N.t = function
   | NsEntryReferencesA5 -> { x with ns_entry_references_a_5 = r.ns_entry_references_a_5 }
   | ForItemsNamedInA5IiB -> { x with for_items_named_in_a_5_ii_B = r.for_items_named_in_a_5_ii_B }
@@ -281,7 +278,10 @@ let run_742_6 c activity hong_kong_as_china_in columns facts =
   S742_6.rs_paragraphs
     { S742_6.RsParagraphs_in.hong_kong_as_china_in; classification_in = c.item;
       columns_in = columns; activity_in = activity; deemed_in = c.deemed;
-      destination_in = c.destination; facts_in = facts }
+      destination_in = c.destination; facts_in = facts;
+      (* Not a fact of the user's: S736_2 computes it. If it is true,
+         § 742.6(a)(11) requires nothing, whatever the facts. *)
+      subject_under_734_4_a_9_or_734_9_e_3_in = false }
 
 let check_sections ~find_extra c =
   let hong_kong_as_china = coin () in

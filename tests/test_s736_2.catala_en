@@ -84,7 +84,6 @@ declaration no_rs_facts content S742_6.RsFacts
     -- employed_as_of_2024_09_06: false
     -- prohibited_person_under_part_744: false
     -- to_footnote_5_entity: false
-    -- subject_under_734_4_a_9_or_734_9_e_3: false
   }
 
 ## A U.S.-origin item in the United States.
@@ -2102,4 +2101,185 @@ scope Gp3NoDeployment:
   definition gp.rs_facts equals no_rs_facts
   assertion gp.rs_requirements = [S742_6.Requirement.RsMilitaryCommodities]
   assertion gp.gp3 = S736_2.Outcome.Applies
+```
+
+## The ground of jurisdiction in § 742.6(a)(11) (issue #180)
+
+A foreign-made 3B993 tool reexported to a footnote 5 entity in Germany, subject to
+the EAR only because BIS has said so (§ 734.9(a)(3)): § 742.6(a)(11) requires a
+license and GP 3 applies.
+
+```catala
+#[test] declaration scope A11OtherGround:
+  gp scope S736_2.GeneralProhibitions
+
+scope A11OtherGround:
+  definition gp.item equals
+    H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 993)
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- informed_by_bis_subject_to_ear: true
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- to_footnote_5_entity: true
+  }
+  assertion gp.subject_to_ear
+  assertion not gp.subject_under_734_4_a_9_or_734_9_e_3
+  assertion gp.rs_requirements = [S742_6.Requirement.RsFootnote5Entity]
+  assertion gp.gp3 = S736_2.Outcome.Applies
+  assertion gp.fdp_rules = [S734_9.FdpRule.IsInformed]
+```
+
+The same tool, the "direct product" of 3E993 "technology", with the footnote 5
+entity known to be a party: § 734.9(e)(3) catches it, so § 742.6(a)(11) leaves it
+to § 744.11, which is not modelled. GP 3 is not modelled.
+
+```catala
+#[test] declaration scope A11Ground7349E3:
+  gp scope S736_2.GeneralProhibitions
+
+scope A11Ground7349E3:
+  definition gp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 993)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- to_footnote_5_entity: true
+  }
+  assertion gp.subject_to_ear
+  assertion gp.subject_under_734_4_a_9_or_734_9_e_3
+  assertion gp.rs_requirements = []
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+  assertion gp.fdp_rules = [S734_9.FdpRule.EntityListFootnote5]
+```
+
+The same with a BIS notice as well: § 734.9(e)(3) is enough to leave it to
+§ 744.11 (README question 133).
+
+```catala
+#[test] declaration scope A11BothGrounds:
+  gp scope S736_2.GeneralProhibitions
+
+scope A11BothGrounds:
+  definition gp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 993)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+      -- informed_by_bis_subject_to_ear: true
+    }
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.no_us_content
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- to_footnote_5_entity: true
+  }
+  assertion gp.subject_to_ear
+  assertion gp.subject_under_734_4_a_9_or_734_9_e_3
+  assertion gp.rs_requirements = []
+  assertion gp.gp3 = S736_2.Outcome.NotModelled
+  assertion gp.fdp_rules = [S734_9.FdpRule.EntityListFootnote5;
+    S734_9.FdpRule.IsInformed]
+```
+
+The tool contains a U.S.-origin integrated circuit: § 734.4(a)(9) sets no de
+minimis level, and § 742.6(a)(11) again leaves it to § 744.11. No FDP rule catches
+it, so GP 3 does not apply.
+
+```catala
+#[test] declaration scope A11Ground7344A9:
+  gp scope S736_2.GeneralProhibitions
+
+scope A11Ground7344A9:
+  definition gp.item equals
+    H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 993)
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known
+  definition gp.scope_facts equals H.foreign_made
+  definition gp.de_minimis_facts equals
+    H.no_us_content but replace {
+      -- to_footnote5_entity: true
+      -- us_content: [(H.us_content of S734_4.Form.Commodity,
+           (H.eccn of 3, T.ProductGroup.A, 1), $1)
+           but replace { -- integrated_circuit: true }]
+    }
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- to_footnote_5_entity: true
+  }
+  assertion gp.subject_to_ear
+  assertion gp.subject_under_734_4_a_9_or_734_9_e_3
+  assertion gp.rs_requirements = []
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
+  assertion gp.fdp_rules = []
+```
+
+A U.S.-origin tool abroad is subject to the EAR for its origin, not under
+§ 734.4(a)(9) or § 734.9(e)(3), whatever else is entered: § 742.6(a)(11) requires a
+license.
+
+```catala
+#[test] declaration scope A11UsOrigin:
+  gp scope S736_2.GeneralProhibitions
+
+scope A11UsOrigin:
+  definition gp.item equals
+    (H.foreign_item of (H.eccn of 3, T.ProductGroup.B, 993)) but replace {
+      -- direct_product_of: [H.us_origin of (H.eccn of 3, T.ProductGroup.E, 993)]
+    }
+  definition gp.destination equals G.Country.Germany
+  definition gp.activity equals S736_2.Activity.Reexport
+  definition gp.deemed equals false
+  definition gp.transaction equals
+    H.nothing_known but replace {
+      -- known_footnote5_party: true
+    }
+  definition gp.scope_facts equals us_origin_facts
+  definition gp.de_minimis_facts equals
+    H.no_us_content but replace {
+      -- to_footnote5_entity: true
+      -- us_content: [(H.us_content of S734_4.Form.Commodity,
+           (H.eccn of 3, T.ProductGroup.A, 1), $1)
+           but replace { -- integrated_circuit: true }]
+    }
+  definition gp.chart_facts equals no_columns
+  definition gp.ns_facts equals no_ns_facts
+  definition gp.rs_facts equals no_rs_facts but replace {
+    -- to_footnote_5_entity: true
+  }
+  assertion gp.subject_to_ear
+  assertion not gp.subject_under_734_4_a_9_or_734_9_e_3
+  assertion gp.rs_requirements = [S742_6.Requirement.RsFootnote5Entity]
+  assertion gp.gp3 = S736_2.Outcome.DoesNotApply
 ```
