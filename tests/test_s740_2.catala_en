@@ -1442,6 +1442,23 @@ scope A16Germany14M:
   assertion r.availability = S740_2.Availability.NotModelled
 ```
 
+(a)(16): one cent under $25,000,000 to Germany.
+
+```catala
+#[test] declaration scope A16Germany25MLessOneCent:
+  r scope S740_2.RestrictionsOnLicenseExceptions
+
+scope A16Germany25MLessOneCent:
+  definition r.provision equals tmp_a4
+  definition r.classification equals H.eccn of 9, T.ProductGroup.A, 610
+  definition r.columns equals [C.Column.NS1; C.Column.AT1]
+  definition r.destination equals G.Country.Germany
+  definition r.activity equals S736_2.Activity.Export
+  definition r.facts equals no_facts but replace { -- contract_600_series_mde_value: $24,999,999.99 }
+  assertion r.restrictions = []
+  assertion r.availability = S740_2.Availability.NotModelled
+```
+
 (a)(16): $25,000,000 to Germany.
 
 ```catala

@@ -1,4 +1,4 @@
-(executable
- (name check)
+(executables
+ (names check check_740_2)
  (link_flags (-linkall))
  (libraries ear libcatala zarith))
