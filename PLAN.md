@@ -397,7 +397,16 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      (a)(8), so the item stays subject to the EAR; (3) a deemed reexport is never
      excluded there; (4) `S734_3.ItemsSubjectToEar` takes the same facts as an input,
      `reexport_facts`, or `NotStated`, which keeps the item subject to the EAR. README
-     questions 108 and 151 to 153.
+     questions 108 and 151 to 153. Issue #187 replaced (1).
+   * **Done (issue #187): an excluded item that is subject to the EAR in another way.**
+     Decided with the user on 2026-12-23, after reading the preamble of 89 FR 96790:
+     (1) an item excluded for § 734.4(a)(8) is not on that ground, so §§ 742.4(a)(4) and
+     742.6(a)(6)(i)(A) apply if another ground than § 734.9(k) makes it subject to the
+     EAR, and `a_8_exclusion_undone_by_other_ground` marks an answer that rests on this;
+     (2) for an entity headquartered in Hong Kong those requirements then apply too, and
+     are *not determined* only if nothing but (a)(8) makes the item subject to the EAR;
+     (3) an item that § 734.9(k) catches can still be excluded, whatever other ground it
+     is on. README question 151.
    * **Done (issue #176): which facts can matter.** `S736_2.FactsThatMatter`
      lists the members of `ns_facts` and `rs_facts` that can change an answer.
      Each paragraph of §§ 742.4(a) and 742.6(a) that uses a fact has a

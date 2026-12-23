@@ -80,13 +80,20 @@ exclusions in §§ 742.4(a)(4)(ii)(B) and (C) and 742.6(a)(6)(i)(A)(2)(ii) and
 
 * It is true if one of the two grounds is met, even if the item is subject to the
   EAR on another ground too (README question 151).
-* An item that § 734.4(a)(8) would catch but for the exclusion counts as on that
-  ground (decided with the user on 2026-12-23, issue #184; README question 151). If it
-  is subject to the EAR in another way, for example above the de minimis levels, the
-  two license requirements do not apply to it. **This reading removes a license
-  requirement**, so `a_8_ground_but_for_exclusion` is true when the ground rests on it
-  alone. It is also true for an entity headquartered in Hong Kong, which is excluded
-  as § 742.4(a)(4)(ii) is written.
+* An item that § 734.4(a)(8) would catch but for the exclusion is not on that ground
+  (decided with the user on 2026-12-23, issue #187, which reversed issue #184; README
+  question 151). If it is subject to the EAR in another way, for example above the de
+  minimis levels, the two license requirements apply to it, unless § 734.9(k) also
+  catches it. `a_8_exclusion_undone_by_other_ground` is then true: on the other
+  reading, the exclusion would remove the requirements.
+* For an entity headquartered in Hong Kong, § 734.4(a)(8) applies only if Hong Kong is
+  to be treated as China. If nothing else makes the item subject to the EAR, it counts
+  as on that ground, and the requirements are in the `..._hong_kong_not_determined`
+  outputs. If something else does, and § 734.9(k) does not, the requirements apply
+  either way: if Hong Kong is China the entity does not qualify for the exclusions,
+  and if it is not the item is not on the ground they name (issue #187). While (a)(8)
+  applies, § 734.4 does not test the 10 and 25 percent levels, so the model runs it
+  again as if (a)(8) did not (`de_minimis_without_a_8`).
 
 The exclusion itself is computed too (`S734_3.exclusion_from_742`), from `activity`,
 `deemed` and the entity facts in `rs_facts`, the same that §§ 742.4(a) and 742.6(a)
@@ -138,6 +145,8 @@ declaration scope GeneralProhibitions:
   input ns_facts content NsOnlyFacts
   input rs_facts content S742_6.RsFacts
   items_subject scope S734_3.ItemsSubjectToEar
+  ## § 734.4 as if (a)(8) did not reach the item.
+  de_minimis_without_a_8 scope S734_4.DeMinimis
   chart scope S738_4.CountryChart
   ns scope S742_4.NationalSecurityRequirement
   rs scope S742_6.RegionalStabilityRequirement
@@ -161,11 +170,14 @@ declaration scope GeneralProhibitions:
   ## For §§ 742.4(a)(4)(ii) and 742.6(a)(6)(i)(A)(2): the same for § 734.4(a)(8)
   ## or § 734.9(k).
   output subject_under_734_4_a_8_or_734_9_k content boolean
-  ## That ground rests only on § 734.4(a)(8), for an item excluded from it, or
-  ## excluded unless Hong Kong is to be treated as China (README question 151).
-  output a_8_ground_but_for_exclusion content boolean
+  ## The item is excluded for § 734.4(a)(8), or is unless Hong Kong is to be treated
+  ## as China, but is subject to the EAR in another way, not § 734.9(k). The two
+  ## requirements then apply; on another reading they may not (README question 151).
+  output a_8_exclusion_undone_by_other_ground content boolean
   output a8_status content S734_4.A8Status
   internal subject_under_734_9_k content boolean
+  ## Something other than § 734.4(a)(8) and § 734.9(k) makes the item subject.
+  internal subject_on_other_ground content boolean
   ## § 738.3(a)(1). False for an item not subject to the EAR.
   output license_to_all_destinations content boolean
   output ccl_requirement_not_in_742_6 content boolean
@@ -300,12 +312,35 @@ scope GeneralProhibitions:
 
   definition subject_under_734_4_a_8_or_734_9_k equals
     subject_to_ear and
-    (not (a8_status = S734_4.A8Status.NotReached) or subject_under_734_9_k)
+    (subject_under_734_9_k or
+     (match a8_status with pattern
+      -- S734_4.A8Status.NotReached: false
+      -- S734_4.A8Status.Applies: true
+      -- S734_4.A8Status.AppliesExclusionNotStated: true
+      -- S734_4.A8Status.AppliesIfHongKongIsChina: not subject_on_other_ground
+      -- S734_4.A8Status.NotAppliedExcluded: false))
 
-  definition a_8_ground_but_for_exclusion equals
-    subject_to_ear and not subject_under_734_9_k and
+  definition a_8_exclusion_undone_by_other_ground equals
+    subject_to_ear and not subject_under_734_9_k and subject_on_other_ground and
     (a8_status = S734_4.A8Status.NotAppliedExcluded or
      a8_status = S734_4.A8Status.AppliesIfHongKongIsChina)
+
+  definition de_minimis_without_a_8.item equals item
+  definition de_minimis_without_a_8.destination equals destination
+  definition de_minimis_without_a_8.facts equals de_minimis_facts
+  definition de_minimis_without_a_8.exclusion_from_742 equals
+    S734_4.ExclusionFrom742.Excluded
+
+  definition subject_on_other_ground equals
+    (exists g among items_subject.grounds such that
+       not (g = S734_3.Ground.NoDeMinimisLevel or
+            g = S734_3.Ground.AboveDeMinimis or
+            g = S734_3.Ground.ForeignDirectProduct)) or
+    (items_subject.a3_foreign_made_with_controlled_us_content and
+     not de_minimis_without_a_8.excluded) or
+    (items_subject.a4_a5_foreign_direct_product and
+     (exists f among items_subject.fdp_rules such that
+        not (f = S734_9.FdpRule.SemiconductorManufacturingEquipment)))
 
   definition a8_status equals items_subject.a8_status
 

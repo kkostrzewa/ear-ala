@@ -302,7 +302,7 @@ code_reviewed_against = "sha256:d076f88083aa679e"
 code_hash = "sha256:09e26da61cc1a46c"
 reviewed_by = "Claude, 2026-12-23. Not yet reviewed by a person."
 depends_on = ["code:s742_4.catala_en", "supp1_740_groups_D_E", "supp4_742"]
-drafting_notes = "S736_2 computes jurisdiction under § 734.4(a)(8)/§ 734.9(k) from §§ 734.3, 734.4 and 734.9 (issue #183; README questions 105 and 151). An item that § 734.4(a)(8) would catch but for this exclusion counts as on that ground, which removes a license requirement (issue #184; README question 151). Where the entity is located is an input, because \"located\" is not defined (README question 109); the country is looked up in supplement no. 4. Liechtenstein is treated as Switzerland under § 738.3(b) (decided with the maintainer on 2026-12-22; README question 110)."
+drafting_notes = "S736_2 computes jurisdiction under § 734.4(a)(8)/§ 734.9(k) from §§ 734.3, 734.4 and 734.9 (issue #183; README questions 105 and 151). An item that § 734.4(a)(8) would catch but for this exclusion is not on that ground, so if it is subject to the EAR in another way, and not under § 734.9(k), this paragraph does not exclude it (decided with the maintainer on 2026-12-23, issue #187, which reversed issue #184; README question 151). Where the entity is located is an input, because \"located\" is not defined (README question 109); the country is looked up in supplement no. 4. Liechtenstein is treated as Switzerland under § 738.3(b) (decided with the maintainer on 2026-12-22; README question 110)."
 guidance = []
 
 [[paragraph]]
