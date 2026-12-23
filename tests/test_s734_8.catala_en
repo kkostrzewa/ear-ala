@@ -20,6 +20,7 @@ worked out from the text before the tests were run.
   s scope S734_3.ItemsSubjectToEar
 
 scope FundamentalResearchFreeToPublish:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -43,6 +44,7 @@ scope FundamentalResearchFreeToPublish:
   s scope S734_3.ItemsSubjectToEar
 
 scope PatentReviewStillIntended:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -66,6 +68,7 @@ Note 2 to (b): research released consistently with a voluntary U.S. government r
   s scope S734_3.ItemsSubjectToEar
 
 scope VoluntaryUsgReviewStillIntended:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -89,6 +92,7 @@ scope VoluntaryUsgReviewStillIntended:
   s scope S734_3.ItemsSubjectToEar
 
 scope OtherReviewNotIntended:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -112,6 +116,7 @@ Note 2 to (a): results the researchers decided to keep proprietary.
   s scope S734_3.ItemsSubjectToEar
 
 scope RestrictedResultsNotIntended:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -135,6 +140,7 @@ scope RestrictedResultsNotIntended:
   s scope S734_3.ItemsSubjectToEar
 
 scope NotFundamentalResearch:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry

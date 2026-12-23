@@ -386,8 +386,18 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
      (2) where the user says the item is excluded for § 734.4(a)(8), that ground is
      not met, so the requirement stands if the item is subject to the EAR in another
      way. `FactsThatMatter` lists the facts about the entity for the commodities
-     only, as neither ground reaches 3D992 or 3E992. Computing the exclusion in
-     § 734.4(a)(8) itself is issue #184. README question 151.
+     only, as neither ground reaches 3D992 or 3E992. README question 151. Issue #184
+     replaced (2).
+   * **Done (issue #184): the exclusion in § 734.4(a)(8).** `S734_3` works out whether
+     the item is excluded from the § 742.4(a)(4) or § 742.6(a)(6) requirement, instead
+     of asking the user, with the functions those sections use. Decided with the user on
+     2026-12-23: (1) an item (a)(8) would catch but for the exclusion counts as on that
+     ground, which reverses (2) above, and `a_8_ground_but_for_exclusion` marks an answer
+     that rests on it; (2) an entity headquartered in Hong Kong is treated as in China in
+     (a)(8), so the item stays subject to the EAR; (3) a deemed reexport is never
+     excluded there; (4) `S734_3.ItemsSubjectToEar` takes the same facts as an input,
+     `reexport_facts`, or `NotStated`, which keeps the item subject to the EAR. README
+     questions 108 and 151 to 153.
    * **Done (issue #176): which facts can matter.** `S736_2.FactsThatMatter`
      lists the members of `ns_facts` and `rs_facts` that can change an answer.
      Each paragraph of §§ 742.4(a) and 742.6(a) that uses a fact has a

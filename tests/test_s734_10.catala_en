@@ -20,6 +20,7 @@ worked out from the text before the tests were run.
   s scope S734_3.ItemsSubjectToEar
 
 scope OpenPatentApplication:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -43,6 +44,7 @@ scope OpenPatentApplication:
   s scope S734_3.ItemsSubjectToEar
 
 scope SecrecyOrderDefeatsOpenPatent:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -66,6 +68,7 @@ scope SecrecyOrderDefeatsOpenPatent:
   s scope S734_3.ItemsSubjectToEar
 
 scope ForeignOriginApplication:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -89,6 +92,7 @@ scope ForeignOriginApplication:
   s scope S734_3.ItemsSubjectToEar
 
 scope StandardEar99Published:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -112,6 +116,7 @@ scope StandardEar99Published:
   s scope S734_3.ItemsSubjectToEar
 
 scope StandardNoPublication:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -135,6 +140,7 @@ scope StandardNoPublication:
   s scope S734_3.ItemsSubjectToEar
 
 scope StandardNotReleasedForActivity:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -158,6 +164,7 @@ scope StandardNotReleasedForActivity:
   s scope S734_3.ItemsSubjectToEar
 
 scope StandardAntiTerrorismOnly:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn of 4, T.ProductGroup.D, 994)
   definition s.destination equals G.Country.OtherCountry
@@ -181,6 +188,7 @@ scope StandardAntiTerrorismOnly:
   s scope S734_3.ItemsSubjectToEar
 
 scope Standard5D002b:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 2, [T.ParagraphStep.Letter content 2])
   definition s.destination equals G.Country.OtherCountry
@@ -204,6 +212,7 @@ scope Standard5D002b:
   s scope S734_3.ItemsSubjectToEar
 
 scope Standard5D002aNotListed:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn_paragraph of 5, T.ProductGroup.D, 2, [T.ParagraphStep.Letter content 1])
   definition s.destination equals G.Country.OtherCountry
@@ -227,6 +236,7 @@ scope Standard5D002aNotListed:
   s scope S734_3.ItemsSubjectToEar
 
 scope Standard9D515a:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.D, 515, [T.ParagraphStep.Letter content 1])
   definition s.destination equals G.Country.OtherCountry
@@ -250,6 +260,7 @@ scope Standard9D515a:
   s scope S734_3.ItemsSubjectToEar
 
 scope Standard9D515dExcepted:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.D, 515, [T.ParagraphStep.Letter content 4])
   definition s.destination equals G.Country.OtherCountry
@@ -273,6 +284,7 @@ scope Standard9D515dExcepted:
   s scope S734_3.ItemsSubjectToEar
 
 scope Standard9E515aNotFor9A515a4:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.E, 515, [T.ParagraphStep.Letter content 1])
   definition s.destination equals G.Country.OtherCountry
@@ -296,6 +308,7 @@ scope Standard9E515aNotFor9A515a4:
   s scope S734_3.ItemsSubjectToEar
 
 scope Standard9E515fFor9A515a4:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn_paragraph of 9, T.ProductGroup.E, 515, [T.ParagraphStep.Letter content 6])
   definition s.destination equals G.Country.OtherCountry

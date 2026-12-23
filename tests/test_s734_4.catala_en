@@ -20,6 +20,7 @@ Controlled U.S. 3A001 content worth 10 % of a foreign commodity, reexported to I
   dm scope S734_4.DeMinimis
 
 scope TenPercentToIran:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran
@@ -38,6 +39,7 @@ scope TenPercentToIran:
   dm scope S734_4.DeMinimis
 
 scope ElevenPercentToIran:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran
@@ -53,6 +55,7 @@ Exactly 25 % to a country outside E:1 and E:2: (d) excludes it, (c) does not.
   dm scope S734_4.DeMinimis
 
 scope TwentyFivePercentElsewhere:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -70,6 +73,7 @@ scope TwentyFivePercentElsewhere:
   dm scope S734_4.DeMinimis
 
 scope AboveTwentyFivePercent:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.China
@@ -86,6 +90,7 @@ Content the user marks as not controlled is not counted.
   dm scope S734_4.DeMinimis
 
 scope UncontrolledContentNotCounted:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran
@@ -102,6 +107,7 @@ Foreign technology commingled with 5 % U.S. technology: excluded only once the o
   dm scope S734_4.DeMinimis
 
 scope TechnologyNeedsReport:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -117,6 +123,7 @@ Same, with the report filed.
   dm scope S734_4.DeMinimis
 
 scope TechnologyWithReport:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -132,6 +139,7 @@ U.S. technology behind a foreign commodity is not de minimis content (that is §
   dm scope S734_4.DeMinimis
 
 scope TechnologyContentInCommodityIgnored:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran
@@ -147,6 +155,7 @@ scope TechnologyContentInCommodityIgnored:
   dm scope S734_4.DeMinimis
 
 scope ComputerTier3:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     (H.foreign_item of (H.eccn of 4, T.ProductGroup.A, 3)) but replace { -- kind: T.ItemKind.Computer }
   definition dm.destination equals G.Country.OtherCountry
@@ -164,6 +173,7 @@ Same, but the semiconductor is a memory circuit: (a)(1) does not apply.
   dm scope S734_4.DeMinimis
 
 scope ComputerTier3MemoryOnly:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     (H.foreign_item of (H.eccn of 4, T.ProductGroup.A, 3)) but replace { -- kind: T.ItemKind.Computer }
   definition dm.destination equals G.Country.OtherCountry
@@ -180,6 +190,7 @@ scope ComputerTier3MemoryOnly:
   dm scope S734_4.DeMinimis
 
 scope ComputerInterconnectToCuba:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     (H.foreign_item of T.Classification.Ear99) but replace { -- kind: T.ItemKind.Computer }
   definition dm.destination equals G.Country.Cuba
@@ -195,6 +206,7 @@ Same computer elsewhere: (a)(1) does not apply.
   dm scope S734_4.DeMinimis
 
 scope ComputerInterconnectToOther:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     (H.foreign_item of T.Classification.Ear99) but replace { -- kind: T.ItemKind.Computer }
   definition dm.destination equals G.Country.OtherCountry
@@ -210,6 +222,7 @@ scope ComputerInterconnectToOther:
   dm scope S734_4.DeMinimis
 
 scope EncryptionTechnology:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -226,6 +239,7 @@ scope EncryptionTechnology:
   dm scope S734_4.DeMinimis
 
 scope AdvancedNodeEquipment:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 993, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1])
   definition dm.destination equals G.Country.OtherCountry
@@ -241,6 +255,7 @@ Same, but the first exporting country lists the commodity: (a)(3) does not apply
   dm scope S734_4.DeMinimis
 
 scope AdvancedNodeEquipmentListedAbroad:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 993, [T.ParagraphStep.Letter content 6; T.ParagraphStep.Numeral content 1])
   definition dm.destination equals G.Country.OtherCountry
@@ -257,6 +272,7 @@ scope AdvancedNodeEquipmentListedAbroad:
   dm scope S734_4.DeMinimis
 
 scope Technology9E003h:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -272,6 +288,7 @@ scope Technology9E003h:
   dm scope S734_4.DeMinimis
 
 scope Technology9E003a7:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -288,6 +305,7 @@ scope Technology9E003a7:
   dm scope S734_4.DeMinimis
 
 scope MilitaryCommodity0A919ToChina:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.China
@@ -303,6 +321,7 @@ Same, outside D:5.
   dm scope S734_4.DeMinimis
 
 scope MilitaryCommodity0A919Elsewhere:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -318,6 +337,7 @@ scope MilitaryCommodity0A919Elsewhere:
   dm scope S734_4.DeMinimis
 
 scope NineX515aToChina:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.China
@@ -334,6 +354,7 @@ scope NineX515aToChina:
   dm scope S734_4.DeMinimis
 
 scope Series600yToChina:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.China
@@ -350,6 +371,7 @@ The same .y content to Venezuela, which is in D:5 but not E:1 or E:2 and is not 
   dm scope S734_4.DeMinimis
 
 scope Series600yToVenezuela:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Venezuela
@@ -366,6 +388,7 @@ scope Series600yToVenezuela:
   dm scope S734_4.DeMinimis
 
 scope NineX515aToVenezuela:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Venezuela
@@ -381,6 +404,7 @@ Content classified only as 9A515, with no paragraph, is caught by neither (a)(6)
   dm scope S734_4.DeMinimis
 
 scope NineX515WholeEntry:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.China
@@ -397,6 +421,7 @@ scope NineX515WholeEntry:
   dm scope S734_4.DeMinimis
 
 scope Sme3B001cWithUsIcToChina:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
   definition dm.destination equals G.Country.China
@@ -413,11 +438,12 @@ Same, excluded from the § 742.4(a)(4) license requirement: (a)(8) does not appl
   dm scope S734_4.DeMinimis
 
 scope Sme3B001cExcludedBy742:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.Excluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
   definition dm.destination equals G.Country.China
   definition dm.facts equals
-    H.no_us_content but replace { -- excluded_by_742_4a4_or_742_6a6: true -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- integrated_circuit: true }] }
+    H.no_us_content but replace { -- us_content: [(H.us_content of S734_4.Form.Commodity, (H.eccn of 3, T.ProductGroup.A, 1), $1) but replace { -- integrated_circuit: true }] }
   assertion not dm.a8_sme_with_us_ic
 ```
 
@@ -428,6 +454,7 @@ An EAR99 integrated circuit is not "specified under Category 3, 4, or 5".
   dm scope S734_4.DeMinimis
 
 scope Sme3B001cEar99Ic:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
   definition dm.destination equals G.Country.China
@@ -443,6 +470,7 @@ scope Sme3B001cEar99Ic:
   dm scope S734_4.DeMinimis
 
 scope Footnote5Entity:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])
   definition dm.destination equals G.Country.OtherCountry
@@ -458,6 +486,7 @@ A 3B001.c commodity is excepted from (a)(9) even for a Footnote 5 entity.
   dm scope S734_4.DeMinimis
 
 scope Footnote5ListedItemExcepted:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 3])
   definition dm.destination equals G.Country.OtherCountry
@@ -474,6 +503,7 @@ scope Footnote5ListedItemExcepted:
   dm scope S734_4.DeMinimis
 
 scope Footnote5KnownAdvancedNodeInChina:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of (H.eccn_paragraph of 3, T.ProductGroup.B, 1, [T.ParagraphStep.Letter content 5])
   definition dm.destination equals G.Country.China
@@ -489,6 +519,7 @@ scope Footnote5KnownAdvancedNodeInChina:
   dm scope S734_4.DeMinimis
 
 scope Cat5Part2NoEnc:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -505,6 +536,7 @@ scope Cat5Part2NoEnc:
   dm scope S734_4.DeMinimis
 
 scope Cat5Part2EncB2ToIran:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran
@@ -520,6 +552,7 @@ Same, outside E:1 and E:2: the 10 % rule is available.
   dm scope S734_4.DeMinimis
 
 scope Cat5Part2EncB2Elsewhere:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.OtherCountry
@@ -536,6 +569,7 @@ scope Cat5Part2EncB2Elsewhere:
   dm scope S734_4.DeMinimis
 
 scope PublicSourceCodeNotCounted:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran
@@ -552,6 +586,7 @@ Note (3) to (c)(1): bundled 4D001 software that is not AT-only. The commodity is
   dm scope S734_4.DeMinimis
 
 scope BundledSoftwareNotAtOnly:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran
@@ -568,6 +603,7 @@ Same software, AT-only: no separate assessment.
   dm scope S734_4.DeMinimis
 
 scope BundledSoftwareAtOnly:
+  definition dm.exclusion_from_742 equals S734_4.ExclusionFrom742.NotExcluded
   definition dm.item equals
     H.foreign_item of T.Classification.Ear99
   definition dm.destination equals G.Country.Iran

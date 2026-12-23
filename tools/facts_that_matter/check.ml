@@ -166,6 +166,25 @@ let all_columns = C.[| NS1; NS2; RS1; RS2; AT1 |]
 let random_columns () =
   Array.of_list (List.filter (fun _ -> coin ()) (Array.to_list all_columns))
 
+(* How the item comes to be subject to the EAR. [Noticed]: BIS has said so, and
+   § 734.9(k) catches every item it lists. [Us_circuit n]: it contains a U.S.-origin
+   integrated circuit worth n percent, so that § 734.4(a)(8) can reach it, and
+   whether it is subject to the EAR can turn on the facts about the entity
+   (issue #184). *)
+type ground = Noticed | Us_circuit of int
+let grounds = [| Noticed; Us_circuit 1; Us_circuit 40 |]
+
+let de_minimis = function
+  | Noticed -> Test_helpers.no_us_content
+  | Us_circuit percent ->
+    let dollars = Catala_runtime.money_of_units_int in
+    { Test_helpers.no_us_content with
+      total_value = dollars 100;
+      us_content =
+        [| { (Test_helpers.us_content S734_4.Form.Commodity
+                (eccn (3, T.ProductGroup.A, 1, [])) (dollars percent)) with
+             integrated_circuit = true } |] }
+
 (* Subject to the EAR, so that §§ 742.4(a) and 742.6(a) are read. *)
 let transaction =
   { Test_helpers.nothing_known with informed_by_bis_subject_to_ear = true;
@@ -185,12 +204,15 @@ let can_be_sme c =
   | T.Classification.Ear99 -> false
   | Ccl _ -> T.matches_any c.item S734_4.sme_list
 
-let run c columns (ns_facts_in, rs_facts_in) =
+let run ground c columns (ns_facts_in, rs_facts_in) =
   S736_2.general_prohibitions
-    { GP.item_in = item c; destination_in = c.destination;
-      activity_in = c.activity; deemed_in = c.deemed; transaction_in = transaction;
+    { GP.item_in =
+        (if ground = Noticed then item c else Test_helpers.foreign_item c.item); destination_in = c.destination;
+      activity_in = c.activity; deemed_in = c.deemed;
+      transaction_in =
+        (if ground = Noticed then transaction else Test_helpers.nothing_known);
       scope_facts_in = Test_helpers.foreign_made;
-      de_minimis_facts_in = Test_helpers.no_us_content;
+      de_minimis_facts_in = de_minimis ground;
       chart_facts_in =
         { S736_2.ChartFacts.columns; refers_to_other_provision = false;
           listed_in_footnote_10 = false };
@@ -233,7 +255,10 @@ let sorted a = List.sort compare (Array.to_list a)
 
 let check_nothing_missing draws c =
   let list = listed c in
-  for _ = 1 to draws do
+  (* § 734.4(a)(8) reaches only these items: try each way for them. *)
+  let ways = if can_be_sme c then grounds else [| Noticed |] in
+  for draw = 0 to (draws * Array.length ways) - 1 do
+    let run = run ways.(draw mod Array.length ways) in
     let columns = random_columns () in
     let a = (random_ns (), random_rs ()) in
     let expected = run c columns a in
@@ -328,7 +353,8 @@ let check_nothing_extra c =
   let witness change =
     let rec go k =
       k > 0
-      && (let columns = random_columns () in
+      && (let run = run (if can_be_sme c then pick grounds else Noticed) in
+          let columns = random_columns () in
           let a = (random_ns (), random_rs ()) in
           run c columns a <> run c columns (change a (random_ns (), random_rs ()))
           || go (k - 1)) in

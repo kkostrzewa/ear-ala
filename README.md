@@ -48,7 +48,7 @@ scope of its own too, used in the same way; the rest of § 742.6 is not modelled
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1022 tests pass.
+1031 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -374,7 +374,7 @@ only as good as they are:
 | For computers: whether APP exceeds the level in 4A003.b or 4A994.b, and whether the destination is Computer Tier 3 | § 734.4(a)(1) | technical judgment; "Computer Tier 3" is not modelled |
 | Whether equipment is for advanced-node IC "development" or "production", and whether the first exporting country lists it | § 734.4(a)(3) | end use and a foreign control list |
 | Whether the item is a "military commodity" | § 734.4(a)(5) | a judgment under § 772.1 |
-| Exclusion from the § 742.4(a)(4) or § 742.6(a)(6) license requirement; a Footnote 5 entity; "knowledge" of advanced-node logic or DRAM production | § 734.4(a)(8), (a)(9) | those exclusions are modelled but not connected here yet (issue #184); Entity List; "knowledge" |
+| A Footnote 5 entity; "knowledge" of advanced-node logic or DRAM production | § 734.4(a)(9) | Entity List; "knowledge" |
 | Whether the one-time report for commingled technology was filed | § 734.4(c)(3), (d)(3) | a fact |
 | The destination as a row of the Commerce Country Chart: a territory, possession, dependency or department not on the chart is entered as its country | § 738.3(b) | whether a place is such a territory is a fact outside the chart |
 | The item's Country Chart column identifiers (e.g. NS Column 2, AT Column 1), for its own ECCN paragraph | § 738.4(a)(2)(i) | read from the ECCN's "License Requirements" section; part 774 is not modelled |
@@ -394,7 +394,7 @@ only as good as they are:
 | Whether the item is (a)(9)(ii)(A)'s associated software and technology, or is listed in (B) (`a9_ii_other_listed_item`) | § 740.2(a)(9)(ii) | classification and "for" qualifiers |
 | Headquarters countries of the entity the item goes to and of its ultimate parent (`recipient_headquarters`) | § 740.2(a)(9)(ii) | a fact about the parties |
 | For § 742.4(a): the item's Country Chart columns; whether its NS entry references § 742.4(a)(5); whether a 6A003.b.4.b camera has 111,000 or fewer elements and a frame rate of 60 Hz or less; whether a camera goes under a § 742.6(a)(2)(iii) or (v) authorization | § 742.4(a)(1) to (a)(3), (a)(5)(i) | Part 774 and § 742.6 are not modelled |
-| Where the reexporting entity is located (`entity_location`; looked up in supplement no. 4 to part 742); whether that country has equivalent controls; where the entity and its ultimate parent are headquartered | § 742.4(a)(4)(ii) | facts about the entity, and "located" is not defined; equivalence is a judgment |
+| Where the reexporting entity is located (`entity_location`; looked up in supplement no. 4 to part 742); whether that country has equivalent controls; where the entity and its ultimate parent are headquartered | § 742.4(a)(4)(ii); through it, § 734.4(a)(8) | facts about the entity, and "located" is not defined; equivalence is a judgment |
 | For a deemed export or reexport: whether the person was already employed as of September 6, 2024; whether they are a prohibited person under Part 744; whether the "software" or "technology" is for the items (B)(1) names | § 742.4(a)(5)(ii) | facts about the person; Part 744 is not modelled; classification |
 | For § 742.6(a): the item's Country Chart columns; for a 6A003.b.4.b camera, whether its frame rate is over 60 Hz, whether it has over 111,000 elements, whether it is to be embedded in a civil product, and whether it is fully packaged as a consumer-ready civil product | § 742.6(a)(1), (a)(2), (a)(4) | Part 774 is not modelled; facts about the item and its use |
 | Whether the export or reexport is authorized by the terms of a BIS license described in (iii) or (v) (`authorized_under_a_2_iii`, `authorized_under_a_2_v`) | § 742.6(a)(2)(iii), (v) | depends on the license, and on whether the recipient is a "civil end-user" or an "authorized company" |
@@ -952,9 +952,9 @@ concerns.
     the model. Such a camera can also fall under (a)(2); both are returned.
 105. § 742.4(a)(4)(ii)(B) and (C) apply to items subject to the EAR under
     § 734.4(a)(8), which itself asks whether the item is excluded from the
-    § 742.4(a)(4) requirement. The model breaks the circle in § 734.4(a)(8), where
-    whether the item is excluded is an input, and `S736_2` computes the ground
-    from §§ 734.3, 734.4 and 734.9 (question 151). "Equivalent controls" in (C), which needs
+    § 742.4(a)(4) requirement. The model breaks the circle in § 734.4(a)(8), by
+    asking whether the item would be excluded if (a)(8) applied (question 152), and
+    `S736_2` computes the ground from §§ 734.3, 734.4 and 734.9 (question 151). "Equivalent controls" in (C), which needs
     "the same license review policy", is also an input.
 106. § 742.4(a)(5)(ii)(A) takes 3E905 "technology" for nationals of D:1 and D:5
     countries out of the exclusion and says to see General Order No. 6. That
@@ -967,7 +967,11 @@ concerns.
     do not name Hong Kong, which the model keeps in no group (question 60). Is
     Hong Kong to be treated as China here? The model does not decide: it
     answers as written and lists in `hong_kong_not_determined` what would also
-    require a license if so.
+    require a license if so. In § 734.4(a)(8), which asks about the same exclusion,
+    an entity headquartered in Hong Kong is treated as headquartered in China.
+    Otherwise an item could leave the EAR without a word on Hong Kong. The item then
+    stays subject to the EAR, and the list shows the requirement. Decided with the
+    maintainer.
 109. § 742.4(a)(4)(ii)(B) turns on where the reexporting entity is "located",
     which is not defined. For a branch in one country of a company in another,
     is it the branch's country or the company's? The model does not decide: the
@@ -1226,11 +1230,31 @@ concerns.
     is subject to the EAR on one of those grounds and on another too, such as the
     rule in § 734.9(b), as it reads § 742.6(a)(11) (question 133). There § 744.11
     takes over; here nothing does. Does the exclusion cover such an item? (b) An
-    item that is excluded for § 734.4(a)(8) is not on that ground. If it is still
-    subject to the EAR, for example because its U.S. content exceeds 25 percent,
-    the model keeps the license requirement. The other view is that the exclusion
-    covers every item § 734.4(a)(8) would catch but for the exclusion. Decided
-    with the maintainer, for legal review.
+    item that is excluded for § 734.4(a)(8) may still be subject to the EAR in
+    another way, for example because its U.S. content exceeds 25 percent. The model
+    counts it as on the ground of § 734.4(a)(8), so the two license requirements do
+    not apply to it. **This reading is permissive.** For it: on the other view,
+    § 734.4(a)(8) would treat the item as excluded from a requirement that then
+    applies to it, and naming § 734.4(a)(8) in these exclusions would have no effect.
+    Against it: the exclusion may be meant only to undo the reach of § 734.4(a)(8),
+    and not to free an item that is subject to the EAR anyway. `S736_2` returns
+    `a_8_ground_but_for_exclusion` when an answer rests on this reading. The preamble
+    of the rule (89 FR 96790) has not been checked. Decided with the maintainer, for
+    legal review (issue #184, which reversed an earlier choice).
+
+§ 734.4(a)(8), the exclusion
+152. § 734.4(a)(8) applies "unless excluded" from the requirement in § 742.4(a)(4) or
+    § 742.6(a)(6), and those exclusions cover an item only if it is subject to the EAR
+    under § 734.4(a)(8) or § 734.9(k). Read literally, this contradicts itself where
+    § 734.9(k) does not apply: if the item is excluded, it is not subject under (a)(8),
+    and so it is not excluded. The model reads "excluded" in (a)(8) as: would be
+    excluded if (a)(8) applied. An item the exclusion covers is then not subject to the
+    EAR on that ground. If the facts about the entity are not given, the model takes
+    the item as not excluded. Decided with the maintainer.
+153. The exclusions also name deemed exports and reexports. Those are releases of
+    "technology" or source code, and § 734.4(a)(8) covers commodities only, so the two
+    cannot meet. If a commodity is entered with a deemed reexport all the same, the
+    model does not take it out of the EAR. Decided with the maintainer.
 
 ## Contributing
 

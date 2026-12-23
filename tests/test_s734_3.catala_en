@@ -23,6 +23,7 @@ expected answers were worked out from the text before the tests were run.
   s scope S734_3.ItemsSubjectToEar
 
 scope ItemInUnitedStates:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     (H.foreign_item of T.Classification.Ear99) but replace { -- located_outside_us: false }
   definition s.destination equals G.Country.OtherCountry
@@ -42,6 +43,7 @@ scope ItemInUnitedStates:
   s scope S734_3.ItemsSubjectToEar
 
 scope UsOriginAbroad:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -60,6 +62,7 @@ A foreign-made item abroad with no U.S. content or lineage is not subject to the
   s scope S734_3.ItemsSubjectToEar
 
 scope ForeignItemNoUsContent:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -79,6 +82,7 @@ scope ForeignItemNoUsContent:
   s scope S734_3.ItemsSubjectToEar
 
 scope AboveDeMinimis:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -98,6 +102,7 @@ scope AboveDeMinimis:
   s scope S734_3.ItemsSubjectToEar
 
 scope WithinDeMinimis:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -117,6 +122,7 @@ scope WithinDeMinimis:
   s scope S734_3.ItemsSubjectToEar
 
 scope NoDeMinimisLevel:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.China
@@ -135,6 +141,7 @@ scope NoDeMinimisLevel:
   s scope S734_3.ItemsSubjectToEar
 
 scope PublishedExclusion:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -158,6 +165,7 @@ scope PublishedExclusion:
   s scope S734_3.ItemsSubjectToEar
 
 scope StateExclusionOverUsOrigin:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -176,6 +184,7 @@ scope StateExclusionOverUsOrigin:
   s scope S734_3.ItemsSubjectToEar
 
 scope ForeignDirectProduct:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace { -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)] }
   definition s.destination equals G.Country.China
@@ -195,6 +204,7 @@ A U.S.-origin item is subject under (a)(2) only; (a)(4) is for foreign-produced 
   s scope S734_3.ItemsSubjectToEar
 
 scope UsOriginNotFdp:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace { -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)] }
   definition s.destination equals G.Country.China
@@ -213,6 +223,7 @@ Note to (a)(4): a foreign item developed from U.S. encryption items exported und
   s scope S734_3.ItemsSubjectToEar
 
 scope EncNote:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of T.Classification.Ear99
   definition s.destination equals G.Country.OtherCountry
@@ -231,6 +242,7 @@ Note to (b)(2) and (b)(3): publicly available 5D002 object code.
   s scope S734_3.ItemsSubjectToEar
 
 scope PublicObjectCode5D002:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn of 5, T.ProductGroup.D, 2)
   definition s.destination equals G.Country.OtherCountry
@@ -249,6 +261,7 @@ The same exclusion does not reach software outside 5D002.
   s scope S734_3.ItemsSubjectToEar
 
 scope PublicObjectCodeNot5D002:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     H.foreign_item of (H.eccn of 4, T.ProductGroup.D, 1)
   definition s.destination equals G.Country.OtherCountry
@@ -267,6 +280,7 @@ An item can be subject on several grounds at once: here (a)(3)(ii) and (a)(4).
   s scope S734_3.ItemsSubjectToEar
 
 scope SeveralGrounds:
+  definition s.reexport_facts equals S734_3.StatedReexportFacts.NotStated
   definition s.item equals
     (H.foreign_item of (H.eccn of 9, T.ProductGroup.A, 515)) but replace { -- direct_product_of: [H.us_origin of (H.eccn of 9, T.ProductGroup.E, 515)] }
   definition s.destination equals G.Country.Iran
