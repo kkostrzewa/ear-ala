@@ -86,7 +86,6 @@ declaration structure RsFacts:
   data authorized_under_a_2_v content boolean
   data military_deployment content Deployment
   ## Facts for (a)(6)(i)(A)(2)(ii) and (iii), as in S742_4.NsFacts.
-  data subject_under_734_4_a_8_or_734_9_k content boolean
   ## Where the entity reexporting or exporting from abroad is located: not
   ## where the item is shipped from, and not where it is headquartered.
   data entity_location content S734_13.Place
@@ -130,7 +129,6 @@ declaration enumeration Fact:
   -- AuthorizedUnderA2Iii
   -- AuthorizedUnderA2V
   -- MilitaryDeployment
-  -- SubjectUnder7344A8Or7349K
   -- EntityLocation
   -- EntityInEquivalentControlsCountry
   -- EntityAndParentHeadquarters
@@ -188,6 +186,7 @@ declaration scope RsParagraphs:
   input destination content G.Country
   input facts content RsFacts
   input subject_under_734_4_a_9_or_734_9_e_3 content boolean
+  input subject_under_734_4_a_8_or_734_9_k content boolean
   internal export_or_reexport content boolean
   internal camera content boolean
   internal described_in_a_2_i condition
@@ -258,9 +257,11 @@ declaration scope RegionalStabilityRequirement:
   input deemed content boolean
   input destination content G.Country
   input facts content RsFacts
-  ## The ground of jurisdiction (a)(11) asks about. Not one of RsFacts, because
-  ## § 734.3 computes it: S736_2 passes its answer on.
+  ## The grounds of jurisdiction (a)(11), and (a)(6)(i)(A)(2)(ii) and (iii), ask
+  ## about. Not among RsFacts, because § 734.3 computes them: S736_2 passes its
+  ## answers on.
   input subject_under_734_4_a_9_or_734_9_e_3 content boolean
+  input subject_under_734_4_a_8_or_734_9_k content boolean
   as_written scope RsParagraphs
   as_china scope RsParagraphs
   output requirements content list of Requirement
@@ -279,6 +280,8 @@ scope RegionalStabilityRequirement:
   definition as_written.facts equals facts
   definition as_written.subject_under_734_4_a_9_or_734_9_e_3 equals
     subject_under_734_4_a_9_or_734_9_e_3
+  definition as_written.subject_under_734_4_a_8_or_734_9_k equals
+    subject_under_734_4_a_8_or_734_9_k
 
   definition as_china.hong_kong_as_china equals true
   definition as_china.classification equals classification
@@ -289,6 +292,8 @@ scope RegionalStabilityRequirement:
   definition as_china.facts equals facts
   definition as_china.subject_under_734_4_a_9_or_734_9_e_3 equals
     subject_under_734_4_a_9_or_734_9_e_3
+  definition as_china.subject_under_734_4_a_8_or_734_9_k equals
+    subject_under_734_4_a_8_or_734_9_k
 
   definition requirements equals as_written.requirements
   definition hong_kong_not_determined equals
@@ -688,8 +693,9 @@ The input `deemed`. Coded under (1). (a)(6)(iv) says the same.
 
 (ii) An item subject to the EAR pursuant to § 734.4(a)(8) or § 734.9(k) if the item is reexported or exported from abroad by an entity located in a country specified in supplement. no. 4 to this part, and the entity is not headquartered or have an ultimate parent company headquartered in Country Group D:5 or Macau.
 
-Read as § 742.4(a)(4)(ii)(B) is (README questions 105, 109 and 110): the ground
-on which the item is subject to the EAR is an input; the entity's location is
+Read as § 742.4(a)(4)(ii)(B) is (README questions 105, 109, 110 and 151): the
+ground on which the item is subject to the EAR is not one of the user's facts, but
+computed by `S736_2`; the entity's location is
 looked up in supplement no. 4, with Liechtenstein treated as Switzerland; and
 only reexports and exports from abroad are excluded. An empty list of
 headquarters does not qualify.
@@ -703,7 +709,7 @@ scope RsParagraphs:
   consequence fulfilled
 
   rule a_6_i_A_ii under condition
-    facts.subject_under_734_4_a_8_or_734_9_k and
+    subject_under_734_4_a_8_or_734_9_k and
     activity = S734_13.Activity.Reexport and
     S742_4.in_supplement_4_country of facts.entity_location and
     a_6_not_headquartered_there
@@ -720,24 +726,25 @@ is an input, a judgment, as for § 742.4(a)(4)(ii)(C).
 ```catala
 scope RsParagraphs:
   rule a_6_i_A_iii under condition
-    facts.subject_under_734_4_a_8_or_734_9_k and
+    subject_under_734_4_a_8_or_734_9_k and
     activity = S734_13.Activity.Reexport and
     facts.entity_in_equivalent_controls_country and
     a_6_not_headquartered_there
   consequence fulfilled
 ```
 
-The facts that can matter in (ii) and here:
+The facts that can matter in (ii) and here, for commodities only, as under
+§ 742.4(a)(4)(ii)(C):
 
 ```catala-metadata
 declaration facts_a_6_i_A content list of Fact
   depends on k content S742_4.Circumstances
   equals
     if k.activity = S734_13.Activity.Reexport and not k.deemed and
-       a_6_i_A_item_and_place of
-         k.classification, k.destination, k.hong_kong_as_china
-    then [ SubjectUnder7344A8Or7349K; EntityLocation;
-           EntityInEquivalentControlsCountry; EntityAndParentHeadquarters ]
+       T.matches_any of k.classification, S734_4.sme_list and
+       S742_4.macau_or_d5 of k.destination, k.hong_kong_as_china
+    then [ EntityLocation; EntityInEquivalentControlsCountry;
+           EntityAndParentHeadquarters ]
     else []
 ```
 
