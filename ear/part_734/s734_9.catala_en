@@ -14,8 +14,7 @@ Each paragraph of the regulation is quoted under a heading that gives its
 citation, with the code that implements it underneath. `sync.toml` in this
 directory records the state of each quoted paragraph.
 
-Implemented so far: the introductory text and paragraphs (a) to (f) and (h) to
-(k). Paragraph (g) is not yet implemented.
+Implemented: the introductory text and paragraphs (a) to (k).
 
 #### § 734.9 introductory text
 
@@ -28,8 +27,7 @@ the EAR. The second half of the paragraph is a reminder that being subject to
 the EAR is not the same as needing a license. This model stops at "subject to
 the EAR".
 
-Each FDP rule is a list in the enumeration below, whether implemented or not,
-so that callers can already name them.
+Each FDP rule is listed in the enumeration below.
 
 ```catala-metadata
 declaration enumeration FdpRule:
@@ -40,7 +38,7 @@ declaration enumeration FdpRule:
   -- EntityListFootnote4       # (e)(2)
   -- EntityListFootnote5       # (e)(3)
   -- RussiaBelarusCrimea       # (f)
-  -- RussiaBelarusMilitary     # (g), not yet implemented
+  -- RussiaBelarusMilitary     # (g)
   -- AdvancedComputing         # (h)
   -- Supercomputer             # (i)
   -- Iran                      # (j)
@@ -118,6 +116,8 @@ scope FdpProductScope:
 
 > Include: s734_9_f.catala_en
 
+> Include: s734_9_g.catala_en
+
 > Include: s734_9_h.catala_en
 
 > Include: s734_9_i.catala_en
@@ -128,7 +128,7 @@ scope FdpProductScope:
 
 ## What the reexporter or transferor knows
 
-Some rules, such as (e), (f), (h), (i), (j) and (k), apply only if there is "knowledge" (§ 772.1)
+Some rules, such as (e), (f), (g), (h), (i), (j) and (k), apply only if there is "knowledge" (§ 772.1)
 of a fact about the transaction. Whether there is knowledge is a judgment, so
 the user supplies the facts known. `destinations_known` lists the
 destinations the item is known to be headed to. It is separate from
@@ -190,6 +190,17 @@ stayed, until January 10, 2027 (see § 734.9(e)).
   "production" of logic or DRAM "advanced-node integrated circuits" occurs.
   They list the countries where such facilities are located ((e)(3)(ii)).
 
+(g) adds two, for an entity that itself carries a footnote 3 designation. The
+sentences of (g) on 50 percent ownership are stayed until January 10, 2027 too
+(see § 734.9(g)).
+
+* `known_footnote3_incorporation_or_use`: the item is known to be going to be
+  incorporated into, or used in the "production" or "development" of, any
+  "part", "component" or "equipment" produced, purchased or ordered by a
+  footnote 3 entity ((g)(2)(i)).
+* `known_footnote3_party`: such an entity is known to be a party to any
+  transaction involving the item ((g)(2)(ii)).
+
 ```catala-metadata
 declaration structure Transaction:
   data destinations_known content list of G.Country
@@ -205,6 +216,8 @@ declaration structure Transaction:
   data informed_by_bis_subject_to_ear content boolean
   data known_footnote1_incorporation_or_use content boolean
   data known_footnote1_party content boolean
+  data known_footnote3_incorporation_or_use content boolean
+  data known_footnote3_party content boolean
   data known_footnote4_incorporation_or_use content boolean
   data known_footnote4_party content boolean
   data known_footnote5_incorporation content boolean
@@ -237,6 +250,7 @@ declaration scope ForeignDirectProductRules:
   rule_e2 scope RuleEntityListFootnote4
   rule_e3 scope RuleEntityListFootnote5
   rule_f scope RuleRussiaBelarusCrimea
+  rule_g scope RuleRussiaBelarusMilitary
   rule_h scope RuleAdvancedComputing
   rule_i scope RuleSupercomputer
   rule_j scope RuleIran
@@ -262,6 +276,8 @@ scope ForeignDirectProductRules:
   definition rule_e3.transaction equals transaction
   definition rule_f.item equals item
   definition rule_f.transaction equals transaction
+  definition rule_g.item equals item
+  definition rule_g.transaction equals transaction
   definition rule_h.item equals item
   definition rule_h.transaction equals transaction
   definition rule_i.item equals item
@@ -281,6 +297,7 @@ scope ForeignDirectProductRules:
       (if rule_e2.applies then [EntityListFootnote4] else []) ++
       (if rule_e3.applies then [EntityListFootnote5] else []) ++
       (if rule_f.applies then [RussiaBelarusCrimea] else []) ++
+      (if rule_g.applies then [RussiaBelarusMilitary] else []) ++
       (if rule_h.applies then [AdvancedComputing] else []) ++
       (if rule_i.applies then [Supercomputer] else []) ++
       (if rule_j.applies then [Iran] else []) ++

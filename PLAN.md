@@ -274,6 +274,11 @@ wait on one of them. Slices 11 to 14 below map to issues #105, #16 and #55
    (**done**, issue #180). The plant and "contains" prongs of (e)(3) share
    `sme_plant_input_qualifies` with (k). § 744.11(a)(2), the license
    requirements, is issue #52. README questions 144 to 150.
+   **Done (issue #16): § 734.9(g)**, in `ear/part_734/s734_9_g.catala_en`, for
+   footnote 3. Built like (e)(1): the stayed ownership sentences are quoted and
+   not coded, following (1) above, and the designation and "knowledge" are inputs.
+   The rule is encoded literally: no test on the item or the destination. The
+   license requirements, § 746.8(a)(3), are issue #68. README questions 154 to 156.
 12. **License requirements** each rule points to: §§ 744.11, 746.8, 742.6,
    744.23, 746.7, 742.4.
    **Done (issue #24): § 742.1**, in `ear/part_742/s742_1.catala_en`

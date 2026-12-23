@@ -17,15 +17,16 @@ minimis U.S. content) are modelled, with § 734.9 called from § 734.3(a)(4)
 and (a)(5). §§ 738.3 and 738.4 and the Commerce Country Chart (supplement
 no. 1 to part 738) are modelled: given an item's Country Chart column
 identifiers, the model says whether the chart requires a license to the
-destination. It is not yet connected to § 734.4. Ten of the eleven paragraphs
+destination. It is not yet connected to § 734.4. All eleven paragraphs
 of § 734.9 are modelled. Its Foreign-Direct Product (FDP) rules are:
 paragraph (b), the National Security rule; (c), the 9x515 rule; (d), the "600 series" rule; (e), the Entity List rules for
 footnotes 1, 4 and 5 (without the 50 percent ownership sentences, which are
-stayed until January 10, 2027); (f), the Russia/Belarus/Crimea rule; (h), the
+stayed until January 10, 2027); (f), the Russia/Belarus/Crimea rule; (g), the
+Russia/Belarus-Military End User and Procurement rule for footnote 3 (again without
+the ownership sentences); (h), the
 advanced computing rule; (i), the "supercomputer" rule; (j), the Iran rule; and (k), the Semiconductor Manufacturing Equipment (SME) rule.
 § 734.9(a) is quoted: its is-informed authority ((a)(3)) is a further ground,
-on the user's input that BIS has informed them. Paragraph (g) of
-§ 734.9 is not modelled yet. §§ 740.1 and
+on the user's input that BIS has informed them. §§ 740.1 and
 740.2, the restrictions on all License Exceptions, are modelled (all but
 § 740.2(a)(2), which is circular, and the pointers in (b) and (d)): the model
 can say that a restriction bars a License Exception, but never yet that one
@@ -48,7 +49,7 @@ scope of its own too, used in the same way; the rest of § 742.6 is not modelled
 `S736_2.FactsThatMatter` lists which of the facts §§ 742.4(a) and 742.6(a) take
 can change an answer for an item, a destination and an activity, and
 `S740_2.FactsThatMatter` does the same for § 740.2.
-1034 tests pass.
+1052 tests pass.
 Text pinned to the eCFR as of 2026-12-15 (see `VERSION.md`).
 
 **No person has reviewed the code against the regulation yet.** Every
@@ -88,6 +89,7 @@ ear/part_734/s734_9_c.catala_en     § 734.9(c), included by s734_9.catala_en
 ear/part_734/s734_9_d.catala_en     § 734.9(d), included by s734_9.catala_en
 ear/part_734/s734_9_e.catala_en     § 734.9(e), included by s734_9.catala_en
 ear/part_734/s734_9_f.catala_en     § 734.9(f), included by s734_9.catala_en
+ear/part_734/s734_9_g.catala_en     § 734.9(g), included by s734_9.catala_en
 ear/part_734/s734_9_h.catala_en     § 734.9(h), included by s734_9.catala_en
 ear/part_734/s734_9_i.catala_en     § 734.9(i), included by s734_9.catala_en
 ear/part_734/s734_9_j.catala_en     § 734.9(j), included by s734_9.catala_en
@@ -202,7 +204,7 @@ names the transaction, such as a transfer (in-country) of a U.S.-origin item:
 Underneath, the model answers one question: is an item "subject to the EAR" under § 734.3, and
 on which grounds? Those are: being in the United States, U.S. origin, U.S.
 content with no de minimis level or above the de minimis levels of § 734.4,
-the FDP rules of § 734.9 ((b) to (f) and (h) to (k)), a BIS
+the FDP rules of § 734.9 ((b) to (k)), a BIS
 notice that the item is subject to the EAR under § 734.9 ((a)(3)), and the
 note on items made from encryption items exported under License Exception
 ENC; less the exclusions in § 734.3(b). It stops there. Whether a license is
@@ -342,8 +344,8 @@ only as good as they are:
 | Where a Category 3–9 or supplement no. 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is located or destined | (j) | "knowledge" |
 | The countries whose government is known to be a party to the transaction | (j) | "knowledge" |
 | Where a CCL or supplement no. 6 or 7 "part", "component" or "equipment" the item is known to go into, or help develop or produce, is produced or destined | (f) | "knowledge" |
-| Knowledge that the item will be incorporated into, or used to develop or produce, a "part", "component" or "equipment" produced, purchased or ordered by an entity with a footnote 1 or footnote 4 designation; for footnote 5, incorporation only | (e)(1), (e)(2), (e)(3) | "knowledge"; the Entity List is a lookup, not modelled. Only entities that carry the footnote themselves, while the ownership sentences are stayed (until January 10, 2027) |
-| Knowledge that an entity with a footnote 1, 4 or 5 designation is a party to any transaction involving the item | (e)(1), (e)(2), (e)(3) | as above |
+| Knowledge that the item will be incorporated into, or used to develop or produce, a "part", "component" or "equipment" produced, purchased or ordered by an entity with a footnote 1, footnote 3 or footnote 4 designation; for footnote 5, incorporation only | (e)(1), (e)(2), (e)(3), (g) | "knowledge"; the Entity List is a lookup, not modelled. Only entities that carry the footnote themselves, while the ownership sentences are stayed (until January 10, 2027) |
+| Knowledge that an entity with a footnote 1, 3, 4 or 5 designation is a party to any transaction involving the item | (e)(1), (e)(2), (e)(3), (g) | as above |
 | Where a "facility" at which logic or DRAM "advanced-node integrated circuits" are produced is located, if an entity located there is known to be a party, or to produce, purchase or order something the item will be incorporated into | (e)(3) | "knowledge", and what a facility makes, are judgments; the model tests for Macau and Country Group D:5 |
 | Headquarters countries of every party to the transaction, and of their ultimate parents | (h) | a fact about the parties; Note 6 sets no knowledge standard |
 | Whether the item is of U.S. origin | § 734.3(a)(2) | a fact |
@@ -537,7 +539,7 @@ concerns.
     Russia (produced elsewhere, not destined there) does not count under
     (f). Encoded literally. The text also has a typo: `or” development”`.
 27. (f) has no end-user test. The military end-user rule for Russia and
-    Belarus is (g), not modelled yet; an item can meet both. Exclusions
+    Belarus is (g); an item can meet both. Exclusions
     (e.g. for food and medicine) and license exceptions are in § 746.8, which
     the model does not reach.
 
@@ -1264,6 +1266,24 @@ concerns.
     "technology" or source code, and § 734.4(a)(8) covers commodities only, so the two
     cannot meet. If a commodity is entered with a deemed reexport all the same, the
     model does not take it out of the EAR. Decided with the maintainer.
+
+§ 734.9(g), Russia/Belarus-Military End User and Procurement FDP rule
+154. The last two sentences of the (g) introductory text extend the end-user scope
+    to foreign entities owned 50 percent or more by listed entities. Like those of
+    (e), they are stayed until January 10, 2027, and the model quotes them and does
+    not code them: only an entity that carries footnote 3 itself counts. **From that
+    date the model can miss affiliates**, unless the stay is extended (question 144).
+155. (g)(1) is wider than (f)(1) in two ways. It sets no test on the item, so an
+    EAR99 item in neither supplement no. 6 nor no. 7 to part 746 is caught. And
+    (g)(1)(i) asks only that the "technology" or "software" be "subject to the EAR",
+    where (f)(1)(i)(A) also asks for U.S. origin. Nothing in (g) limits the
+    destination, although its title names Russia and Belarus. Encoded literally.
+156. The title says "Military End User", but (g)(2) turns on a footnote 3
+    designation alone. So a Russian or Belarusian 'military end user' that is not on
+    the Entity List with footnote 3 does not bring a foreign-produced item under (g).
+    § 744.21(a)(2) reaches such an entity in Russia or Belarus without a listing,
+    but only for items already subject to the EAR (text as of 2026-12-15, not pinned
+    here). Encoded literally.
 
 ## Contributing
 

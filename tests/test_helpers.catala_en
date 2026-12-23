@@ -82,6 +82,8 @@ declaration nothing_known content S734_9.Transaction
     -- informed_by_bis_subject_to_ear: false
     -- known_footnote1_incorporation_or_use: false
     -- known_footnote1_party: false
+    -- known_footnote3_incorporation_or_use: false
+    -- known_footnote3_party: false
     -- known_footnote4_incorporation_or_use: false
     -- known_footnote4_party: false
     -- known_footnote5_incorporation: false
